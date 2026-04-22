@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "e88c6fcd-82c0-4274-8869-9f05bb12166d",
+    "name": "月亮交点天文定义与交食判定规则",
+    "source_ref": {
+      "chunk_id": "chunk_0058",
+      "book_index": 0,
+      "snippet": "交食仅发生在交点路径上，当太阳、月球和地球处于特定排列时。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "月亮交点 (Moon's Nodes)",
+      "星盘 (Horoscope)"
+    ],
+    "prerequisites": [
+      "已知太阳和月亮的位置",
+      "已知月亮交点的位置"
+    ],
+    "constraints": [
+      "不适用于非天文层面的解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析星盘中的月亮交点或预测交食) THEN (应用天文定义与距离阈值规则)"
+  },
+  "core_logic": {
+    "logic_type": "Formula|Heuristic",
+    "execution_body": "1. 定义交点位置：月亮交点是地球绕日轨道平面与月球绕地轨道平面的交点。\n2. 确认轨道倾角：月球轨道相对于黄道面的倾角为 5度9分。\n3. 识别交点类型：\n   - 北交点/上升交点：月球在其轨道上从黄道南侧跨越至北侧的点。\n   - 南交点/下降交点：月球从北侧跨越至南侧的点。\n4. 判定交食条件（基于天体与交点的角距离）：\n   - **日食判定**：如果是新月，且太阳和月亮位于交点 17度以内。\n   - **月食判定**：如果是满月，且发生在交点约 11度以内。\n   - **全食判定**：无论是新月还是满月，只要位于交点 5度以内。\n5. 宿命论背景：由于交食只能发生在交点路径上，因此导致对交点存在某种宿命论的观点。",
+    "variables": [
+      {
+        "name": "Orbital_Inclination",
+        "type": "Angle",
+        "description": "月球轨道相对于黄道的倾角 (5°9')"
+      },
+      {
+        "name": "Eclipse_Threshold_Solar",
+        "type": "Angle",
+        "description": "日食判定阈值 (17度)"
+      },
+      {
+        "name": "Eclipse_Threshold_Lunar",
+        "type": "Angle",
+        "description": "月食判定阈值 (11度)"
+      },
+      {
+        "name": "Eclipse_Threshold_Total",
+        "type": "Angle",
+        "description": "全食判定阈值 (5度)"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value|Alert",
+    "result_template": "根据距离判定是否存在日食、月食或全食风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文占星",
+      "交食理论"
+    ],
+    "importance": "high",
+    "source_reference": "Vedic system (Rahu and Ketu)"
+  },
+  "schema_explanation": "添加了轨道倾角和不同交食的具体度数阈值，确保天文计算的准确性。"
+}

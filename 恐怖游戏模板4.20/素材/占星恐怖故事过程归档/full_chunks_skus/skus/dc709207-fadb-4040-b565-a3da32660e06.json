@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "dc709207-fadb-4040-b565-a3da32660e06",
+    "name": "天王星核心原型：反叛与反建制原则",
+    "source_ref": {
+      "chunk_id": "chunk_0031",
+      "book_index": 0,
+      "snippet": "Uranus challenges all that has become stuck, sterile or predictable. Its message is fiercely anti-Establishment."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "天王星",
+      "个人星盘中的天王星配置",
+      "天王星行运"
+    ],
+    "prerequisites": [
+      "占星学解读框架",
+      "对土星建构概念的理解"
+    ],
+    "constraints": [
+      "不适用于传统保守价值观占主导的解读情境"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读天王星在本命盘或行运中的影响) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心原则识别：\n   - 天王星挑战所有已变得停滞、贫瘠或可预测的事物\n   - 其信息具有强烈的反建制和非传统特征\n   - 天王星总是强制打破规则和跨越边界\n\n2. 挑战目标：\n   - 挑战现状\n   - 与过去和传统决裂\n   - 理由：从天王星视角看，固守过去只会阻碍进步\n\n3. 个人层面的表现：\n   - 当个人受到天王星冲动影响时，可能需要背离家庭、国家或其他权威声音\n   - 所有外行星都以不同方式挑战土星的建构\n   - 天王星特别挑战：权威、传统、现状和时间本身\n\n4. 天王星与土星的对立：\n   - 天王星关注：解放与自由\n   - 土星关注：控制与安全\n   - 这两个概念无法舒适地并存\n\n5. 革命词源解读：\n   - 'Revolution'字面意思是'翻转'\n   - 常暗示返回到以前的循环位置（如唱片每分钟转数RPM）\n   - 通常被解读为公民不服从\n   - 'Revolt'意味着抛弃效忠、投向敌对势力、基本就是违抗掌权者\n\n6. 社会反应机制：\n   - 社会中某些人不可避免地会对天王星行动带来的剧变感到厌恶\n   - 反之，感到某事物令人厌恶、排斥、恶心——基本上是'令人反感'(revolting)——通常是革命背后的动机\n   - 某事物被认为如此令人厌恶以至于必须彻底改变",
+    "variables": [
+      {
+        "name": "天王星位置",
+        "type": "占星配置",
+        "description": "天王星在星盘中的宫位、星座及相位"
+      },
+      {
+        "name": "土星建构",
+        "type": "概念",
+        "description": "权威、传统、现状、时间等土星相关结构"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "识别天王星在星盘中代表的反叛领域、需要打破的传统束缚、以及追求自由解放的具体表现方式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "原型心理学",
+      "社会变革"
+    ],
+    "importance": "high",
+    "mythological_reference": "Ouranos神话原型"
+  },
+  "schema_explanation": "添加mythological_reference字段以记录神话原型的关联，这对理解天王星象征意义至关重要"
+}

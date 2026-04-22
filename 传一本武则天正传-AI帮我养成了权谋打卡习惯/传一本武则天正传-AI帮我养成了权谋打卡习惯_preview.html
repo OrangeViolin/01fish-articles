@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>传一本武则天正传，AI帮我养成了权谋打卡习惯 - 01fish</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #e8e4dc;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .article {
+    max-width: 680px;
+    width: 100%;
+    background: #F2EDE3;
+    padding: 40px 32px 60px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color: #2a2a2a;
+    line-height: 1.85;
+    font-size: 15px;
+  }
+  /* 标题 */
+  .article h1 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #1A3328;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .article h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1A3328;
+    margin: 36px 0 16px;
+    padding-left: 12px;
+    border-left: 4px solid #C44536;
+    line-height: 1.5;
+  }
+  .article h3 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #1A3328;
+    margin: 28px 0 12px;
+    line-height: 1.5;
+  }
+  /* 段落 */
+  .article p {
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+  /* 加粗 */
+  .article strong {
+    color: #1A3328;
+    font-weight: 700;
+  }
+  /* 链接 */
+  .article a {
+    color: #C44536;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(196,69,54,0.3);
+  }
+  /* 分割线 */
+  .article hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(26,51,40,0.15), transparent);
+    margin: 32px 0;
+  }
+  /* 表格 */
+  .article table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 13.5px;
+  }
+  .article thead th {
+    background: #1A3328;
+    color: #F2EDE3;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .article thead th:first-child { border-radius: 6px 0 0 0; }
+  .article thead th:last-child { border-radius: 0 6px 0 0; }
+  .article tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(26,51,40,0.08);
+    vertical-align: top;
+  }
+  .article tbody tr:nth-child(even) { background: rgba(26,51,40,0.03); }
+  .article tbody tr:last-child td { border-bottom: 2px solid rgba(26,51,40,0.1); }
+  /* 重点行 */
+  .article tbody tr.highlight td {
+    background: rgba(196,69,54,0.06);
+    font-weight: 700;
+    color: #1A3328;
+  }
+  /* 代码块 */
+  .article pre {
+    background: #1A3328;
+    color: #F2EDE3;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 16px 0 24px;
+    font-family: 'SF Mono', 'Fira Code', Menlo, monospace;
+  }
+  .article code {
+    background: rgba(26,51,40,0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-family: 'SF Mono', 'Fira Code', Menlo, monospace;
+    color: #C44536;
+  }
+  .article pre code {
+    background: none;
+    padding: 0;
+    color: #F2EDE3;
+  }
+  /* 引用块（金句） */
+  .article blockquote {
+    margin: 20px 0;
+    padding: 16px 20px;
+    background: rgba(26,51,40,0.06);
+    border-left: 3px solid #C44536;
+    border-radius: 0 8px 8px 0;
+    color: #1A3328;
+    font-weight: 600;
+  }
+  /* 配图占位符 */
+  .image-placeholder {
+    width: 100%;
+    margin: 24px 0;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, rgba(26,51,40,0.04), rgba(26,51,40,0.08));
+    border: 1px dashed rgba(26,51,40,0.2);
+    border-radius: 8px;
+    text-align: center;
+    color: #7A8C80;
+    font-size: 13px;
+  }
+  /* 签名区 */
+  .signature {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(26,51,40,0.1);
+    font-size: 13px;
+    color: #7A8C80;
+    line-height: 2;
+  }
+  /* 钉子句（单句成段，加粗） */
+  .nail {
+    font-weight: 700;
+    color: #1A3328;
+    font-size: 15.5px;
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+<div class="article">
+
+<h1>传一本《武则天正传》，AI 帮我养成了权谋打卡习惯</h1>
+
+<p>我把一本《武则天正传》的 skills.zip 扔进了一个便签 app。</p>
+
+<p>它给我生成了一套权谋心法打卡卡池——"观察身边人的真实动机""记录一次隐忍不发的瞬间""复盘一个决策的得失"。</p>
+
+<p>每天抽一张，做完打卡。</p>
+
+<p>坚持一个月后日历贴满，我不确定自己有没有变成武则天，但复盘决策这个习惯确实留下来了。</p>
+
+<p>这个 app 叫 <strong>记忆手帐 Memo Journal</strong>。一个开发者用 vibe coding 搓出来的带 AI 小助理的便签手帐工具。表面上是个可爱的笔记软件，内核是让 Claude Code 住在你的手帐里，帮你整理碎碎念、发现灵感关联、养成任何习惯。</p>
+
+<p>开源，免费，Mac 可直接下 App，Windows 可 clone 源码跑。</p>
+
+<p><strong>GitHub</strong>：<a href="https://github.com/AnselKocen/pls_collect_my_task">github.com/AnselKocen/pls_collect_my_task</a></p>
+
+<hr>
+
+<h2>先看它能做什么</h2>
+
+<!-- IMAGE:配图-1.png -->
+
+<table>
+<thead>
+<tr><th>功能</th><th>一句话说清楚</th><th>亮点</th></tr>
+</thead>
+<tbody>
+<tr><td>便签备忘录</td><td>碎碎念、待办、灵感，打标签归类</td><td>置顶、搜索、看板切换</td></tr>
+<tr><td>25 套主题</td><td>焦糖布丁、柔雾马卡龙、薄荷绿……</td><td>还能自定义主题色</td></tr>
+<tr><td>任务盲盒</td><td>选几个标签，随机抽一条任务</td><td>拖延症克星</td></tr>
+<tr><td>AI 智能查找</td><td>描述你想找啥，CC 帮你语义搜索</td><td>不用记关键词</td></tr>
+<tr><td>标签整理</td><td>CC 分析你的标签，建议合并/新增</td><td>自动帮你理思绪</td></tr>
+<tr><td>任务图谱</td><td>可视化便签之间的关联关系</td><td>碎片想法变成网络</td></tr>
+<tr><td>今日摘要</td><td>每天自动汇总你记了什么</td><td>每晚 23:55 自动生成</td></tr>
+<tr><td>本周总结</td><td>周日生成一周深度总结</td><td>不用自己写周报</td></tr>
+<tr class="highlight"><td><strong>习惯卡池</strong></td><td><strong>传一本书，AI 提炼 30 条每日习惯</strong></td><td><strong>任何书都能变成打卡</strong></td></tr>
+</tbody>
+</table>
+
+<p>最后一行加粗了，因为那才是这个 app 真正的杀招。</p>
+
+<hr>
+
+<h2>一个住在手帐里的 CC</h2>
+
+<p>先说基础功能。</p>
+
+<p>打开记忆手帐，第一眼是手帐风格的界面——便签贴纸散落在页面上，右上角蹲着一只方块头的小机器人。</p>
+
+<p>点它会动。</p>
+
+<p>这只小东西就是 CC（Claude Code）的化身。它不是那种弹窗式的聊天助手，而是安安静静住在你的手帐里，需要的时候帮忙，不需要的时候蹲着卖萌。</p>
+
+<p>便签的基本功能该有的都有——写碎碎念、记待办、存灵感，每条便签可以打标签归类。支持置顶、关键词搜索、看板模式切换。</p>
+
+<p>25 套主题色卡可选。焦糖布丁是暖黄色系，柔雾马卡龙是粉色系，还有薄荷绿、莫兰迪灰……不满意还能自定义。</p>
+
+<p>一个便签工具做到这一步，其实已经够用了。</p>
+
+<p>但开发者显然不满足于此。</p>
+
+<hr>
+
+<h2>任务盲盒：拒绝拖延的暴力美学</h2>
+
+<p>这个功能的设计哲学特别简单粗暴：</p>
+
+<p class="nail">任务太多不知道先干哪个？选几个标签，随机抽一条，开到什么做什么。</p>
+
+<p>点击"开盲盒"，从你选定的标签范围里随机抽出一条便签。不给你选择权，不给你纠结的机会。</p>
+
+<p>听起来很蠢。</p>
+
+<p>但你仔细想想，大部分拖延卡在"不知道从哪个开始做"。盲盒把选择权交给随机数，你只需要执行。</p>
+
+<hr>
+
+<h2>CC 的四个超能力</h2>
+
+<p>CC 住在手帐里不是为了卖萌。它能做四件事：</p>
+
+<!-- IMAGE:配图-2.png -->
+
+<h3>智能查找：忘了关键词也能搜</h3>
+
+<p>传统搜索靠关键词精确匹配——你得记住"那条便签用了什么词"。</p>
+
+<p>CC 的查找是语义级的。你描述"上次记的那个关于项目架构的想法"，它从一堆便签里翻出来。</p>
+
+<p>不用记关键词。描述意思就行。</p>
+
+<h3>标签整理：帮你理思绪</h3>
+
+<p>用便签用久了，标签会失控——"待办""todo""要做的"是三个标签，但其实是一回事。</p>
+
+<p>CC 会扫描你所有的标签，告诉你哪些该合并、哪些该拆分、哪些可以新增。</p>
+
+<p>本质上它在帮你整理的不是标签，是思维结构。</p>
+
+<h3>任务图谱：碎片变网络</h3>
+
+<p>这个功能强烈推荐。</p>
+
+<p>CC 分析你所有便签之间的关联关系，生成一张可视化的关联图谱。节点是便签，连线是关联。</p>
+
+<p>那些看似毫无头绪、随手一记的碎碎念和任务，在图谱上可能呈现出你自己都没意识到的模式。</p>
+
+<p>比如你记了"学 Godot""研究 AI 游戏开发""调研轻量化引擎"——图谱会告诉你：这三条便签其实是同一件事的不同侧面。你在做的是"用 AI 辅助游戏开发"。</p>
+
+<p class="nail">碎片不可怕，可怕的是碎片之间的关联被埋没。</p>
+
+<h3>今日摘要 / 本周总结：自动帮你复盘</h3>
+
+<p>每天晚上 23:55，CC 自动生成今日摘要——你今天记了什么、做了什么、推进了什么。</p>
+
+<p>周日再来一次深度总结。</p>
+
+<p>不用自己写周报了。CC 帮你写。</p>
+
+<hr>
+
+<h2>重头戏：习惯卡池</h2>
+
+<p>终于到了最离谱的功能。</p>
+
+<p>玩法是这样的：</p>
+
+<!-- IMAGE:配图-3.png -->
+
+<p><strong>第一步</strong>，去 <a href="https://pdf2app.cn/home">pdf2app.cn/home</a> 上传任何一本书，下载生成的 skills.zip。</p>
+
+<p><strong>第二步</strong>，把 skills.zip 导入记忆手帐。</p>
+
+<p><strong>第三步</strong>，CC 从书里提炼出 30 条"可以每天做"的习惯，生成一个专属卡池。</p>
+
+<p><strong>第四步</strong>，每天随机抽一张习惯卡，做完打卡，慢慢把打卡日历填满。</p>
+
+<p>听起来平平无奇？</p>
+
+<p>试几本书你就知道有多上头了。</p>
+
+<h3>7 本书，7 种完全不同的人生</h3>
+
+<!-- IMAGE:配图-4.png -->
+
+<table>
+<thead>
+<tr><th>书名</th><th>习惯卡画风</th><th>示例习惯</th></tr>
+</thead>
+<tbody>
+<tr><td>《如何快乐生活》</td><td>温柔治愈系</td><td>"给一个陌生人微笑""写下三件感恩的事""放下手机走出门"</td></tr>
+<tr><td>《碳水化合物健康食谱》</td><td>吃货养生版</td><td>"先吃蛋白质再吃主食""用粗粮替代一次精米""记录今天的饮水量"</td></tr>
+<tr><td>《花卉培养手册》</td><td>森系少女</td><td>"每天认识一种新植物""给花儿晒晒太阳""观察叶片变化并拍照"</td></tr>
+<tr><td>《占星入门指南》</td><td>自我觉察</td><td>"检视反复出现的行为模式""列出消耗你能量的事""记录让你感到安全的瞬间"</td></tr>
+<tr><td>《正念禅修》</td><td>内在平静</td><td>"晨起静坐五分钟""吃饭时只吃饭""睡前放下所有念头"</td></tr>
+<tr class="highlight"><td><strong>《武则天正传》</strong></td><td><strong>权谋心法</strong></td><td><strong>"观察身边人的真实动机""记录一次隐忍不发的瞬间""复盘一个决策的得失"</strong></td></tr>
+<tr><td>《君主论》</td><td>政治哲学</td><td>还没试，但光想想就很期待</td></tr>
+</tbody>
+</table>
+
+<p>武则天那套权谋心法是真的离谱。</p>
+
+<p>"记录一次隐忍不发的瞬间"——每天打卡一次隐忍，一个月下来你不是武则天也是个司马懿。</p>
+
+<p>"观察身边人的真实动机"——这条如果认真做，你会发现自己开始用完全不同的视角看日常对话。</p>
+
+<p>"复盘一个决策的得失"——这个习惯单拎出来就值回票价。</p>
+
+<h3>为什么这个功能有效</h3>
+
+<p>市面上的打卡 app 有一千个。它们的问题都一样：<strong>习惯是别人定义的。</strong></p>
+
+<p>"每天喝 8 杯水""每天运动 30 分钟""每天阅读 20 分钟"——都对，都有道理，都坚持不下去。</p>
+
+<p>因为这些习惯和你没有关系。</p>
+
+<!-- IMAGE:配图-5.png -->
+
+<p>记忆手帐的习惯卡池反过来——你选一本你喜欢的书，AI 从你感兴趣的内容里提炼习惯。《正念禅修》生成的习惯和《武则天正传》生成的习惯完全是两个画风，但它们有一个共同点：和你的兴趣对齐。</p>
+
+<p class="nail">你不是在完成任务，你是在每天练习你感兴趣的东西。</p>
+
+<p>再加上打卡日历的视觉反馈——把一个月的格子全贴满的成就感是真实的。不同主题色的日历贴满后各有风格，粉色系的像少女日记，黄色系的像向日葵田，红蓝配色的像国际象棋棋盘。</p>
+
+<p class="nail">习惯养成的真正瓶颈从来不是"知道该做什么"，是"想做"。</p>
+
+<hr>
+
+<h2>怎么用</h2>
+
+<h3>准备工作</h3>
+
+<p>你需要两样东西：</p>
+
+<table>
+<thead>
+<tr><th>依赖</th><th>说明</th><th>怎么装</th></tr>
+</thead>
+<tbody>
+<tr><td>Claude Code CLI</td><td>AI 功能的底层引擎</td><td>终端运行 <code>claude</code> → <code>/login</code>，需要 Anthropic Max 订阅或 API Key</td></tr>
+<tr><td>Node.js v18+</td><td>运行环境</td><td>终端跑 <code>node -v</code> 看版本，没有就去 <a href="https://nodejs.org">nodejs.org</a> 下 LTS</td></tr>
+</tbody>
+</table>
+
+<h3>安装方式</h3>
+
+<p>两种，挑一个：</p>
+
+<p><strong>方式一：下 App（Mac）</strong></p>
+
+<p>去 GitHub Releases 下最新的 <code>.dmg</code>，双击，拖进应用程序。搞定。</p>
+
+<p>→ <a href="https://github.com/AnselKocen/pls_collect_my_task/releases">github.com/AnselKocen/pls_collect_my_task/releases</a></p>
+
+<p><strong>方式二：clone 源码跑（Mac + Windows）</strong></p>
+
+<pre><code>git clone https://github.com/AnselKocen/pls_collect_my_task.git
+cd pls_collect_my_task</code></pre>
+
+<p>Mac / Linux：</p>
+<pre><code>chmod +x start.sh stop.sh
+./start.sh</code></pre>
+
+<p>Windows：</p>
+<pre><code>.\start.bat</code></pre>
+
+<p>跑起来后浏览器自动弹开 <code>http://localhost:3013</code>。</p>
+
+<p>更多细节看 GitHub README。</p>
+
+<hr>
+
+<h2>写在最后</h2>
+
+<p>记忆手帐的核心价值不是"又一个好看的笔记软件"——是它把 CC 从终端里释放出来，让 AI 真正住进了你的日常工具里。</p>
+
+<p>便签、标签整理、任务图谱、每日摘要——这些功能单独拿出来都不算新。但把它们串起来，加上一个"任何书都能变成打卡习惯"的卡池，整个产品就有了一个别人没有的东西：</p>
+
+<p class="nail">它让 AI 从"帮你做事"变成"陪你养成习惯"。</p>
+
+<p>如果你也想试试被武则天的权谋心法每天打卡一次是什么感觉——</p>
+
+<p>→ GitHub：<a href="https://github.com/AnselKocen/pls_collect_my_task">github.com/AnselKocen/pls_collect_my_task</a><br>
+→ 书籍转 skills.zip：<a href="https://pdf2app.cn/home">pdf2app.cn/home</a></p>
+
+<hr>
+
+<div class="signature">
+<strong>调研 &amp; 撰写</strong>：AI（Claude）<br>
+<strong>主导 &amp; 审校</strong>：01fish
+</div>
+
+</div>
+</body>
+</html>

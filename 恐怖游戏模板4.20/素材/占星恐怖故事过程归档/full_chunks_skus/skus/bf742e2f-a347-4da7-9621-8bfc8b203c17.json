@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "bf742e2f-a347-4da7-9621-8bfc8b203c17",
+    "name": "木星的阴暗面与负面失调",
+    "source_ref": {
+      "chunk_id": "chunk_0126",
+      "book_index": 0,
+      "snippet": "木星并非全是善意...连环杀手...过度乐观导致...构想拙劣的下注"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星强势",
+      "木星失调",
+      "木星受克"
+    ],
+    "prerequisites": [
+      "识别行星的阴影特质"
+    ],
+    "constraints": [
+      "土星与木星成相或显著放置时，会限制木星过度夸张的潜能"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 木星未被良好约束 或 分析负面行为/犯罪倾向 THEN 考虑木星的阴影表现"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Risk_Assessment",
+    "execution_body": "1. 贪婪与不满：\n   - 木星的位置可能使人想要更多并期待更多，这种冲动可能是贪婪的。\n   - 贪婪导致不满，觉得“别处的草更绿”。\n2. 赌博与盲目乐观：\n   - 乐观使人愿意承担风险。\n   - 木星与所有形式的赌博相关：包括明智的判断，以及博彩店和赌场中常见的过于乐观、判断失误和构想拙劣的下注。\n3. 遮蔽他人：\n   - 木星型的人（如宙斯吞下墨提斯）自己“大于生命”，可能会让他人黯然失色，遮盖他人的存在。\n4. 极端犯罪行为：\n   - 认为木星全是善意和运气是错误的。\n   - 大规模杀人犯和罪犯通常拥有高度聚焦的木星。\n   - 连环杀手在某种意义上是在“扮演上帝”，甚至认为拥有神赐的权利夺取他人生命。\n   - 这也对应了木星有时让人“逍遥法外”的负面极端。",
+    "variables": [
+      {
+        "name": "shadow_manifestation",
+        "type": "enum",
+        "description": "阴影表现形式 [Greed, Gambling, Criminality, Arrogance]"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Alert|Warning",
+    "result_template": "警示过度自信、贪婪、鲁博行为及潜在的道德越轨风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理阴影",
+      "风险分析"
+    ],
+    "importance": "high",
+    "severity_level": "Variable"
+  },
+  "schema_explanation": "添加severity_level表明木星负面表现的程度是可变的，取决于其他因素"
+}

@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "2eb947a7-7bca-468c-bd5b-8e4b3f6c50a0",
+    "name": "经脉气血多少与刺法",
+    "source_ref": {
+      "chunk_id": "chunk_0011",
+      "book_index": 0,
+      "snippet": "夫人之常数，太阳常多血少气...刺阳明出血气，刺太阳出血恶气"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "十二经脉",
+      "针刺治疗"
+    ],
+    "prerequisites": [
+      "识别经脉名称",
+      "掌握针刺补泻手法"
+    ],
+    "constraints": [
+      "需区分手足经脉",
+      "需区分出血与出气"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (对特定经脉进行针刺治疗) THEN (根据气血多少决定刺法)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 六经气血常数（天之常数）：\n   - 太阳（足/手）：常多血少气\n   - 少阳（足/手）：常少血多气\n   - 阳明（足/手）：常多气多血\n   - 少阴（足/手）：常少血多气\n   - 厥阴（足/手）：常多血少气\n   - 太阴（足/手）：常多气少血\n\n2. 经脉表里关系：\n   - 足：太阳与少阴为表里，少阳与厥阴为表里，阳明与太阴为表里。\n   - 手：太阳与少阴为表里，少阳与心主（厥阴）为表里，阳明与太阴为表里。\n\n3. 针刺出血气原则（刺法）：\n   - 刺阳明：出血气（可以出血出气）\n   - 刺太阳：出血恶气（只可出血，不宜伤气）\n   - 刺少阳：出气恶血（只可出气，不宜伤血）\n   - 刺太阴：出气恶血（只可出气，不宜伤血）\n   - 刺少阴：出气恶血（只可出气，不宜伤血）\n   - 刺厥阴：出血恶气（只可出血，不宜伤气）\n\n4. 治疗原则：\n   - 凡治病必先去其血，乃去其所苦，伺之其所欲，然后泻有余，补不足。",
+    "variables": [
+      {
+        "name": "经脉",
+        "type": "Meridian",
+        "description": "三阴三阳经"
+      },
+      {
+        "name": "气血状态",
+        "type": "Status",
+        "description": "多血少气、少血多气等"
+      },
+      {
+        "name": "刺法",
+        "type": "Action",
+        "description": "出血、出气、恶血、恶气"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Treatment_Strategy",
+    "result_template": "根据经脉的气血固有属性，决定针刺时是出血、出气还是二者兼顾/禁忌"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸",
+      "经络理论",
+      "气血"
+    ],
+    "importance": "high",
+    "source_section": "血气形志篇"
+  },
+  "schema_explanation": "提取了十二经脉气血分布的先天常数，以及基于此常数的具体针刺出血出气操作规范"
+}

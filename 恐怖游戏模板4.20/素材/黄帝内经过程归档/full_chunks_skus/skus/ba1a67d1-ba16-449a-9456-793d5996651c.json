@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "ba1a67d1-ba16-449a-9456-793d5996651c",
+    "name": "客主之气治法",
+    "source_ref": {
+      "chunk_id": "chunk_0032",
+      "book_index": 0,
+      "snippet": "高者抑之，下者举之，有余折之，不足补之..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "客气",
+      "主气"
+    ],
+    "prerequisites": [
+      "客气与主气相遇",
+      "出现客胜或主胜的情况"
+    ],
+    "constraints": [
+      "客主之气胜而无复",
+      "主胜为逆，客胜为从"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (客气与主气相互作用致病) THEN (根据高下、有余不足及同气异气原则治疗)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "根据客气与主气的关系及病位进行治疗：\n\n**一、基本治法**\n1. 高者抑之：气上冲者抑之使下。\n2. 下者举之：气陷下者举之使升。\n3. 有余折之：气有余者泻其实。\n4. 不足补之：气不足者补其虚。\n5. 佐以所利，和以所宜：辅以有利药物，调和饮食。\n\n**二、调治原则**\n1. 必安其主客，适其寒温：使主客之气安泰，调和寒温。\n2. 同者逆之：主客同气（胜气偏甚），逆而折之。\n3. 异者从之：主客异气，视偏强偏弱从而调之。\n\n**三、胜复微甚治法**\n1. 气之胜：微者随之，甚者制之。\n2. 气之复：和者平之，暴者夺之。\n3. 总则：随胜气，安其屈伏，无问其数，以平为期。",
+    "variables": [
+      {
+        "name": "气势状态",
+        "type": "Enum",
+        "description": "高、下、有余、不足"
+      },
+      {
+        "name": "客主关系",
+        "type": "Enum",
+        "description": "同气、异气"
+      },
+      {
+        "name": "病情程度",
+        "type": "Enum",
+        "description": "微、甚、和、暴"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "确定具体的治疗策略（抑、举、折、补、逆、从）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医",
+      "治则治法",
+      "五运六气"
+    ],
+    "importance": "medium",
+    "source_section": "客主之胜复治法"
+  },
+  "schema_explanation": "处理客气与主气相互作用的治则，强调根据气势和同异关系决定逆从治法"
+}

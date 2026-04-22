@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AI自媒体 84 天复盘 - 头图 4 版本</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px 20px 80px; min-height: 100vh; }
+
+  .toolbar { position: fixed; top: 10px; right: 10px; z-index: 1000; display: flex; flex-direction: column; gap: 6px; background: rgba(26,51,40,0.95); padding: 12px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+  .toolbar button { padding: 8px 14px; border: 1px solid #C44536; background: transparent; color: #F2EDE3; font-size: 12px; cursor: pointer; border-radius: 4px; font-family: inherit; }
+  .toolbar button:hover { background: #C44536; }
+
+  .section-title { color: #F2EDE3; font-size: 20px; font-weight: 800; margin: 40px 0 16px; letter-spacing: 2px; }
+  .section-sub { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 20px; }
+
+  .cover { width: 900px; height: 383px; position: relative; overflow: hidden; border-radius: 10px; margin-bottom: 12px; box-shadow: 0 8px 40px rgba(0,0,0,0.4); }
+
+  /* ========= 共用品牌角标 ========= */
+  .brand { position: absolute; top: 22px; left: 24px; display: flex; align-items: center; gap: 8px; z-index: 10; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand-text { font-size: 15px; font-weight: 800; color: rgba(255,255,255,0.55); letter-spacing: 1px; }
+  .brand-text.dark { color: rgba(26,51,40,0.5); }
+
+  /* ========= 方向 A：极简数字压倒式 ========= */
+  .cv-a { background: #1A3328; }
+  .cv-a .bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 30px 30px; }
+  .cv-a .big-num { position: absolute; left: 50px; top: 50%; transform: translateY(-50%); display: flex; align-items: baseline; }
+  .cv-a .zero { font-size: 180px; font-weight: 900; color: rgba(242,237,227,0.15); line-height: 1; font-family: 'Georgia', serif; }
+  .cv-a .arrow { font-size: 60px; color: #C44536; margin: 0 20px 30px; font-weight: 300; }
+  .cv-a .result { font-size: 120px; font-weight: 900; color: #F2EDE3; line-height: 1; letter-spacing: -3px; }
+  .cv-a .unit { font-size: 36px; color: #C44536; font-weight: 800; margin-left: 6px; vertical-align: super; }
+  .cv-a .meta-r { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); text-align: right; }
+  .cv-a .meta-r .days { font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 3px; margin-bottom: 10px; }
+  .cv-a .meta-r .days-n { font-size: 56px; font-weight: 900; color: #F2EDE3; line-height: 1; }
+  .cv-a .meta-r .days-u { font-size: 20px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+  .cv-a .title-bottom { position: absolute; left: 50px; bottom: 28px; display: flex; align-items: center; gap: 12px; }
+  .cv-a .title-bottom .dot { width: 8px; height: 8px; background: #C44536; border-radius: 50%; }
+  .cv-a .title-bottom .tt { font-size: 16px; color: rgba(255,255,255,0.6); letter-spacing: 2px; font-weight: 500; }
+
+  /* ========= 方向 B：硬核曲线 × 宣纸融合（墨绿+宣纸+鱼红三色） ========= */
+  .cv-b { background: #1A3328; }
+  /* 曲线 SVG：严格限定宽高，只占上半部分，不用 inset:0 */
+  .cv-b .curve-wrap { position: absolute; left: 0; top: 0; width: 900px; height: 265px; opacity: 0.7; z-index: 1; pointer-events: none; }
+  /* 宣纸色底部横条：纯色 + 顶部 3px 鱼红边框（明确 z-index 保证覆盖） */
+  .cv-b .paper-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 118px; background: #F2EDE3; border-top: 3px solid #C44536; z-index: 5; }
+  /* 主标题（左上，墨绿区） */
+  .cv-b .title-main { position: absolute; left: 44px; top: 80px; font-size: 52px; font-weight: 900; color: #F2EDE3; line-height: 1.08; letter-spacing: -1px; }
+  .cv-b .title-main .hi { color: #C44536; }
+  .cv-b .title-main .en { font-family: Georgia, serif; font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 4px; display: block; margin-bottom: 10px; font-weight: 500; }
+  /* 宣纸区副标题（大字） */
+  .cv-b .title-sub { position: absolute; left: 46px; bottom: 64px; font-size: 22px; color: #1A3328; letter-spacing: 0.5px; line-height: 1.5; font-weight: 800; z-index: 6; }
+  .cv-b .title-sub .accent { color: #C44536; }
+  /* 宣纸区标签行（右下对齐，宣纸上的 pill） */
+  .cv-b .pill-row { position: absolute; left: 46px; bottom: 22px; display: flex; gap: 8px; z-index: 6; }
+  .cv-b .pill { padding: 5px 12px; background: rgba(26,51,40,0.08); color: #1A3328; font-size: 11px; letter-spacing: 1px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(26,51,40,0.2); }
+  .cv-b .pill.solid { background: #C44536; border-color: #C44536; color: #fff; }
+  /* 右上角鱼红印章 */
+  .cv-b .stamp-b { position: absolute; right: 48px; top: 54px; width: 96px; height: 96px; border: 3px double #C44536; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; transform: rotate(-6deg); background: rgba(196,69,54,0.08); z-index: 4; }
+  .cv-b .stamp-b .sn { font-family: Georgia, serif; font-size: 32px; font-weight: 900; color: #C44536; line-height: 1; }
+  .cv-b .stamp-b .sd { font-size: 10px; color: #C44536; letter-spacing: 2px; font-weight: 700; margin-top: 3px; }
+  /* 右上小标签 */
+  .cv-b .y-lab { position: absolute; right: 30px; top: 28px; font-size: 9px; color: rgba(255,255,255,0.28); letter-spacing: 2px; font-family: Georgia, serif; }
+
+  /* ========= 方向 C：叙事时间线风 ========= */
+  .cv-c { background: #1A3328; }
+  .cv-c .title-c { position: absolute; left: 50%; top: 50px; transform: translateX(-50%); font-size: 30px; font-weight: 900; color: #F2EDE3; letter-spacing: 1px; }
+  .cv-c .title-c .accent { color: #C44536; }
+  .cv-c .sub-c { position: absolute; left: 50%; top: 95px; transform: translateX(-50%); font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 4px; }
+  .cv-c .timeline { position: absolute; left: 60px; right: 60px; top: 165px; height: 130px; }
+  .cv-c .line { position: absolute; left: 0; right: 0; top: 72px; height: 2px; background: rgba(255,255,255,0.15); }
+  .cv-c .line-fill { position: absolute; left: 0; top: 72px; width: 100%; height: 2px; background: linear-gradient(90deg, rgba(196,69,54,0.3) 0%, rgba(196,69,54,0.5) 25%, #C44536 55%, #C44536 85%, rgba(196,69,54,0.4) 100%); }
+  .cv-c .node { position: absolute; width: 130px; top: 30px; text-align: center; }
+  .cv-c .node .dot { width: 14px; height: 14px; border-radius: 50%; background: #C44536; border: 3px solid #1A3328; margin: 0 auto; position: relative; z-index: 2; box-shadow: 0 0 0 1px rgba(196,69,54,0.5); margin-top: 36px; }
+  .cv-c .node .lab { position: absolute; left: 50%; top: -2px; transform: translateX(-50%); font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 600; letter-spacing: 1px; white-space: nowrap; }
+  .cv-c .node .num { position: absolute; left: 50%; top: 80px; transform: translateX(-50%); font-size: 20px; font-weight: 900; color: #F2EDE3; white-space: nowrap; }
+  .cv-c .node .num .sm { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 500; display: block; margin-top: 2px; }
+  .cv-c .n1 { left: 0; } .cv-c .n2 { left: 29%; } .cv-c .n3 { left: 56%; } .cv-c .n4 { right: 0; }
+  .cv-c .foot-c { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; color: rgba(255,255,255,0.35); letter-spacing: 2px; }
+  .cv-c .foot-c .rr { color: #C44536; font-weight: 700; }
+
+  /* ========= 方向 D：宣纸浅底手札风 ========= */
+  .cv-d { background: #F2EDE3; }
+  .cv-d .paper-tex { position: absolute; inset: 0; background-image: radial-gradient(rgba(26,51,40,0.03) 1px, transparent 1px); background-size: 4px 4px; }
+  .cv-d .stamp { position: absolute; right: 60px; top: 50%; transform: translateY(-50%) rotate(-8deg); width: 140px; height: 140px; border: 3px double #C44536; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .cv-d .stamp .s1 { font-size: 44px; font-weight: 900; color: #C44536; line-height: 1; font-family: 'Georgia', serif; }
+  .cv-d .stamp .s2 { font-size: 12px; color: #C44536; letter-spacing: 2px; font-weight: 700; margin-top: 4px; }
+  .cv-d .main-d { position: absolute; left: 60px; top: 85px; }
+  .cv-d .chapter { font-size: 12px; color: rgba(26,51,40,0.5); letter-spacing: 4px; margin-bottom: 12px; font-weight: 600; }
+  .cv-d .title-d { font-size: 40px; font-weight: 900; color: #1A3328; line-height: 1.2; letter-spacing: -0.5px; }
+  .cv-d .title-d .h1 { color: #C44536; }
+  .cv-d .sub-d { font-size: 14px; color: rgba(26,51,40,0.6); margin-top: 14px; line-height: 1.6; max-width: 560px; font-weight: 400; }
+  .cv-d .foot-d { position: absolute; left: 60px; bottom: 22px; font-size: 11px; color: rgba(26,51,40,0.4); letter-spacing: 2px; }
+  .cv-d .brand-text { color: rgba(26,51,40,0.5); }
+
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div style="color:#C44536;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:4px;">下载头图（2x 高清）</div>
+    <button onclick="downloadCover('cv-a','A-极简数字')">方向A：极简数字</button>
+    <button onclick="downloadCover('cv-b','B-硬核曲线')">方向B：硬核曲线</button>
+    <button onclick="downloadCover('cv-c','C-叙事时间线')">方向C：叙事时间线</button>
+    <button onclick="downloadCover('cv-d','D-宣纸手札')">方向D：宣纸手札</button>
+    <hr style="border-color:rgba(255,255,255,0.1); margin: 6px 0;">
+    <button onclick="downloadAll()">下载全部 4 张</button>
+  </div>
+
+  <!-- ========================== -->
+  <!-- 方向 A：极简数字压倒式 -->
+  <!-- ========================== -->
+  <div class="section-title">方向 A · 极简数字压倒式</div>
+  <div class="section-sub">适合纯粹用数据说话，第一眼冲击力最强</div>
+  <div class="cover cv-a" id="cv-a">
+    <div class="bg-grid"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/></svg>
+      <div class="brand-text">01FISH</div>
+    </div>
+    <div class="big-num">
+      <div class="zero">0</div>
+      <div class="arrow">→</div>
+      <div class="result">1.58<span class="unit">万</span></div>
+    </div>
+    <div class="meta-r">
+      <div class="days">JOURNEY</div>
+      <div class="days-n">84</div>
+      <div class="days-u">天 · 12 周</div>
+    </div>
+    <div class="title-bottom">
+      <div class="dot"></div>
+      <div class="tt">AI 自媒体从 0 到 1.5w 粉丝 · 全量复盘</div>
+    </div>
+  </div>
+
+  <!-- ========================== -->
+  <!-- 方向 B：硬核曲线数据风 -->
+  <!-- ========================== -->
+  <div class="section-title">方向 B · 硬核曲线 × 宣纸融合</div>
+  <div class="section-sub">墨绿主调 + 宣纸底色横条 + 鱼红印章，三色融合，副标题大字</div>
+  <div class="cover cv-b" id="cv-b">
+    <!-- 背景曲线 SVG（墨绿区上半部分，只有描边曲线，无渐变填充） -->
+    <svg class="curve-wrap" viewBox="0 0 900 265" preserveAspectRatio="none" width="900" height="265">
+      <!-- 网格 -->
+      <line x1="0" y1="80" x2="900" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="140" x2="900" y2="140" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="200" x2="900" y2="200" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <!-- 主曲线描边 -->
+      <path d="M 0 235 L 40 234 L 80 234 L 120 233 L 160 232 L 200 231 L 240 228 L 280 222 L 320 210 L 360 190 L 400 168 L 440 145 L 480 118 L 520 92 L 560 68 L 600 52 L 640 45 L 680 42 L 720 40 L 760 39 L 800 38 L 840 37 L 900 36" stroke="#C44536" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- 数据点 -->
+      <circle cx="280" cy="222" r="4" fill="#C44536"/>
+      <circle cx="440" cy="145" r="4" fill="#C44536"/>
+      <circle cx="600" cy="52" r="7" fill="#C44536"/>
+      <!-- 峰值标注 -->
+      <line x1="600" y1="52" x2="600" y2="22" stroke="#C44536" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="600" y="16" fill="#F2EDE3" font-size="11" font-weight="700" text-anchor="middle" font-family="Georgia, serif">PEAK +1,089</text>
+    </svg>
+    <!-- 品牌角标 -->
+    <div class="brand">
+      <svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/></svg>
+      <div class="brand-text">01FISH</div>
+    </div>
+    <div class="y-lab">FOLLOWERS · 0 → 1.58W</div>
+    <!-- 主标题 -->
+    <div class="title-main">
+      <span class="en">THE 84-DAY RETROSPECTIVE</span>
+      84 天<br><span class="hi">从 0 到 1.5w</span>
+    </div>
+    <!-- 右上角鱼红印章 -->
+    <div class="stamp-b">
+      <div class="sn">84</div>
+      <div class="sd">DAYS</div>
+    </div>
+    <!-- 宣纸色底部横条 -->
+    <div class="paper-strip"></div>
+    <!-- 宣纸区副标题（大字） -->
+    <div class="title-sub">AI 自媒体全量复盘 · <span class="accent">选题 / 内容 / 工具 / 策略</span></div>
+    <!-- 宣纸区标签行 -->
+    <div class="pill-row">
+      <div class="pill solid">344,309 阅读</div>
+      <div class="pill">35 群 · 7000+ 人</div>
+      <div class="pill">4 个开源 Skill</div>
+    </div>
+  </div>
+
+  <!-- ========================== -->
+  <!-- 方向 C：叙事时间线风 -->
+  <!-- ========================== -->
+  <div class="section-title">方向 C · 叙事时间线风</div>
+  <div class="section-sub">把 84 天拆成四段画出来，最能表达"过程"</div>
+  <div class="cover cv-c" id="cv-c">
+    <div class="brand">
+      <svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/></svg>
+      <div class="brand-text">01FISH</div>
+    </div>
+    <div class="title-c">84 天，<span class="accent">从 0 到 1.5w 粉</span>的完整路径</div>
+    <div class="sub-c">THE 84-DAY RETROSPECTIVE</div>
+    <div class="timeline">
+      <div class="line"></div>
+      <div class="line-fill"></div>
+      <div class="node n1">
+        <div class="lab">沉默期</div>
+        <div class="dot"></div>
+        <div class="num">~100<span class="sm">1-27 天</span></div>
+      </div>
+      <div class="node n2">
+        <div class="lab">爬升期</div>
+        <div class="dot"></div>
+        <div class="num">~5,000<span class="sm">28-56 天</span></div>
+      </div>
+      <div class="node n3">
+        <div class="lab">引爆期</div>
+        <div class="dot"></div>
+        <div class="num">~14,000<span class="sm">57-70 天</span></div>
+      </div>
+      <div class="node n4">
+        <div class="lab">稳态期</div>
+        <div class="dot"></div>
+        <div class="num">1.58 万<span class="sm">71-84 天</span></div>
+      </div>
+    </div>
+    <div class="foot-c">选题 / 内容 / 工具 / 策略 · 一次<span class="rr">全量</span>复盘</div>
+  </div>
+
+  <!-- ========================== -->
+  <!-- 方向 D：宣纸浅底手札风 -->
+  <!-- ========================== -->
+  <div class="section-title">方向 D · 宣纸浅底手札风</div>
+  <div class="section-sub">温柔版，像一页私人手记，配读者群二群更温暖</div>
+  <div class="cover cv-d" id="cv-d">
+    <div class="paper-tex"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/></svg>
+      <div class="brand-text dark">01FISH</div>
+    </div>
+    <div class="main-d">
+      <div class="chapter">RETROSPECTIVE · 84 DAYS</div>
+      <div class="title-d">AI 自媒体<br><span class="h1">从 0 到 1.5w 粉丝</span></div>
+      <div class="sub-d">写完这篇复盘的时候，已经 84 天了。1.5w 粉在行业里不算什么，但从 0 到 1 的那根线，值得认真讲一次。</div>
+    </div>
+    <div class="stamp">
+      <div class="s1">84</div>
+      <div class="s2">DAYS</div>
+    </div>
+    <div class="foot-d">选题 · 内容 · 工具 · 策略 · 开源 Skill</div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+async function downloadCover(id, name) {
+  const el = document.getElementById(id);
+  const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+  canvas.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `头图-${name}.png`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+}
+async function downloadAll() {
+  const list = [['cv-a','A-极简数字'],['cv-b','B-硬核曲线'],['cv-c','C-叙事时间线'],['cv-d','D-宣纸手札']];
+  for (const [id, name] of list) {
+    await downloadCover(id, name);
+    await new Promise(r => setTimeout(r, 500));
+  }
+}
+</script>
+</body>
+</html>

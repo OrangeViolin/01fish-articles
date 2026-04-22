@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "uuid": "9764fa6e-60ee-46e7-bf9d-a50c78870951",
+    "name": "入相位与出相位判定与应用规则",
+    "source_ref": {
+      "chunk_id": "chunk_0115",
+      "book_index": 0,
+      "snippet": "In an applying aspect, the faster-moving planet is approaching the slower-moving one."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "所有行星相位",
+      "卜卦占星解读",
+      "本命盘分析"
+    ],
+    "prerequisites": [
+      "了解行星相对速度",
+      "能够判断行星运动方向"
+    ],
+    "constraints": [
+      "需要准确的行星位置数据",
+      "在逆行情况下判定更复杂"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析两行星间相位状态 THEN 判定是入相位还是出相位"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 入相位定义：\n   - 较快的行星正在接近较慢的行星\n   - 换言之，相位即将变得精确\n   - 较快行星正在形成与较慢行星的相位\n\n2. 出相位定义：\n   - 相位已经发生过了\n   - 较快的行星正在分离它与较慢行星形成的相位\n\n3. 卜卦占星应用：\n   - 区分入相位和出相位是至关重要的\n   - 出相位指代已经发生的事件\n\n4. 本命占星应用：\n   - 传统观点：出相位可能指示出生前已发生的事件，入相位指代未来将发生的事件\n   - 实践警示：这种观点在实践中可能产生误导\n\n5. 强度判断：\n   - 最重要的一点：入相位可能比出相位更强\n   - 这是一个需要更多研究的领域",
+    "variables": [
+      {
+        "name": "较快行星",
+        "type": "对象",
+        "description": "运动速度较快的行星"
+      },
+      {
+        "name": "较慢行星",
+        "type": "对象",
+        "description": "运动速度较慢的行星"
+      },
+      {
+        "name": "相位状态",
+        "type": "分类",
+        "description": "入相位或出相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "相位状态（入/出）、事件时机判断、相位强度评估"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "相位理论",
+      "时机判断"
+    ],
+    "importance": "high",
+    "applicable_branches": [
+      "卜卦占星",
+      "本命占星"
+    ]
+  },
+  "schema_explanation": "添加applicable_branches字段标识该规则适用的占星学分支"
+}

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "676e9f91-9b62-4a79-972a-960d70eb9289",
+    "name": "金星-海王星相位模式",
+    "source_ref": {
+      "chunk_id": "chunk_0073",
+      "book_index": 0,
+      "snippet": "Through relationship the individual may seek to fuse with the other and touch the Divine."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中具有金星-海王星相位的个体"
+    ],
+    "prerequisites": [
+      "金星与海王星形成主要相位"
+    ],
+    "constraints": [
+      "表现程度受相位性质影响；艺术才能需结合其他星盘因素评估"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (个体出生图中存在金星-海王星相位) THEN 应用此浪漫理想主义与艺术倾向分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 精神/超越性目标：\n   - 通过关系寻求与对方融合并触及神性（touch the Divine）\n   - 这是与浪漫理想主义和童话式恋情相关的组合\n   - 具有诱惑和被诱惑的能力\n\n2. 心理模式与风险：\n   - 渴望无法获得的事物（longing for the unobtainable）\n   - 倾向于相信对方最好的一面，可能导致轻信\n   - 难以面对爱人的真实面貌或关系本身的现实\n   - 有些人因专注于爱人的缺陷而错失建立理想关系的机会\n\n3. 关系类型特征：\n   - 可能涉及想象中的关系\n   - 柏拉图式关系——灵魂的相遇（字面上或想象中），但不一定是身体的相遇\n   - 亲密关系常以各种形式涉及牺牲和渴望\n\n4. 吸引力动态与角色模式：\n   - 通过脆弱感或难以捉摸的特质吸引他人\n   - 或被弱者/脆弱者吸引：让他们感到怜悯的人\n   - 可能在关系中扮演受害者或拯救者的角色\n\n5. 情感需求与逃避倾向：\n   - 渴望美、和谐与和平\n   - 这种渴望可能滋养逃离世俗与肮脏的冲动\n\n6. 艺术能力：\n   - 这是欣赏或掌握艺术技能的绝佳组合\n   - 特别与舞蹈相关，尤其是芭蕾",
+    "variables": [
+      {
+        "name": "相位类型",
+        "type": "categorical",
+        "description": "和谐相位增强艺术表达与浪漫理想，紧张相位增加幻灭风险"
+      },
+      {
+        "name": "关系模式",
+        "type": "categorical",
+        "description": "受害者角色 vs 拯救者角色 vs 逃避者角色"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供个体在浪漫关系中的理想化倾向、潜在盲点及艺术发展潜能评估"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "性格分析",
+      "亲密关系",
+      "艺术倾向"
+    ],
+    "importance": "high",
+    "psychological_theme": "理想化与现实感的张力"
+  },
+  "schema_explanation": "添加psychological_theme字段以标识核心心理动力学主题，与金星-天王星模式形成对比参照"
+}

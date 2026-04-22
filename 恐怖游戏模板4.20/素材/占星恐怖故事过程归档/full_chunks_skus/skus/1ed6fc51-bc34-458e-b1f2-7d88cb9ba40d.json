@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "1ed6fc51-bc34-458e-b1f2-7d88cb9ba40d",
+    "name": "太阳-木星对分相与土星-冥王星八分之三相的心理动力与成就解读",
+    "source_ref": {
+      "chunk_id": "chunk_0130",
+      "book_index": 0,
+      "snippet": "Sun-Jupiter opposition increases ambition... Saturn-Pluto sesquiquadrate is indefatigable."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "行星相位配置"
+    ],
+    "prerequisites": [
+      "准确的出生时间（以确定宫位）",
+      "行星位置及相位容许度计算"
+    ],
+    "constraints": [
+      "需结合整体星盘格局（如缺乏土星的硬相位）综合判断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星盘中存在太阳-木星对分相 OR 土星-冥王星八分之三相) THEN 应用此心理与成就模式解读"
+  },
+  "core_logic": {
+    "logic_type": "Interpretive_Framework",
+    "execution_body": "1. 解读太阳-木星对分相：\n   - 增强第十宫太阳的野心，使其渴望获胜、竞争、争第一。\n   - 描述为具有远见者，能瞥见未来的可能性，倾向于活在未来。\n   - 特征：目标宏大、高期望、乐观、浮力和自信（即使外表看起来自信）。\n   - 风险：倾向于过度扩张、赌博运气、逼迫自己过远；与白羊座结合可能增加鲁莽和意外倾向，但也赋予运动员必需的速度、勇气和胆量。\n   - 生活基调：如果主导星盘，可能暗示充满极端的过山车式生活（起伏不定）。\n\n2. 解读土星-冥王星八分之三相：\n   - 重要性评估：若容许度极小（如仅10分），则是星盘中最紧密的相位之一，极具重要性。\n   - 核心特质：不知疲倦、近乎受虐狂的组合；以耐力和通过严格自律坚持到底的能力著称。\n   - 成就定义：被描述为“创造最高级别纪录努力的能力”。\n   - 家族关联：若冥王星位于天底（IC），该相位可能描述父母或祖辈（如外祖父作为铁匠的特质）。",
+    "variables": [
+      {
+        "name": "Sun-Jupiter Opposition",
+        "type": "Aspect",
+        "description": "太阳与木星形成的180度对分相位，增强野心与乐观"
+      },
+      {
+        "name": "Saturn-Pluto Sesquiquadrate",
+        "type": "Aspect",
+        "description": "土星与冥王星形成的135度相位，象征极度的耐力与意志力"
+      },
+      {
+        "name": "Orb",
+        "type": "Degree",
+        "description": "相位的容许度，越小则影响力越强（如10分钟）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别出强烈的成就驱动与耐力特质，同时预警潜在的过度扩张或鲁莽风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "本命占星",
+      "心理分析",
+      "相位解读"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "添加了特定的相位变量（如Orb）以强调文本中提到的紧密相位（10分）对解读准确性的关键影响"
+}

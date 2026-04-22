@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "3334a35d-db2b-4a37-a9e4-aede7a30fd38",
+    "name": "占星学对应关系的建立与验证方法论",
+    "source_ref": {
+      "chunk_id": "chunk_0038",
+      "book_index": 0,
+      "snippet": "Astrology might be described as the study of correspondences... observant and confirm..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "现实世界事件",
+      "动物",
+      "人类活动",
+      "新闻报道",
+      "天象配置"
+    ],
+    "prerequisites": [
+      "基础占星学知识",
+      "观察技巧"
+    ],
+    "constraints": [
+      "此模型为解释性工具，非绝对真理；不同文化可能有不同模型"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (发现看似无关的事物间存在关联 OR 验证占星象征意义) THEN 执行对应关系分析与验证"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Process",
+    "execution_body": "1. 理解‘生命地图’基础模型（宏观与微观的对应）：\n   - 视角：采用地心视角，以观察者地平线为基准（上为昼，下为夜）。\n   - 时间与性质对应循环：\n     * 早晨/春季/婴儿期：潮湿。\n     * 下午/秋季/老年期：干燥（老年被称为秋年，皮肤起皱）。\n     * 正午/夏季：炎热（下午中段最热）。\n     * 午夜后/冬季：寒冷。\n   - 元素与感官对应（基于个人经验模型）：\n     * 水：蓝色、咸味。\n     * 火：红色、甜味（阳光使食物成熟变甜）。\n     * 气：寒冷、酸味（空气冷却食物，使牛奶变酸）。\n     * 土：苦味（苦味食物长在地下）。\n\n2. 执行观察性对应关系建立流程：\n   - 步骤A：观察现实世界现象（动物、职业、新闻事件）。\n   - 步骤B：建立初步关联（例如：鸟类 -> 水瓶座；家禽 -> 巨蟹座；天鹅/孔雀 -> 狮子座；麻雀 -> 处女座）。\n   - 步骤C：进行细分与推导（利用所有十二星座对动物/昆虫/植物进行分类）。\n   - 示例关联：警察新闻 -> 金牛座；高尔夫球手 -> 摩羯座或水星-土星相位。\n\n3. 验证与确认流程（以2000年6月28日Metro报纸为例）：\n   - 观察点：头版出现‘Dando suspect’（Dando在法语中近似dindon，意为火鸡）、家庭支持、电影《小鸡快跑》、烹饪家禽文章。\n   - 主题识别：家庭、食物、家禽意象。\n   - 天空验证（查看当时星盘）：\n     * 太阳、水星、金星、火星、北交点均位于巨蟹座。\n     * 巨蟹座对应：家庭事务、食物、家禽。\n     * 辅助支持：月亮、木星、土星位于金牛座（另一个与食物有关的星座）。\n   - 结论：地球事件与天象位置的巧合验证了对应关系的正确性。\n\n4. 执行原则：\n   - 必须保持观察力。\n   - 需要反复观察以确认归属的正确性。\n   - 占星术本质上是对应关系的研究。",
+    "variables": [
+      {
+        "name": "earth_event",
+        "type": "event",
+        "description": "现实生活中的事件或物体"
+      },
+      {
+        "name": "astrological_symbol",
+        "type": "symbol",
+        "description": "行星、星座或相位"
+      },
+      {
+        "name": "map_attributes",
+        "type": "properties",
+        "description": "湿度、温度、颜色、味道等"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Insight|Validation",
+    "result_template": "建立现实事物与占星符号的联系，并通过天象配置验证其合理性"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星方法论",
+      "对应关系",
+      "验证技术",
+      "象征主义"
+    ],
+    "importance": "high",
+    "model_type": "Observational/Experiential"
+  },
+  "schema_explanation": "将文中关于生命周期映射模型的理论知识以及如何通过观察现实世界（如新闻、动物）来建立和验证占星对应关系的操作步骤整合为一个完整的流程单元。"
+}

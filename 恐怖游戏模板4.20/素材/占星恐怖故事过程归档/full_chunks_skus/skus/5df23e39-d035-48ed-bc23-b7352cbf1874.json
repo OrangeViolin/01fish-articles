@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "5df23e39-d035-48ed-bc23-b7352cbf1874",
+    "name": "金星与情感表达方式",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Our Venus describes how we feel about being close to another person and how we achieve this."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "金星",
+      "情感表达"
+    ],
+    "prerequisites": [
+      "金星位置及相位"
+    ],
+    "constraints": [
+      "需结合全盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析情感表达方式) THEN 考察金星及其相位"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "金星与情感表达方式的关系：\n1. 核心问题：\n   - 我们给予和接受他人的爱和感情有多容易？\n2. 相位影响示例：\n   a. 金星-木星：\n      - 可能向每个人倾注感情\n   b. 金星-土星（恐惧型）：\n      - 可能更谨慎和自我保护\n      - 在适当情况下可能同样有爱心\n   c. 金星-海王星：\n      - 可能通过拯救你表达爱\n   d. 金星-冥王星：\n      - 通过鼓励快速建立深度亲密来表达爱\n3. 综合分析：\n   - 这些场景必然伴随着围绕该行星的更大心理模式\n   - 需要考察整个金星复合体",
+    "variables": [
+      {
+        "name": "金星相位",
+        "type": "相位列表",
+        "description": "金星与其他行星形成的相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述个体表达和接受感情的方式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "关系分析"
+    ],
+    "importance": "high",
+    "source_section": "How We Give and Receive Affection"
+  },
+  "schema_explanation": "情感表达方式是金星在关系分析中的核心应用"
+}

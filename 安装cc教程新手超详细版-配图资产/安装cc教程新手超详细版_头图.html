@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>头图 - Claude Code 安装教程</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(15,31,24,0.95); backdrop-filter: blur(10px);
+    padding: 12px 24px; display: flex; gap: 12px; justify-content: center;
+    border-bottom: 1px solid rgba(242,237,227,0.1);
+  }
+  .toolbar button {
+    padding: 8px 20px; border-radius: 6px; border: 1.5px solid rgba(242,237,227,0.2);
+    background: rgba(242,237,227,0.08); color: #F2EDE3; font-size: 13px;
+    cursor: pointer; font-weight: 600; transition: all 0.2s;
+  }
+  .toolbar button:hover { background: rgba(242,237,227,0.15); border-color: #C44536; }
+
+  .cover {
+    width: 900px; height: 383px; position: relative; overflow: hidden; border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .bg-dark {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, #1e3d2e 0%, #1A3328 50%, #0F1F18 100%);
+  }
+  /* 纹理层 */
+  .texture {
+    position: absolute; inset: 0; z-index: 1;
+    background: repeating-conic-gradient(rgba(242,237,227,0.015) 0% 25%, transparent 0% 50%) 0 0 / 40px 40px;
+  }
+  .content {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; z-index: 2;
+  }
+  /* 品牌角标 */
+  .brand {
+    position: absolute; top: 20px; left: 24px; display: flex; align-items: center; gap: 8px; z-index: 3;
+  }
+  .brand svg { width: 28px; height: 28px; }
+  .brand-text { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+
+  /* 装饰 SVG */
+  .deco-left, .deco-right { position: absolute; z-index: 1; opacity: 0.06; }
+  .deco-left { left: 40px; top: 50%; transform: translateY(-50%); }
+  .deco-right { right: 40px; top: 50%; transform: translateY(-50%); }
+
+  /* 副标题 */
+  .subtitle {
+    font-size: 16px; color: rgba(255,255,255,0.45); font-weight: 500;
+    letter-spacing: 4px; margin-bottom: 16px;
+  }
+  /* 主标题 */
+  .main-title {
+    font-size: 62px; font-weight: 900; color: #F2EDE3; text-align: center;
+    line-height: 1.15; letter-spacing: 2px;
+  }
+  /* 产品名高亮 */
+  .highlight {
+    display: inline-block; color: #C44536; border: 2.5px solid #C44536;
+    padding: 2px 16px; border-radius: 8px; margin: 0 4px;
+  }
+  /* 下方标签行 */
+  .tags {
+    position: absolute; bottom: 20px; right: 24px; display: flex; gap: 10px; z-index: 3;
+  }
+  .tag {
+    font-size: 11px; color: rgba(255,255,255,0.35); font-weight: 600;
+    letter-spacing: 1px; padding: 4px 10px; border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+  }
+  /* 底部描述 */
+  .desc {
+    font-size: 15px; color: rgba(255,255,255,0.4); margin-top: 20px;
+    font-weight: 500; letter-spacing: 1px;
+  }
+  .desc em { font-style: normal; color: #C44536; font-weight: 700; }
+
+  /* 次图预览 */
+  .secondary-preview {
+    margin-top: 40px; text-align: center;
+  }
+  .secondary-preview .label { color: rgba(255,255,255,0.3); font-size: 12px; margin-bottom: 12px; }
+  .secondary-cover {
+    width: 200px; height: 200px; border-radius: 8px; overflow: hidden;
+    position: relative; margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .secondary-cover .bg-dark { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, #1e3d2e 0%, #1A3328 50%, #0F1F18 100%); }
+  .secondary-cover .content {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; z-index: 2;
+  }
+  .secondary-cover .sec-title { font-size: 28px; font-weight: 900; color: #F2EDE3; }
+  .secondary-cover .sec-highlight { color: #C44536; font-size: 12px; font-weight: 700; margin-top: 6px; letter-spacing: 1px; }
+  .secondary-cover .sec-brand { position: absolute; top: 10px; left: 12px; z-index: 3; display: flex; align-items: center; gap: 4px; }
+  .secondary-cover .sec-brand svg { width: 16px; height: 16px; }
+  .secondary-cover .sec-brand span { font-size: 9px; color: rgba(255,255,255,0.4); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadCover('main')">下载主头图 (900x383)</button>
+    <button onclick="downloadCover('secondary')">下载次图 (200x200)</button>
+  </div>
+
+  <!-- 主头图 -->
+  <div class="cover" id="cover-main">
+    <div class="bg-dark"></div>
+    <div class="texture"></div>
+
+    <!-- 装饰：终端符号 -->
+    <div class="deco-left">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <text x="10" y="40" font-size="72" font-weight="900" fill="#F2EDE3">$_</text>
+        <text x="20" y="90" font-size="36" font-weight="700" fill="#C44536">></text>
+      </svg>
+    </div>
+    <div class="deco-right">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+        <rect x="10" y="10" width="80" height="80" rx="12" stroke="#F2EDE3" stroke-width="3" fill="none"/>
+        <text x="28" y="62" font-size="36" font-weight="900" fill="#F2EDE3">AI</text>
+      </svg>
+    </div>
+
+    <!-- 品牌角标 -->
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span class="brand-text">01fish</span>
+    </div>
+
+    <div class="content">
+      <div class="subtitle">NEW HAND GUIDE</div>
+      <div class="main-title">
+        <span class="highlight">Claude Code</span><br>安装教程
+      </div>
+      <div class="desc">00 后小伙伴出品 · 从零到上手 · <em>超详细版</em></div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">Node.js</span>
+      <span class="tag">API 配置</span>
+      <span class="tag">中转站</span>
+      <span class="tag">Win + Mac</span>
+    </div>
+  </div>
+
+  <!-- 次图预览 -->
+  <div class="secondary-preview">
+    <div class="label">次图预览 200x200</div>
+    <div class="secondary-cover" id="cover-secondary">
+      <div class="bg-dark"></div>
+      <div class="sec-brand">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+          <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+          <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+          <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+          <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+          <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+        </svg>
+        <span>01fish</span>
+      </div>
+      <div class="content">
+        <div class="sec-title" style="font-size:22px;">CC 安装</div>
+        <div class="sec-title" style="font-size:14px; margin-top:4px; color:rgba(255,255,255,0.5);">超详细版</div>
+        <div class="sec-highlight">CLAUDE CODE</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+  async function downloadCover(type) {
+    const SCALE = 2;
+    if (type === 'main') {
+      const el = document.getElementById('cover-main');
+      const canvas = await html2canvas(el, { scale: SCALE, useCORS: true, backgroundColor: null });
+      canvas.toBlob(blob => saveAs(blob, 'CC安装教程-头图-900x383.png'));
+    } else {
+      const el = document.getElementById('cover-secondary');
+      const canvas = await html2canvas(el, { scale: SCALE, useCORS: true, backgroundColor: null });
+      canvas.toBlob(blob => saveAs(blob, 'CC安装教程-次图-200x200.png'));
+    }
+  }
+  </script>
+</body>
+</html>

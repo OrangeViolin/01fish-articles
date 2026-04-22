@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>pdf2app · 恐怖游戏模板 · 推广海报 16:9</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    padding: 40px;
+    font-family: 'Noto Serif SC', -apple-system, 'PingFang SC', serif;
+  }
+  .download-btn {
+    position: fixed; top: 24px; right: 24px; z-index: 999;
+    background: #C44536; color: #fff; border: none;
+    padding: 12px 24px; font-size: 14px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer; border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(196,69,54,0.5);
+  }
+
+  .poster {
+    width: 1600px; height: 900px;
+    position: relative; overflow: hidden;
+    background: #0a0404;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.8);
+  }
+
+  .bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(196,69,54,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 90%, rgba(120,30,30,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 10%, rgba(120,30,30,0.25) 0%, transparent 50%),
+      linear-gradient(135deg, #0a0404 0%, #1a0808 50%, #0a0404 100%);
+  }
+  .noise {
+    position: absolute; inset: 0; opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  /* 血滴装饰 */
+  .drop {
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(196,69,54,0.5), transparent);
+    filter: blur(0.5px);
+  }
+  .drop-1 { top: 0; left: 10%; height: 100%; transform: rotate(2deg); }
+  .drop-2 { top: 0; left: 90%; height: 100%; transform: rotate(-3deg); }
+
+  .brand {
+    position: absolute; top: 32px; left: 40px; z-index: 20;
+    color: rgba(244,235,212,0.85); font-size: 16px; letter-spacing: 4px;
+    background: rgba(0,0,0,0.4); padding: 8px 14px;
+    border: 1px solid rgba(196,69,54,0.5); backdrop-filter: blur(4px);
+  }
+  .brand .dot { color: #C44536; margin: 0 4px; }
+
+  .warning-strip {
+    position: absolute; top: 0; right: 0;
+    background: #C44536; color: #f4ebd4;
+    padding: 10px 40px; font-size: 14px; letter-spacing: 6px;
+    font-weight: 700; z-index: 15;
+    box-shadow: 0 4px 16px rgba(196,69,54,0.5);
+  }
+
+  /* 顶部宣言 */
+  .banner {
+    position: absolute;
+    top: 110px; left: 80px; right: 80px;
+    z-index: 10;
+    text-align: center;
+  }
+  .banner-small {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 26px; color: rgba(244,235,212,0.6);
+    letter-spacing: 8px; margin-bottom: 14px;
+  }
+  .banner-big {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 88px; color: #f4ebd4;
+    font-weight: 900; letter-spacing: 12px; line-height: 1.1;
+    text-shadow:
+      0 0 30px rgba(196,69,54,0.5),
+      4px 4px 0 #1a0404,
+      0 8px 20px rgba(0,0,0,0.95);
+  }
+  .banner-big .red {
+    color: #C44536;
+    text-shadow:
+      0 0 36px rgba(196,69,54,0.9),
+      4px 4px 0 #1a0404,
+      0 8px 20px rgba(0,0,0,0.95);
+  }
+
+  /* 中部流程图 */
+  .flow {
+    position: absolute;
+    top: 360px; left: 80px; right: 420px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .flow-node {
+    width: 150px; height: 150px;
+    border: 2px solid rgba(196,69,54,0.5);
+    background: rgba(10,4,4,0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+  }
+  .flow-node .icon {
+    font-size: 42px;
+    filter: drop-shadow(0 0 10px rgba(196,69,54,0.6));
+  }
+  .flow-node .label {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #f4ebd4;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .flow-node.highlight {
+    border-color: #C44536;
+    background: rgba(196,69,54,0.15);
+    box-shadow: 0 0 30px rgba(196,69,54,0.3);
+  }
+  .flow-node.highlight .label { color: #C44536; }
+  .flow-arrow {
+    font-size: 32px;
+    color: #C44536;
+    text-shadow: 0 0 10px rgba(196,69,54,0.6);
+    font-family: monospace;
+    font-weight: bold;
+  }
+
+  /* 底部示例 */
+  .examples {
+    position: absolute;
+    bottom: 110px; left: 80px; right: 420px;
+    z-index: 10;
+    display: flex;
+    gap: 16px;
+    flex-wrap: nowrap;
+  }
+  .example-tag {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid rgba(196,69,54,0.4);
+    background: rgba(10,4,4,0.6);
+    font-family: 'Noto Serif SC', serif;
+  }
+  .example-tag .num {
+    color: #C44536;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .example-tag .book {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #f4ebd4;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .example-tag .effect {
+    color: rgba(244,235,212,0.55);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* 右栏：二维码 */
+  .right-col {
+    position: absolute;
+    top: 0; right: 0;
+    width: 380px; height: 100%;
+    padding: 100px 40px 50px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  .right-col::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(196,69,54,0.4), transparent);
+  }
+
+  .cta-text {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #f4ebd4; font-size: 32px;
+    letter-spacing: 6px; text-align: center;
+    margin-bottom: 4px;
+    text-shadow: 0 0 14px rgba(196,69,54,0.5);
+  }
+  .cta-sub {
+    color: rgba(244,235,212,0.5);
+    font-size: 12px; letter-spacing: 4px;
+    margin-bottom: 24px; text-align: center;
+  }
+
+  .qr-box {
+    width: 240px; height: 240px; padding: 16px;
+    background: #f4ebd4;
+    border: 3px solid #C44536;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 30px rgba(196,69,54,0.4);
+    position: relative;
+  }
+  .qr-box img { width: 100%; height: 100%; display: block; }
+  .qr-corner { position: absolute; width: 16px; height: 16px; border: 2px solid #C44536; }
+  .qr-corner.tl { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+  .qr-corner.tr { top: -3px; right: -3px; border-left: none; border-bottom: none; }
+  .qr-corner.bl { bottom: -3px; left: -3px; border-right: none; border-top: none; }
+  .qr-corner.br { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+
+  .scan-label {
+    margin-top: 20px; font-size: 16px;
+    color: rgba(244,235,212,0.85); letter-spacing: 5px;
+    font-family: 'Ma Shan Zheng', serif;
+  }
+  .scan-label .red { color: #C44536; }
+
+  .build-tag {
+    position: absolute; bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px; color: rgba(244,235,212,0.3);
+    letter-spacing: 3px; white-space: nowrap;
+  }
+
+  .footer-line {
+    position: absolute; bottom: 30px; left: 40px;
+    font-size: 13px; color: rgba(244,235,212,0.4);
+    letter-spacing: 3px; z-index: 20;
+  }
+  .footer-line .c { color: #C44536; margin: 0 6px; }
+</style>
+</head>
+<body>
+  <button class="download-btn" id="downloadBtn">DOWNLOAD PNG</button>
+
+  <div class="poster" id="poster">
+    <div class="bg"></div>
+    <div class="noise"></div>
+    <div class="drop drop-1"></div>
+    <div class="drop drop-2"></div>
+
+    <div class="brand">01fish<span class="dot">·</span>AI 恐怖游戏生成器</div>
+    <div class="warning-strip">⚠ 高能 · 慎入</div>
+
+    <div class="banner">
+      <div class="banner-small">—— 万物皆可恐怖化 ——</div>
+      <div class="banner-big">把你的 PDF<span class="red">，变成杀人规则</span></div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-node">
+        <div class="icon">📖</div>
+        <div class="label">上传<br>古籍 / PDF</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-node highlight">
+        <div class="icon">🧬</div>
+        <div class="label">AI<br>知识解构</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-node">
+        <div class="icon">💀</div>
+        <div class="label">杀人规则<br>+ 解密密码</div>
+      </div>
+      <div class="flow-arrow">&#10132;</div>
+      <div class="flow-node highlight">
+        <div class="icon">🎮</div>
+        <div class="label">恐怖叙事<br>文字游戏</div>
+      </div>
+    </div>
+
+    <div class="examples">
+      <div class="example-tag">
+        <div class="num">CASE 01</div>
+        <div class="book">《黄帝内经》</div>
+        <div class="effect">经络异化 · 身体里活的东西</div>
+      </div>
+      <div class="example-tag">
+        <div class="num">CASE 02</div>
+        <div class="book">《九章算术》</div>
+        <div class="effect">规则反噬 · 不可能的账目</div>
+      </div>
+      <div class="example-tag">
+        <div class="num">CASE 03</div>
+        <div class="book">《当代占星研究》</div>
+        <div class="effect">宇宙恶意 · 第十三星座</div>
+      </div>
+      <div class="example-tag">
+        <div class="num">CASE 04</div>
+        <div class="book">你手里那本</div>
+        <div class="effect">未知 · 等你上传</div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="cta-text">立即制作</div>
+      <div class="cta-sub">BUILD YOUR OWN HORROR</div>
+      <div class="qr-box">
+        <span class="qr-corner tl"></span>
+        <span class="qr-corner tr"></span>
+        <span class="qr-corner bl"></span>
+        <span class="qr-corner br"></span>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fpdf2app.cn%2Ftemplate-build%3FappId%3Dacf14bee-93ae-4c40-bd58-c5a57527af62" crossorigin="anonymous" alt="QR">
+      </div>
+      <div class="scan-label">扫码<span class="red">·</span>造游戏</div>
+      <div class="build-tag">基于 pdf2skills.memect.cn 构建</div>
+    </div>
+
+    <div class="footer-line">pdf2app · template-build<span class="c">·</span>恐怖游戏模板 · 由你上传的书决定恐惧的形状</div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const btn = document.getElementById('downloadBtn');
+    btn.textContent = 'RENDERING...';
+    btn.style.pointerEvents = 'none';
+    html2canvas(document.getElementById('poster'), {
+      scale: 2, useCORS: true, allowTaint: true,
+      backgroundColor: '#0a0404', width: 1600, height: 900
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = '海报4_pdf2app恐怖游戏模板_1600x900.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      btn.textContent = 'DOWNLOAD PNG';
+      btn.style.pointerEvents = '';
+    });
+  });
+</script>
+</body>
+</html>

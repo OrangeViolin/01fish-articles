@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "5445cf8d-995f-4ef3-84a2-289ad219e7ea",
+    "name": "本位模式的心理机制与健康对应",
+    "source_ref": {
+      "chunk_id": "chunk_0075",
+      "book_index": 0,
+      "snippet": "本位特质的强弱水平对应表，包括良好发展、过度发展和不足发展的特征。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本位星座为主的人群",
+      "T-square/Great Cross配置在本位的星盘"
+    ],
+    "prerequisites": [
+      "已识别出星盘中本位模式占主导"
+    ],
+    "constraints": [
+      "若本位特质未显著突出，特征表现不明显"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星盘显示本位模式主导或配置位于本位星座) THEN 应用本位模式分析逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **核心定义**：\n   - 标志季节的开始（南北半球均为季节的开始）。\n   - 'Cardinal'源自拉丁语'cardo'，意为'生命所依赖的事物'。\n   - 关注生活的核心冲突和问题。\n2. **行为特征**：\n   - 将冲突视为外部而非内部的反映。\n   - 精力用于应对外部世界的挑战并寻求征服。\n   - 不愿固守旧辙；如果不快乐会去新的牧场。\n   - 主动、机会主义，不喜欢限制，喜欢掌权。\n   - **本位T-square/Grand Cross特有**：遭受巨大挫败感，迫切需要以自己的方式做事；有过度驱动的竞争精神；往往反体制；计划不周；可能导致直接的正面对抗。\n3. **健康/身体关联**：\n   - 与疾病的发作和需要医疗迅速介入的急性状况有关。\n   - 急性情况若不处理具有自限性：有机体要么恢复（通常）并变强，要么死亡。\n   - 现代西方社会中急性病较不明显，因为症状常被抗生素抑制而非任其发展。\n4. **发展水平评估**：\n   - **发展良好**：能够开始事情；自我激励；目标导向；善于应对危机；活在当下。\n   - **过度发展**：总是开始事情（可能难以完成）；因为过于专注于目标而发现难以与他人合作；制造危机并搅起问题；只关心当下问题。\n   - **发展不足**：缺乏主动性（需要他人'踢一脚'启动）；可能固守旧辙（若是固定）或回避挑战（若是变动）；不惜一切代价回避危机；回避'现实'生活。",
+    "variables": [
+      {
+        "name": "development_level",
+        "type": "enum",
+        "description": "Well developed | Overdeveloped | Underdeveloped"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "评估个体的主动性强弱、冲突处理方式及健康易感性"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "基本星座",
+      "急性病",
+      "心理学"
+    ],
+    "importance": "high",
+    "health_association": "Acute conditions"
+  },
+  "schema_explanation": "health_association字段明确指出了该模式与特定健康状态（急性病）的关联，这是医疗占星学中的重要维度。"
+}

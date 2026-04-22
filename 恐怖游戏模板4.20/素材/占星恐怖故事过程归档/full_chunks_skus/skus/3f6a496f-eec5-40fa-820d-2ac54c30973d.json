@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "3f6a496f-eec5-40fa-820d-2ac54c30973d",
+    "name": "射手座月亮：原生家庭与居住环境",
+    "source_ref": {
+      "chunk_id": "chunk_0081",
+      "book_index": 0,
+      "snippet": "Often a caretaking figure will have had a tendency to over-react emotionally..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中月亮位于射手座的人"
+    ],
+    "prerequisites": [
+      "确认月亮落入射手座"
+    ],
+    "constraints": [
+      "具体居住环境受天底（IC）及其守护星影响更大"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星体位置 = 月亮位于射手座) THEN 分析家庭背景与环境偏好"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 养育方式与父母形象：\n   - 照顾者往往倾向于情绪过度反应，个体本人也可能如此。\n   - 家庭成员通常难以把握分寸。\n   - 父母中可能有人信教，或在道德、政治上持有强烈观点。\n   - 童年时期可能带有势利或攀附社会地位的色彩。\n   - 可能有一方父母有挥霍家庭资源的倾向；即使不是赌徒，对金钱也过于随意。\n\n2. 居住环境偏好：\n   - 许多人会在国外生活一段时间。\n   - 对外国人、新人和新环境感到非常自在，视其为学习和探索的机会。\n   - 可能住在宗教建筑附近（如修道院或教堂对面的房子，或改建教堂中的公寓）。\n   - 可能生活在教育环境中。\n   - 大多数人喜欢开阔的空间。\n   - 饮食方面：可能喜欢非其成长文化的异国食物。\n   - 可能采取与哲学或宗教信仰相关的饮食制度。\n\n3. 生活方式倾向：\n   - 除非其他星图因素表明其是顾家型，否则很少有人特别热衷于家务或固守特定家园，灵魂深处带有吉普赛人和游牧者的特质。\n   - 在所有事情中，都不喜欢受到束缚。",
+    "variables": [
+      {
+        "name": "IC_ruler",
+        "type": "Planet",
+        "description": "天底宫位的守护星，对家庭环境有决定性影响"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Environmental_Description",
+    "result_template": "原生家庭可能存在情绪反应过度或道德观念强的情况，成年后偏好开阔的居住空间或异国环境，不喜欢束缚。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "家庭分析",
+      "环境心理学"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "无特殊自定义字段，使用标准模式"
+}

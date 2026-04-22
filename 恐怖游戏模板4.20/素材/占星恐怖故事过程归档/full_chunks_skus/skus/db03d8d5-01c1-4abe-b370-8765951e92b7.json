@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "db03d8d5-01c1-4abe-b370-8765951e92b7",
+    "name": "木星天文特征与轨道周期",
+    "source_ref": {
+      "chunk_id": "chunk_0126",
+      "book_index": 0,
+      "snippet": "木星是太阳系中最大的行星...公转周期11.86年"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星",
+      "天文学数据"
+    ],
+    "prerequisites": [
+      "星盘计算",
+      "行星位置定位"
+    ],
+    "constraints": [
+      "不包含太阳（恒星）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 需要确定木星的物理位置、大小或运行周期 THEN 应用此数据"
+  },
+  "core_logic": {
+    "logic_type": "Formula|Data_Reference",
+    "execution_body": "1. 物理特征：\n   - 距离太阳：约4.84亿英里（7.78亿公里）。\n   - 赤道直径：约88,800英里（142,800公里）。\n   - 构成：气态行星，主要由氢和氦组成。\n   - 外观：像巨大的气球，具有浮力。\n2. 轨道与周期：\n   - 恒星周期（公转）：约11.86年。这意味着木星在每个黄道星座停留约一年。\n   - 逆行运动：每年一次，持续约4个月。\n   - 自转周期：少于10小时，伴随剧烈的风暴和极端风速。\n3. 卫星系统：\n   - 数量：已知超过60颗卫星。\n   - 伽利略卫星：木卫一、木卫二、木卫三、木卫四（1610年由伽利略发现，易于通过望远镜观测）。\n   - 命名：许多卫星以宙斯的神话情人命名。\n4. 其他特征：\n   - 亮度：除太阳、月亮、金星外，通常是最亮的天体（火星偶尔会更亮）。比天狼星亮三倍。\n   - 大红斑：1664年发现的复杂风暴，逆时针移动，比地球大。\n   - 光环：1980年由旅行者1号发现的微弱光环系统。",
+    "variables": [
+      {
+        "name": "orbital_period",
+        "type": "float",
+        "description": "公转周期 11.86年"
+      },
+      {
+        "name": "retrograde_duration",
+        "type": "float",
+        "description": "逆行持续时间 约4个月"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "确定木星在星盘中的基本物理参数和停留时间"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "基础数据"
+    ],
+    "importance": "high",
+    "category": "Physical_Astronomy"
+  },
+  "schema_explanation": "添加category字段以区分天文占星与心理占星知识"
+}

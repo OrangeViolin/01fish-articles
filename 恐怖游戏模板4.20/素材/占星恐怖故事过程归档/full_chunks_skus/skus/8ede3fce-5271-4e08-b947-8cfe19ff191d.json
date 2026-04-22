@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "8ede3fce-5271-4e08-b947-8cfe19ff191d",
+    "name": "星盘解盘系统化流程与'三脚凳'法则",
+    "source_ref": {
+      "chunk_id": "chunk_0066",
+      "book_index": 0,
+      "snippet": "If something is true, it will be repeated at least three times..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Natal Chart (本命盘)",
+      "Horoscope (星图)"
+    ],
+    "prerequisites": [
+      "Knowledge of Ascendant (上升点)",
+      "Knowledge of Planetary Rulership (守护星主管)"
+    ],
+    "constraints": [
+      "不适用于仅看单一因素进行解读的场景",
+      "解读时避免孤立看待某一征象"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (开始分析一张新的本命盘) THEN (应用此系统化解盘流程)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 应用'三脚凳法则' (Three-Legged Stool Rule) 验证主题：\n   - 确认星盘中的主题（故事、神话或情结）。\n   - 法则核心：如果一个征象是真实的，它必须在星盘中重复出现至少3次，通常是5次或更多。\n   - 类比：少于三条腿的凳子会倒塌，少于三次重复的解读不可靠。\n\n2. 遵循系统化的分析路径：\n   - 初学者应按照核对清单有条不紊地进行。\n   - 起始点：从上升点 开始记录。\n   - 第二步：移动到主宰上升点的行星，视其为进入星盘的'前门'。\n   - 覆盖范围：至少绕行星盘的三分之二，以确保重复出现的陈述（即主要主题）浮现。\n   - 警告：孤立地解读单一因素（如落入某星座的行星）只能得出模糊的人格描述，必然导致不准确的观察。\n\n3. 追踪守护星线索：\n   - 上升点星座：做出'一般性陈述' (General statement)。\n   - 上升守护星：做出'更具体的陈述' (Specific statement)。\n     * 示例：巨蟹座上升可能意味着想要'保护'（一般）；若月亮在双子座12宫，具体保护对象可能是图书馆的书籍或博物馆的文档。\n   - 空宫处理：查看该宫宫头星座的守护星（通过其落入的星座、宫位及相位）来获取该宫的信息。\n     * 示例：7宫守护星在9宫可能暗示与外国人结婚。\n\n4. 处理难以理解的征象：\n   - 初次遇到无法理解的象征符号时，只需记录相关征象，留待后续分析。\n   - 解读星盘就像填字游戏：解决了一些线索后，其他原本困难的线索会变得可解。\n   - 注意：永远无法完全穷尽占星符号的含义，就像无法完全了解一个人。",
+    "variables": [
+      {
+        "name": "Ascendant",
+        "type": "Sign/Point",
+        "description": "星盘的上升点星座"
+      },
+      {
+        "name": "Chart Ruler",
+        "type": "Planet",
+        "description": "主宰上升点星座的行星"
+      },
+      {
+        "name": "House Cusp Ruler",
+        "type": "Planet",
+        "description": "主宰某宫宫头星座的行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "生成一份包含主要生活主题和具体故事线的解盘笔记"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "本命占星",
+      "解读技法",
+      "守护星"
+    ],
+    "importance": "high",
+    "primary_reference": "Three-Legged Stool Rule"
+  },
+  "schema_explanation": "增加了'domain_tags'以区分占星学领域与一般方法论；'importance'设为高因为这是解读的基础。"
+}

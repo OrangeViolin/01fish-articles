@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "6809da62-f5b1-42b2-bfb6-8adac71c9a74",
+    "name": "相位解读优先级框架",
+    "source_ref": {
+      "chunk_id": "chunk_0113",
+      "book_index": 0,
+      "snippet": "Most charts will yield quite a few aspects and it can be difficult for the beginner"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "初学者",
+      "星盘解读"
+    ],
+    "prerequisites": [
+      "已识别的所有相位"
+    ],
+    "constraints": [
+      "不意味着'次要'相位没有意义，它们可能强化其他地方已描述的主题"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 初学者需要判断哪些相位重要 THEN 应用此优先级框架"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 初学者应关注的相位：\n   - 主要关注：合相和刑相位（描述主要性格特征和基本人生故事）\n   - 可添加：三分相和六分相（仅当紧密时，约2度以内）\n   - 可添加：十二分之五相（仅当1度以内）\n   - 可忽略：五分相和七分相（除非几乎精确）\n\n2. 应给予高度重视和强调的相位：\n   - 合相\n   - 最紧密的相位（无论是什么相位）\n   - 刑相位（尤其是容许度接近的）\n\n3. 重要说明：\n   - 不是所有相位都可能没有在'说话'\n   - '次要'相位经常强化其他地方已描述的主题\n   - 紧密相位（尤其是合相、刑相和对分相）所描述的内容会如此强烈地显现，以至于'骑在飞奔马上的盲人'都无法错过\n\n4. 判断标准：\n   - 取决于特定相位的性质\n   - 取决于相位的容许度紧密程度",
+    "variables": [
+      {
+        "name": "相位类型",
+        "type": "分类",
+        "description": "合相/刑相位/三分相等"
+      },
+      {
+        "name": "容许度紧密程度",
+        "type": "度数",
+        "description": "与精确角度的偏差度数"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "确定解读星盘时应优先关注哪些相位，忽略哪些相位"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星盘解读",
+      "初学者指导"
+    ],
+    "importance": "high",
+    "target_audience": "初学者"
+  },
+  "schema_explanation": "添加target_audience字段标明此规则主要面向的学习者群体"
+}

@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "uuid": "d3070281-4b1f-4e78-a416-87a9d86da4c8",
+    "name": "疾病传变层次与治疗策略",
+    "source_ref": {
+      "chunk_id": "chunk_0005",
+      "book_index": 0,
+      "snippet": "故善治者治皮毛，其次治肌肤... 治五脏者，半死半生也。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "医生",
+      "疾病治疗"
+    ],
+    "prerequisites": [
+      "判断疾病所在的深浅层次"
+    ],
+    "constraints": "强调早期治疗的重要性"
+  },
+  "trigger": {
+    "condition_logic": "IF (确定疾病侵入层次) THEN 选择对应的治疗时机与方法"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 邪气侵入与治疗层次（由浅入深）：\n   - 第一层（皮毛）：善治者在病邪刚侵入皮毛时治疗（最佳）。\n   - 第二层（肌肤）：病邪侵入肌肤时治疗（次之）。\n   - 第三层（筋脉）：病邪侵入筋脉时治疗（较差）。\n   - 第四层（六腑）：病邪侵入六腑时治疗（更差）。\n   - 第五层（五脏）：病邪侵入五脏时治疗，预后为“半死半生”（极差）。\n\n2. 不同邪气的致病部位：\n   - 天之邪气（天气）：感受后伤害五脏。\n   - 水谷之寒热（饮食不调）：感受后伤害六腑。\n   - 地之湿气：感受后伤害皮肉筋脉。\n\n3. 治疗时机原则：\n   - “病之始起也，可刺而已”：病刚开始时，针刺即可治愈。\n   - “其盛，可待衰而已”：若病势正盛，不可强行攻治，需待病势稍退再刺。",
+    "variables": [
+      {
+        "name": "半死半生",
+        "type": "Prognosis",
+        "description": "治愈与死亡概率各半，表示病情危重"
+      },
+      {
+        "name": "天之邪气",
+        "type": "Pathogen",
+        "description": "来自自然界的异常气候，伤人上部内脏"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Treatment_Strategy",
+    "result_template": "病邪处于[皮毛/肌肤/筋脉/六腑/五脏]层，预后[好/差/极差]，治法：[早期针刺/待衰而刺]"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "治则治法",
+      "病因病机",
+      "预防"
+    ],
+    "importance": "high",
+    "source_section": "阴阳应象大论篇第五"
+  },
+  "schema_explanation": "详细描述了疾病由表及里的传变过程，不同层次的治疗难度，以及不同性质邪气（天、地、饮食）的致病特异性。"
+}

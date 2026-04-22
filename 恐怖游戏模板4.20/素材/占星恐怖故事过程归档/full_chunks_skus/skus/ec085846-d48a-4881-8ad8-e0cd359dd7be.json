@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "ec085846-d48a-4881-8ad8-e0cd359dd7be",
+    "name": "白羊座原型的综合特征与表现",
+    "source_ref": {
+      "chunk_id": "chunk_0117",
+      "book_index": 0,
+      "snippet": "Aries is concerned with new beginnings... purpose of Aries is to initiate, not to complete."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "行星落白羊座解读",
+      "太阳/月亮白羊分析"
+    ],
+    "prerequisites": [
+      "白羊座元素（火），模式（基本），守护星（火星）"
+    ],
+    "constraints": [
+      "需考虑相位造成的挫折感",
+      "个体表现可能存在正反两面"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星/点位于白羊座) OR (受白羊座强能量影响) THEN (应用白羊座原型特质)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic/Profile",
+    "execution_body": "1. 基本属性：元素=火，模式=基本，守护星=火星。符号=公羊（角与鼻子）。\n2. 核心心理特征：\n   - 驱动力：关注‘新开始’、‘第一’和竞争性。拥有先驱精神，但也因此缺乏准备（天真、鲁莽、热情）。\n   - 行为模式：积极主动，不喜欢等待；擅长快速决策和排忧解难；在需要妥协或自我怀疑的情况下表现不佳。\n   - 动机：需要‘某种事业’或‘战斗对象’才能发挥最佳状态。关键词是‘我要’。\n3. 人际与团队：通常不是好的下属或团队成员（嫌别人太慢）；倾向于合作困难，自我驱动，不需要他人认可。可能会被视为专横、自私或无礼。\n4. 挫折与弱点：\n   - 落入白羊座的行星（特别是刑克相位）会产生挫折感，源于‘接管’倾向和对他人的干扰。\n   - 缺乏耐力，目的是‘发起’而非‘完成’。\n   - 容易感到被抛弃或被冷落（源于无法合作）。\n5. 身体与健康：\n   - 统治部位：头部和眼睛。\n   - 易感性：头痛、偏头痛、脑震荡、神经痛。因为不先思考，容易发生意外伤害。\n   - 外貌：可能有明显的鼻子或眉毛/鼻子结构，面部疤痕；直视对方或回避眼神接触。\n6. 风格与颜色：\n   - 颜色：红色（代表‘出发’），黑与白（非黑即白的思维方式）。\n   - 服饰：喜欢穿帽子，尤其是日水合相的白羊。",
+    "variables": [
+      {
+        "name": "Planet_in_Aries",
+        "type": "Planet",
+        "description": "落入白羊座的行星"
+      },
+      {
+        "name": "Mars_Aspects",
+        "type": "Aspect",
+        "description": "火星相位（补充白羊特质）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "完整的性格侧写，涵盖动力、弱点、健康状况及风格偏好"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "星座原型",
+      "白羊座"
+    ],
+    "importance": "high",
+    "physical_correspondence": "Head, Eyes",
+    "key_phrase": "I want"
+  },
+  "schema_explanation": "整合了心理、物理、行为模式及具体案例（如Robin Hood类比），提供了全面的原型描述"
+}

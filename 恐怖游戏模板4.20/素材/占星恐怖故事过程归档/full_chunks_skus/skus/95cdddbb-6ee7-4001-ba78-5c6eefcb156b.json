@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "95cdddbb-6ee7-4001-ba78-5c6eefcb156b",
+    "name": "月亮落入第四宫",
+    "source_ref": {
+      "chunk_id": "chunk_0124",
+      "book_index": 0,
+      "snippet": "将家视为避难所，与土地有强烈联系，通常与父亲有深厚情感纽带。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人本命星盘"
+    ],
+    "prerequisites": [
+      "月亮位于第四宫"
+    ],
+    "constraints": [
+      "受月亮星座和相位影响"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (月亮位于第四宫) THEN 应用以下情感与环境模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 情感联结：预期会与自然、土地和遗产建立牢固的联系，可能有强烈的爱国主义情绪。\n2. 环境反应：人们可能会被乡村景色激起情感波动。\n3. 家的意义：家被视为避难所，避难所的类型和家庭生活的风格将由月亮的星座和相位来描述。\n4. 父母关系：虽然这里的行星可能描述父母任何一方，但月亮在第四宫通常更能描述与父亲的强烈情感纽带。\n5. 居住变动：早年可能会有多次住所变动（特别是如果月亮位于变动宫），但在晚年会拥有更稳定的家庭生活。",
+    "variables": [
+      {
+        "name": "月亮",
+        "type": "行星",
+        "description": "代表情感、潜意识、母亲和内心需求"
+      },
+      {
+        "name": "变动宫",
+        "type": "星座特质",
+        "description": "双子座、处女座、射手座、双鱼座，象征变动和不安定"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "评估个体对家庭的安全感需求、情感依附对象以及居住稳定性的变化。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "情感分析"
+    ],
+    "importance": "high",
+    "schema_explanation": "标准结构"
+  },
+  "schema_explanation": "标准结构"
+}

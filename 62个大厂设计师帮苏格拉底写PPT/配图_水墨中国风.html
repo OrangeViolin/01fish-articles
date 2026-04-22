@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>62个大厂设计师帮苏格拉底写PPT — 配图·水墨中国风</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0f0f0f;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 40px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-row button {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #2d6a4f, #40916c);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45,106,79,.5);
+  }
+
+  /* === illustration canvas === */
+  .illustration {
+    width: 900px;
+    height: 600px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .illustration .bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #1A3328 0%, #14281f 60%, #1A3328 100%);
+  }
+  .illustration .label {
+    position: absolute;
+    top: 16px;
+    left: 24px;
+    color: rgba(255,255,255,.55);
+    font-size: 13px;
+    letter-spacing: 1px;
+    z-index: 2;
+  }
+
+  .grid {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    z-index: 2;
+  }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .cell .style-label {
+    color: rgba(255,255,255,.5);
+    font-size: 11px;
+  }
+
+  /* mini-slide */
+  .mini-slide {
+    width: 400px;
+    height: 225px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* === Paper noise texture === */
+  .paper-noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .dark-noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ========== Slide 1: Cover (rice paper) ========== */
+  .ink-cover {
+    background: #f7f3eb;
+    align-items: center;
+    justify-content: center;
+  }
+  .ink-cover .vert-title {
+    position: absolute;
+    right: 28px;
+    top: 20px;
+    writing-mode: vertical-rl;
+    font-family: "STKaiti", "KaiTi", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2a2520;
+    letter-spacing: 10px;
+    z-index: 2;
+  }
+  .ink-cover .main-title {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: #1a1a18;
+    letter-spacing: 16px;
+    z-index: 2;
+  }
+  .ink-cover .sub-info {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 10px;
+    color: #6b6355;
+    letter-spacing: 4px;
+    margin-top: 6px;
+    z-index: 2;
+  }
+  .ink-cover .mountains-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    opacity: 0.12;
+  }
+  .ink-cover .seal-svg {
+    position: absolute;
+    bottom: 16px;
+    right: 24px;
+    z-index: 3;
+  }
+  .ink-cover .ink-splash-decor {
+    position: absolute;
+    left: -20px;
+    top: 20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(26,26,24,0.06) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  /* ========== Slide 4: Oracle (ink black) ========== */
+  .ink-oracle {
+    background: #1a1a18;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .ink-oracle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 70%, rgba(44,74,110,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .ink-oracle .enso-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.1;
+    z-index: 1;
+  }
+  .ink-oracle .oracle-title {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 16px;
+    color: #f0ead6;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+    z-index: 2;
+  }
+  .ink-oracle .oracle-question {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 12px;
+    color: rgba(240,234,214,0.7);
+    line-height: 1.8;
+    text-align: center;
+    max-width: 300px;
+    z-index: 2;
+  }
+  .ink-oracle .oracle-answer {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #b8860b;
+    letter-spacing: 12px;
+    margin-top: 10px;
+    z-index: 2;
+  }
+  .ink-oracle .oracle-note {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 10px;
+    color: rgba(240,234,214,0.5);
+    margin-top: 10px;
+    z-index: 2;
+    text-align: center;
+    line-height: 1.7;
+    max-width: 280px;
+  }
+
+  /* ========== Slide 6: Oracle Truth (ink black) ========== */
+  .ink-truth {
+    background: #1a1a18;
+    justify-content: center;
+    padding: 20px 24px 20px 70px;
+  }
+  .ink-truth::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 30%, rgba(44,74,110,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .ink-truth .vert-sidebar {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: rgba(240,234,214,0.06);
+    letter-spacing: 20px;
+    z-index: 2;
+  }
+  .ink-truth .scroll-card {
+    background: rgba(247,243,235,0.05);
+    border: 1px solid rgba(240,234,214,0.08);
+    border-radius: 3px;
+    padding: 16px 14px;
+    position: relative;
+    z-index: 2;
+    max-width: 290px;
+  }
+  .ink-truth .scroll-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c23b22, #c23b22, transparent);
+    border-radius: 2px;
+  }
+  .ink-truth .scroll-quote {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 12px;
+    color: #f0ead6;
+    line-height: 2;
+  }
+  .ink-truth .dot-list {
+    margin-top: 14px;
+    z-index: 2;
+  }
+  .ink-truth .dot-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ink-truth .dot-item .dot {
+    width: 6px;
+    height: 6px;
+    background: #c23b22;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .ink-truth .dot-item span {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 10px;
+    color: rgba(240,234,214,0.8);
+  }
+
+  /* ========== Slide 10: Gadfly (rice paper) ========== */
+  .ink-gadfly {
+    background: #f7f3eb;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+  .ink-gadfly .gadfly-title {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #c23b22;
+    letter-spacing: 8px;
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .ink-gadfly .gadfly-svg {
+    position: absolute;
+    right: 24px;
+    top: 18px;
+    z-index: 2;
+    opacity: 0.5;
+  }
+  .ink-gadfly .scroll-light {
+    background: rgba(26,26,24,0.03);
+    border: 1px solid rgba(26,26,24,0.08);
+    border-radius: 3px;
+    padding: 14px 12px;
+    position: relative;
+    z-index: 2;
+    max-width: 340px;
+  }
+  .ink-gadfly .scroll-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c23b22, #c23b22, transparent);
+    border-radius: 2px;
+  }
+  .ink-gadfly .scroll-text {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 12px;
+    color: #1a1a18;
+    line-height: 2;
+  }
+  .ink-gadfly .scroll-text .red { color: #c23b22; }
+  .ink-gadfly .footnote {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 9px;
+    color: #6b6355;
+    margin-top: 10px;
+    z-index: 2;
+  }
+
+  /* ========== Slide 8: Court / Horse (rice paper) ========== */
+  .ink-court {
+    background: #f7f3eb;
+    justify-content: center;
+    padding: 16px 22px;
+  }
+  .ink-court .court-title {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a18;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .ink-court .horse-svg {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+    z-index: 1;
+  }
+  .ink-court .dialogue {
+    z-index: 2;
+    max-width: 280px;
+  }
+  .ink-court .dialogue .line {
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .ink-court .dialogue .line:last-child {
+    border-bottom: none;
+  }
+  .ink-court .dialogue .speaker {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .ink-court .dialogue .speaker.me { color: #2c4a6e; }
+  .ink-court .dialogue .speaker.him { color: #c23b22; }
+  .ink-court .dialogue .text {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 10px;
+    color: #1a1a18;
+    line-height: 1.6;
+  }
+  .ink-court .conclusion {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 12px;
+    color: #1a1a18;
+    margin-top: 10px;
+    z-index: 2;
+  }
+
+  /* ========== Slide 15: Unexamined (ink black) ========== */
+  .ink-unexamined {
+    background: #1a1a18;
+    align-items: center;
+    justify-content: center;
+  }
+  .ink-unexamined::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(184,134,11,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .ink-unexamined .enso-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.07;
+    z-index: 1;
+  }
+  .ink-unexamined .vert-big {
+    writing-mode: vertical-rl;
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #b8860b;
+    letter-spacing: 10px;
+    line-height: 1.8;
+    z-index: 2;
+  }
+  .ink-unexamined .seal-svg {
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    z-index: 3;
+  }
+
+  /* ========== Slide 17: To Condemners (rice paper) ========== */
+  .ink-condemn {
+    background: #f7f3eb;
+    justify-content: center;
+    padding: 16px 24px;
+  }
+  .ink-condemn .condemn-title {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a18;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .ink-condemn .quote-block {
+    border-left: 3px solid #c23b22;
+    padding-left: 12px;
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .ink-condemn .quote-block p {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 13px;
+    color: #1a1a18;
+    line-height: 1.8;
+  }
+  .ink-condemn .race-card {
+    background: rgba(26,26,24,0.02);
+    border: 1px solid rgba(26,26,24,0.08);
+    border-radius: 3px;
+    padding: 10px 12px;
+    z-index: 2;
+    max-width: 340px;
+  }
+  .ink-condemn .race-card .card-label {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #2c4a6e;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+  .ink-condemn .race-card .card-text {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 10px;
+    color: #1a1a18;
+    line-height: 1.7;
+  }
+  .ink-condemn .brush-line {
+    width: 200px;
+    height: 4px;
+    margin-top: 10px;
+    z-index: 2;
+  }
+  .ink-condemn .warning {
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    font-size: 10px;
+    color: #1a1a18;
+    line-height: 1.7;
+    margin-top: 8px;
+    z-index: 2;
+    max-width: 340px;
+  }
+  .ink-condemn .warning .red {
+    color: #c23b22;
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-weight: 700;
+  }
+
+  /* ========== Slide 19: Final (ink black) ========== */
+  .ink-final {
+    background: #1a1a18;
+    justify-content: center;
+    padding: 20px 24px;
+  }
+  .ink-final::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(184,134,11,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .ink-final .final-title {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #b8860b;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .ink-final .final-quote {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 11px;
+    color: rgba(240,234,214,0.7);
+    line-height: 1.8;
+    margin-bottom: 10px;
+    z-index: 2;
+    max-width: 320px;
+  }
+  .ink-final .golden-text {
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #b8860b;
+    line-height: 1.8;
+    letter-spacing: 4px;
+    text-align: center;
+    z-index: 2;
+    margin-top: 8px;
+  }
+  .ink-final .mountains-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    opacity: 0.08;
+  }
+  .ink-final .seal-svg {
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== PANEL 1: 水墨中国风 (上) ===================== -->
+<div class="illustration" id="panel1">
+  <div class="bg"></div>
+  <div class="label">水墨中国风 (上) — Slide 1 / 4 / 6 / 10</div>
+  <div class="grid">
+
+    <!-- Slide 1: Cover -->
+    <div class="cell">
+      <span class="style-label">Slide 1 · 封面</span>
+      <div class="mini-slide ink-cover paper-noise">
+        <div class="ink-splash-decor"></div>
+        <div class="vert-title">申辩篇</div>
+        <div class="main-title" style="z-index:2;">我的申辩</div>
+        <div class="sub-info">苏格拉底 · 致雅典公民法庭</div>
+        <!-- Ink mountain silhouette -->
+        <svg class="mountains-svg" viewBox="0 0 400 80" preserveAspectRatio="none">
+          <path d="M0,80 L0,55 Q30,25 60,45 Q90,15 120,40 Q150,8 180,35 Q210,18 240,38 Q270,10 300,32 Q330,20 360,40 Q380,28 400,50 L400,80 Z" fill="#2a2520"/>
+          <path d="M0,80 L0,65 Q40,45 80,58 Q120,35 160,52 Q200,30 240,48 Q280,38 320,55 Q360,45 400,60 L400,80 Z" fill="#4a4540" opacity="0.5"/>
+        </svg>
+        <!-- Seal stamp -->
+        <svg class="seal-svg" width="40" height="40" viewBox="0 0 80 80">
+          <rect x="2" y="2" width="76" height="76" rx="2" fill="none" stroke="#c23b22" stroke-width="3"/>
+          <rect x="6" y="6" width="68" height="68" rx="1" fill="#c23b22" opacity="0.9"/>
+          <text x="40" y="30" text-anchor="middle" fill="#f0ead6" font-family="STKaiti, KaiTi, serif" font-size="16" font-weight="700">苏格拉底</text>
+          <text x="40" y="52" text-anchor="middle" fill="#f0ead6" font-family="STKaiti, KaiTi, serif" font-size="16" font-weight="700">之印</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Slide 4: Oracle -->
+    <div class="cell">
+      <span class="style-label">Slide 4 · 神谕</span>
+      <div class="mini-slide ink-oracle dark-noise">
+        <!-- Enso circle -->
+        <svg class="enso-bg" width="180" height="180" viewBox="0 0 200 200">
+          <path d="M100 15 Q170 15 180 80 Q190 150 120 185 Q50 195 20 130 Q5 80 40 35 Q65 15 95 15" stroke="#f0ead6" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M95 15 Q93 14 90 16" stroke="#f0ead6" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+        <div class="oracle-title">神 谕</div>
+        <div class="oracle-question">吾友凯瑞丰往德尔斐问神：<br>天下有比苏格拉底更智慧的人否？</div>
+        <div class="oracle-answer">神曰：无</div>
+        <div class="oracle-note">我闻之大惑。我明明一无所知——<br>但神不妄言。此一念，改吾一生。</div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Oracle Truth -->
+    <div class="cell">
+      <span class="style-label">Slide 6 · 知无知</span>
+      <div class="mini-slide ink-truth dark-noise">
+        <div class="vert-sidebar">知无知</div>
+        <div class="scroll-card">
+          <div class="scroll-quote">唯神为真智。人之智，微乎其微。<br>神以我为喻——知己无知者，<br>乃人中最智也。</div>
+        </div>
+        <div class="dot-list">
+          <div class="dot-item">
+            <div class="dot"></div>
+            <span>以我为镜——非赞我，乃示人</span>
+          </div>
+          <div class="dot-item">
+            <div class="dot"></div>
+            <span>真智属神——人不过近之而已</span>
+          </div>
+          <div class="dot-item">
+            <div class="dot"></div>
+            <span>自知无知，始为智</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 10: Gadfly -->
+    <div class="cell">
+      <span class="style-label">Slide 10 · 牛虻</span>
+      <div class="mini-slide ink-gadfly paper-noise">
+        <div class="gadfly-title">牛 虻</div>
+        <!-- Gadfly SVG -->
+        <svg class="gadfly-svg" width="60" height="45" viewBox="0 0 80 60">
+          <ellipse cx="40" cy="35" rx="12" ry="8" fill="#1a1a18" opacity="0.3"/>
+          <ellipse cx="40" cy="28" rx="6" ry="5" fill="#1a1a18" opacity="0.35"/>
+          <ellipse cx="25" cy="25" rx="14" ry="6" fill="#1a1a18" opacity="0.1" transform="rotate(-20 25 25)"/>
+          <ellipse cx="55" cy="25" rx="14" ry="6" fill="#1a1a18" opacity="0.1" transform="rotate(20 55 25)"/>
+          <line x1="35" y1="42" x2="30" y2="52" stroke="#1a1a18" stroke-width="0.8" opacity="0.2"/>
+          <line x1="40" y1="43" x2="40" y2="54" stroke="#1a1a18" stroke-width="0.8" opacity="0.2"/>
+          <line x1="45" y1="42" x2="50" y2="52" stroke="#1a1a18" stroke-width="0.8" opacity="0.2"/>
+        </svg>
+        <div class="scroll-light">
+          <div class="scroll-text">
+            雅典者，骏马也——高贵而怠惰。<br>
+            吾者，牛虻也——神遣之以叮咬而唤醒之。<br>
+            <span class="red">汝杀吾，则继续沉睡。<br>除非神再遣一虻。</span>
+          </div>
+        </div>
+        <div class="footnote">吾之贫穷，即吾之证。非受神遣者，谁甘自苦如此？</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== PANEL 2: 水墨中国风 (下) ===================== -->
+<div class="illustration" id="panel2">
+  <div class="bg"></div>
+  <div class="label">水墨中国风 (下) — Slide 8 / 15 / 17 / 19</div>
+  <div class="grid">
+
+    <!-- Slide 8: Court / Horse -->
+    <div class="cell">
+      <span class="style-label">Slide 8 · 庭辩：驯马之问</span>
+      <div class="mini-slide ink-court paper-noise">
+        <div class="court-title">庭辩：驯马之问</div>
+        <!-- Horse SVG -->
+        <svg class="horse-svg" width="100" height="80" viewBox="0 0 200 160">
+          <path d="M40 120 Q30 90 50 70 Q55 55 50 40 Q52 30 60 25 Q65 20 70 25 Q72 35 68 45 Q75 50 85 55 Q100 50 120 55 Q140 50 155 60 Q165 65 170 80 Q175 95 170 110 Q168 120 160 125" stroke="#1a1a18" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M85 55 Q80 75 75 95 Q72 110 70 125" stroke="#1a1a18" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <path d="M120 55 Q125 75 130 95 Q132 110 135 125" stroke="#1a1a18" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <path d="M155 60 Q160 75 155 90 Q152 105 150 125" stroke="#1a1a18" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <path d="M40 120 Q25 110 15 130 Q10 140 20 145" stroke="#1a1a18" stroke-width="1.5" fill="none" opacity="0.3"/>
+        </svg>
+        <div class="dialogue">
+          <div class="line">
+            <div class="speaker me">我问：</div>
+            <div class="text">"若我为害，谁为益？"</div>
+          </div>
+          <div class="line">
+            <div class="speaker him">美勒托斯：</div>
+            <div class="text">"全雅典皆益，独汝为害！"</div>
+          </div>
+          <div class="line">
+            <div class="speaker me">我问：</div>
+            <div class="text">"马亦如此乎？一驯马师善之，众人皆善之乎？"</div>
+          </div>
+        </div>
+        <div class="conclusion">然则一人害众人善，岂非悖论？</div>
+      </div>
+    </div>
+
+    <!-- Slide 15: Unexamined Life -->
+    <div class="cell">
+      <span class="style-label">Slide 15 · 千古一言</span>
+      <div class="mini-slide ink-unexamined dark-noise">
+        <!-- Enso circle -->
+        <svg class="enso-bg" width="200" height="200" viewBox="0 0 200 200">
+          <path d="M100 15 Q170 15 180 80 Q190 150 120 185 Q50 195 20 130 Q5 80 40 35 Q65 15 95 15" stroke="#b8860b" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M95 15 Q93 14 90 16" stroke="#b8860b" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+        <div class="vert-big">未经审视的人生不值得过</div>
+        <!-- Seal stamp -->
+        <svg class="seal-svg" width="36" height="36" viewBox="0 0 80 80">
+          <rect x="2" y="2" width="76" height="76" rx="2" fill="none" stroke="#c23b22" stroke-width="3"/>
+          <rect x="6" y="6" width="68" height="68" rx="1" fill="#c23b22" opacity="0.9"/>
+          <text x="40" y="30" text-anchor="middle" fill="#f0ead6" font-family="STKaiti, KaiTi, serif" font-size="16" font-weight="700">苏格拉底</text>
+          <text x="40" y="52" text-anchor="middle" fill="#f0ead6" font-family="STKaiti, KaiTi, serif" font-size="16" font-weight="700">之印</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Slide 17: To Condemners -->
+    <div class="cell">
+      <span class="style-label">Slide 17 · 致判我死者</span>
+      <div class="mini-slide ink-condemn paper-noise">
+        <div class="condemn-title">致判我死者</div>
+        <div class="quote-block">
+          <p>吾宁以吾道而死，<br>不以汝道而生。</p>
+        </div>
+        <div class="race-card">
+          <div class="card-label">赛跑之喻</div>
+          <div class="card-text">避死不难，避不义难——不义快于死。<br>死追及吾，不义追及汝。</div>
+        </div>
+        <!-- Brush stroke divider -->
+        <svg class="brush-line" viewBox="0 0 200 8">
+          <path d="M0 4 Q10 1 30 3 Q50 6 80 4 Q110 1 140 3 Q160 6 180 4 Q195 2 200 4" stroke="#1a1a18" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.3"/>
+        </svg>
+        <div class="warning">吾死之后，更多更年轻的质问者将至。<span class="red">杀人不能塞批评之口——唯改过能免之。</span></div>
+      </div>
+    </div>
+
+    <!-- Slide 19: Final -->
+    <div class="cell">
+      <span class="style-label">Slide 19 · 最后的话</span>
+      <div class="mini-slide ink-final dark-noise">
+        <div class="final-title">最后的话</div>
+        <div class="final-quote">善人无论生死，不受真恶。神不弃之。<br><br>吾之遗请：待吾子长大，若逐利忘德——<br>请如吾之折磨汝，折磨彼等。</div>
+        <div class="golden-text">行矣。吾赴死，汝赴生。<br>孰善孰恶，唯神知之。</div>
+        <!-- Ink mountains -->
+        <svg class="mountains-svg" viewBox="0 0 400 60" preserveAspectRatio="none">
+          <path d="M0,60 L0,40 Q30,18 60,32 Q90,10 120,28 Q150,5 180,24 Q210,12 240,26 Q270,8 300,22 Q330,14 360,28 Q380,20 400,36 L400,60 Z" fill="#f0ead6" opacity="0.8"/>
+          <path d="M0,60 L0,48 Q40,32 80,42 Q120,25 160,38 Q200,20 240,34 Q280,28 320,40 Q360,32 400,46 L400,60 Z" fill="#f0ead6" opacity="0.4"/>
+        </svg>
+        <!-- Seal stamp -->
+        <svg class="seal-svg" width="36" height="36" viewBox="0 0 80 80">
+          <rect x="2" y="2" width="76" height="76" rx="2" fill="none" stroke="#c23b22" stroke-width="3"/>
+          <rect x="6" y="6" width="68" height="68" rx="1" fill="#c23b22" opacity="0.9"/>
+          <text x="40" y="30" text-anchor="middle" fill="#f0ead6" font-family="STKaiti, KaiTi, serif" font-size="16" font-weight="700">苏格拉底</text>
+          <text x="40" y="52" text-anchor="middle" fill="#f0ead6" font-family="STKaiti, KaiTi, serif" font-size="16" font-weight="700">之印</text>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Buttons -->
+<div class="btn-row">
+  <button onclick="download('panel1','配图_水墨中国风_上_900x600.png')">下载 Panel 1 (上)</button>
+  <button onclick="download('panel2','配图_水墨中国风_下_900x600.png')">下载 Panel 2 (下)</button>
+</div>
+
+<script>
+async function download(id, filename) {
+  const el = document.getElementById(id);
+  const canvas = await html2canvas(el, {
+    width: 900,
+    height: 600,
+    scale: 2,
+    useCORS: true,
+    backgroundColor: null,
+    logging: false
+  });
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+
+</body>
+</html>

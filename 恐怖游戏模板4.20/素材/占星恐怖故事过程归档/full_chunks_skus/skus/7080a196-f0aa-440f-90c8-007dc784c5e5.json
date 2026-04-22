@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "7080a196-f0aa-440f-90c8-007dc784c5e5",
+    "name": "第八宫的核心含义与象征领域",
+    "source_ref": {
+      "chunk_id": "chunk_0154",
+      "book_index": 0,
+      "snippet": "The Eighth is also associated with occult matters...concern with the notion of transformation"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图（星盘）",
+      "第八宫"
+    ],
+    "prerequisites": [
+      "已确定宫头位置",
+      "已确认落入该宫的行星及其相位"
+    ],
+    "constraints": [
+      "不能孤立地看待第八宫（例如描述死亡时必须结合全盘）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 解读星盘中的第八宫 THEN 应用此象征体系"
+  },
+  "core_logic": {
+    "logic_type": "Concept_Definition",
+    "execution_body": "1. 神秘学与隐秘事物：\n   - 第八宫与'神秘学'（occult）相关，该词意为'隐藏'（hidden）。\n   - 落入第八宫的行星、宫头星座及其守护星描述了个体对'所有隐藏的、黑暗的、不易接近事物'的态度。\n\n2. 深度心理学：\n   - 第八宫涉及深度心理学，即关注'挖掘正在真正发生的事情'。\n\n3. 死亡与转化：\n   - 著名地描述个体对'死亡'的态度，以及对'所有转化性生命体验'和'所有重大变化'的态度。\n   - 有时描述死亡和出生的'环境'，但不能孤立地看待（死亡太大，不能由单一宫位完全描述）。\n   - 核心关注点在于'危机'（crisis）和'转化'（transformation）的概念，即从一种状态转变为另一种状态。\n\n4. 亲密关系的转化作用：\n   - 通过亲密关系，人会被转化。新人进入生活会带来新生事物（如改变穿衣风格、听不同音乐、采纳新价值观、调整旧价值观）。\n\n5. 危机与保险的联系：\n   - 危机联系提供了第八宫掌管'保险'的线索。\n   - 保险是在危机时刻索赔的事物。\n   - 保单提供安全网，当危机发生时，给予他人资源，使个体能从当前的危机状态中转化并获得重生。",
+    "variables": [
+      {
+        "name": "planets_in_house",
+        "type": "List",
+        "description": "落入第八宫的行星列表"
+      },
+      {
+        "name": "sign_on_cusp",
+        "type": "Sign",
+        "description": "第八宫宫头星座"
+      },
+      {
+        "name": "ruler",
+        "type": "Planet",
+        "description": "第八宫守护星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "分析得出个体对隐秘事物、深度心理、危机转化及亲密关系的底层态度与需求"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "第八宫",
+      "心理占星"
+    ],
+    "importance": "high",
+    "category": "Core_Priciples"
+  },
+  "schema_explanation": "添加了Core_Priciples以区分基础理论与具体行星解读，确保MECE原则中的互斥性。"
+}

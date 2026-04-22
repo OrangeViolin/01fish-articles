@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>头图A｜任意传记变游戏</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1e1e1e;
+    padding: 72px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; gap: 12px; padding: 14px 22px;
+    background: rgba(8, 8, 8, 0.88); backdrop-filter: blur(12px);
+  }
+  button {
+    border: none; border-radius: 8px; cursor: pointer;
+    padding: 10px 18px; font-size: 14px; font-weight: 700;
+  }
+  .main-btn { background: #c44536; color: #fff; }
+  .sub-btn { background: #4f4f4f; color: #fff; }
+  .hint { color: rgba(255,255,255,0.48); margin-left: auto; font-size: 13px; display:flex; align-items:center; }
+
+  .cover {
+    width: 900px; height: 383px; position: relative; overflow: hidden;
+    border-radius: 10px; box-shadow: 0 18px 48px rgba(0,0,0,0.35);
+    background:
+      radial-gradient(circle at 78% 70%, rgba(128,116,92,0.18), transparent 0 18%),
+      radial-gradient(circle at 22% 78%, rgba(108,98,78,0.16), transparent 0 20%),
+      linear-gradient(180deg, #f7f1e3 0%, #f3ecd9 48%, #ece3cf 100%);
+  }
+  .paper-noise, .mist, .hills, .branch, .pavilion, .wash, .frame {
+    position: absolute; inset: 0;
+  }
+  .paper-noise {
+    opacity: .14;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(120,108,88,0.12), transparent 0 12%),
+      radial-gradient(circle at 68% 22%, rgba(140,126,102,0.09), transparent 0 14%),
+      radial-gradient(circle at 80% 88%, rgba(120,108,88,0.07), transparent 0 12%);
+  }
+  .mist {
+    background:
+      radial-gradient(ellipse at 60% 20%, rgba(255,255,255,0.66), transparent 0 48%),
+      radial-gradient(ellipse at 42% 52%, rgba(255,255,255,0.7), transparent 0 44%),
+      radial-gradient(ellipse at 72% 78%, rgba(255,255,255,0.58), transparent 0 34%);
+    filter: blur(4px);
+  }
+  .wash {
+    background:
+      radial-gradient(ellipse at 18% 100%, rgba(92,88,75,0.22), transparent 0 40%),
+      radial-gradient(ellipse at 76% 100%, rgba(88,86,76,0.16), transparent 0 35%);
+    opacity: .85;
+  }
+  .hills::before, .hills::after {
+    content: "";
+    position: absolute; bottom: 48px;
+    background: linear-gradient(180deg, rgba(140,132,116,0.24), rgba(96,92,82,0.1));
+    filter: blur(2px);
+  }
+  .hills::before {
+    left: 360px; width: 380px; height: 110px;
+    clip-path: polygon(0 100%, 8% 74%, 16% 82%, 25% 56%, 34% 62%, 44% 40%, 58% 54%, 68% 32%, 80% 52%, 92% 36%, 100% 100%);
+  }
+  .hills::after {
+    right: 30px; width: 270px; height: 130px; opacity: .65;
+    clip-path: polygon(0 100%, 12% 70%, 26% 58%, 34% 40%, 45% 62%, 58% 34%, 74% 52%, 88% 28%, 100% 100%);
+  }
+  .branch::before, .branch::after {
+    content: ""; position: absolute; background: rgba(50,48,43,0.54);
+    transform-origin: left center;
+  }
+  .branch::before {
+    width: 210px; height: 4px; left: -8px; top: 70px;
+    border-radius: 4px; transform: rotate(-18deg);
+  }
+  .branch::after {
+    width: 126px; height: 3px; left: 105px; top: 118px;
+    border-radius: 3px; transform: rotate(16deg);
+  }
+  .leaf {
+    position: absolute; width: 9px; height: 16px; border-radius: 100% 20% 100% 20%;
+    background: rgba(54,52,45,0.6); transform: rotate(32deg);
+  }
+  .pavilion {
+    inset: auto 106px 62px auto; width: 212px; height: 118px; opacity: .46;
+  }
+  .pavilion .roof {
+    position: absolute; left: 58px; top: 8px; width: 98px; height: 26px;
+    background: linear-gradient(180deg, rgba(136,124,102,0.7), rgba(126,114,92,0.38));
+    clip-path: polygon(0 100%, 10% 40%, 50% 0, 90% 40%, 100% 100%, 82% 82%, 50% 62%, 18% 82%);
+  }
+  .pavilion .pillar {
+    position: absolute; top: 30px; width: 4px; height: 52px; background: rgba(120,110,90,0.42);
+  }
+  .pavilion .pillar.p1 { left: 72px; }
+  .pavilion .pillar.p2 { left: 104px; }
+  .pavilion .pillar.p3 { left: 136px; }
+  .pavilion .base {
+    position: absolute; left: 52px; bottom: 20px; width: 110px; height: 7px;
+    background: rgba(120,110,90,0.28);
+  }
+  .frame {
+    inset: 12px; border: 1px solid rgba(78,74,62,0.16); border-radius: 7px;
+  }
+  .brand {
+    position: absolute; left: 22px; top: 18px; display: flex; align-items: center; gap: 8px;
+    color: rgba(57,65,53,0.42); font-size: 11px; letter-spacing: 1px;
+  }
+  .brand-mark {
+    width: 26px; height: 26px; border: 1.5px solid rgba(57,65,53,0.28); border-radius: 50%; position: relative;
+  }
+  .brand-mark::before {
+    content: ""; position: absolute; left: 7px; top: 10px; width: 11px; height: 6px;
+    background: #c44536; border-radius: 50% 55% 55% 50%;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; left: 4px; top: 10px; border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent; border-right: 5px solid #c44536;
+  }
+  .seal {
+    position: absolute; left: 86px; top: 110px; width: 54px; height: 54px;
+    border: 2.5px solid rgba(196,69,54,0.82); color: #c44536; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    writing-mode: vertical-rl; letter-spacing: 3px; font-weight: 700; font-size: 17px;
+    transform: rotate(-6deg);
+    background: rgba(255,248,240,0.36);
+  }
+  .title-wrap {
+    position: absolute; left: 168px; top: 108px; width: 590px;
+  }
+  .kicker {
+    font-size: 13px; letter-spacing: 5px; color: rgba(82,78,68,0.58); margin-bottom: 16px;
+  }
+  .title {
+    font-size: 46px; line-height: 1.18; color: #2f2a24; font-weight: 700;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .subtitle {
+    margin-top: 14px; font-size: 16px; line-height: 1.8; color: rgba(64,60,52,0.7);
+    letter-spacing: 1px;
+  }
+  .quote {
+    position: absolute; right: 50px; bottom: 20px; font-size: 12px;
+    letter-spacing: 3px; color: rgba(77,71,61,0.38);
+  }
+  .tags {
+    position: absolute; left: 170px; bottom: 38px; display: flex; gap: 10px;
+  }
+  .tag {
+    padding: 6px 12px; border: 1px solid rgba(92,88,76,0.16); border-radius: 999px;
+    font-size: 11px; letter-spacing: 2px; color: rgba(67,64,55,0.55);
+    background: rgba(255,250,242,0.42);
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="main-btn" onclick="downloadCover('main')">下载头图 900×383</button>
+    <button class="sub-btn" onclick="downloadCover('square')">下载次图 200×200</button>
+    <div class="hint">古风版A · 雾山亭台 · 参考你给的水墨远山气质</div>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="paper-noise"></div>
+    <div class="mist"></div>
+    <div class="wash"></div>
+    <div class="hills"></div>
+    <div class="branch"></div>
+    <div class="leaf" style="left:64px;top:82px;"></div>
+    <div class="leaf" style="left:88px;top:90px;transform:rotate(8deg);"></div>
+    <div class="leaf" style="left:116px;top:78px;transform:rotate(-8deg);"></div>
+    <div class="leaf" style="left:136px;top:110px;transform:rotate(24deg);"></div>
+    <div class="leaf" style="left:154px;top:126px;transform:rotate(54deg);"></div>
+    <div class="leaf" style="left:188px;top:100px;transform:rotate(-12deg);"></div>
+    <div class="leaf" style="left:204px;top:122px;transform:rotate(20deg);"></div>
+    <div class="pavilion">
+      <div class="roof"></div>
+      <div class="pillar p1"></div>
+      <div class="pillar p2"></div>
+      <div class="pillar p3"></div>
+      <div class="base"></div>
+    </div>
+    <div class="frame"></div>
+    <div class="brand"><div class="brand-mark"></div><span>01fish · gufeng cover</span></div>
+    <div class="seal">试为TA</div>
+    <div class="title-wrap">
+      <div class="kicker">传记 · 游戏 · 命运分支</div>
+      <div class="title">任意传记变游戏，<br>我用 AI 玩儿了韩愈和武则天人生剧本</div>
+      <div class="subtitle">不是读完一个人，而是站进 Ta 的命运里，替 Ta 做一次选择。</div>
+    </div>
+    <div class="tags">
+      <div class="tag">韩愈</div>
+      <div class="tag">武则天</div>
+      <div class="tag">人生剧本</div>
+      <div class="tag">古风互动</div>
+    </div>
+    <div class="quote">雾深处，才看见命运的分叉口</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover(type) {
+      const el = document.getElementById('cover');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+      if (type === 'square') {
+        const size = 400;
+        const sx = (canvas.width - size) / 2;
+        const sy = (canvas.height - size) / 2;
+        const c2 = document.createElement('canvas');
+        c2.width = size; c2.height = size;
+        c2.getContext('2d').drawImage(canvas, sx, sy, size, size, 0, 0, size, size);
+        c2.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版A_次图.png'), 'image/png');
+      } else {
+        canvas.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版A_头图.png'), 'image/png');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "271d081a-1d50-4b23-a740-2e0ae18aed4f",
+    "name": "司天与在泉的对应关系",
+    "source_ref": {
+      "chunk_id": "chunk_0025",
+      "book_index": 0,
+      "snippet": "厥阴在上，则少阳在下... 少阴在上，则阳明在下..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "全年气候分析",
+      "上下气位确定"
+    ],
+    "prerequisites": [
+      "已知某年的司天之气"
+    ],
+    "constraints": [
+      "司天与在泉性质相反",
+      "在泉主下半年气候"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 已知司天之气 THEN 推算在泉之气"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Matrix",
+    "execution_body": "1. 根据司天之气确定在泉之气的对应规则：\n   - 厥阴（风木）在上为司天，则少阳（相火）在下为在泉，左阳明，右太阴\n   - 少阴（君火）在上为司天，则阳明（燥金）在下为在泉，左太阳，右少阳\n   - 太阴（湿土）在上为司天，则太阳（寒水）在下为在泉，左厥阴，右阳明\n   - 少阳（相火）在上为司天，则厥阴（风木）在下为在泉，左少阴，右太阳\n   - 阳明（燥金）在上为司天，则少阴（君火）在下为在泉，左太阴，右厥阴\n   - 太阳（寒水）在上为司天，则太阴（湿土）在下为在泉，左少阳，右少阴\n2. 所谓面南而命其位（司天），面北而命其位（在泉）。\n3. 引用原文：'厥阴在上，则少阳在下...少阴在上，则阳明在下...太阴在上，则太阳在下...少阳在上，则厥阴在下...阳明在上，则少阴在下...太阳在上，则太阴在下'",
+    "variables": [
+      {
+        "name": "司天",
+        "type": "String",
+        "description": "上见之气"
+      },
+      {
+        "name": "在泉",
+        "type": "String",
+        "description": "下见之气"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "司天为[X]，则在泉为[Y]"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "五运六气",
+      "阴阳五行"
+    ],
+    "importance": "high",
+    "source_reference": "五运行大论篇第六十七"
+  },
+  "schema_explanation": "详细列出了六组具体的上下对应关系，保留了左右间气的位置信息。"
+}

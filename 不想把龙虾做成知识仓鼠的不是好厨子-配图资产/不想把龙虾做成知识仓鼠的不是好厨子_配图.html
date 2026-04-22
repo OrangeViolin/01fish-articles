@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#111; display:flex; flex-direction:column; align-items:center; padding:60px 20px 80px; font-family:'Noto Sans SC',-apple-system,'PingFang SC',sans-serif; }
+  .toolbar { position:fixed; top:0; left:0; right:0; background:rgba(0,0,0,0.9); display:flex; justify-content:center; gap:16px; padding:14px; z-index:999; }
+  .toolbar button { padding:10px 28px; border:none; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer; background:#C44536; color:#fff; }
+  .toolbar button:hover { background:#d9574a; }
+  .slide-label { color:rgba(255,255,255,0.4); font-size:13px; margin:30px 0 8px; width:800px; text-align:left; }
+  .slide { width:800px; position:relative; overflow:hidden; border-radius:10px; margin-bottom:10px; }
+  .bg-dark { position:absolute; inset:0; background:#1A3328; }
+  .bg-light { position:absolute; inset:0; background:#F2EDE3; }
+  .brand { position:absolute; top:16px; left:20px; display:flex; align-items:center; gap:6px; z-index:3; }
+  .brand svg { width:22px; height:22px; }
+  .brand-text { font-size:11px; font-weight:700; letter-spacing:1px; }
+  .brand.light .brand-text { color:rgba(255,255,255,0.4); }
+  .brand.dark .brand-text { color:rgba(26,51,40,0.35); }
+  .page-num { position:absolute; bottom:14px; right:20px; font-size:11px; z-index:3; }
+  .page-num.light { color:rgba(255,255,255,0.2); }
+  .page-num.dark { color:rgba(26,51,40,0.2); }
+  .content { position:relative; z-index:2; padding:50px 40px 40px; }
+  .section-tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:2px; padding:3px 10px; border-radius:3px; margin-bottom:16px; }
+  .on-dark { background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.45); }
+  .on-light { background:rgba(26,51,40,0.06); color:rgba(26,51,40,0.4); }
+  .title-dark { font-size:26px; font-weight:900; color:#F2EDE3; margin-bottom:20px; line-height:1.3; }
+  .title-light { font-size:26px; font-weight:900; color:#1A3328; margin-bottom:20px; line-height:1.3; }
+  .subtitle-dark { font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:20px; }
+  .subtitle-light { font-size:14px; color:rgba(26,51,40,0.5); margin-bottom:20px; }
+  .red { color:#C44536; }
+  .flow-row { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .flow-card { width:130px; padding:16px 10px; border-radius:10px; background:rgba(196,69,54,0.12); border:1.5px solid rgba(196,69,54,0.25); text-align:center; }
+  .flow-card .fc-title { font-size:14px; font-weight:800; color:#F2EDE3; }
+  .flow-card .fc-sub { font-size:10px; color:rgba(255,255,255,0.4); margin-top:4px; }
+  .arrow { color:rgba(255,255,255,0.2); font-size:22px; }
+  .dual-col { display:flex; gap:24px; }
+  .col-card { flex:1; padding:22px; border-radius:12px; }
+  .col-card.dark-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); }
+  .col-card.light-card { background:rgba(26,51,40,0.04); border:1px solid rgba(26,51,40,0.08); }
+  .dot-line { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+  .dot { width:6px; height:6px; border-radius:50%; background:#C44536; flex-shrink:0; margin-top:6px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .grid-card { padding:18px 14px; border-radius:10px; text-align:center; }
+  .grid-card.on-dark-bg { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); }
+  .grid-card.on-light-bg { background:#fff; border:1px solid rgba(26,51,40,0.08); box-shadow:0 2px 8px rgba(26,51,40,0.04); }
+  .big-num { font-size:48px; font-weight:900; color:#C44536; line-height:1; }
+  .num-label { font-size:13px; font-weight:700; margin-top:4px; }
+  .code-block { background:rgba(0,0,0,0.3); border-radius:8px; padding:16px 20px; font-family:'SF Mono',monospace; font-size:12px; color:rgba(255,255,255,0.7); line-height:1.7; overflow-x:auto; }
+  .code-block-light { background:rgba(26,51,40,0.05); border-radius:8px; padding:16px 20px; font-family:'SF Mono',monospace; font-size:12px; color:#1A3328; line-height:1.7; }
+  .quote-box { border-left:4px solid #C44536; padding:20px 28px; background:rgba(196,69,54,0.06); border-radius:0 10px 10px 0; }
+  .quote-text { font-size:22px; font-weight:700; color:#F2EDE3; line-height:1.5; }
+  .quote-attr { font-size:12px; color:rgba(255,255,255,0.35); margin-top:12px; }
+</style>
+<script>const BRAND_SVG_LIGHT=`<svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>`;const BRAND_SVG_DARK=`<svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>`;</script>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadAll()">全部下载 (ZIP)</button>
+    <button onclick="downloadOne(0)">下载当前</button>
+  </div>
+
+  <!-- 配图1：暗底 - 痛点漏斗 -->
+  <div class="slide-label">配图 1 · 放在「然后就没什么然后了」之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-dark"></div>
+    <div class="brand light"><svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg><span class="brand-text" style="color:rgba(255,255,255,0.4);">01fish</span></div>
+    <div class="page-num light">1/6</div>
+    <div class="content">
+      <div class="section-tag on-dark">THE PROBLEM</div>
+      <div class="title-dark">大部分龙虾的一天</div>
+      <div class="flow-row" style="margin-top:10px;">
+        <div class="flow-card" style="width:150px;">
+          <div class="fc-title">买 Mac Mini</div>
+          <div class="fc-sub">冲国补 · 发朋友圈</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-card" style="width:150px;">
+          <div class="fc-title">装好龙虾</div>
+          <div class="fc-sub">配 Bot · 推新闻</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-card" style="width:150px;background:rgba(196,69,54,0.25);border-color:rgba(196,69,54,0.5);">
+          <div class="fc-title" style="color:#C44536;">然后呢？</div>
+          <div class="fc-sub">你睡了 · 它也睡了</div>
+        </div>
+      </div>
+      <div style="margin-top:24px;text-align:center;">
+        <div style="font-size:36px;font-weight:900;color:#C44536;">2000万</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px;">朋友圈晒 token 数 · 但出圈应用 = 0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图2：浅底 - 结构化数据地基 -->
+  <div class="slide-label">配图 2 · 放在「所有应用的地基都是结构化数据」之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-light"></div>
+    <div class="brand dark"><svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg><span class="brand-text" style="color:rgba(26,51,40,0.35);">01fish</span></div>
+    <div class="page-num dark">2/6</div>
+    <div class="content">
+      <div class="section-tag on-light">OBSERVATION</div>
+      <div class="title-light">所有应用的地基</div>
+      <div class="grid-3" style="margin-top:6px;">
+        <div class="grid-card on-light-bg">
+          <div style="font-size:28px;margin-bottom:6px;">🔍</div>
+          <div style="font-size:14px;font-weight:800;color:#1A3328;">搜索引擎</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:4px;">结构化网页索引</div>
+        </div>
+        <div class="grid-card on-light-bg">
+          <div style="font-size:28px;margin-bottom:6px;">🛒</div>
+          <div style="font-size:14px;font-weight:800;color:#1A3328;">电商平台</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:4px;">结构化商品数据库</div>
+        </div>
+        <div class="grid-card on-light-bg">
+          <div style="font-size:28px;margin-bottom:6px;">📊</div>
+          <div style="font-size:14px;font-weight:800;color:#1A3328;">推荐系统</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:4px;">结构化用户行为</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px;padding:14px 20px;background:rgba(26,51,40,0.06);border-radius:10px;border-left:3px solid #C44536;">
+        <div style="font-size:15px;font-weight:700;color:#1A3328;">你手头的 PDF、文档、笔记</div>
+        <div style="font-size:12px;color:rgba(26,51,40,0.5);margin-top:4px;">非结构化 → 对任何应用都不可用</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图3：暗底 - Facts vs Skills -->
+  <div class="slide-label">配图 3 · 放在「知识建模在做什么」之后</div>
+  <div class="slide" style="height:440px;">
+    <div class="bg-dark"></div>
+    <div class="brand light"><svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg><span class="brand-text" style="color:rgba(255,255,255,0.4);">01fish</span></div>
+    <div class="page-num light">3/6</div>
+    <div class="content">
+      <div class="section-tag on-dark">KNOWLEDGE MODELING</div>
+      <div class="title-dark">两种知识，一套方法</div>
+      <div class="dual-col" style="margin-top:6px;">
+        <div class="col-card dark-card">
+          <div style="font-size:13px;font-weight:800;color:#C44536;margin-bottom:12px;letter-spacing:1px;">FACTS 事实</div>
+          <div class="dot-line"><div class="dot"></div><div style="font-size:13px;color:rgba(255,255,255,0.75);">定义、概念、数据点</div></div>
+          <div class="dot-line"><div class="dot"></div><div style="font-size:13px;color:rgba(255,255,255,0.75);">静态的、可查询的</div></div>
+          <div class="dot-line"><div class="dot"></div><div style="font-size:13px;color:rgba(255,255,255,0.75);">"是什么"</div></div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:8px;padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;">例：TCP三次握手流程<br>例：某行业市场规模</div>
+        </div>
+        <div class="col-card dark-card">
+          <div style="font-size:13px;font-weight:800;color:#C44536;margin-bottom:12px;letter-spacing:1px;">SKILLS 技能</div>
+          <div class="dot-line"><div class="dot"></div><div style="font-size:13px;color:rgba(255,255,255,0.75);">方法、流程、决策框架</div></div>
+          <div class="dot-line"><div class="dot"></div><div style="font-size:13px;color:rgba(255,255,255,0.75);">动态的、可执行的</div></div>
+          <div class="dot-line"><div class="dot"></div><div style="font-size:13px;color:rgba(255,255,255,0.75);">"怎么做"</div></div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:8px;padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;">例：如何做 Code Review<br>例：系统故障排查流程</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:16px;font-size:12px;color:rgba(255,255,255,0.35);">认知科学：Declarative Knowledge × Procedural Knowledge</div>
+    </div>
+  </div>
+
+  <!-- 配图4：浅底 - ontology 目录结构 -->
+  <div class="slide-label">配图 4 · 放在「组装成一个ontology文件夹」之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-light"></div>
+    <div class="brand dark"><svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg><span class="brand-text" style="color:rgba(26,51,40,0.35);">01fish</span></div>
+    <div class="page-num dark">4/6</div>
+    <div class="content">
+      <div class="section-tag on-light">OUTPUT</div>
+      <div class="title-light">产出：ontology/ 文件夹</div>
+      <div class="code-block-light" style="margin-top:6px;">
+<span style="color:#C44536;">ontology/</span>
+├── <span style="color:#C44536;">skus/</span>
+│   ├── <span style="color:#1A3328;font-weight:700;">facts/</span>          <span style="color:rgba(26,51,40,0.4);">← 事实性知识</span>
+│   │   ├── fact_001.md
+│   │   ├── fact_002.json
+│   │   └── ...
+│   └── <span style="color:#1A3328;font-weight:700;">skills/</span>         <span style="color:rgba(26,51,40,0.4);">← 过程性知识</span>
+│       ├── skill_001.md
+│       └── ...
+├── <span style="color:#1A3328;font-weight:700;">mapping.md</span>        <span style="color:rgba(26,51,40,0.4);">← 知识路由表</span>
+└── <span style="color:#1A3328;font-weight:700;">eureka.md</span>         <span style="color:rgba(26,51,40,0.4);">← 跨领域洞察</span>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:16px;">
+        <div style="flex:1;padding:10px 14px;background:#fff;border-radius:8px;border:1px solid rgba(26,51,40,0.08);text-align:center;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);">不需要联网</div>
+        </div>
+        <div style="flex:1;padding:10px 14px;background:#fff;border-radius:8px;border:1px solid rgba(26,51,40,0.08);text-align:center;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);">不需要装依赖</div>
+        </div>
+        <div style="flex:1;padding:10px 14px;background:#fff;border-radius:8px;border:1px solid rgba(26,51,40,0.08);text-align:center;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);">用本地 token</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图5：暗底 - 史记案例数据 -->
+  <div class="slide-label">配图 5 · 放在「一个参考案例」之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-dark"></div>
+    <div class="brand light"><svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg><span class="brand-text" style="color:rgba(255,255,255,0.4);">01fish</span></div>
+    <div class="page-num light">5/6</div>
+    <div class="content">
+      <div class="section-tag on-dark">CASE STUDY</div>
+      <div class="title-dark">《史记》知识建模实录</div>
+      <div style="display:flex;gap:16px;margin-top:10px;">
+        <div style="flex:1;text-align:center;padding:18px 10px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+          <div class="big-num">63</div>
+          <div class="num-label" style="color:rgba(255,255,255,0.6);">万字原文</div>
+        </div>
+        <div style="flex:1;text-align:center;padding:18px 10px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+          <div class="big-num">434</div>
+          <div class="num-label" style="color:rgba(255,255,255,0.6);">Facts</div>
+        </div>
+        <div style="flex:1;text-align:center;padding:18px 10px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+          <div class="big-num">241</div>
+          <div class="num-label" style="color:rgba(255,255,255,0.6);">Skills</div>
+        </div>
+        <div style="flex:1;text-align:center;padding:18px 10px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+          <div class="big-num" style="font-size:36px;">71,857</div>
+          <div class="num-label" style="color:rgba(255,255,255,0.6);">实体标注</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:18px;justify-content:center;">
+        <div style="padding:8px 18px;border-radius:20px;background:rgba(196,69,54,0.12);border:1px solid rgba(196,69,54,0.25);font-size:12px;color:#C44536;font-weight:700;">语法高亮阅读器</div>
+        <div style="padding:8px 18px;border-radius:20px;background:rgba(196,69,54,0.12);border:1px solid rgba(196,69,54,0.25);font-size:12px;color:#C44536;font-weight:700;">策略游戏</div>
+        <div style="padding:8px 18px;border-radius:20px;background:rgba(196,69,54,0.12);border:1px solid rgba(196,69,54,0.25);font-size:12px;color:#C44536;font-weight:700;">知识图谱</div>
+      </div>
+      <div style="text-align:center;margin-top:12px;font-size:11px;color:rgba(255,255,255,0.3);">1人 + AI agents · 55小时 · GitHub Pages 在线运行</div>
+    </div>
+  </div>
+
+  <!-- 配图6：浅底 - 金句终页 -->
+  <div class="slide-label">配图 6 · 放在「最后」之后</div>
+  <div class="slide" style="height:380px;">
+    <div class="bg-light"></div>
+    <div class="brand dark"><svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg><span class="brand-text" style="color:rgba(26,51,40,0.35);">01fish</span></div>
+    <div class="page-num dark">6/6</div>
+    <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:50px 60px;">
+      <div style="border-left:4px solid #C44536;padding:16px 24px;background:rgba(26,51,40,0.04);border-radius:0 10px 10px 0;width:100%;">
+        <div style="font-size:24px;font-weight:800;color:#1A3328;line-height:1.5;">先让它把你的数据整理好。<br>等你想到好主意的那天，<br>知识库已经在那里了。</div>
+      </div>
+      <div style="margin-top:28px;text-align:center;">
+        <div style="font-size:14px;font-weight:700;color:#1A3328;">试试看。粘给龙虾，去睡觉。</div>
+        <div style="font-size:12px;color:rgba(26,51,40,0.4);margin-top:8px;">pdf2skills.memect.cn/skill.md</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const names = ['痛点漏斗','结构化地基','Facts-vs-Skills','ontology目录','史记案例','金句终页'];
+    async function renderSlide(i) {
+      return html2canvas(slides[i], { scale:2, useCORS:true, backgroundColor:null });
+    }
+    async function downloadAll() {
+      const zip = new JSZip();
+      for (let i = 0; i < slides.length; i++) {
+        const c = await renderSlide(i);
+        const blob = await new Promise(r => c.toBlob(r));
+        zip.file(`配图${i+1}-${names[i]}.png`, blob);
+      }
+      const z = await zip.generateAsync({type:'blob'});
+      saveAs(z, '不想把龙虾做成知识仓鼠的不是好厨子_配图.zip');
+    }
+    async function downloadOne(i) {
+      const c = await renderSlide(i);
+      c.toBlob(b => saveAs(b, `配图${i+1}-${names[i]}.png`));
+    }
+  </script>
+</body>
+</html>

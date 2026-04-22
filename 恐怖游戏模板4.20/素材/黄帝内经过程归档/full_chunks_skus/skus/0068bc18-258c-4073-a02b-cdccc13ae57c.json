@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "uuid": "0068bc18-258c-4073-a02b-cdccc13ae57c",
+    "name": "方剂组成与大小制度",
+    "source_ref": {
+      "chunk_id": "chunk_0033",
+      "book_index": 0,
+      "snippet": "君一臣二，制之小也；君一臣三佐五，制之中也；君一臣三佐九，制之大也。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "方剂配伍",
+      "药物剂量"
+    ],
+    "prerequisites": [
+      "明确药物的主次作用",
+      "判断病情的轻重"
+    ],
+    "constraints": [
+      "有毒无毒需根据病情调整",
+      "并非指药物的上中下三品"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要开具处方) THEN (根据病情确定方剂大小与君臣佐使结构)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "制定方剂时需遵循严格的等级结构与数量制度：\n1. 角色定义（非三品之分）：\n   - 君：主病之谓君（主治疾病的药物）。\n   - 臣：佐君之谓臣（辅佐君药的药物）。\n   - 佐：应臣之谓使（配合臣药的药物，注：原文此处解释较为简略，后世引申为佐助、佐制等）。\n   - 使：供应臣药（引经或调和）。\n\n2. 方剂大小制度（根据病情轻重制定）：\n   - 小方：君药一味，臣药二味。\n   - 中方：君药一味，臣药三味，佐药五味。\n   - 大方：君药一味，臣药三味，佐药九味。\n\n3. 剂量调整原则：\n   - 有毒无毒，所治为主，适大小为制（以能治病为准则，根据病情定剂量）。\n   - 适事为故（所有治疗手段以适合病情为原则）。",
+    "variables": [
+      {
+        "name": "君药",
+        "type": "Integer",
+        "description": "主药的数量，通常为1"
+      },
+      {
+        "name": "臣药",
+        "type": "Integer",
+        "description": "辅药的数量，2或3"
+      },
+      {
+        "name": "佐药",
+        "type": "Integer",
+        "description": "辅助药物的数量，0、5或9"
+      },
+      {
+        "name": "方剂等级",
+        "type": "String",
+        "description": "小、中、大"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prescription",
+    "result_template": "生成包含具体药味数量和层级结构的处方方案"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "方剂学",
+      "中药配伍"
+    ],
+    "importance": "medium",
+    "source_reference": "至真要大论篇第七十四"
+  },
+  "schema_explanation": "详细列出了大、中、小方的具体药味数量配比，明确了君臣佐使的定义。"
+}

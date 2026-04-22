@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF → Skills → Game · 配图集</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<style>
+  :root {
+    --dark-green: #1A3328;
+    --noir-blue: #0a0e1a;
+    --paper: #F2EDE3;
+    --fish-red: #C44536;
+    --font-stack: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #d8d4ce;
+    font-family: var(--font-stack);
+    padding: 20px 0 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(26, 51, 40, 0.96);
+    backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    padding: 12px 24px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.35);
+  }
+  .toolbar button {
+    font-family: var(--font-stack);
+    padding: 8px 24px; border: none; border-radius: 6px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .toolbar .btn-primary {
+    background: var(--fish-red); color: #fff;
+  }
+  .toolbar .btn-primary:hover { background: #d95545; transform: translateY(-1px); }
+  .toolbar .btn-secondary {
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .toolbar .btn-secondary:hover { background: rgba(255,255,255,0.18); }
+  .toolbar .title-text {
+    color: rgba(255,255,255,0.6); font-size: 13px; letter-spacing: 2px; font-weight: 500;
+  }
+
+  /* ── Slide wrapper ── */
+  .slide-wrapper { margin: 28px 0; }
+  .slide-wrapper:first-of-type { margin-top: 80px; }
+
+  .placement-label {
+    width: 800px;
+    padding: 8px 16px;
+    background: rgba(0,0,0,0.05);
+    border-left: 3px solid var(--fish-red);
+    color: #888; font-size: 12px;
+    margin-bottom: 10px;
+    border-radius: 0 6px 6px 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .slide {
+    width: 800px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow:
+      0 12px 48px rgba(0,0,0,0.2),
+      0 2px 8px rgba(0,0,0,0.1),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  /* ── Logo & Page number ── */
+  .brand-logo {
+    position: absolute; top: 20px; left: 24px; z-index: 10;
+    width: 28px; height: 28px; opacity: 0.85;
+  }
+  .page-number {
+    position: absolute; bottom: 16px; right: 24px;
+    font-size: 11px; letter-spacing: 2.5px; font-weight: 600;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+  .dark-slide .page-number { color: rgba(255,255,255,0.25); }
+  .light-slide .page-number { color: rgba(26,51,40,0.25); }
+
+  /* ── Section tags ── */
+  .section-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .dark-slide .section-tag {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.4);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .light-slide .section-tag {
+    background: rgba(26,51,40,0.05);
+    color: rgba(26,51,40,0.35);
+    border: 1px solid rgba(26,51,40,0.08);
+  }
+  .section-tag.red-accent {
+    border: 1px solid rgba(196,69,54,0.35);
+    color: var(--fish-red);
+    background: rgba(196,69,54,0.07);
+  }
+
+  /* ── Titles ── */
+  .slide-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    line-height: 1.35;
+  }
+  .dark-slide .slide-title { color: #fff; }
+  .light-slide .slide-title { color: var(--dark-green); }
+  .slide-title .highlight { color: var(--fish-red); }
+
+  /* ── Taglines ── */
+  .tagline {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    margin-top: 20px;
+    padding-top: 16px;
+    font-weight: 500;
+  }
+  .dark-slide .tagline {
+    color: rgba(255,255,255,0.28);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .light-slide .tagline {
+    color: rgba(26,51,40,0.3);
+    border-top: 1px solid rgba(26,51,40,0.06);
+  }
+
+  /* ===========================
+     SLIDE 1: Core Pipeline
+     =========================== */
+  #slide-0 {
+    background: var(--dark-green);
+    height: 420px;
+    padding: 56px 40px 28px;
+  }
+  #slide-0::before {
+    content: '';
+    position: absolute; top: -100px; right: -60px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(196,69,54,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #slide-0::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .pipeline-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+  }
+  .pipeline-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px;
+    padding: 16px 14px;
+    width: 152px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .pipeline-card:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .pipeline-card .card-icon {
+    font-size: 26px;
+    margin-bottom: 8px;
+    display: block;
+    filter: saturate(0.9);
+  }
+  .pipeline-card .card-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .pipeline-card .card-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .pipeline-arrow {
+    width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 52px;
+    position: relative;
+    z-index: 2;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--fish-red);
+    line-height: 1;
+    letter-spacing: -2px;
+    font-family: 'SF Mono', 'Fira Code', var(--font-stack);
+  }
+  .stat-unit {
+    font-size: 13px;
+    color: rgba(255,255,255,0.28);
+    margin-top: 5px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .stat-divider {
+    width: 1px; height: 52px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.08), transparent);
+    align-self: center;
+  }
+
+  /* ===========================
+     SLIDE 2: 9 Categories
+     =========================== */
+  #slide-1 {
+    background: var(--dark-green);
+    height: 580px;
+    padding: 56px 36px 36px;
+  }
+  #slide-1::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 85%, rgba(196,69,54,0.04) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 15%, rgba(255,255,255,0.015) 0%, transparent 45%);
+    pointer-events: none;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .cat-card {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 11px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .cat-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.14);
+    transform: translateY(-2px);
+  }
+  .cat-card::after {
+    content: '';
+    position: absolute; right: -12px; bottom: -12px;
+    width: 65px; height: 65px;
+    background: radial-gradient(circle, rgba(196,69,54,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cat-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 3px;
+  }
+  .cat-count {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--fish-red);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    font-family: 'SF Mono', 'Fira Code', var(--font-stack);
+  }
+  .cat-desc {
+    font-size: 10px;
+    color: rgba(255,255,255,0.28);
+    margin-top: 4px;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+  }
+  .cat-rank {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.12);
+    font-weight: 800;
+    font-family: 'SF Mono', monospace;
+  }
+
+  /* ===========================
+     SLIDE 3: God's View Schema
+     =========================== */
+  #slide-2 {
+    background: var(--paper);
+    height: 440px;
+    padding: 56px 36px 28px;
+    position: relative;
+  }
+  #slide-2::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 25% 75%, rgba(26,51,40,0.025) 0%, transparent 45%),
+      radial-gradient(ellipse at 75% 25%, rgba(196,69,54,0.015) 0%, transparent 45%);
+    pointer-events: none;
+  }
+
+  .schema-panels {
+    display: flex;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .schema-panel {
+    flex: 1;
+    background: var(--dark-green);
+    border-radius: 14px;
+    padding: 22px 22px 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,51,40,0.15);
+  }
+  .schema-panel::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    letter-spacing: 1.5px;
+  }
+  .panel-icon { margin-right: 7px; font-size: 15px; }
+  .schema-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+    position: relative;
+  }
+  .schema-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .skill-tag {
+    color: var(--fish-red);
+    font-weight: 700;
+    font-size: 10.5px;
+    background: rgba(196,69,54,0.12);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .schema-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .connector-plus {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(26,51,40,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: rgba(26,51,40,0.25);
+    font-weight: 300;
+    background: rgba(26,51,40,0.03);
+  }
+
+  /* ===========================
+     SLIDE 4: Lie System
+     =========================== */
+  #slide-3 {
+    background: var(--paper);
+    height: 500px;
+    padding: 56px 36px 32px;
+    position: relative;
+  }
+  /* Fingerprint watermark */
+  #slide-3::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px; height: 420px;
+    opacity: 0.018;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='200' cy='200' rx='160' ry='180' stroke='%231A3328' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='200' cy='200' rx='140' ry='155' stroke='%231A3328' stroke-width='1' fill='none'/%3E%3Cellipse cx='200' cy='200' rx='118' ry='132' stroke='%231A3328' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='200' cy='200' rx='96' ry='108' stroke='%231A3328' stroke-width='1' fill='none'/%3E%3Cellipse cx='200' cy='200' rx='74' ry='84' stroke='%231A3328' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='200' cy='200' rx='52' ry='60' stroke='%231A3328' stroke-width='1' fill='none'/%3E%3Cellipse cx='200' cy='200' rx='30' ry='36' stroke='%231A3328' stroke-width='1.5' fill='none'/%3E%3Cpath d='M200 20 Q260 100 240 200 Q220 300 200 380' stroke='%231A3328' stroke-width='0.8' fill='none'/%3E%3Cpath d='M200 20 Q140 100 160 200 Q180 300 200 380' stroke='%231A3328' stroke-width='0.8' fill='none'/%3E%3Cpath d='M60 140 Q130 170 200 200 Q270 230 340 260' stroke='%231A3328' stroke-width='0.6' fill='none'/%3E%3Cpath d='M60 260 Q130 230 200 200 Q270 170 340 140' stroke='%231A3328' stroke-width='0.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+  }
+
+  .lie-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  .lie-card {
+    background: rgba(26,51,40,0.035);
+    border: 1px solid rgba(26,51,40,0.07);
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: all 0.25s;
+  }
+  .lie-card:hover {
+    background: rgba(26,51,40,0.065);
+    border-color: rgba(26,51,40,0.12);
+    transform: translateY(-1px);
+  }
+  .lie-card.span-2 {
+    grid-column: span 2;
+    max-width: 394px;
+    margin: 0 auto;
+  }
+  .lie-number {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--fish-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .lie-type {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 2px;
+  }
+  .lie-desc {
+    font-size: 11px;
+    color: rgba(26,51,40,0.4);
+    line-height: 1.4;
+  }
+  .lie-quote {
+    text-align: center;
+    font-size: 13px;
+    color: rgba(26,51,40,0.35);
+    font-style: italic;
+    margin-top: 14px;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 1.5px;
+  }
+  .lie-quote-mark {
+    color: var(--fish-red);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 800;
+    opacity: 0.45;
+    vertical-align: -3px;
+    margin: 0 2px;
+  }
+
+  /* ===========================
+     SLIDE 5: Roguelike States
+     =========================== */
+  #slide-4 {
+    background: var(--noir-blue);
+    height: 520px;
+    padding: 56px 30px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  #slide-4::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(74,222,128,0.04) 0%, transparent 35%),
+      radial-gradient(ellipse at 100% 100%, rgba(196,69,54,0.04) 0%, transparent 35%),
+      radial-gradient(ellipse at 50% 50%, rgba(100,100,255,0.015) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  /* Scanline overlay */
+  #slide-4::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.006) 3px,
+      rgba(255,255,255,0.006) 6px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .state-section {
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .state-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .state-label.buff-label { color: #4ADE80; }
+  .state-label.debuff-label { color: #F87171; }
+  .label-line { flex: 1; height: 1px; }
+  .buff-label .label-line {
+    background: linear-gradient(90deg, rgba(74,222,128,0.25) 0%, transparent 80%);
+  }
+  .debuff-label .label-line {
+    background: linear-gradient(90deg, rgba(248,113,113,0.25) 0%, transparent 80%);
+  }
+  .label-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .buff-label .label-badge {
+    background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2);
+  }
+  .debuff-label .label-badge {
+    background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.2);
+  }
+
+  .buff-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .debuff-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .state-card {
+    border-radius: 11px;
+    padding: 14px 10px 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid;
+    transition: all 0.3s;
+  }
+  .state-card:hover { transform: translateY(-3px); }
+  .state-card.buff {
+    background: linear-gradient(160deg, rgba(74,222,128,0.1) 0%, rgba(74,222,128,0.015) 100%);
+    border-color: rgba(74,222,128,0.14);
+  }
+  .state-card.buff:hover {
+    box-shadow: 0 0 24px rgba(74,222,128,0.12), 0 4px 12px rgba(0,0,0,0.2);
+    border-color: rgba(74,222,128,0.25);
+  }
+  .state-card.debuff {
+    background: linear-gradient(160deg, rgba(248,113,113,0.1) 0%, rgba(248,113,113,0.015) 100%);
+    border-color: rgba(248,113,113,0.14);
+  }
+  .state-card.debuff:hover {
+    box-shadow: 0 0 24px rgba(248,113,113,0.12), 0 4px 12px rgba(0,0,0,0.2);
+    border-color: rgba(248,113,113,0.25);
+  }
+  /* Inner glow */
+  .state-card::before {
+    content: '';
+    position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 40px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .state-card.buff::before { background: rgba(74,222,128,0.06); }
+  .state-card.debuff::before { background: rgba(248,113,113,0.06); }
+
+  .state-emoji {
+    font-size: 26px;
+    margin-bottom: 7px;
+    display: block;
+  }
+  .state-name {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .state-card.buff .state-name { color: #4ADE80; }
+  .state-card.debuff .state-name { color: #F87171; }
+  .state-desc {
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.4;
+  }
+
+  .roguelike-footer {
+    text-align: center;
+    margin-top: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .roguelike-footer .main-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1.5px;
+    font-weight: 500;
+  }
+  .roguelike-footer .seed-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.18);
+    margin-top: 8px;
+  }
+  .seed-code {
+    display: inline-block;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    color: var(--fish-red);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    margin: 0 3px;
+  }
+
+  /* ===========================
+     SLIDE 6: Warm Systems
+     =========================== */
+  #slide-5 {
+    background: var(--noir-blue);
+    height: 460px;
+    padding: 56px 36px 28px;
+    position: relative;
+  }
+  #slide-5::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.02) 0%, transparent 55%),
+      radial-gradient(ellipse at 0% 100%, rgba(59,130,246,0.02) 0%, transparent 40%),
+      radial-gradient(ellipse at 100% 100%, rgba(236,72,153,0.02) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .warm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .warm-card {
+    border-radius: 14px;
+    padding: 20px 18px 16px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid;
+    transition: all 0.3s;
+  }
+  .warm-card:hover {
+    transform: translateY(-3px);
+  }
+  .warm-card.blue-tint {
+    background: linear-gradient(145deg, rgba(59,130,246,0.1) 0%, rgba(59,130,246,0.015) 100%);
+    border-color: rgba(59,130,246,0.14);
+  }
+  .warm-card.blue-tint:hover {
+    box-shadow: 0 0 28px rgba(59,130,246,0.1);
+    border-color: rgba(59,130,246,0.25);
+  }
+  .warm-card.purple-tint {
+    background: linear-gradient(145deg, rgba(168,85,247,0.1) 0%, rgba(168,85,247,0.015) 100%);
+    border-color: rgba(168,85,247,0.14);
+  }
+  .warm-card.purple-tint:hover {
+    box-shadow: 0 0 28px rgba(168,85,247,0.1);
+    border-color: rgba(168,85,247,0.25);
+  }
+  .warm-card.amber-tint {
+    background: linear-gradient(145deg, rgba(245,158,11,0.1) 0%, rgba(245,158,11,0.015) 100%);
+    border-color: rgba(245,158,11,0.14);
+  }
+  .warm-card.amber-tint:hover {
+    box-shadow: 0 0 28px rgba(245,158,11,0.1);
+    border-color: rgba(245,158,11,0.25);
+  }
+  .warm-card.pink-tint {
+    background: linear-gradient(145deg, rgba(236,72,153,0.1) 0%, rgba(236,72,153,0.015) 100%);
+    border-color: rgba(236,72,153,0.14);
+  }
+  .warm-card.pink-tint:hover {
+    box-shadow: 0 0 28px rgba(236,72,153,0.1);
+    border-color: rgba(236,72,153,0.25);
+  }
+  /* Corner glow */
+  .warm-card::before {
+    content: '';
+    position: absolute; top: -25px; right: -25px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .warm-card.blue-tint::before { background: rgba(59,130,246,0.07); }
+  .warm-card.purple-tint::before { background: rgba(168,85,247,0.07); }
+  .warm-card.amber-tint::before { background: rgba(245,158,11,0.07); }
+  .warm-card.pink-tint::before { background: rgba(236,72,153,0.07); }
+
+  .warm-emoji {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .warm-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .warm-desc {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .warm-trigger {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .warm-card.blue-tint .warm-trigger {
+    background: rgba(59,130,246,0.1); color: rgba(59,130,246,0.65);
+  }
+  .warm-card.purple-tint .warm-trigger {
+    background: rgba(168,85,247,0.1); color: rgba(168,85,247,0.65);
+  }
+  .warm-card.amber-tint .warm-trigger {
+    background: rgba(245,158,11,0.1); color: rgba(245,158,11,0.65);
+  }
+  .warm-card.pink-tint .warm-trigger {
+    background: rgba(236,72,153,0.1); color: rgba(236,72,153,0.65);
+  }
+
+  .warm-footer {
+    text-align: center;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+  .cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--fish-red) 0%, #d95545 100%);
+    color: #fff;
+    padding: 11px 36px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(196,69,54,0.25);
+  }
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(196,69,54,0.35);
+  }
+  .cta-button::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-url {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    opacity: 0.92;
+  }
+  .cta-arrow {
+    margin-left: 4px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== TOOLBAR ======================== -->
+<div class="toolbar">
+  <span class="title-text">PDF → Skills → Game · 配图集</span>
+  <button class="btn-primary" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn-secondary" onclick="downloadOne()">下载单张</button>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 1 — Core Pipeline (dark 墨绿)
+     ═══════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="placement-label">配图 1 · 放在「下面开始拆解」之后</div>
+  <div class="slide dark-slide" id="slide-0">
+    <!-- Brand logo -->
+    <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag">CORE PIPELINE</div>
+      <div class="slide-title">PDF → Skills → <span class="highlight">Game</span></div>
+
+      <div class="pipeline-flow">
+        <div class="pipeline-card">
+          <span class="card-icon">📕</span>
+          <div class="card-label">PDF 书籍</div>
+          <div class="card-sub">《诡计集成》</div>
+        </div>
+        <div class="pipeline-arrow">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M5 14 L19 14" stroke="#C44536" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 10 L20 14 L16 18" stroke="#C44536" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pipeline-card">
+          <span class="card-icon">⚙️</span>
+          <div class="card-label">pdf2skills</div>
+          <div class="card-sub">知识提取</div>
+        </div>
+        <div class="pipeline-arrow">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M5 14 L19 14" stroke="#C44536" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 10 L20 14 L16 18" stroke="#C44536" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pipeline-card">
+          <span class="card-icon">🃏</span>
+          <div class="card-label">24 Skills</div>
+          <div class="card-sub">结构化知识</div>
+        </div>
+        <div class="pipeline-arrow">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M5 14 L19 14" stroke="#C44536" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 10 L20 14 L16 18" stroke="#C44536" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pipeline-card">
+          <span class="card-icon">🎮</span>
+          <div class="card-label">推理游戏</div>
+          <div class="card-sub">AI 无限生成</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">821</div>
+          <div class="stat-unit">条诡计</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">9</div>
+          <div class="stat-unit">大分类</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">24</div>
+          <div class="stat-unit">张技能卡</div>
+        </div>
+      </div>
+
+      <div class="tagline">知识是燃料，Skills 是火柴，AI 是引擎</div>
+    </div>
+
+    <div class="page-number">01 / 06</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 2 — 9 Categories (dark 墨绿)
+     ═══════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="placement-label">配图 2 · 放在「821 条诡计，9 大分类」之后</div>
+  <div class="slide dark-slide" id="slide-1">
+    <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag">SKILLS TAXONOMY</div>
+      <div class="slide-title">《诡计集成》知识库：<span class="highlight">9 大分类</span></div>
+
+      <div class="cat-grid">
+        <div class="cat-card">
+          <span class="cat-rank">#01</span>
+          <div class="cat-name">身份诡计</div>
+          <div class="cat-count">225</div>
+          <div class="cat-desc">伪装、替身、双重身份</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#02</span>
+          <div class="cat-name">隐匿方法</div>
+          <div class="cat-count">141</div>
+          <div class="cat-desc">藏尸、毁证、消除痕迹</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#03</span>
+          <div class="cat-name">出入场诡计</div>
+          <div class="cat-count">106</div>
+          <div class="cat-desc">密室、不在场证明</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#04</span>
+          <div class="cat-name">凶器与毒药</div>
+          <div class="cat-count">96</div>
+          <div class="cat-desc">特殊凶器、慢性毒药</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#05</span>
+          <div class="cat-name">杂项诡计</div>
+          <div class="cat-count">93</div>
+          <div class="cat-desc">暗示催眠、心理操控</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#06</span>
+          <div class="cat-name">破案线索</div>
+          <div class="cat-count">45</div>
+          <div class="cat-desc">关键证据、推理链条</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#07</span>
+          <div class="cat-name">犯罪时间</div>
+          <div class="cat-count">39</div>
+          <div class="cat-desc">时间差、延时杀人</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#08</span>
+          <div class="cat-name">奇特动机</div>
+          <div class="cat-count">39</div>
+          <div class="cat-desc">复仇、嫉妒、意外杀人</div>
+        </div>
+        <div class="cat-card">
+          <span class="cat-rank">#09</span>
+          <div class="cat-name">暗号密码</div>
+          <div class="cat-count">37</div>
+          <div class="cat-desc">密码锁、暗语、符号</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-number">02 / 06</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 3 — God's View Schema (light 宣纸)
+     ═══════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="placement-label">配图 3 · 放在「一个 Schema + 随机 Skills = 无限案件」之后</div>
+  <div class="slide light-slide" id="slide-2">
+    <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag">GOD'S VIEW SCHEMA</div>
+      <div class="slide-title">案件生成：<span class="highlight">上帝视角</span>结构</div>
+
+      <div class="schema-panels">
+        <!-- Left Panel: 案件核心 -->
+        <div class="schema-panel">
+          <div class="panel-title"><span class="panel-icon">🎯</span>案件核心</div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>死者 + 死因
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>凶手 + 与死者关系
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>动机<span class="skill-tag">← Skills</span>
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>诡计<span class="skill-tag">← Skills</span>
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>凶器<span class="skill-tag">← Skills</span>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="schema-connector">
+          <div class="connector-plus">+</div>
+        </div>
+
+        <!-- Right Panel: 案件环境 -->
+        <div class="schema-panel">
+          <div class="panel-title"><span class="panel-icon">🌍</span>案件环境</div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>案发现场描述
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>5 名嫌疑人行踪
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>3 名目击证人
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>完整时间线
+          </div>
+          <div class="schema-item">
+            <span class="schema-dot"></span>红鲱鱼 · 误导线索
+          </div>
+        </div>
+      </div>
+
+      <div class="tagline">结构保证自洽 · Skills 保证丰富 · AI 保证不重复</div>
+    </div>
+
+    <div class="page-number">03 / 06</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 4 — Lie System (light 宣纸)
+     ═══════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="placement-label">配图 4 · 放在「7 种撒谎理由」之后</div>
+  <div class="slide light-slide" id="slide-3">
+    <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag">LIE SYSTEM</div>
+      <div class="slide-title">谎言体系：<span class="highlight">7</span> 种撒谎理由</div>
+
+      <div class="lie-grid">
+        <div class="lie-card">
+          <div class="lie-number">1</div>
+          <div class="lie-content">
+            <div class="lie-type">隐藏犯罪</div>
+            <div class="lie-desc">凶手核心谎言，掩盖作案事实</div>
+          </div>
+        </div>
+        <div class="lie-card">
+          <div class="lie-number">2</div>
+          <div class="lie-content">
+            <div class="lie-type">包庇他人</div>
+            <div class="lie-desc">为朋友或爱人掩盖行踪</div>
+          </div>
+        </div>
+        <div class="lie-card">
+          <div class="lie-number">3</div>
+          <div class="lie-content">
+            <div class="lie-type">不想惹麻烦</div>
+            <div class="lie-desc">路人心态，多一事不如少一事</div>
+          </div>
+        </div>
+        <div class="lie-card">
+          <div class="lie-number">4</div>
+          <div class="lie-content">
+            <div class="lie-type">隐藏秘密</div>
+            <div class="lie-desc">个人隐情，不愿被人知晓</div>
+          </div>
+        </div>
+        <div class="lie-card">
+          <div class="lie-number">5</div>
+          <div class="lie-content">
+            <div class="lie-type">记忆偏差</div>
+            <div class="lie-desc">不是故意撒谎，只是记错了</div>
+          </div>
+        </div>
+        <div class="lie-card">
+          <div class="lie-number">6</div>
+          <div class="lie-content">
+            <div class="lie-type">自认凶手</div>
+            <div class="lie-desc">心理负担过重，误以为自己是凶手</div>
+          </div>
+        </div>
+        <div class="lie-card span-2">
+          <div class="lie-number">7</div>
+          <div class="lie-content">
+            <div class="lie-type">出于恐惧</div>
+            <div class="lie-desc">被人威胁，不敢说出真相</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lie-quote">
+        <span class="lie-quote-mark">"</span>说谎的不一定是凶手，不说谎的不一定清白<span class="lie-quote-mark">"</span>
+      </div>
+    </div>
+
+    <div class="page-number">04 / 06</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 5 — Roguelike States (dark noir)
+     ═══════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="placement-label">配图 5 · 放在「这就是 Roguelike 的魅力」之后</div>
+  <div class="slide dark-slide" id="slide-4">
+    <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag red-accent">ROGUELIKE STATES</div>
+      <div class="slide-title">侦探状态：<span class="highlight">4 Buff</span> + <span class="highlight">5 Debuff</span></div>
+
+      <!-- BUFF -->
+      <div class="state-section">
+        <div class="state-label buff-label">
+          <span class="label-badge">BUFF</span>
+          如虎添翼
+          <span class="label-line"></span>
+        </div>
+        <div class="buff-row">
+          <div class="state-card buff">
+            <span class="state-emoji">🔮</span>
+            <div class="state-name">敏锐直觉</div>
+            <div class="state-desc">开局获得模糊提示</div>
+          </div>
+          <div class="state-card buff">
+            <span class="state-emoji">🏛️</span>
+            <div class="state-name">官方授权</div>
+            <div class="state-desc">质疑+1 搜查+1</div>
+          </div>
+          <div class="state-card buff">
+            <span class="state-emoji">🕵️</span>
+            <div class="state-name">线人消息</div>
+            <div class="state-desc">获得凶手情报</div>
+          </div>
+          <div class="state-card buff">
+            <span class="state-emoji">🤝</span>
+            <div class="state-name">人脉广泛</div>
+            <div class="state-desc">施压获取更多信息</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEBUFF -->
+      <div class="state-section">
+        <div class="state-label debuff-label">
+          <span class="label-badge">DEBUFF</span>
+          绝境破案
+          <span class="label-line"></span>
+        </div>
+        <div class="debuff-row">
+          <div class="state-card debuff">
+            <span class="state-emoji">⏰</span>
+            <div class="state-name">最后通牒</div>
+            <div class="state-desc">问询上限30</div>
+          </div>
+          <div class="state-card debuff">
+            <span class="state-emoji">👑</span>
+            <div class="state-name">贵族嫌疑人</div>
+            <div class="state-desc">需线索解锁</div>
+          </div>
+          <div class="state-card debuff">
+            <span class="state-emoji">🚧</span>
+            <div class="state-name">警方封锁</div>
+            <div class="state-desc">场景无法搜查</div>
+          </div>
+          <div class="state-card debuff">
+            <span class="state-emoji">🍺</span>
+            <div class="state-name">宿醉侦探</div>
+            <div class="state-desc">质疑-1 搜查-1</div>
+          </div>
+          <div class="state-card debuff">
+            <span class="state-emoji">👻</span>
+            <div class="state-name">证人失踪</div>
+            <div class="state-desc">目击者失联</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roguelike-footer">
+        <div class="main-text">同一案件，不同状态 = 完全不同的游戏体验</div>
+        <div class="seed-text">
+          试试种子码
+          <span class="seed-code">PAY9BN</span>
+          和
+          <span class="seed-code">2XQ296</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-number">05 / 06</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 6 — Warm Systems (dark noir)
+     ═══════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="placement-label">配图 6 · 放在「成就猎人狂喜」之后</div>
+  <div class="slide dark-slide" id="slide-5">
+    <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag">GAME SYSTEMS</div>
+      <div class="slide-title">让游戏有<span class="highlight">"温度"</span>的四个设计</div>
+
+      <div class="warm-grid">
+        <div class="warm-card blue-tint">
+          <span class="warm-emoji">🔬</span>
+          <div class="warm-title">法医伙伴记忆</div>
+          <div class="warm-desc">跨案件记忆，会根据上一案表现问候你</div>
+          <span class="warm-trigger">从今天开始所有探案法医都会记住</span>
+        </div>
+        <div class="warm-card purple-tint">
+          <span class="warm-emoji">✉️</span>
+          <div class="warm-title">神秘人的信件</div>
+          <div class="warm-desc">问询25次时匿名信出现，暗示正确方向</div>
+          <span class="warm-trigger">触发条件：问询 ≥ 25 次</span>
+        </div>
+        <div class="warm-card amber-tint">
+          <span class="warm-emoji">🏢</span>
+          <div class="warm-title">警察厅的重视</div>
+          <div class="warm-desc">问询35次时额外授予搜查机会</div>
+          <span class="warm-trigger">触发条件：问询 ≥ 35 次</span>
+        </div>
+        <div class="warm-card pink-tint">
+          <span class="warm-emoji">🏆</span>
+          <div class="warm-title">每日挑战</div>
+          <div class="warm-desc">每天一案件，所有侦探同台竞技排行</div>
+          <span class="warm-trigger">每晚自动生成，排行榜实时更新</span>
+        </div>
+      </div>
+
+      <div class="warm-footer">
+        <a class="cta-button" href="https://skills2app1.memect.cn" target="_blank">
+          <span class="cta-url">skills2app1.memect.cn</span>
+          <span class="cta-arrow"> → </span>去试试看
+        </a>
+      </div>
+    </div>
+
+    <div class="page-number">06 / 06</div>
+  </div>
+</div>
+
+
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script>
+async function renderSlide(id, scale) {
+  const el = document.getElementById(id);
+  const canvas = await html2canvas(el, {
+    scale: scale || 2,
+    useCORS: true,
+    backgroundColor: null,
+    logging: false,
+    width: 800,
+    height: el.offsetHeight,
+  });
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
+
+async function downloadAll() {
+  const btn = document.querySelector('.btn-primary');
+  const orig = btn.textContent;
+  btn.textContent = '正在渲染...';
+  btn.disabled = true;
+
+  try {
+    const zip = new JSZip();
+    const names = [
+      '01_核心流程_Core_Pipeline',
+      '02_九大分类_Skills_Taxonomy',
+      '03_上帝视角_Gods_View_Schema',
+      '04_谎言体系_Lie_System',
+      '05_肉鸽状态_Roguelike_States',
+      '06_温度设计_Warm_Systems'
+    ];
+    for (let i = 0; i < 6; i++) {
+      btn.textContent = '渲染 ' + (i + 1) + '/6...';
+      const blob = await renderSlide('slide-' + i, 2);
+      zip.file(names[i] + '.png', blob);
+    }
+    btn.textContent = '打包中...';
+    const content = await zip.generateAsync({ type: 'blob' });
+    saveAs(content, 'pdf2game_配图集.zip');
+  } catch (e) {
+    alert('导出失败: ' + e.message);
+  }
+  btn.textContent = orig;
+  btn.disabled = false;
+}
+
+async function downloadOne() {
+  const input = prompt('输入配图编号 (1-6)：');
+  if (!input) return;
+  const num = parseInt(input);
+  if (isNaN(num) || num < 1 || num > 6) {
+    alert('请输入 1-6 之间的数字');
+    return;
+  }
+  const names = [
+    '01_核心流程_Core_Pipeline',
+    '02_九大分类_Skills_Taxonomy',
+    '03_上帝视角_Gods_View_Schema',
+    '04_谎言体系_Lie_System',
+    '05_肉鸽状态_Roguelike_States',
+    '06_温度设计_Warm_Systems'
+  ];
+  try {
+    const blob = await renderSlide('slide-' + (num - 1), 2);
+    saveAs(blob, names[num - 1] + '.png');
+  } catch (e) {
+    alert('导出失败: ' + e.message);
+  }
+}
+</script>
+</body>
+</html>

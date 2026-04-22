@@ -1,0 +1,12 @@
+---
+id: chunk_0101
+title: The Outer Planets (Part 4) (Part 1) (Part 4)
+---
+
+Pluto and Dogs
+
+During the year in which Pluto was discovered (1930), Walt Disney’s Mickey Mouse character acquired a pet dog. He was given the name Pluto a year later and appeared in 48 films. Unlike previous Disney dogs, he never spoke as a human – only as a dog! However, my assertion that Pluto is a major significator of dogs has been arrived at through observation – noting the charts of people who work with or keep dogs, and also the transits for the times of dog stories. It is also relevant that Cerberus the hellhound features in the Hades story. People who dislike dogs often complain particularly about dog excrement. As with dogs, Pluto probably has a strong connection with smell and with instincts generally. Most instincts are basically concerned with ensuring the survival of a species.
+
+Bankruptcy and Redundancy
+
+In collective terms, Pluto can be associated with extreme wealth (see below). However, with ordinary mortals, I believe it can also be a significator of bankruptcy, which for centuries was another one of the great taboos. Etymologically, the word ‘bankrupt’ is thought to be made up of the Latin words bancus, meaning table, and ruptus, meaning broken, because in Roman times the creditor would break the debtor’s work bench as a punishment and a warning to other potentially insolvent tradesmen. In olden times it was considered to be a disgrace to become bankrupt. More important, perhaps, is the fact that the bankrupt person was deprived of their civil rights. As always, Pluto concerns itself with enforced civil death as well as the more literal kind of demise. For similar reasons, Pluto can be associated with the experience of redundancy (the likelihood of an experience of redundancy is strong if Pluto is to be found either in, or ruling, the Sixth or Tenth Houses). When someone loses their job in this way, they have no choice in the matter and thus often feel powerless and impotent, and even ashamed, despite the fact that it is their job that has been made redundant and the loss of employment is no reflection on the individual themselves. Their employer has down-sized. As always, Pluto is concerned with trimming down, humbling, stripping, getting down to the barest bones of something. Down-sizing is one example of this.

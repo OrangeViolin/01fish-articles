@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "9746e8cb-a425-4dd9-966f-832b092c0536",
+    "name": "冥王星在第二宫的配置含义",
+    "source_ref": {
+      "chunk_id": "chunk_0105",
+      "book_index": 0,
+      "snippet": "冥王星在第二宫意味着将魔鬼投射到金钱上，金钱与生存和权力挂钩。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中冥王星位于第二宫的个体"
+    ],
+    "prerequisites": [
+      "已确认冥王星落入第二宫"
+    ],
+    "constraints": [
+      "不适用于冥王星位于其他宫位的情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (冥王星位于第二宫) THEN 应用此配置解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 心理投射机制：个体往往会将“魔鬼”投射到金钱上，视金钱为某种具有威胁性或极端重要性的存在。\n2. 对金钱的态度谱系：\n   - 极端反物质主义：表现出对物质财富的强烈排斥。\n   - 生存技能：极度擅长在预算紧张的情况下管理生活。\n3. 金钱的象征意义：\n   - 金钱与权力紧密相关。\n   - 金钱往往与个体的生存直接挂钩，被视为“给予生命或死亡的手段”。\n4. 行为模式与周期：\n   - 定期清除需求：大多数拥有此配置的人需要定期进行“清除”，即扔掉一切并重新开始。\n   - 强迫性倾向：可能表现为强迫性消费（无意识地扔掉资源）或强迫性储蓄。\n   - 极端结果：破产可能是此配置的一种表现形式。\n5. 人生转变：\n   - 绝大多数人一生中至少会经历一次关于资源态度的重大转变（方向可能是任何一种）。\n   - 例子：富商放弃一切过上简单生活（如变卖劳斯莱斯换自行车，成为面包师）。\n6. 个人资产特质：包括无情的、像小猎犬一样的决心。\n7. 职业倾向：\n   - 福利权益工作：确保他人有最低收入并能生存。\n   - 生死攸关的工作：如医院工作人员或殡葬业者。\n   - 其他领域：废弃物处理、园艺、采矿、以及涉及权力和控制的工作（如企业界）。",
+    "variables": [
+      {
+        "name": "Pluto",
+        "type": "Planet",
+        "description": "冥王星，代表转化、权力、潜意识"
+      },
+      {
+        "name": "Second House",
+        "type": "House",
+        "description": "第二宫，代表金钱、资产、价值观"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "该个体在金钱观、财务行为及职业倾向上的具体表现，包括对资源的极端态度和潜在的生存焦虑。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "心理占星"
+    ],
+    "importance": "high",
+    "astrological_body": "Pluto",
+    "house_position": "2nd"
+  },
+  "schema_explanation": "添加了 astrological_body 和 house_position 字段，以便在占星学领域知识库中精确定位该配置。"
+}

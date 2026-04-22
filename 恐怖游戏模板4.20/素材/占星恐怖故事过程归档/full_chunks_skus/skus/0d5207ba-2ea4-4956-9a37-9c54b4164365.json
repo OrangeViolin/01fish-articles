@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "0d5207ba-2ea4-4956-9a37-9c54b4164365",
+    "name": "海王星在天秤座过境解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Most recent transit: 1942/3 to 1955/7. This combination can be associated with a yearning for peace..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "社会政策分析",
+      "婚姻关系研究"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "天秤座象征意义理解（和平、平等、关系、公平）"
+    ],
+    "constraints": [
+      "理想与现实可能存在差距",
+      "关系理想化可能导致幻灭"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境天秤座（约14年周期） THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 对和平的渴望\n   - 更平等社会的梦想\n   - 二战后期及战后年代的特征\n\n2. 社会政策变革：\n   - 英国：战后工党政府（Clement Atlee领导）创建国民健康服务体系（NHS）、福利国家、国有化许多产业\n   - 目标：为所有人创造更公平的社会\n   - 美国：民主党总统杜鲁门设计充分就业、公共住房等计划，称为'公平交易'\n\n3. 国际关系氛围：\n   - 不安、虚幻的和平感\n   - 和谐生活的梦想\n\n4. 婚姻与关系：\n   - 关系的浪漫化\n   - 当梦想无法实现时关系破裂\n   - 公平与平等的理想在婚姻中最明显\n   - 女性战时管理国家，战后不愿再居次要地位\n   - 离婚开始变得不那么受歧视\n   - 海王星在天秤座出生的一代首先认为理想关系不一定需要婚姻契约\n\n5. 文化表现：\n   - 许多浪漫电影\n   - 银幕关系与现实关系呼应：如Humphrey Bogart和Lauren Bacall，Katharine Hepburn和Spencer Tracy",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：和平、平等、关系"
+      },
+      {
+        "name": "social_reforms",
+        "type": "list",
+        "description": "社会改革项目"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供该过境期间的和平理想、社会公平改革、婚姻关系变化的综合解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "社会公平",
+      "婚姻关系"
+    ],
+    "importance": "high",
+    "recent_transit": "1942/3-1955/7",
+    "element": "Air"
+  },
+  "schema_explanation": "记录天秤座作为风象元素及其对关系和社会公平的影响"
+}

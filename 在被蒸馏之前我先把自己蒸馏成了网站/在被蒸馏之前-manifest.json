@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "created": "2026-04-21T14:58:00+08:00",
+  "source": "热点+本地素材: 蒸馏人 hot topic + /归档/个人简历截图",
+  "title": "在被蒸馏之前，我先把自己蒸馏成了一个网站",
+  "outputs": {
+    "wechat": {
+      "html": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/content/工具小铺/在被蒸馏之前我先把自己蒸馏成了网站_preview.html",
+      "markdown": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/content/工具小铺/在被蒸馏之前我先把自己蒸馏成了网站.md",
+      "cover_html": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/content/工具小铺/在被蒸馏之前-头图.html",
+      "cover_image": "/Users/mac/Downloads/在被蒸馏之前-头图-900x383.png",
+      "title": "在被蒸馏之前，我先把自己蒸馏成了一个网站",
+      "author": "01fish",
+      "digest": "GitHub 都在蒸馏同事蒸馏老板，我想了想——真正该蒸馏的是你自己。一份简历丢进去，AI 给你生成一个会聊天的个人网站，18 种皮肤。",
+      "images_html": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/content/工具小铺/在被蒸馏之前-配图.html",
+      "images": [
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/主页截图.png",
+        "/Users/mac/Downloads/配图-1-反转命题.png",
+        "/Users/mac/Downloads/配图-2-两种蒸馏对比.png",
+        "/Users/mac/Downloads/配图-3-三步流程.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/大胆活泼风.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/复古怀旧.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/杂志编辑风.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/水墨风-王羲之.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/电影质感-柯南.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/赛博科技风.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/清新自然.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/ai分身.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/归档/个人简历截图/海报分享.png",
+        "/Users/mac/Downloads/配图-4-金句终钉.png"
+      ]
+    },
+    "xiaohongshu": {
+      "copy": {
+        "title": "在被 AI 蒸馏之前，我先把自己蒸馏成了网站｜一份简历生成个人主页",
+        "body_md": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/content/工具小铺/在被蒸馏之前-多平台文案.md",
+        "tags": ["AI工具", "AI分身", "个人网站", "ClaudeCode", "独立开发", "蒸馏", "简历优化", "AI建站", "求职", "一个人的团队", "01fish"]
+      }
+    },
+    "jike": {
+      "copy": {
+        "body_md": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/content/工具小铺/在被蒸馏之前-多平台文案.md",
+        "circles": ["AI 探索站", "一起用 AI", "产品经理的日常"]
+      }
+    },
+    "pyq": {
+      "copy": {
+        "body_md": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/content/工具小铺/在被蒸馏之前-多平台文案.md"
+      }
+    }
+  },
+  "meta": {
+    "word_count": 2500,
+    "article_type": "工具小铺",
+    "hot_topic": "蒸馏人 (GitHub skill 蒸馏热点)",
+    "product_featured": "CreateAnySite (portfolioai.pdf2app.cn)",
+    "notes": [
+      "头图和配图需先在浏览器打开 HTML 点击下载按钮获取 PNG（默认落在 ~/Downloads/）",
+      "配图 HTML 提供「全部下载 (ZIP)」功能，一次下载 4 张",
+      "分发时执行：/distribute --platforms wechat 推草稿箱",
+      "文章含 8 张产品截图 + 4 张信息配图，视觉密度充足"
+    ]
+  }
+}

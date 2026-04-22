@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "db675317-2984-442b-9add-10220efab266",
+    "name": "缺乏水象元素的解读与干预",
+    "source_ref": {
+      "chunk_id": "chunk_0093",
+      "book_index": 0,
+      "snippet": "The main difficulty in having a lack of water can be in processing feelings."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星 chart",
+      "个人心理分析"
+    ],
+    "prerequisites": [
+      "出生图中缺乏水象星座行星"
+    ],
+    "constraints": [
+      "不适用于水象元素平衡的 chart"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (birth_chart.lack_of_element == 'Water') THEN apply this analysis"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 识别核心困难：个体在处理情感方面存在障碍。\n2. 评估情感连接（场景 A - 少数情况）：个体可能完全与情感脱节，缺乏同理心。原因通常是早期创伤经历导致情感被痛苦地彻底压抑。\n3. 评估情感控制（场景 B - 更常见）：情感丰富存在，但关系复杂且控制力弱。比喻：像垫圈坏掉的水龙头，情感来去无常（willy-nilly）。\n4. 检查过度敏感：个体是否将小冲突（如与爱人争吵）误解为灾难性事件（关系结束）。\n5. 检查防御机制：个体是否表现出易怒、防御性强或情感‘生肉’般敏感的状态。\n6. 识别激情模式：是否存在周期性的‘伟大的激情’（grand passion），即情感依恋强烈到感觉‘溺水’。\n7. 描述表达风格：倾向于以感伤的方式表达情感，并被幼稚或腻歪的情感表达所吸引。\n8. 建议艺术疗法：利用音乐或绘画等艺术形式作为情感表达的出口。\n9. 推荐社交环境：任何涉及人际互动的场合都有助于缓解水象缺失。",
+    "variables": [
+      {
+        "name": "trauma_history",
+        "type": "boolean",
+        "description": "是否有早期创伤经历，用于判断场景 A 的适用性"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis & Advice",
+    "result_template": "识别出水象缺失的具体表现（如情感脱节、控制力弱、过度敏感、‘伟大的激情’），并建议艺术疗法和社交接触作为干预手段。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "情感分析",
+      "元素缺失"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "区分了两种不同的情感障碍场景（压抑 vs. 缺乏控制），因为源文本明确指出了这两种截然不同的表现形式及其成因。"
+}

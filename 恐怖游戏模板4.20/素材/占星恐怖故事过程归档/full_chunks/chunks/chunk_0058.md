@@ -1,0 +1,46 @@
+---
+id: chunk_0058
+title: The Importance of House Rulership (Part 2) (Part 1)
+---
+
+the Moon’s Nodes and Chiron, although various asteroids are also often included by astrologers in many European countries.
+
+The message of the Moon’s Nodes tends to manifest inwardly rather than outwardly. This, coupled with the fact that their meaning is so often described elsewhere, is one of the reasons why the beginner student, at least, should set their consideration of the Moon’s Nodes aside until the rest of the horoscope has revealed some of its secrets.
+
+Chiron’s nature seems to be connected with the avoidance of mainstream classification, so much so that trying to arrive at hard and fast rules of how it will manifest in a chart doesn’t seem to work all that well. The best advice might be to place Chiron in its appropriate position in the horoscope and simply to listen to the person who has it as they speak.
+
+When placing the Moon’s Nodes or Chiron in the horoscope, my advice would be to note the aspects to these bodies but not to draw in the aspect lines. This is simply because one wants to keep the chart as free of clutter as possible; that way the essentials can be more quickly located. For the same reason, if asteroids are included, they are probably better listed on the side of the chart rather than actually in it.
+
+Part One: The Moon’s Nodes
+
+Known also as the Dragon’s Head and Dragon’s Tail, the precise meaning and importance of the Moon’s Nodes is a matter of some debate in Western astrology. However, the axis has always been accorded tremendous significance in the Vedic system, where the North and South Node, named Rahu and Ketu respectively in Sanskrit, are given the status of planets.¹
+
+The Moon’s Nodes are the points of intersection where the plane of the Earth’s orbit around the Sun crosses the plane of the Moon’s orbit around the Earth. Since the Moon’s orbit has an inclination of 5 degrees 9 minutes to the plane of the ecliptic, there are two nodes in the Moon’s orbit around the Earth. The point where the Moon in its orbit crosses from the south of the ecliptic plane to the north is called the ascending or North Node, and the point where it crosses from north to south is called the descending or South Node.
+
+The sometimes fatalistic way of viewing the Nodes is due to the fact that eclipses can only ever occur on the nodal path, when the Sun, Moon and Earth are in a particular alignment. If the Sun and Moon are within 17 degrees of one of the Nodes then the New Moon will be a solar eclipse. A Full Moon is a lunar eclipse if it occurs within about 11 degrees of one of the Nodes. If either a New or Full Moon is within 5 degrees of the Nodes, there is a total eclipse.
+
+Cycle: 18.6 years regressing backwards (westwards) along the ecliptic.
+
+Approximately 18 months in each zodiac sign and moving at 3 minutes of arc a day and 1 degree 40 minutes a month.
+
+Mean Versus True Nodes
+
+As the Nodes precess, the complex gravitational interactions of the Moon and the Earth cause variations from the average or ‘mean’ value of the Nodes’ motion. The position of the ‘true’ Node can vary by nearly 2 degrees from that of the ‘mean’ Node. And whereas the mean Node is always retrograde, the ‘true’ Node can also be seen to be stationary and in forward motion. It is a matter of some debate among astrologers as to which Node – true or mean – should be used. The mean Node has been employed for centuries and it is only comparatively recently that technology has enabled the ‘true’ Node to be plotted. There is also some debate as to whether, astronomically speaking, the true Node really is true.
+
+Interpretation
+
+Intersection points or nodes – where orbits meet – are always important in astrology (for example, the Ascendant and Midheaven are both intersection points) and are often associated in interpretation with the principle of relationship or at least with ‘connection’ either to groups of people or individuals.
+
+To get a feeling for the meaning of the Nodes, imagine going out with some plan in mind and then unexpectedly bumping into someone (perhaps someone you haven’t seen for 19 years) who is following their own particular path. The meeting may herald a change of direction for you. The conversation you have with each other could do that. There might be a feeling of fate about the fact that your paths have crossed. And literally, when you each move off, you are going north or south in reference to each other. Of course, this is not really an accurate analogy. At the place where the Moon’s Nodes meet, there is nothing actually there, and it is not precisely the same as two people meeting. More accurately, it takes on the qualitative feeling of the film Sliding Doors. Each Node has stood in the same spot previously. The Earth has been there and will be again, and the Moon has been there and will be again. Hence the connotation of past and future with the Nodes; there is a remembrance of a meeting and an expectation of another one in the future. This could be a description of the notion of fate and it is little wonder that Nodes have been associated with the idea of karma and past lives. The sometimes fatalistic way of viewing the Nodes is also due to the fact that eclipses can only occur on the nodal path.
+
+The word ‘node’ comes from the Latin nodus meaning ‘knot’. In medicine, the word ‘node’ is sometimes used to describe a discrete mass of one kind of tissue enclosed in the tissue of a different kind. Two worlds are colliding, so to speak, in the body. In horticulture, a node is a point on a stem at which a leaf or leaves grow.
+
+We talk about a knot in a piece of wood. In various contexts we use the word ‘knot’ to describe entanglement or complication, and that is probably an essential clue to the meaning of the Nodes. Reinhold Ebertin in The Combination of Stellar Influences makes no distinction between the North and South Node, but sees the nodal axis as being concerned with the principle of association. Certainly, this accords with my own experience and with the idea of a knot or entanglement. Indeed, a node is a place where things join. Thus, keywords for the axis might include association joining, entanglement, connection, meeting, remembrance. Tight nodal contacts (or contacts to the nodal rulers) are very common in synastry and time after time one finds that transits to or from the Nodes describe whom one is interacting with, and in what way. For example, you may have transiting Node conjunct your natal Neptune and this might be the time when you mix with a group of musicians, mystics or alcoholics, and so forth.
+
+More traditionally, the South Node is thought to describe the areas of life which we may cling to. And we cling because the South Node represents familiar territory and an area of life in which we have some experience. It is experience gained from our family, our upbringing, our heredity or from our past lives, depending on one’s world view. Few would argue that it is easier to cope with and stay with whatever we are accustomed to, and so we can get stuck here. When cornered we may run back to this area. Describing what we have already taken in and digested, the material described at the South Node should be released or given back. When we remember that the South Node is the Dragon’s Tail, the idea of evacuation is an easy one for us to grapple with.
+
+The North Node is thought to describe territory which is largely unknown to us. We are able to do those things described by our North Node but doing so may require considerable effort. When we find ourselves in unfamiliar territory we need to be more alert, more conscious in order to negotiate our way through – we need to use our head. Thus, the North Node embodies the notion of challenge and higher development, an area of potential for us. It is the ascending Node (moving from south to north) so it is little wonder that it has become associated with the notion of ‘going up’, whether we view the idea of going up in the world from a material, social or spiritual perspective. Undoubtedly, the nodal axis has always been viewed as a spiritual axis and the idea of ascension conjures up the notion of becoming closer to God. The South Node, on the other hand, is descending and, being termed the Dragon’s Tail, there is immediately an implication of something baser and more instinctual here. The Head implies the potential for conscious thought and decision-making whereas a Tail, without the benefit of the five senses and especially the eyes, will act instinctively.
+
+Whatever the exact meaning of the nodal axis, the meaning of the Nodes is rarely obvious in worldly terms and this is because they are principally concerned with inner experience, perhaps indeed with our spiritual journey. The exception to this solely interior quality occurs when there are tight hard aspects, and in particular conjunctions, to one of the Nodes. These do sometimes yield obvious external manifestations in worldly terms. Certainly they describe the individuals and groups we are closely linked with. Many astrologers, for example, have tight aspects from Uranus (the planet of astrology) to the nodal axis in their natal chart.
+
+Whether the manifestation is inward or outward, my own experience suggests that

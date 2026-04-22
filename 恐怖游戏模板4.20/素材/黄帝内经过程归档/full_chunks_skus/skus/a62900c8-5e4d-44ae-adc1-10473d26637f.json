@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "a62900c8-5e4d-44ae-adc1-10473d26637f",
+    "name": "医生诊疗四失",
+    "source_ref": {
+      "chunk_id": "chunk_0034",
+      "book_index": 0,
+      "snippet": "治不能循理... 诊不知阴阳逆从之理，此治之一失也。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "中医师",
+      "医生"
+    ],
+    "prerequisites": [
+      "具备基础医学知识",
+      "正在进行诊疗活动"
+    ],
+    "constraints": [
+      "不适用于非医疗场景",
+      "需结合具体病例分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (诊疗失败 OR 疗效不佳 OR 准备诊疗) THEN 分析是否存在以下四种过失"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **一失（不知阴阳）**：\n   - 表现：精神不专，志意不理，外内相失。\n   - 核心：诊不知阴阳逆从之理。\n   - 后果：时常产生疑问和困难，无法获得十全疗效。\n\n2. **二失（妄作杂术）**：\n   - 表现：受师不卒（学业未成），妄作杂术，谬言为道，更名自巧，妄用砭石。\n   - 核心：盲目使用其他疗法，夸大真理，窃取成果改名，乱用砭石。\n   - 后果：后遗身咎（给身体造成罪过）。\n\n3. **三失（不知比类）**：\n   - 表现：不适贫富贵贱之居，土之薄厚，形之寒温；不适饮食之宜；不别人之勇怯；不知比类。\n   - 核心：不理解患者环境、土地、形体、饮食、性情差异，不会运用比类异同方法。\n   - 后果：足以自乱，不足以自明。\n\n4. **四失（不问始病）**：\n   - 表现：诊病不问其始（忧患、饮食失节、起居过度、伤于毒），卒持寸口（贸然切脉），妄言作名。\n   - 核心：未问清病因就贸然切脉，信口胡说杜撰病名。\n   - 后果：为粗所穷（因粗枝大叶陷于困境）。",
+    "variables": [
+      {
+        "name": "精神专注度",
+        "type": "State",
+        "description": "医生诊疗时的精神集中状态"
+      },
+      {
+        "name": "学业完成度",
+        "type": "State",
+        "description": "是否完成师承学业"
+      },
+      {
+        "name": "患者背景",
+        "type": "Context",
+        "description": "贫富、贵贱、环境、饮食、性情"
+      },
+      {
+        "name": "病史采集",
+        "type": "Process",
+        "description": "是否询问起病原因（情志、饮食、起居、中毒）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Alert",
+    "result_template": "识别出具体的过失类型（一失/二失/三失/四失），指导医生修正诊疗行为。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医诊断学",
+      "医德医风",
+      "病因病机"
+    ],
+    "importance": "high",
+    "source_chapter": "征四失论篇第七十八"
+  },
+  "schema_explanation": "custom_attributes中增加了source_chapter以追溯经典出处，domain_tags标记了该知识涉及的专业领域。"
+}

@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "0e121f56-b5fc-43eb-87aa-ca0b3d6e2e0b",
+    "name": "五分相系列定义与解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0115",
+      "book_index": 0,
+      "snippet": "Degrees of separation: 72. Division of the circle by: 5 (360 divided by 72 = 5)."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘中的行星相位",
+      "角度点之间的相位",
+      "其他天体间的相位"
+    ],
+    "prerequisites": [
+      "两颗行星或敏感点之间的角度计算",
+      "了解基础相位理论"
+    ],
+    "constraints": [
+      "容许度限制：五分相和双五分相为2度，系列中其他相位不超过1度"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 两行星间角度为72度（或其倍数/分数） THEN 应用五分相系列解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 角度识别：\n   - 五分相：72度分离角\n   - 双五分相：144度\n   - 十分相：36度\n   - 二十分相：18度\n   - 十三分相：108度\n   - 所有这些相位都源于圆周除以5或5的倍数\n\n2. 容许度判定：\n   - 五分相和双五分相：建议2度容许度\n   - 系列中其他所有相位：不超过1度容许度\n\n3. 意义解读：\n   - 这是一个关于创造力的相位\n   - 描述个体被吸引的艺术形式类型（'艺术'一词取最广泛含义）\n   - 指示可能发展出技能的领域\n   - 通常代表个体变得痴迷和执着的领域，并将这种执念强加于外部世界\n   - 实例：木星与土星呈双五分相 → 作为占星师，痴迷于关于时间（土星）的哲学（木星）\n\n4. 研究发现：\n   - 谐波理论研究者指出，五分相描述个人作品的风格和技术质量\n   - 甚至描述个人行为风格",
+    "variables": [
+      {
+        "name": "相位角度",
+        "type": "数值",
+        "description": "两行星间的角度值（度）"
+      },
+      {
+        "name": "容许度",
+        "type": "数值",
+        "description": "允许的偏差范围（度）"
+      },
+      {
+        "name": "涉及行星",
+        "type": "对象",
+        "description": "形成相位的行星或敏感点"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "创造力表达领域、艺术倾向、执念领域、行为风格特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "相位理论",
+      "创造力分析"
+    ],
+    "importance": "medium",
+    "aspect_family": "5系列相位",
+    "harmonic_division": "5"
+  },
+  "schema_explanation": "添加aspect_family和harmonic_division字段以标识相位所属系列和圆周分割数"
+}

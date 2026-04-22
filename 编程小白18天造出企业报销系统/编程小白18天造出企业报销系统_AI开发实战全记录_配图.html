@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配图 - 编程小白18天造出企业报销系统</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; gap: 12px; }
+
+  .toolbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.95); padding: 12px 20px; display: flex; gap: 10px; z-index: 100; justify-content: center; backdrop-filter: blur(10px); flex-wrap: wrap; }
+  .toolbar button { padding: 8px 20px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; }
+  .toolbar .btn-primary { background: #C44536; color: #fff; }
+  .toolbar .btn-secondary { background: #333; color: #ccc; }
+
+  .slide-label { color: rgba(255,255,255,0.4); font-size: 14px; font-weight: 600; letter-spacing: 2px; margin-top: 28px; }
+  .slide { width: 800px; position: relative; overflow: hidden; border-radius: 8px; flex-shrink: 0; }
+
+  /* 品牌角标 */
+  .brand { position: absolute; top: 18px; left: 22px; display: flex; align-items: center; gap: 7px; z-index: 10; }
+  .brand svg { width: 24px; height: 24px; }
+  .brand span { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+  .brand.light span { color: rgba(255,255,255,0.5); }
+  .brand.dark span { color: rgba(26,51,40,0.4); }
+
+  /* 页码 */
+  .page-num { position: absolute; bottom: 16px; right: 22px; font-size: 11px; z-index: 10; }
+  .page-num.light { color: rgba(255,255,255,0.3); }
+  .page-num.dark { color: rgba(26,51,40,0.3); }
+
+  /* Section Tag */
+  .section-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 4px 12px; border-radius: 4px; margin-bottom: 16px; }
+  .section-tag.on-dark { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+  .section-tag.on-light { background: rgba(26,51,40,0.06); color: rgba(26,51,40,0.45); }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn-primary" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn-secondary" onclick="downloadOne(1)">配图1</button>
+  <button class="btn-secondary" onclick="downloadOne(2)">配图2</button>
+  <button class="btn-secondary" onclick="downloadOne(3)">配图3</button>
+  <button class="btn-secondary" onclick="downloadOne(4)">配图4</button>
+  <button class="btn-secondary" onclick="downloadOne(5)">配图5</button>
+</div>
+
+<!-- ==================== 配图1：报销流程对比（暗底） ==================== -->
+<div class="slide-label">配图 1 · 放在「先看结果」表格之后</div>
+<div class="slide" id="slide-1" style="height:480px;">
+  <div style="position:absolute;inset:0;background:#1A3328;"></div>
+
+  <!-- 品牌角标 -->
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">1/5</div>
+
+  <!-- 内容 -->
+  <div style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:52px 40px 36px;">
+    <div class="section-tag on-dark">BEFORE vs AFTER</div>
+    <div style="font-size:22px;font-weight:800;color:#F2EDE3;margin-bottom:20px;">报销流程：以前 vs 现在</div>
+
+    <!-- 6行对比 -->
+    <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+      <!-- 表头 -->
+      <div style="display:flex;gap:10px;padding:0 4px;margin-bottom:2px;">
+        <div style="width:100px;font-size:11px;color:rgba(255,255,255,0.35);font-weight:700;"></div>
+        <div style="flex:1;font-size:11px;color:rgba(255,255,255,0.35);font-weight:700;text-align:center;">😩 以前</div>
+        <div style="width:24px;"></div>
+        <div style="flex:1;font-size:11px;color:rgba(255,255,255,0.35);font-weight:700;text-align:center;">✨ 现在</div>
+      </div>
+
+      <!-- 行1: 发票收集 -->
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:100px;font-size:12px;font-weight:700;color:#C44536;">发票收集</div>
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">每月底催同事交发票，邮件里手动一个个下载</div>
+        </div>
+        <div style="color:#C44536;font-size:18px;font-weight:900;">→</div>
+        <div style="flex:1;background:rgba(196,69,54,0.1);border:1.5px solid rgba(196,69,54,0.25);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:#F2EDE3;line-height:1.5;">系统自动连接邮箱，定时抓取发票附件</div>
+        </div>
+      </div>
+
+      <!-- 行2: 发票识别 -->
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:100px;font-size:12px;font-weight:700;color:#C44536;">发票识别</div>
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">对着发票手动抄金额、抬头、税号</div>
+        </div>
+        <div style="color:#C44536;font-size:18px;font-weight:900;">→</div>
+        <div style="flex:1;background:rgba(196,69,54,0.1);border:1.5px solid rgba(196,69,54,0.25);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:#F2EDE3;line-height:1.5;">上传照片/PDF，OCR 自动识别全部字段</div>
+        </div>
+      </div>
+
+      <!-- 行3: 费用分类 -->
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:100px;font-size:12px;font-weight:700;color:#C44536;">费用分类</div>
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">自己判断该归哪个科目，经常填错</div>
+        </div>
+        <div style="color:#C44536;font-size:18px;font-weight:900;">→</div>
+        <div style="flex:1;background:rgba(196,69,54,0.1);border:1.5px solid rgba(196,69,54,0.25);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:#F2EDE3;line-height:1.5;">关键词自动分类：滴滴→交通，星巴克→招待</div>
+        </div>
+      </div>
+
+      <!-- 行4: 填报销单 -->
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:100px;font-size:12px;font-weight:700;color:#C44536;">填报销单</div>
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">打开钉钉，手动填几十个字段</div>
+        </div>
+        <div style="color:#C44536;font-size:18px;font-weight:900;">→</div>
+        <div style="flex:1;background:rgba(196,69,54,0.1);border:1.5px solid rgba(196,69,54,0.25);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:#F2EDE3;line-height:1.5;">勾选发票，一键生成审批单</div>
+        </div>
+      </div>
+
+      <!-- 行5: 附件上传 -->
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:100px;font-size:12px;font-weight:700;color:#C44536;">附件上传</div>
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">手动上传发票图片到审批单</div>
+        </div>
+        <div style="color:#C44536;font-size:18px;font-weight:900;">→</div>
+        <div style="flex:1;background:rgba(196,69,54,0.1);border:1.5px solid rgba(196,69,54,0.25);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:#F2EDE3;line-height:1.5;">发票原件自动关联到审批单</div>
+        </div>
+      </div>
+
+      <!-- 行6: 审批跟踪 -->
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:100px;font-size:12px;font-weight:700;color:#C44536;">审批跟踪</div>
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">钉钉上手动查审批状态</div>
+        </div>
+        <div style="color:#C44536;font-size:18px;font-weight:900;">→</div>
+        <div style="flex:1;background:rgba(196,69,54,0.1);border:1.5px solid rgba(196,69,54,0.25);border-radius:8px;padding:10px 14px;">
+          <div style="font-size:12px;color:#F2EDE3;line-height:1.5;">自动同步状态，退回自动回「待报销」</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 配图2：系统界面截图（浅底） ==================== -->
+<div class="slide-label">配图 2 · 放在「系统介绍」处</div>
+<div class="slide" id="slide-2" style="height:500px;">
+  <div style="position:absolute;inset:0;background:#F2EDE3;"></div>
+
+  <!-- 品牌角标（暗色版） -->
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">2/5</div>
+
+  <!-- 内容 -->
+  <div style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:50px 40px 36px;">
+    <div class="section-tag on-light">SYSTEM UI</div>
+    <div style="font-size:20px;font-weight:800;color:#1A3328;margin-bottom:16px;">发票报销助手 · 真实界面</div>
+
+    <!-- 截图容器 -->
+    <div style="position:relative;width:700px;flex:1;border-radius:10px;overflow:hidden;box-shadow:0 8px 32px rgba(26,51,40,0.15);border:1px solid rgba(26,51,40,0.1);">
+      <img src="images/报销系统-新增发票界面.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top center;" />
+
+      <!-- 标注1: 左侧导航 -->
+      <div style="position:absolute;top:24px;left:-2px;display:flex;align-items:center;">
+        <div style="background:#C44536;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:0 6px 6px 0;white-space:nowrap;">❶ 四大功能模块</div>
+      </div>
+
+      <!-- 标注2: OCR识别 -->
+      <div style="position:absolute;top:52%;left:50%;transform:translateX(-50%);">
+        <div style="background:#C44536;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;white-space:nowrap;">❷ OCR 自动识别全字段</div>
+      </div>
+
+      <!-- 标注3: 重复检测 -->
+      <div style="position:absolute;top:30%;right:10px;">
+        <div style="background:#C44536;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;white-space:nowrap;">❸ 重复发票检测</div>
+      </div>
+
+      <!-- 标注4: 一键操作 -->
+      <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);">
+        <div style="background:#C44536;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;white-space:nowrap;">❹ 保存 / 提交报销 一键操作</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 配图3：18天开发时间线（暗底） ==================== -->
+<div class="slide-label">配图 3 · 放在「完整时间线」表格处</div>
+<div class="slide" id="slide-3" style="height:440px;">
+  <div style="position:absolute;inset:0;background:#1A3328;"></div>
+
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">3/5</div>
+
+  <div style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:50px 40px 36px;">
+    <div class="section-tag on-dark">TIMELINE</div>
+    <div style="font-size:22px;font-weight:800;color:#F2EDE3;margin-bottom:24px;">18 天开发全记录</div>
+
+    <!-- 时间轴 -->
+    <div style="width:100%;position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:0 20px;">
+      <!-- 横向主线 -->
+      <div style="position:absolute;top:50%;left:20px;right:20px;height:2px;background:rgba(255,255,255,0.12);transform:translateY(-1px);"></div>
+
+      <!-- 节点行 -->
+      <div style="display:flex;justify-content:space-between;position:relative;z-index:2;height:100%;">
+
+        <!-- Day 1 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:95px;">
+          <div style="background:rgba(196,69,54,0.2);border:1.5px solid rgba(196,69,54,0.4);border-radius:8px;padding:10px 8px;text-align:center;margin-bottom:12px;">
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);">429 余额不足</div>
+          </div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#C44536;border:2px solid #1A3328;"></div>
+          <div style="font-size:14px;font-weight:800;color:#C44536;margin-top:8px;">Day 1</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;text-align:center;">提需求<br>需求膨胀</div>
+        </div>
+
+        <!-- Day 2-3 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:95px;">
+          <div style="background:rgba(196,69,54,0.2);border:1.5px solid rgba(196,69,54,0.4);border-radius:8px;padding:10px 8px;text-align:center;margin-bottom:12px;">
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);">钉钉 OCR 不可用</div>
+          </div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#C44536;border:2px solid #1A3328;"></div>
+          <div style="font-size:14px;font-weight:800;color:#C44536;margin-top:8px;">Day 2-3</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;text-align:center;">OCR 识别<br>跑通</div>
+        </div>
+
+        <!-- Day 5 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:95px;">
+          <div style="background:rgba(100,200,130,0.1);border:1.5px solid rgba(100,200,130,0.3);border-radius:8px;padding:10px 8px;text-align:center;margin-bottom:12px;">
+            <div style="font-size:10px;color:rgba(100,200,130,0.7);">✓ 部署成功</div>
+          </div>
+          <div style="width:12px;height:12px;border-radius:50%;background:rgba(100,200,130,0.8);border:2px solid #1A3328;"></div>
+          <div style="font-size:14px;font-weight:800;color:rgba(100,200,130,0.8);margin-top:8px;">Day 5</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;text-align:center;">上服务器<br>邮箱抓取</div>
+        </div>
+
+        <!-- Day 5-15 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:95px;">
+          <div style="background:rgba(196,69,54,0.2);border:1.5px solid rgba(196,69,54,0.4);border-radius:8px;padding:10px 8px;text-align:center;margin-bottom:12px;">
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);">审批 + 403</div>
+          </div>
+          <div style="width:36px;height:12px;border-radius:6px;background:#C44536;border:2px solid #1A3328;"></div>
+          <div style="font-size:14px;font-weight:800;color:#C44536;margin-top:8px;">Day 5-15</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;text-align:center;">钉钉审批<br>附件存储</div>
+        </div>
+
+        <!-- Day 8 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:95px;">
+          <div style="background:rgba(196,69,54,0.2);border:1.5px solid rgba(196,69,54,0.4);border-radius:8px;padding:10px 8px;text-align:center;margin-bottom:12px;">
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);">HTTPS 才行</div>
+          </div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#C44536;border:2px solid #1A3328;"></div>
+          <div style="font-size:14px;font-weight:800;color:#C44536;margin-top:8px;">Day 8</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;text-align:center;">手机端<br>适配</div>
+        </div>
+
+        <!-- Day 18 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:95px;">
+          <div style="background:rgba(100,200,130,0.1);border:1.5px solid rgba(100,200,130,0.3);border-radius:8px;padding:10px 8px;text-align:center;margin-bottom:12px;">
+            <div style="font-size:10px;color:rgba(100,200,130,0.7);">✓ 60人在用</div>
+          </div>
+          <div style="width:12px;height:12px;border-radius:50%;background:rgba(100,200,130,0.8);border:2px solid #1A3328;"></div>
+          <div style="font-size:14px;font-weight:800;color:rgba(100,200,130,0.8);margin-top:8px;">Day 18</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;text-align:center;">全部上线<br>细节打磨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 配图4：五个经典翻车（浅底） ==================== -->
+<div class="slide-label">配图 4 · 放在「踩坑实录」开头</div>
+<div class="slide" id="slide-4" style="height:480px;">
+  <div style="position:absolute;inset:0;background:#F2EDE3;"></div>
+
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">4/5</div>
+
+  <div style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:50px 36px 36px;">
+    <div class="section-tag on-light">BUG HALL OF FAME</div>
+    <div style="font-size:22px;font-weight:800;color:#1A3328;margin-bottom:18px;">五个经典翻车现场</div>
+
+    <!-- 5 个 bug 卡片 -->
+    <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+
+      <!-- Bug 1 -->
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(26,51,40,0.06);">
+        <div style="font-size:28px;flex-shrink:0;">📋</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:#1A3328;">万物皆「办公费」</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:2px;">不管上传什么发票，全归类为办公费</div>
+        </div>
+        <div style="color:#C44536;font-size:16px;font-weight:900;flex-shrink:0;">→</div>
+        <div style="flex:0.8;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.7);font-weight:600;">上百个关键词 + 权重分类规则</div>
+        </div>
+      </div>
+
+      <!-- Bug 2 -->
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(26,51,40,0.06);">
+        <div style="font-size:28px;flex-shrink:0;">🔴</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:#1A3328;">钉钉审批报错接力赛</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:2px;">修好一个错，后面还有一个等着</div>
+        </div>
+        <div style="color:#C44536;font-size:16px;font-weight:900;flex-shrink:0;">→</div>
+        <div style="flex:0.8;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.7);font-weight:600;">截图给 AI 看真实表单界面</div>
+        </div>
+      </div>
+
+      <!-- Bug 3 -->
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(26,51,40,0.06);">
+        <div style="font-size:28px;flex-shrink:0;">👻</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:#1A3328;">附件过几天就消失了</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:2px;">钉钉 media/upload 只保存 3 天</div>
+        </div>
+        <div style="color:#C44536;font-size:16px;font-weight:900;flex-shrink:0;">→</div>
+        <div style="flex:0.8;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.7);font-weight:600;">切换到个人钉盘永久存储</div>
+        </div>
+      </div>
+
+      <!-- Bug 4 -->
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(26,51,40,0.06);">
+        <div style="font-size:28px;flex-shrink:0;">💵</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:#1A3328;">水电费变成了美元</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:2px;">LaTeX 的 $ 符号被识别为美元</div>
+        </div>
+        <div style="color:#C44536;font-size:16px;font-weight:900;flex-shrink:0;">→</div>
+        <div style="flex:0.8;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.7);font-weight:600;">货币白名单 + 国内票据特征检测</div>
+        </div>
+      </div>
+
+      <!-- Bug 5 -->
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(26,51,40,0.06);">
+        <div style="font-size:28px;flex-shrink:0;">📱</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:#1A3328;">手机上打不开</div>
+          <div style="font-size:11px;color:rgba(26,51,40,0.5);margin-top:2px;">钉钉 H5 手机端强制要求 HTTPS</div>
+        </div>
+        <div style="color:#C44536;font-size:16px;font-weight:900;flex-shrink:0;">→</div>
+        <div style="flex:0.8;">
+          <div style="font-size:11px;color:rgba(26,51,40,0.7);font-weight:600;">域名 + SSL + Nginx 反向代理</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 配图5：你和 AI 各干什么（暗底） ==================== -->
+<div class="slide-label">配图 5 · 放在「拿走即用」段落</div>
+<div class="slide" id="slide-5" style="height:420px;">
+  <div style="position:absolute;inset:0;background:#1A3328;"></div>
+
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">5/5</div>
+
+  <div style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:50px 40px 36px;">
+    <div class="section-tag on-dark">ROLE SPLIT</div>
+    <div style="font-size:22px;font-weight:800;color:#F2EDE3;margin-bottom:20px;">你和 AI 各干什么</div>
+
+    <!-- 左右分栏 -->
+    <div style="width:100%;display:flex;gap:20px;flex:1;">
+
+      <!-- 左栏：你的活 -->
+      <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(196,69,54,0.2);border:1.5px solid rgba(196,69,54,0.35);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:18px;">👤</span>
+          </div>
+          <div>
+            <div style="font-size:16px;font-weight:800;color:#F2EDE3;">你的活</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);">懂业务 = 最大的能力</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">说清楚要什么功能</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">告诉它什么是对的、什么是错的</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">截图 + 复制报错信息</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">用真实场景测试</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">提供公司内部资源</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中间箭头 -->
+      <div style="display:flex;align-items:center;">
+        <div style="font-size:28px;color:rgba(255,255,255,0.2);">⟷</div>
+      </div>
+
+      <!-- 右栏：AI 的活 -->
+      <div style="flex:1;background:rgba(196,69,54,0.08);border:1.5px solid rgba(196,69,54,0.2);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(196,69,54,0.2);border:1.5px solid rgba(196,69,54,0.35);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:18px;">🤖</span>
+          </div>
+          <div>
+            <div style="font-size:16px;font-weight:800;color:#F2EDE3;">AI 的活</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);">写代码 = AI 的强项</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">写代码实现</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">设计技术架构</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">Debug 和修复</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">处理边界情况</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:#C44536;flex-shrink:0;"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);">集成和部署</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部金句 -->
+    <div style="margin-top:16px;padding:10px 24px;background:rgba(196,69,54,0.12);border:1px solid rgba(196,69,54,0.25);border-radius:8px;">
+      <div style="font-size:13px;font-weight:700;color:#F2EDE3;text-align:center;">「你不需要懂编程，但你需要懂你要解决的问题。」</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 下载脚本 ==================== -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+  const SCALE = 2;
+  const slideNames = [
+    '报销流程对比',
+    '系统界面截图',
+    '18天开发时间线',
+    '五个经典翻车',
+    '你和AI各干什么'
+  ];
+
+  async function renderSlide(n) {
+    const el = document.getElementById('slide-' + n);
+    return html2canvas(el, { scale: SCALE, useCORS: true, backgroundColor: null });
+  }
+
+  async function downloadOne(n) {
+    const canvas = await renderSlide(n);
+    canvas.toBlob(blob => saveAs(blob, '配图' + n + '-' + slideNames[n-1] + '.png'));
+  }
+
+  async function downloadAll() {
+    const zip = new JSZip();
+    for (let i = 1; i <= 5; i++) {
+      const canvas = await renderSlide(i);
+      const dataUrl = canvas.toDataURL('image/png');
+      const base64 = dataUrl.split(',')[1];
+      zip.file('配图' + i + '-' + slideNames[i-1] + '.png', base64, { base64: true });
+    }
+    const blob = await zip.generateAsync({ type: 'blob' });
+    saveAs(blob, '报销系统文章配图.zip');
+  }
+</script>
+
+</body>
+</html>

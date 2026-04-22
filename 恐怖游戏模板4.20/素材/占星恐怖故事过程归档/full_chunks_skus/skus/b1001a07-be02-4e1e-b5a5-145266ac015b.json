@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "b1001a07-be02-4e1e-b5a5-145266ac015b",
+    "name": "冥王星落入第十二宫的心理特征与行为模式",
+    "source_ref": {
+      "chunk_id": "chunk_0166",
+      "book_index": 0,
+      "snippet": "Pluto in the Twelfth House... attuned to all the pain and suffering..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘拥有冥王星落入第十二宫的个体"
+    ],
+    "prerequisites": [
+      "冥王星位于第十二宫"
+    ],
+    "constraints": [
+      "不适用于冥王星位于其他宫位的情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (本命盘中冥王星位于第十二宫) THEN 分析其心理投射、行为模式及职业倾向"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **负面心理敏感度与愤世嫉俗**：\n   - 个体对世间所有的痛苦和苦难非常敏感。\n   - 这种敏感度可能导致其对那些明显具有生活增强意义的事物持愤世嫉俗的观点。\n\n2. **负面能量吸收机制（精神垃圾桶）**：\n   - 个体像一个“精神垃圾桶”，简单地吸收周围所有的消极情绪。\n   - 吸收内容包括：他人隐藏在快乐面孔背后的未表达的悲伤和恐惧；被别有用心伪装的隐藏动机。\n\n3. **多疑与自我破坏倾向**：\n   - 怀疑自己或他人的生命在非常普通的日常情境中处于危险之中。\n   - 这种怀疑会制造出一个“秘密敌人”，该敌人表现为明显的偏执、颠覆性或破坏性。\n\n4. **正面特质与洞察力**：\n   - 个体极少回避生活的真实现实。\n   - 通常对人类动机有深刻的理解。\n\n5. **生活主题与职业倾向**：\n   - 探索生命和死亡的奥秘往往是此人所有行为的背景基调。\n   - 这是一个常见的配置，适用于那些关注心理学、死亡或神秘学的人。",
+    "variables": [
+      {
+        "name": "placement",
+        "type": "Astrological_Position",
+        "description": "冥王星位于第十二宫"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation_Profile",
+    "result_template": "提供该个体在心理敏感度、潜在防御机制、洞察力优势及职业兴趣方面的详细分析"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "宫位解读"
+    ],
+    "importance": "high",
+    "astrological_body": "Pluto",
+    "house": "12th House"
+  },
+  "schema_explanation": "添加了'astrological_body'和'house'字段以明确占星学背景；'domain_tags'用于分类占星和心理领域。"
+}

@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "ec4c1162-d156-408e-8d30-a2c673ebd2b0",
+    "name": "水星在双子座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Here, in the sign of its rulership, Mercury is strongly placed."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在双子座的人"
+    ],
+    "prerequisites": [
+      "水星在双子座的位置"
+    ],
+    "constraints": [
+      "水星在守护星座，特质明显"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在双子座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在双子座的特质：\n1. 位置强度：\n   - 在其守护星座\n   - 水星位置强势\n   - 暗示敏捷的头脑\n   - 对新想法和实验开放\n2. 优缺点平衡：\n   - 可能缺乏信念和持久力\n   - 但可能被语言和心理敏捷性所弥补\n3. 观点形成：\n   - 观点较少受道德偏见影响\n   - 更多受事实影响\n4. 性格特点：\n   - 好奇\n   - 容易无聊\n   - 可能有能力同时处理大量刺激\n5. 典型行为：\n   - 伟大的谈话者\n   - 总是在路上，从A冲到B\n   - 边走边想\n   - 用手说话\n6. 学习特点：\n   - 可能是阅读任何东西、倾听任何人的人\n   - 需要尽可能多地尝试想法\n7. 兴趣爱好：\n   - 可能喜欢填字游戏\n   - 文字游戏和纸牌游戏",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "双子座（守护星座）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在双子座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Gemini"
+  },
+  "schema_explanation": "水星在守护星座的解读"
+}

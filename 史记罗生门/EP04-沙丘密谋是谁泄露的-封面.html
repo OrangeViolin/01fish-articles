@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>史记罗生门 EP04 封面</title>
+<style>
+  :root {
+    --paper: #f5ecda;
+    --paper-2: #eedfc3;
+    --ink: #183227;
+    --red: #c74a34;
+    --gold: #d9a34b;
+    --jade: #2c5a4f;
+    --ai: #53b8b0;
+    --ai2: #6bc7ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #101010; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  .toolbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.88); padding: 14px 20px; display: flex; justify-content: center; z-index: 100; }
+  .toolbar button { padding: 10px 20px; border-radius: 10px; border: none; background: var(--red); color: #fff; font-size: 14px; cursor: pointer; font-weight: 700; }
+  .cover {
+    width: 600px; height: 600px; position: relative; overflow: hidden; border-radius: 24px;
+    background:
+      radial-gradient(circle at 76% 18%, rgba(255,255,255,0.18), transparent 24%),
+      radial-gradient(circle at 14% 84%, rgba(217,163,75,0.12), transparent 22%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    box-shadow: 0 26px 70px rgba(0,0,0,0.24);
+  }
+  .cover::before { content: ""; position: absolute; inset: 16px; border-radius: 18px; border: 1px solid rgba(24,50,39,0.08); }
+  .brand { position: absolute; top: 24px; left: 26px; z-index: 10; display: flex; align-items: center; gap: 6px; color: rgba(24,50,39,0.35); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(199,74,52,0.12); }
+  .ep-tag { position: absolute; top: 24px; right: 26px; z-index: 10; font-size: 13px; font-weight: 800; color: rgba(24,50,39,0.3); letter-spacing: 2px; }
+  .ep-tag .num { color: var(--red); }
+  .ring { position: absolute; top: 56px; left: 34px; width: 164px; height: 164px; border-radius: 50%; border: 2px dotted rgba(83,184,176,0.22); }
+  .node { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ai); box-shadow: 0 0 0 4px rgba(83,184,176,0.1); }
+  .node.n1 { top: 84px; left: 46px; }
+  .node.n2 { top: 146px; left: 152px; background: var(--ai2); }
+  .node.n3 { top: 206px; left: 86px; }
+  .line { position: absolute; height: 2px; background: linear-gradient(90deg, rgba(83,184,176,0.08), rgba(83,184,176,0.32), rgba(107,199,255,0.1)); border-radius: 999px; }
+  .line.l1 { width: 82px; top: 90px; left: 50px; transform: rotate(28deg); }
+  .line.l2 { width: 78px; top: 152px; left: 92px; transform: rotate(-32deg); }
+  .pill { position: absolute; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.82); color: var(--jade); font-size: 11px; font-weight: 800; border: 1px solid rgba(83,184,176,0.14); }
+  .pill.p1 { top: 70px; left: 24px; }
+  .pill.p2 { top: 170px; left: 136px; }
+  .note {
+    position: absolute; top: 92px; right: 58px; width: 188px; min-height: 200px; padding: 18px 16px;
+    background: rgba(255,255,255,0.58); border: 1px solid rgba(199,74,52,0.12); border-radius: 18px;
+    box-shadow: 0 16px 32px rgba(24,50,39,0.08); transform: rotate(4deg);
+  }
+  .note-kicker { font-size: 11px; font-weight: 800; color: rgba(199,74,52,0.82); letter-spacing: 1px; margin-bottom: 10px; }
+  .note-title { font-family: KaiTi, STKaiti, "Songti SC", serif; font-size: 28px; color: var(--ink); line-height: 1.2; font-weight: 700; }
+  .note-sub { margin-top: 12px; font-size: 12px; line-height: 1.55; color: rgba(24,50,39,0.48); }
+  .chain {
+    position: absolute; top: 282px; left: 28px; right: 28px; display: flex; justify-content: center; align-items: center; gap: 6px;
+    font-size: 11px; color: rgba(24,50,39,0.25);
+  }
+  .chain .arrow { color: var(--red); opacity: 0.5; }
+  .seal { position: absolute; right: 36px; bottom: 92px; width: 54px; height: 54px; border-radius: 12px; background: rgba(199,74,52,0.1); border: 1px solid rgba(199,74,52,0.15); display: flex; align-items: center; justify-content: center; transform: rotate(-6deg); font-family: KaiTi, STKaiti, serif; font-size: 22px; color: var(--red); font-weight: 700; }
+  .content { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 28px; z-index: 10; }
+  .title { font-family: KaiTi, STKaiti, "Songti SC", serif; font-size: 52px; font-weight: 700; color: var(--ink); line-height: 1.18; letter-spacing: 2px; margin-bottom: 10px; }
+  .title .red { color: var(--red); }
+  .subtitle { font-size: 16px; color: rgba(24,50,39,0.54); line-height: 1.6; margin-bottom: 16px; }
+  .series-bar { display: flex; align-items: center; gap: 8px; }
+  .series-bar .line2 { width: 28px; height: 2px; background: var(--red); opacity: 0.4; border-radius: 1px; }
+  .series-bar .text { font-size: 11px; font-weight: 700; color: rgba(24,50,39,0.3); letter-spacing: 3px; }
+  .tags { position: absolute; bottom: 24px; right: 26px; z-index: 10; display: flex; gap: 6px; }
+  .tag { font-size: 9px; padding: 3px 8px; border-radius: 4px; background: rgba(24,50,39,0.04); color: rgba(24,50,39,0.3); border: 1px solid rgba(24,50,39,0.06); }
+</style>
+</head>
+<body>
+  <div class="toolbar"><button onclick="downloadCover()">下载封面 (3000×3000)</button></div>
+  <div class="cover" id="cover">
+    <div class="brand"><span class="brand-dot"></span><span>01fish</span></div>
+    <div class="ep-tag">EP<span class="num">04</span></div>
+    <div class="ring"></div>
+    <div class="node n1"></div><div class="node n2"></div><div class="node n3"></div>
+    <div class="line l1"></div><div class="line l2"></div>
+    <div class="pill p1">泄密口</div><div class="pill p2">审讯链</div>
+    <div class="note">
+      <div class="note-kicker">密室政变</div>
+      <div class="note-title">幸宦者<br>五六人</div>
+      <div class="note-sub">赵高党羽<br>子婴审讯<br>秦宫遗民</div>
+    </div>
+    <div class="chain">沙丘现场 <span class="arrow">→</span> 子婴口供 <span class="arrow">→</span> 司马迁</div>
+    <div class="seal">谋</div>
+    <div class="content">
+      <div class="title">沙丘密谋<br>是谁<span class="red">泄露的</span></div>
+      <div class="subtitle">一场本不该流出的政变，为什么留下了完整叙述</div>
+      <div class="series-bar"><span class="line2"></span><span class="text">史记罗生门 · AI侦探的史源追踪</span></div>
+    </div>
+    <div class="tags"><span class="tag">沙丘之谋</span><span class="tag">赵高</span><span class="tag">子婴</span></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover() {
+      const canvas = await html2canvas(document.getElementById('cover'), { scale: 5, useCORS: true, backgroundColor: null });
+      canvas.toBlob(blob => saveAs(blob, 'EP04-沙丘密谋是谁泄露的-封面.png'), 'image/png');
+    }
+  </script>
+</body>
+</html>

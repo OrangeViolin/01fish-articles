@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "a8ab2252-904f-4794-8f20-41e4dba6fb56",
+    "name": "黄道十二星座的对极原理",
+    "source_ref": {
+      "chunk_id": "chunk_0033",
+      "book_index": 0,
+      "snippet": "Arguably there are not so much twelve zodiacal signs as six pairs of opposing ones..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "黄道十二星座",
+      "占星图表"
+    ],
+    "prerequisites": [
+      "对十二星座基本定义的了解"
+    ],
+    "constraints": [
+      "不适用于非黄道星座体系"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析占星图表或理解星座本质) THEN (应用对极原理)"
+  },
+  "core_logic": {
+    "logic_type": "Conceptual_Framework",
+    "execution_body": "1. 核心定义：黄道十二星座本质上应被视为六组对立的星座对，每一组都处理特定类型的连续体（continuum）。\n2. 相互依存性：给定星座对的每一方所代表的事物，若没有其对立方的相关特征，就不可能存在。例如：没有学生（双子座），老师（射手座）就无法教学。\n3. 学习机制：每个星座都可以从其对立星座中学到很多东西。\n4. 特质平衡：一个星座的极端特征会受到对立星座影响的调和。\n5. 图表解读重点：有时星盘会在特定的对极性上显示出强烈的侧重，需要对此给予适当关注。\n6. 冲突与特质：这种对立关系既可以描述生活中的“非此即彼”的冲突，但也通常描述性格中的强烈特质。",
+    "variables": [
+      {
+        "name": "星座对",
+        "type": "Pair",
+        "description": "六组相互对立的星座组合"
+      },
+      {
+        "name": "连续体",
+        "type": "Concept",
+        "description": "每组对极所涉及的特定主题谱系"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Concept",
+    "result_template": "理解星座间的互补、对立及平衡关系，用于性格分析和星盘解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学基础",
+      "星座理论"
+    ],
+    "importance": "high",
+    "theoretical_basis": "对立统一"
+  },
+  "schema_explanation": "添加了theoretical_basis字段以说明该概念基于对立统一的哲学基础"
+}

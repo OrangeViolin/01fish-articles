@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "1013be5f-0aa1-4f0a-8ffd-d859e4b60523",
+    "name": "巨蟹座的生理管辖与心理投射规则",
+    "source_ref": {
+      "chunk_id": "chunk_0143",
+      "book_index": 0,
+      "snippet": "The stomach, gall bladder, digestive organs... come under the jurisdiction of Cancer..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘中的巨蟹座配置",
+      "巨蟹座行星",
+      "巨蟹座宫位",
+      "巨蟹座上升"
+    ],
+    "prerequisites": [
+      "确认星盘中存在巨蟹座相关元素（行星、宫头、上升点）"
+    ],
+    "constraints": [
+      "不适用于非巨蟹座区域的其他身体器官解释"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星盘中有巨蟹座元素) THEN (应用生理与心理投射规则)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 生理部位管辖判断：\n   - 巨蟹座管辖的部位包括：胃、胆囊、消化器官（但不包括肠）、乳房。\n\n2. 身体特征与体质倾向：\n   - 乳房特征：若巨蟹座在上升点（特别是上升巨蟹）或个人行星在巨蟹占主导，个体通常拥有显著的乳房。\n   - 体质弱点：由于由月亮守护，该星座可能增加粘液质倾向，以及对寒冷和潮湿的异常脆弱性。\n   - 步态特征：少数强调该星座的人可能会出现类似螃蟹的步态，这可能是由于多种物理原因造成的。\n\n3. 行星在巨蟹座的心理投射：\n   - 基本特质：任何在巨蟹座的行星都会倾向于带有母性、养育或保护的色彩。\n   - 给予与接受：根据具体的行星及其落入的宫位，这种养育特质可能是“给予”他人的，也可能是从他人那里“接受”的。\n   - 母亲体验：任何在巨蟹座的行星（甚至包括外行星和巨蟹宫头）都会唤起个体对其母亲的某种体验，尽管这通常不是描述母亲的主要星盘指标。\n   - 照顾者体验：巨蟹座行星不仅提供关于亲生母亲的体验信息，还提供关于所有后续照顾者的体验信息。\n\n4. 巨蟹座在宫头的生活领域表现：\n   - 总体原则：显示我们在哪些生活领域可能表现出保护和养育的特性。\n   - 第八宫宫头：暗示照顾他人的金钱。\n   - 第六或第十宫宫头：暗示工作或职业涉及养育、安全或保护。\n   - 第七宫宫头：表明一对一关系中将具有母性色彩。\n   - 第十一宫宫头：可能朋友提供家庭和归属感；或者我们照顾朋友，或者朋友照顾我们。",
+    "variables": [
+      {
+        "name": "cancer_placement",
+        "type": "string",
+        "description": "巨蟹座在星盘中的位置（上升、行星、宫头）"
+      },
+      {
+        "name": "planet_type",
+        "type": "string",
+        "description": "行星类型（个人行星/外行星）"
+      },
+      {
+        "name": "house_cusp",
+        "type": "integer",
+        "description": "巨蟹座所在的宫位数字"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "根据巨蟹座的位置，解读个体的生理特征、心理防御机制及特定生活领域的照顾模式。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "医疗占星",
+      "心理占星",
+      "宫位解读"
+    ],
+    "importance": "high",
+    "astrological_sign": "Cancer"
+  },
+  "schema_explanation": "添加了'astrological_sign'字段以明确标识该知识单元所属的星座，便于分类检索。"
+}

@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "23d118c6-1171-4648-bf48-5a6cca2a13fe",
+    "name": "水星复合体定义",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "For additional information...particular attention must also be paid to the whole Mercurial complex."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘",
+      "水星"
+    ],
+    "prerequisites": [
+      "完整星盘数据"
+    ],
+    "constraints": [
+      "需要综合分析多个因素"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (深入分析水星相关特质) THEN 必须考察整个水星复合体"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "水星复合体的完整分析步骤：\n1. 简单视角：水星关联沟通、旅行、思维、身心连接\n2. 复杂视角 - 水星复合体包含：\n   a. 双子座中的所有行星（主要）\n   b. 处女座中的所有行星（次要）\n   c. 第三宫中的所有行星\n   d. 第三宫的守护星\n3. 对复合体中每个元素分析：\n   - 所在星座\n   - 所在宫位\n   - 形成的相位\n4. 综合所有信息得出完整的水星特质描述",
+    "variables": [
+      {
+        "name": "双子座行星",
+        "type": "行星列表",
+        "description": "双子座内的所有行星"
+      },
+      {
+        "name": "处女座行星",
+        "type": "行星列表",
+        "description": "处女座内的所有行星"
+      },
+      {
+        "name": "第三宫行星",
+        "type": "行星列表",
+        "description": "第三宫内的所有行星"
+      },
+      {
+        "name": "第三宫守护星",
+        "type": "行星",
+        "description": "第三宫宫头星座的守护星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "综合水星复合体所有因素，得出完整的水星特质解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星盘分析"
+    ],
+    "importance": "high",
+    "source_section": "The Mercury Complex"
+  },
+  "schema_explanation": "水星复合体是深入占星分析的核心概念"
+}

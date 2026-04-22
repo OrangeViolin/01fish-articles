@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01fish #001 - 春节7天造了120本书</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #E8E3D9;
+        }
+
+        /* 方格纸底 */
+        .world {
+            position: absolute;
+            width: 3600px;
+            height: 2000px;
+            background: #F2EDE3;
+            background-image:
+                linear-gradient(rgba(26,51,40,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26,51,40,0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+            transform-origin: 0 0;
+            transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+            will-change: transform;
+        }
+
+        /* ===== 卡片通用 ===== */
+        .card {
+            position: absolute;
+            cursor: pointer;
+            transition: box-shadow 0.3s, filter 0.3s;
+        }
+
+        .card:hover {
+            filter: brightness(1.02);
+            box-shadow: 8px 8px 0 rgba(26,51,40,0.15) !important;
+        }
+
+        /* 当前聚焦卡片高亮 */
+        .card.active {
+            z-index: 50 !important;
+        }
+
+        /* 胶带 */
+        .tape { position: absolute; height: 26px; z-index: 10; pointer-events: none; }
+        .tape-tl { top: -13px; left: 28px; transform: rotate(-4deg); }
+        .tape-tr { top: -13px; right: 28px; transform: rotate(3deg); }
+        .tape-bl { bottom: -13px; left: 36px; transform: rotate(3deg); }
+        .tape-br { bottom: -13px; right: 28px; transform: rotate(-2deg); }
+        .tape-w80 { width: 80px; }
+        .tape-w100 { width: 100px; }
+        .tape-red { background: rgba(196,69,54,0.13); }
+        .tape-green { background: rgba(26,51,40,0.09); }
+        .tape-yellow { background: rgba(255,248,220,0.5); }
+
+        /* 便签 */
+        .sticky {
+            position: absolute;
+            padding: 10px 14px;
+            font-family: 'Caveat', cursive;
+            font-size: 16px;
+            line-height: 1.4;
+            z-index: 10;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.07);
+            pointer-events: none;
+        }
+        .sticky-y { background: #FFF8DC; color: #1A3328; }
+        .sticky-p { background: #FFE4E1; color: #C44536; }
+        .sticky-g { background: #E8EDEA; color: #1A3328; }
+
+        /* 手绘连线 */
+        .connector {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .connector svg { overflow: visible; }
+        .connector path {
+            fill: none;
+            stroke: #1A3328;
+            stroke-width: 2;
+            stroke-dasharray: 8 6;
+            opacity: 0.2;
+        }
+
+        /* ===== 各卡片 ===== */
+
+        /* 1. 标题 */
+        .c1 {
+            left: 80px; top: 200px;
+            width: 500px; height: 460px;
+            background: #1A3328;
+            padding: 44px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            transform: rotate(-1.2deg);
+            box-shadow: 6px 6px 0 rgba(26,51,40,0.15);
+            z-index: 10;
+        }
+        .c1 .logo { font-family: 'Caveat', cursive; font-size: 22px; color: #7A8C80; margin-bottom: 20px; }
+        .c1 h1 { font-size: 44px; color: #F2EDE3; line-height: 1.35; font-weight: 900; margin-bottom: 16px; }
+        .c1 h1 em { font-style: normal; display: inline-block; background: #C44536; padding: 2px 10px; transform: rotate(-1deg); }
+        .c1 .sub { font-family: 'Caveat', cursive; font-size: 22px; color: #7A8C80; }
+
+        /* 2. 数据 */
+        .c2 {
+            left: 680px; top: 80px;
+            width: 380px; height: 420px;
+            background: white;
+            padding: 40px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            transform: rotate(1deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+            z-index: 10;
+        }
+        .c2 .num { font-family: 'Caveat', cursive; font-size: 120px; font-weight: 700; color: #C44536; line-height: 1; }
+        .c2 .lbl { font-size: 26px; color: #1A3328; font-weight: 800; margin-bottom: 12px; }
+        .c2 .det { font-size: 15px; color: #7A8C80; line-height: 2; }
+        .c2 .stamp {
+            margin-top: 16px; padding: 6px 18px;
+            border: 2px solid #C44536; border-radius: 3px;
+            font-family: 'Caveat', cursive; font-size: 20px; color: #C44536;
+            transform: rotate(-4deg); display: inline-block;
+        }
+
+        /* 3. 痛点 */
+        .c3 {
+            left: 680px; top: 540px;
+            width: 440px; height: 400px;
+            background: white;
+            padding: 36px;
+            display: flex; flex-direction: column; justify-content: center;
+            transform: rotate(-0.5deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+            z-index: 10;
+        }
+        .c3 h2 { font-size: 26px; color: #1A3328; font-weight: 900; margin-bottom: 20px; }
+        .c3 .strip {
+            background: #FFE4E1; padding: 12px 16px; margin-bottom: 8px;
+            border-left: 4px solid #C44536; font-size: 15px; color: #333; line-height: 1.5;
+        }
+        .c3 .strip:nth-child(odd) { transform: rotate(0.3deg); }
+        .c3 .strip:nth-child(even) { transform: rotate(-0.3deg); }
+        .c3 .punchline {
+            margin-top: 16px; padding: 16px; background: #1A3328; color: #F2EDE3;
+            border-radius: 3px; font-size: 18px; font-weight: 800; line-height: 1.5; text-align: center;
+            transform: rotate(0.5deg);
+        }
+        .c3 .punchline span { color: #C44536; }
+
+        /* 4. 三步 */
+        .c4 {
+            left: 1200px; top: 140px;
+            width: 460px; height: 460px;
+            background: #1A3328;
+            padding: 40px;
+            display: flex; flex-direction: column; justify-content: center;
+            transform: rotate(0.7deg);
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.2);
+            z-index: 10;
+        }
+        .c4 h2 { font-family: 'Caveat', cursive; font-size: 34px; color: #F2EDE3; font-weight: 700; margin-bottom: 24px; }
+        .c4 .ticket {
+            background: white; padding: 16px 20px; margin-bottom: 12px;
+            border-left: 5px solid #C44536; display: flex; align-items: flex-start; gap: 14px;
+        }
+        .c4 .ticket:nth-child(odd) { transform: rotate(-0.3deg); }
+        .c4 .ticket:nth-child(even) { transform: rotate(0.4deg); }
+        .c4 .tnum { font-family: 'Caveat', cursive; font-size: 30px; font-weight: 700; color: #C44536; min-width: 28px; line-height: 1; }
+        .c4 .tbody h3 { font-size: 17px; color: #1A3328; font-weight: 700; margin-bottom: 2px; }
+        .c4 .tbody p { font-size: 12px; color: #7A8C80; line-height: 1.4; }
+        .c4 .foot { text-align: center; color: #7A8C80; font-size: 14px; margin-top: 12px; }
+
+        /* 5. 架构 */
+        .c5 {
+            left: 1220px; top: 660px;
+            width: 480px; height: 400px;
+            background: white;
+            padding: 36px;
+            display: flex; flex-direction: column; justify-content: center;
+            transform: rotate(-0.6deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+            z-index: 10;
+        }
+        .c5 h2 { font-size: 26px; color: #1A3328; font-weight: 900; margin-bottom: 20px; }
+        .c5 .abox {
+            background: #F2EDE3; border: 1.5px solid #1A3328;
+            padding: 14px 18px; margin-bottom: 6px; position: relative;
+        }
+        .c5 .abox h3 { font-size: 16px; color: #1A3328; font-weight: 800; margin-bottom: 3px; }
+        .c5 .abox p { font-size: 12px; color: #7A8C80; line-height: 1.5; }
+        .c5 .abox .mt {
+            position: absolute; top: -7px; right: 14px;
+            width: 56px; height: 16px; transform: rotate(2deg);
+        }
+        .c5 .abox .mt.red { background: rgba(196,69,54,0.15); }
+        .c5 .abox .mt.grn { background: rgba(26,51,40,0.1); }
+        .c5 .aconn { text-align: center; font-family: 'Caveat', cursive; font-size: 18px; color: #7A8C80; padding: 1px 0; }
+
+        /* 6. 成本 */
+        .c6 {
+            left: 1780px; top: 100px;
+            width: 400px; height: 440px;
+            background: white;
+            padding: 36px;
+            display: flex; flex-direction: column; justify-content: center;
+            transform: rotate(0.5deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+            z-index: 10;
+        }
+        .c6 h2 { font-size: 26px; color: #1A3328; font-weight: 900; margin-bottom: 20px; }
+        .c6 .receipt {
+            background: #F2EDE3; padding: 18px; border: 1px dashed rgba(26,51,40,0.3); font-family: monospace;
+        }
+        .c6 .rrow { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; color: #333; border-bottom: 1px dotted rgba(26,51,40,0.15); }
+        .c6 .rrow .v { font-weight: 700; color: #1A3328; }
+        .c6 .rrow .v.r { color: #C44536; }
+        .c6 .rtotal { display: flex; justify-content: space-between; padding: 10px 0 0; font-size: 16px; font-weight: 800; color: #C44536; }
+        .c6 .fnote { margin-top: 14px; font-family: 'Caveat', cursive; font-size: 17px; color: #7A8C80; text-align: center; transform: rotate(-1deg); }
+
+        /* 7. 金句 */
+        .c7 {
+            left: 1800px; top: 600px;
+            width: 440px; height: 400px;
+            background: #1A3328;
+            padding: 48px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            transform: rotate(-0.8deg);
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.2);
+            z-index: 10;
+        }
+        .c7 .qm { font-family: 'Caveat', cursive; font-size: 72px; color: #C44536; line-height: 0.5; margin-bottom: 20px; }
+        .c7 .qt { font-size: 30px; color: #F2EDE3; font-weight: 900; line-height: 1.6; margin-bottom: 20px; }
+        .c7 .qt em { font-style: normal; display: inline-block; background: #C44536; padding: 2px 8px; }
+        .c7 .qs { font-family: 'Caveat', cursive; font-size: 19px; color: #7A8C80; line-height: 1.8; }
+
+        /* 8. 闭环 */
+        .c8 {
+            left: 2340px; top: 180px;
+            width: 500px; height: 400px;
+            background: white;
+            padding: 36px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            transform: rotate(0.4deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+            z-index: 10;
+        }
+        .c8 h2 { font-size: 26px; color: #1A3328; font-weight: 900; margin-bottom: 24px; }
+        .c8 .trk { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+        .c8 .tag { padding: 10px 16px; border-radius: 5px; font-size: 14px; font-weight: 700; border: 2px solid #1A3328; background: white; color: #1A3328; }
+        .c8 .tag.hot { background: #C44536; border-color: #C44536; color: white; transform: rotate(-1deg); }
+        .c8 .tag.em { font-size: 17px; padding: 8px 10px; }
+        .c8 .arr { font-family: 'Caveat', cursive; font-size: 20px; color: #7A8C80; }
+        .c8 .ins { margin-top: 16px; font-size: 15px; color: #7A8C80; line-height: 1.8; }
+
+        /* 9. 收尾 */
+        .c9 {
+            left: 2380px; top: 640px;
+            width: 380px; height: 380px;
+            background: #1A3328;
+            padding: 44px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            transform: rotate(-0.6deg);
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.2);
+            z-index: 10;
+        }
+        .c9 .fish { font-size: 52px; margin-bottom: 12px; }
+        .c9 .brand { font-family: 'Caveat', cursive; font-size: 40px; color: #F2EDE3; font-weight: 700; margin-bottom: 6px; }
+        .c9 .sl { font-size: 15px; color: #7A8C80; line-height: 1.7; margin-bottom: 20px; }
+        .c9 .cta {
+            display: inline-block; background: #C44536; color: white;
+            padding: 12px 32px; font-size: 16px; font-weight: 700; border-radius: 3px;
+            transform: rotate(-1.5deg); box-shadow: 3px 3px 0 rgba(0,0,0,0.12);
+        }
+
+        /* ===== 导航 ===== */
+        .nav-bar {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 300;
+            background: rgba(26,51,40,0.9);
+            padding: 8px 16px;
+            border-radius: 28px;
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-dot {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(242,237,227,0.3);
+            background: transparent;
+            color: #F2EDE3;
+            font-family: 'Caveat', cursive;
+            font-size: 15px; font-weight: 700;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .nav-dot:hover { border-color: #F2EDE3; background: rgba(242,237,227,0.1); }
+        .nav-dot.active { background: #C44536; border-color: #C44536; }
+
+        .nav-overview {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(242,237,227,0.3);
+            background: transparent;
+            color: #F2EDE3;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+            margin-right: 8px;
+        }
+
+        .nav-overview:hover { border-color: #F2EDE3; }
+        .nav-overview.active { background: rgba(242,237,227,0.15); border-color: #F2EDE3; }
+
+        /* 摄像头 */
+        .webcam-wrap {
+            position: fixed; bottom: 80px; right: 32px;
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.15);
+            z-index: 200; background: #1A3328;
+            transform: rotate(-2deg);
+        }
+        .webcam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .webcam-wrap.off { display: none; }
+
+        .cam-toggle {
+            position: fixed; bottom: 80px; right: 200px;
+            background: rgba(26,51,40,0.85); color: #F2EDE3; border: none;
+            padding: 8px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; z-index: 200;
+        }
+        .cam-toggle:hover { background: #1A3328; }
+        .cam-toggle.on { background: #C44536; }
+
+        /* 页码 */
+        .page-num {
+            position: fixed; top: 20px; right: 28px;
+            font-family: 'Caveat', cursive; font-size: 22px; color: #7A8C80; z-index: 300;
+        }
+
+        /* 提示 */
+        .hint {
+            position: fixed; top: 20px; left: 28px;
+            font-size: 13px; color: #7A8C80; z-index: 300;
+            transition: opacity 0.5s;
+        }
+        .hint.hide { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="page-num" id="pageNum">全景</div>
+    <div class="hint" id="hint">点击卡片放大 · ← → 翻页 · ESC 回全景</div>
+
+    <div class="webcam-wrap" id="webcam"><video id="camVideo" autoplay playsinline muted></video></div>
+    <button class="cam-toggle" id="camBtn">📷</button>
+
+    <!-- 导航栏 -->
+    <div class="nav-bar">
+        <button class="nav-overview active" id="navOverview" title="全景">⊞</button>
+        <button class="nav-dot" data-idx="0">1</button>
+        <button class="nav-dot" data-idx="1">2</button>
+        <button class="nav-dot" data-idx="2">3</button>
+        <button class="nav-dot" data-idx="3">4</button>
+        <button class="nav-dot" data-idx="4">5</button>
+        <button class="nav-dot" data-idx="5">6</button>
+        <button class="nav-dot" data-idx="6">7</button>
+        <button class="nav-dot" data-idx="7">8</button>
+        <button class="nav-dot" data-idx="8">9</button>
+    </div>
+
+    <!-- 画布世界 -->
+    <div class="world" id="world">
+
+        <!-- 连接线 -->
+        <div class="connector" style="left:540px;top:400px;">
+            <svg width="180" height="60"><path d="M0,30 C40,10 80,50 160,20"/></svg>
+        </div>
+        <div class="connector" style="left:820px;top:480px;">
+            <svg width="60" height="100"><path d="M30,0 C10,30 50,70 30,100"/></svg>
+        </div>
+        <div class="connector" style="left:1050px;top:280px;">
+            <svg width="180" height="60"><path d="M0,40 C50,10 100,50 170,20"/></svg>
+        </div>
+        <div class="connector" style="left:1370px;top:580px;">
+            <svg width="60" height="120"><path d="M30,0 C50,40 10,80 30,110"/></svg>
+        </div>
+        <div class="connector" style="left:1640px;top:300px;">
+            <svg width="180" height="60"><path d="M0,30 C50,5 100,55 160,25"/></svg>
+        </div>
+        <div class="connector" style="left:1860px;top:520px;">
+            <svg width="60" height="120"><path d="M30,0 C10,40 50,80 30,110"/></svg>
+        </div>
+        <div class="connector" style="left:2200px;top:350px;">
+            <svg width="180" height="60"><path d="M0,35 C50,5 100,55 160,20"/></svg>
+        </div>
+        <div class="connector" style="left:2540px;top:560px;">
+            <svg width="60" height="120"><path d="M30,0 C50,40 10,80 30,110"/></svg>
+        </div>
+
+        <!-- 1. 标题 -->
+        <div class="card c1" data-idx="0">
+            <div class="tape tape-tl tape-w100 tape-green"></div>
+            <div class="tape tape-tr tape-w80 tape-red"></div>
+            <div class="logo">01fish · #001</div>
+            <h1>春节七天<br>我造了一座<br><em>AI 印书厂</em></h1>
+            <div class="sub">120 本书 · 20 亿 Token · 一个春节</div>
+            <div class="sticky sticky-y" style="bottom:-18px;right:-8px;transform:rotate(4deg);font-size:15px;">
+                真的，不是标题党 →
+            </div>
+        </div>
+
+        <!-- 2. 数据 -->
+        <div class="card c2" data-idx="1">
+            <div class="tape tape-tl tape-w80 tape-green"></div>
+            <div class="tape tape-br tape-w80 tape-red"></div>
+            <div class="num">120</div>
+            <div class="lbl">本书</div>
+            <div class="det">7 天 · 全自动<br>每本 10–16 万字</div>
+            <div class="stamp">20 亿 TOKEN</div>
+            <div class="sticky sticky-p" style="bottom:-14px;left:-8px;font-size:13px;transform:rotate(-3deg);">
+                ≈ 一套《二十四史》
+            </div>
+        </div>
+
+        <!-- 3. 痛点 -->
+        <div class="card c3" data-idx="2">
+            <div class="tape tape-tl tape-w100 tape-red"></div>
+            <div class="tape tape-tr tape-w80 tape-green"></div>
+            <h2>为什么要造这个？</h2>
+            <div class="strip">✗ 想学时序分析，教材一半讲布尔代数</div>
+            <div class="strip">✗ 想学大模型，书要么太浅要么太旧</div>
+            <div class="strip">✗ 硬核教程，要么过时要么没人写</div>
+            <div class="punchline">不是书不够多<br>是 <span>「恰好适合我」</span> 的不够</div>
+            <div class="sticky sticky-g" style="bottom:-12px;right:-6px;font-size:13px;transform:rotate(3deg);">
+                所以自己印！💡
+            </div>
+        </div>
+
+        <!-- 4. 三步 -->
+        <div class="card c4" data-idx="3">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div>
+            <h2>怎么用？☕ 三步</h2>
+            <div class="ticket">
+                <span class="tnum">1</span>
+                <div class="tbody"><h3>跟龙虾说一句话</h3><p>"帮我写一本 Verilog 相关的书"</p></div>
+            </div>
+            <div class="ticket">
+                <span class="tnum">2</span>
+                <div class="tbody"><h3>去泡杯咖啡</h3><p>自动拆大纲 → 逐章生成 → 排版导出</p></div>
+            </div>
+            <div class="ticket">
+                <span class="tnum">3</span>
+                <div class="tbody"><h3>回来拿 PDF</h3><p>12 章 · 6 万字 · 公式代码全齐</p></div>
+            </div>
+            <div class="foot" style="color:#7A8C80;">一杯咖啡 = 一本书</div>
+            <div class="sticky sticky-y" style="bottom:-16px;right:-6px;font-size:13px;transform:rotate(3deg);">
+                认真的，就这么简单
+            </div>
+        </div>
+
+        <!-- 5. 架构 -->
+        <div class="card c5" data-idx="4">
+            <div class="tape tape-tl tape-w100 tape-green"></div>
+            <div class="tape tape-br tape-w80 tape-red"></div>
+            <h2>怎么做到的？</h2>
+            <div class="abox">
+                <div class="mt red"></div>
+                <h3>① 大纲生成</h3>
+                <p>输入主题 → AI 拆章节。Prompt 约束 = 书的质量。</p>
+            </div>
+            <div class="aconn">↓</div>
+            <div class="abox">
+                <div class="mt grn"></div>
+                <h3>② 逐章流式生成</h3>
+                <p>带摘要写不会忘。断了自动续。</p>
+            </div>
+            <div class="aconn">↓</div>
+            <div class="abox">
+                <div class="mt red"></div>
+                <h3>③ 渲染 & 导出</h3>
+                <p>LaTeX + Mermaid + 代码高亮 → PDF</p>
+            </div>
+            <div class="sticky sticky-y" style="bottom:-14px;right:-6px;font-size:12px;transform:rotate(3deg);">
+                CSS 改了十几版 😅
+            </div>
+        </div>
+
+        <!-- 6. 成本 -->
+        <div class="card c6" data-idx="5">
+            <div class="tape tape-tl tape-w80 tape-red"></div>
+            <h2>算一笔账 🧾</h2>
+            <div class="receipt">
+                <div class="rrow"><span>总消耗</span><span class="v r">20 亿 Token</span></div>
+                <div class="rrow"><span>GLM-5 写书</span><span class="v">10 亿</span></div>
+                <div class="rrow"><span>Claude+GPT 造系统</span><span class="v">~7 亿</span></div>
+                <div class="rrow"><span>总输出</span><span class="v r">1500 万字</span></div>
+                <div class="rtotal"><span>TOTAL</span><span>一套《二十四史》</span></div>
+            </div>
+            <div class="fnote">☝️ 大部分花在「造印书厂」不是「印书」</div>
+        </div>
+
+        <!-- 7. 金句 -->
+        <div class="card c7" data-idx="6">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div>
+            <div class="tape tape-br tape-w80 tape-red"></div>
+            <div class="qm">"</div>
+            <div class="qt">书只是产品<br><em>流水线才是资产</em></div>
+            <div class="qs">福特不是手工造了一辆车<br>而是先造了流水线<br>再让流水线去造车</div>
+        </div>
+
+        <!-- 8. 闭环 -->
+        <div class="card c8" data-idx="7">
+            <div class="tape tape-tl tape-w100 tape-green"></div>
+            <div class="tape tape-tr tape-w80 tape-red"></div>
+            <h2>闭环搓通了 🔄</h2>
+            <div class="trk">
+                <div class="tag em">💡</div><span class="arr">→</span>
+                <div class="tag hot">Auto Writer</div><span class="arr">→</span>
+                <div class="tag">📖 一本书</div>
+            </div>
+            <div class="trk">
+                <div class="tag em">📖</div><span class="arr">→</span>
+                <div class="tag hot">pdf2skills</div><span class="arr">→</span>
+                <div class="tag">🤖 AI 技能</div>
+            </div>
+            <div class="trk">
+                <div class="tag em">🤖</div><span class="arr">→</span>
+                <div class="tag hot">📱 手机</div><span class="arr">→</span>
+                <div class="tag">🎯 随时调用</div>
+            </div>
+            <div class="ins">念头 → 书 → 知识助手，全链路打通</div>
+        </div>
+
+        <!-- 9. 收尾 -->
+        <div class="card c9" data-idx="8">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div>
+            <div class="tape tape-br tape-w80 tape-red"></div>
+            <div class="fish">🐟</div>
+            <div class="brand">01fish</div>
+            <div class="sl">造东西的人<br>记录造东西的故事</div>
+            <div class="cta">关注 01fish</div>
+            <div class="sticky sticky-y" style="bottom:-14px;left:-8px;font-size:13px;transform:rotate(-4deg);">
+                下期：一句话 14000 行代码
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const world = document.getElementById('world');
+        const cards = document.querySelectorAll('.card');
+        const dots = document.querySelectorAll('.nav-dot');
+        const navOverview = document.getElementById('navOverview');
+        const pageNum = document.getElementById('pageNum');
+        const hint = document.getElementById('hint');
+
+        let currentIdx = -1; // -1 = overview
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        // 计算全景缩放（让整个画布可见）
+        const worldW = 2900;
+        const worldH = 1100;
+        const overviewScale = Math.min(vw / worldW, vh / worldH) * 0.85;
+        const overviewX = (vw - worldW * overviewScale) / 2;
+        const overviewY = (vh - worldH * overviewScale) / 2;
+
+        function goOverview() {
+            currentIdx = -1;
+            world.style.transform = `translate(${overviewX}px, ${overviewY}px) scale(${overviewScale})`;
+            cards.forEach(c => c.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            navOverview.classList.add('active');
+            pageNum.textContent = '全景';
+        }
+
+        function goCard(idx) {
+            if (idx < 0 || idx >= cards.length) return;
+            currentIdx = idx;
+            const card = cards[idx];
+            const cl = parseFloat(card.style.left || card.offsetLeft);
+            const ct = parseFloat(card.style.top || card.offsetTop);
+            const cw = card.offsetWidth;
+            const ch = card.offsetHeight;
+
+            // 计算缩放：让卡片占屏幕 75%
+            const scale = Math.min(vw * 0.75 / cw, vh * 0.75 / ch);
+
+            // 让卡片居中
+            const tx = vw / 2 - (cl + cw / 2) * scale;
+            const ty = vh / 2 - (ct + ch / 2) * scale;
+
+            world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+
+            cards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+
+            dots.forEach(d => d.classList.remove('active'));
+            dots[idx].classList.add('active');
+            navOverview.classList.remove('active');
+
+            pageNum.textContent = (idx + 1) + ' / ' + cards.length;
+        }
+
+        // 初始：全景
+        goOverview();
+
+        // 点击卡片
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const idx = parseInt(card.dataset.idx);
+                if (currentIdx === idx) {
+                    goOverview();
+                } else {
+                    goCard(idx);
+                }
+            });
+        });
+
+        // 导航栏
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => goCard(parseInt(dot.dataset.idx)));
+        });
+        navOverview.addEventListener('click', goOverview);
+
+        // 键盘
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { goOverview(); return; }
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                if (currentIdx < cards.length - 1) goCard(currentIdx + 1);
+                else goOverview();
+            }
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (currentIdx > 0) goCard(currentIdx - 1);
+                else if (currentIdx === 0) goOverview();
+                else goCard(cards.length - 1);
+            }
+        });
+
+        // 隐藏提示
+        setTimeout(() => hint.classList.add('hide'), 5000);
+
+        // 摄像头
+        const webcam = document.getElementById('webcam');
+        const camVideo = document.getElementById('camVideo');
+        const camBtn = document.getElementById('camBtn');
+        let camOn = false;
+
+        async function startCam() {
+            try {
+                camVideo.srcObject = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                camOn = true; camBtn.classList.add('on'); camBtn.textContent = '📷 ON';
+                webcam.classList.remove('off');
+            } catch(e) { webcam.classList.add('off'); }
+        }
+        function stopCam() {
+            if (camVideo.srcObject) camVideo.srcObject.getTracks().forEach(t => t.stop());
+            camOn = false; camBtn.classList.remove('on'); camBtn.textContent = '📷';
+            webcam.classList.add('off');
+        }
+        camBtn.addEventListener('click', () => camOn ? stopCam() : startCam());
+        startCam();
+    </script>
+</body>
+</html>

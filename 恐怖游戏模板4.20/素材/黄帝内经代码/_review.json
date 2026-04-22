@@ -1,0 +1,30 @@
+{
+    "passed": true,
+    "summary": "《经络异闻》实现完整，6章叙事、6种不同解密小游戏、CG均通过runtime imageGenerate API调用AI生成、localStorage存档、恐怖UI氛围、分享功能等核心需求全部到位，无critical级别问题。",
+    "issues": [
+        {
+            "severity": "warning",
+            "description": "renderNarrative中向document添加的keyAdvance事件监听，在玩家点击「章节目录」按钮返回章节主页时未被显式移除（仅在enterPuzzle中移除）。虽然因为addEventListener不会重复注册同一函数引用而不会造成堆叠，但旧监听在返回主页后仍存于内存，属于微小泄漏。",
+            "file": "js/app.js",
+            "suggestion": "在showChapterHome调用前加入 document.removeEventListener(keydown, keyAdvance) 以保持清洁"
+        },
+        {
+            "severity": "warning",
+            "description": "ESLint静态分析报告puzzles.js中MutationObserver和share_controller.js中alert未在globals配置中声明，均为标准浏览器内置全局，不影响运行时，属于Lint配置遗漏而非真实错误。",
+            "file": "js/puzzles.js",
+            "suggestion": "在ESLint配置中补充 MutationObserver 和 alert 到globals列表即可消除误报"
+        },
+        {
+            "severity": "warning",
+            "description": "结局页「再读一次」按钮使用了confirm()原生对话框，样式与游戏恐怖氛围不符。其他重置按钮（章节主页的重新开始）也用了confirm()。",
+            "file": "js/app.js",
+            "suggestion": "可将confirm替换为与游戏风格一致的自定义app-modal弹窗，提升整体沉浸感"
+        },
+        {
+            "severity": "warning",
+            "description": "章节主页「返回标题」按钮在当前实现中跳过了恐怖警告弹窗，下次再点「开始」会重新触发警告，行为符合预期，但用户返回标题时若原有未保存状态可能产生困惑。",
+            "file": "js/app.js",
+            "suggestion": "属于设计细节，可在标题页增加一句提示说明进度已自动保存"
+        }
+    ]
+}

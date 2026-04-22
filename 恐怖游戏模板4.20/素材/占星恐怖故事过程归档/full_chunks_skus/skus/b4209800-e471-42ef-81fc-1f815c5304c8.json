@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "b4209800-e471-42ef-81fc-1f815c5304c8",
+    "name": "凯龙回归周期的机制与意义",
+    "source_ref": {
+      "chunk_id": "chunk_0018",
+      "book_index": 0,
+      "snippet": "Chiron returns to its natal position approximately every fifty years..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Chiron",
+      "Ephemeris"
+    ],
+    "prerequisites": [
+      "Knowledge of planetary cycles",
+      "Transit calculation"
+    ],
+    "constraints": [
+      "Irregular orbit requires ephemeris usage"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF analyzing life cycles around ages 50 OR tracking Chiron transits THEN apply this knowledge"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 轨道特征：\n   - 凯龙的轨道非常椭圆（偏心率大），周期不规律。\n   - 必须使用星历表来追踪其行进。\n2. 首次四分相：\n   - 发生时间：从大约 5 岁到 23 岁之间的任何时候，具体取决于它所在的星座。\n3. 凯龙回归（The Chiron Return）：\n   - 发生时间：大约每隔 50 年回归其本命位置。\n   - 意义：对男性和女性来说都是一个重要的门槛跨越。\n4. 回归后的过程：\n   - 重溯：在回归后的几年里，凯龙通过行运重溯了我们在生命形成年（formative years）经历过的所有相位。\n   - 机会：这为我们提供了重新审视并治愈那些领域的机会。\n   - 经历：生活很可能会提供敞开这些领域的经历。\n   - 理解价值：理解这一过程可以帮助我们超越当下发生的事情，通过理解正在重演的过往经验元素。",
+    "variables": [
+      {
+        "name": "Chiron Cycle",
+        "type": "Time Period",
+        "description": "Approx 50 years, elliptical and irregular"
+      },
+      {
+        "name": "Formative Years",
+        "type": "Time Period",
+        "description": "Early life period where aspects originated"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Life Event Prediction",
+    "result_template": "Anticipate a major life review and healing opportunity around age 50, involving the repetition of early life themes through transit aspects."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "预测占星",
+      "生命历程",
+      "行运"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "Focuses specifically on the temporal/mechanical aspect of Chiron which drives psychological processing."
+}

@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "uuid": "0eade466-4d6f-4c33-95d0-0df339552616",
+    "name": "土星的时间法则、收获与成熟机制",
+    "source_ref": {
+      "chunk_id": "chunk_0160",
+      "book_index": 0,
+      "snippet": "对我们活动最大的限制是时间或时间的缺乏..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "生命历程",
+      "职业发展",
+      "身体衰老"
+    ],
+    "prerequisites": [
+      "土星星座与宫位知识"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (预测长期发展、职业成就或生命阶段) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Process_Model",
+    "execution_body": "1. 时间：\n   - 时间是终极边界，使我们能够构建和生活。\n   - 希腊语 Chronos（时间），衍生出 chronic（长期的）、chronology（时间线）等词汇。\n   - 计时困难通常暗示土星原则的问题。\n2. 收获法则：\n   - 俗语 '种瓜得瓜，种豆得豆'。\n   - 土星确保我们得到我们所播种的——不多也不少。\n   - 没有任何东西是不劳而获的。\n   - 定性感觉：不是吝啬，而是严格。\n3. 成为权威：\n   - 土星显示随着时间的推移我们可能擅长的领域。\n   - 年轻时：在土星相关领域通常经历匮乏或剥夺（'Hard Knocks' 学校）。\n   - 成年后：通过经验成为专家和权威。\n   - 转化过程：将最初的不足和贫困（铅）转化为能力（金）。\n   - 涉及职业和工作：土星提供谋生线索，显示我们可以变得熟练的领域。\n4. 身体与衰老：\n   - 皮肤：第一道防线，物理边界。皱纹是衰老的标志。\n   - 骨骼：身体的结构，使我们直立。最坚硬和持久的物质。\n   - 牙齿：受土星掌管。随着年龄增长，牙龈萎缩，暴露更多牙齿（'long in the tooth'）。\n   - 对应原则：在土星模式下，我们希望做经得起时间考验的事情。",
+    "variables": [
+      {
+        "name": "Harvest",
+        "type": "concept",
+        "description": "因果报应或行为的结果"
+      },
+      {
+        "name": "Mastery",
+        "type": "process",
+        "description": "通过经历苦难获得专业能力的过程"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prediction",
+    "result_template": "描述个体长期成就的可能性、成熟的时间线及身体衰老特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "进化占星",
+      "医疗占星"
+    ],
+    "importance": "high",
+    "alchemical_metaphor": "Lead to Gold"
+  },
+  "schema_explanation": "使用炼金术隐喻（点石成金）来解释成熟过程的转化性质"
+}

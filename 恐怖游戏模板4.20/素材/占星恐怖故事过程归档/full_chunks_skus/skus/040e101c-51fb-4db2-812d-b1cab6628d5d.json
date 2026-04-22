@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "040e101c-51fb-4db2-812d-b1cab6628d5d",
+    "name": "第六宫核心主题与定义",
+    "source_ref": {
+      "chunk_id": "chunk_0089",
+      "book_index": 0,
+      "snippet": "Traditionally associated with work, health, servants, employees..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "第六宫"
+    ],
+    "prerequisites": [
+      "已确定宫位划分"
+    ],
+    "constraints": [
+      "不包含具体行星落座的影响"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析第六宫基础含义) THEN (应用核心主题)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心定义：第六宫 fundamentally deals with our concern for maintaining life（维持生命的关注），包括支付房租、衣食住行。如果日常生活维护不当，人容易陷入疾病（dis-ease，身心失衡）。\n2. 工作的本质：\n   - 区别于职业或天命，第六宫关注的是日常生活的仪式感。\n   - 涵盖“我们整天实际做什么”以及我们对它的态度。\n   - 描述如何完成手头的工作以及作为同事的特质。\n   - 暗示了常规、仪式与健康之间的关系（如宗教生活、抚养孩子）。\n   - 工作是常规和仪式的主要提供者，为生活设定结构，是维持生命和“为在这个星球上生存支付租金”的手段。\n3. 服务与仆人：\n   - 描述对维护星球和其中生命的贡献方式。\n   - 涉及服务他人的态度，无论是否有偿或是否为雇员。\n   - 包含工作关系，特别是“不平等的工作关系”（如作为雇员或雇主的态度）。\n   - 广义上包括所有为我们服务的人（餐厅服务员、干洗店、送外卖的年轻人、店员）。\n   - 描述对服务的态度，既包括给予也包括接受。\n4. 身心关系：\n   - 理想情况下，日常工作是将心理属性和问题与物质世界结合的方式。\n   - 如果不能成功结合，就会生病；疾病被定义为内在生活和外在生活失调的情况。\n5. 维护主题：\n   - 涉及饮食、卫生和衣着。\n   - 虽然饮食习惯更多由月亮显示，但第六宫通过食物作为维持身体的方法来描述饮食习惯。\n   - 传统上用于描述身体虚弱的原因（如工作太辛苦、过度放纵等），而不是将所有健康问题都归于此。\n6. 宠物与小动物：\n   - 拥有统治权。\n   - 研究表明，维护动物生命（常规、责任、抚摸和梳理）实际上能延长人类寿命。\n   - 宠物在某种意义上是我们的仆人，因为它们让我们保持健康。",
+    "variables": [
+      {
+        "name": "Sixth House",
+        "type": "Astrological House",
+        "description": "占星学中的第六个宫位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Concept",
+    "result_template": "识别出该宫位代表的工作性质、服务态度、身心健康维护方式及与宠物的关系"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位含义",
+      "基础理论"
+    ],
+    "importance": "high",
+    "category": "General Themes"
+  },
+  "schema_explanation": "添加了category字段以区分通用理论与具体行星配置"
+}

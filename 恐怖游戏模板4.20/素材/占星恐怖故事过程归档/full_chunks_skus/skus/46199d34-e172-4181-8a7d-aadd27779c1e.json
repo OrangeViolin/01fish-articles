@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "46199d34-e172-4181-8a7d-aadd27779c1e",
+    "name": "土元素特征与物质解读",
+    "source_ref": {
+      "chunk_id": "chunk_0091",
+      "book_index": 0,
+      "snippet": "Earthy type tends to be reliable, dependable, practical, thorough, realistic."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星图",
+      "金牛座",
+      "处女座",
+      "摩羯座"
+    ],
+    "prerequisites": [
+      "星图中有土元素强调"
+    ],
+    "constraints": [
+      "当缺乏物质支撑时会感到不安；过度发展会导致僵化"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析土元素金牛座、处女座或摩羯座) OR (评估物质世界和现实感的关注) THEN 应用此描述"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心特质分析：\n   - 象征支持所有生命的地球，可靠、值得信赖。\n   - 务实、彻底、现实、脚踏实地。\n   - 熟练应对生活责任、谋生以及照顾维护身体。\n\n2. 世界观与关注点：\n   - 理解并顺应物质世界的限制。\n   - 理解金钱与财产，意识到自己及他人对这些事物的依赖。\n   - 关注“真实”世界（而非未来可能性），关心“是什么”而非“可能是什么”。\n\n3. 具体表现：\n   - 金牛座与摩羯座：倾向于生产有形可见、可测量的产物。\n   - 缺乏物质时会感到不安。\n   - 处女座特例：由于变动特质和水星守护，可能是最不“土”的土象，感觉带风或像沙子。\n\n4. 安全需求：\n   - 关注金融和物质层面的安全。\n   - 虽有 acquisitive（ acquisitive）和野心，但许多土象类型只需“足够加上一点点”即可感到舒适。\n   - 目标通常比火象类型狭窄。\n\n5. 气质：\n   - 经典土象：性情平和冷静。\n   - 可能具有冷幽默。\n\n6. 过度发展 的表现：\n   - 被物质考虑拖累，不愿让任何事物威胁物质安全。\n   - 无法承担风险，即使在需要改变生活时。\n   - 最坏情况：狭隘、过度谨慎、因循守旧、保守、迟钝（plodder）和例行公事的奴隶。\n   - 修正：火元素或强火行星可以抵消这些倾向。",
+    "variables": [
+      {
+        "name": "Material_Security_Level",
+        "type": "Subjective",
+        "description": "个体对物质安全感的感知程度"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "描述个体的务实程度、物质安全感需求、可靠性及潜在的保守倾向"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "元素分析",
+      "物质世界"
+    ],
+    "importance": "high",
+    "element_type": "Earth"
+  },
+  "schema_explanation": "element_type标识土元素，用于区分关注现实物质的特定知识领域。"
+}

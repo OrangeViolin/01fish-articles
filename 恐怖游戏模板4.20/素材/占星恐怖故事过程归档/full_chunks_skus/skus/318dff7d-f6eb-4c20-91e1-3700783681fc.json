@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "uuid": "318dff7d-f6eb-4c20-91e1-3700783681fc",
+    "name": "金星-冥王星相位心理与行为特征",
+    "source_ref": {
+      "chunk_id": "chunk_0050",
+      "book_index": 0,
+      "snippet": "This type may be attracted to the deep, dark and unfathomable..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人星图",
+      "心理分析",
+      "关系模式"
+    ],
+    "prerequisites": [
+      "星图中存在金星与冥王星的相位"
+    ],
+    "constraints": [
+      "不适用于无此相位的个体"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (个人星图中金星与冥王星形成相位) THEN 分析其关系、情感及审美特征"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 吸引力与魅力：\n   - 个体可能被深沉、黑暗和不可测的事物吸引，或通过散发这些特质吸引他人。\n   - 具有极强的魅力，善于知道如何取悦他人。\n\n2. 关系模式：\n   - 通常预示着激烈、高度带电的“命中注定”的关系。\n   - 若因恐惧亲密关系带来的痛苦、拒绝和创伤，可能表现为永久单身。\n   - 情感生活以短暂的强烈爆发为特征。\n   - 可能包含情感无法满足、贪婪、嫉妒、引发他人嫉妒，以及纠缠混乱的三角关系。\n   - 最佳情况下，能够与他人建立诚实和深层的联系。\n\n3. 禁忌与性：\n   - 可能涉及具有禁忌色彩的关系，如同性恋或跨种族关系。\n   - 个体通常不得不以某种方式与社会性禁忌作斗争。\n\n4. 美貌与权力：\n   - 强烈意识到美貌即权力，有能力改变自己和他人的外貌。\n   - 可能导致对美容行业或整容手术的兴趣或技能。\n   - 与“死”衣服的再生有关（如改造跳蚤市场买的衣服）。\n\n5. 金钱与权力：\n   - 这是一个金钱与权力的组合。\n   - 有时与股票市场交易、银行业和勒索有关。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别个体在关系中的强烈程度、潜在的禁忌倾向以及将美貌/金钱转化为权力的能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理学",
+      "关系分析"
+    ],
+    "importance": "high",
+    "aspect_type": "Personal"
+  },
+  "schema_explanation": "添加了aspect_type以区分个人心理相位与世俗周期"
+}

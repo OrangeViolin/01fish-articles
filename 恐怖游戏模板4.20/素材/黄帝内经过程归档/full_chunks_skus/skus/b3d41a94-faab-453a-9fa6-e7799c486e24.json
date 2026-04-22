@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "uuid": "b3d41a94-faab-453a-9fa6-e7799c486e24",
+    "name": "人体衰老进程与气衰规律",
+    "source_ref": {
+      "chunk_id": "chunk_0005",
+      "book_index": 0,
+      "snippet": "年四十，而阴气自半也，起居衰矣；年五十，体重，耳目不聪明矣..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "中老年人",
+      "养生人群"
+    ],
+    "prerequisites": [
+      "年龄超过40岁",
+      "未掌握七损八益之道"
+    ],
+    "constraints": "针对自然衰老过程，非外伤或急性病"
+  },
+  "trigger": {
+    "condition_logic": "IF (年龄 >= 40岁) THEN 评估自然衰老阶段及生理表现"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 四十岁阶段：\n   - 生理变化：阴气自然衰减一半（“阴气自半”）。\n   - 表现：起居作息功能开始衰退。\n\n2. 五十岁阶段：\n   - 生理变化：身体笨重，肝肾精血不足。\n   - 表现：耳朵不聪，眼睛不明（“耳目不聪明”）。\n\n3. 六十岁阶段：\n   - 生理变化：阴气萎缩（阴痿），元气大衰，九窍功能减退。\n   - 病机：下焦虚弱，上焦实满（下虚上实）。\n   - 表现：涕泪俱出（流鼻涕、淌眼泪）。\n\n4. 衰老原因与对策：\n   - 原因：不知“七损八益”的道理。\n   - 对策：智者察同（未病先防），愚者察异（病后调养）；通过无为、恬憺、虚无之守来养生，可延年益寿。",
+    "variables": [
+      {
+        "name": "阴气自半",
+        "type": "Physiological State",
+        "description": "40岁时肾阴精气衰减过半"
+      },
+      {
+        "name": "七损八益",
+        "type": "Concept",
+        "description": "古代房中养生或阴阳调节的具体方法"
+      },
+      {
+        "name": "下虚上实",
+        "type": "Pathology",
+        "description": "下元不足，阳气浮越于上的病理状态"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Health_Assessment",
+    "result_template": "处于[40/50/60+]岁衰老阶段，表现：[具体症状]，建议：[养生原则]"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "养生",
+      "老年医学",
+      "生理学"
+    ],
+    "importance": "medium",
+    "source_section": "阴阳应象大论篇第五"
+  },
+  "schema_explanation": "整理了《黄帝内经》中关于人类自然衰老的时间表和具体生理特征，以及养生的基本原则。"
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "f98b6356-815b-47e6-b082-6260e4e48ad7",
+    "name": "水星与身体部位",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "There can be little doubt that Mercury plays a major part in its functioning."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "身体部位"
+    ],
+    "prerequisites": [
+      "理解神经系统的功能"
+    ],
+    "constraints": [
+      "需结合其他行星综合分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析与水星相关的身体部位) THEN 应用此对应关系"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星与身体部位的对应：\n1. 神经系统：\n   - 神经系统的功能是将信息传递到大脑和其他器官及身体部位\n   - 水星在其功能中起主要作用\n2. 肺和呼吸系统：\n   - 属于水星/双子座复合体\n3. 手：\n   - 属于水星/双子座复合体\n4. 四肢：\n   - 因为腿帮助我们从一个地方到另一个地方\n   - 水星可以告知我们所有四肢的信息\n5. 蛇杖的象征：\n   - 赫尔墨斯携带带有双蛇缠绕的有翼手杖\n   - 一条通常被认为是雌性，另一条是雄性\n   - 蛇杖已成为医学各分支的标志\n6. 蛇杖的可能来源：\n   - 手杖允许赫尔墨斯让任何人入睡\n   - 或因为赫尔墨斯与炼金术相关\n   - 炼金术是医学和药理学的前身\n7. 蛇杖的象征意义：\n   - 一条蛇代表阴能量\n   - 另一条蛇代表阳能量\n   - 缠绕它们的手杖可解释为脊髓\n   - 蛇的交叉发生七次\n   - 几乎肯定象征七个脉轮——身体的电磁能量中心\n   - 蛇杖也可代表DNA双螺旋",
+    "variables": [
+      {
+        "name": "身体部位",
+        "type": "部位列表",
+        "description": "神经系统、肺、手、四肢"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "识别与水星相关的身体部位和健康问题"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "医疗占星"
+    ],
+    "importance": "high",
+    "source_section": "The Body"
+  },
+  "schema_explanation": "身体部位对应是医疗占星的核心"
+}

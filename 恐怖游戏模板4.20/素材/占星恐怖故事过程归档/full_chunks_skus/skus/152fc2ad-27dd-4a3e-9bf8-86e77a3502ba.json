@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "152fc2ad-27dd-4a3e-9bf8-86e77a3502ba",
+    "name": "T-Square 的重复能量分析法",
+    "source_ref": {
+      "chunk_id": "chunk_0106",
+      "book_index": 0,
+      "snippet": "The way to begin thinking about this T-square... is to notice any repeated energies"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "T-Square 相位格局"
+    ],
+    "prerequisites": [
+      "识别出T-Square中的行星",
+      "知晓星座守护关系"
+    ],
+    "constraints": [
+      "仅适用于T-Square或类似复杂相位格局"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析T-Square) THEN 执行重复能量识别步骤"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 识别参与行星：列出构成T-Square的所有行星。\n2. 检查重复能量（三重/双重影响）：\n   - 检查行星本身的属性。\n   - 检查行星所在的星座及其守护星（例如：海王星位于射手座，传统由木星守护）。\n   - 检查行星所守护的宫位（例如：火星是第九宫的守护星）。\n3. 综合风味：\n   - 示例（三重木星味）：木星参与 + 海王星在射手座（木星守护）+ 火星守护第九宫。\n   - 示例（双重水星味）：火星在处女座（水星守护）+ 木星在双子座（水星守护）。\n4. 确定性质：结合重复能量确定配置性质（例如：水星、木星和变动宫性质结合 = 决定性的不安分、探索性、漫游品质）。\n5. 检查空腿：观察T-Square的“空腿”落入的宫位，这暗示了该格局描述的故事所涉及的生活领域（例如：空腿落入第七宫，暗示婚姻卷入其中）。",
+    "variables": [
+      {
+        "name": "repeated_energies",
+        "type": "List",
+        "description": "通过守护关系和宫位发现的重复行星能量"
+      },
+      {
+        "name": "empty_leg",
+        "type": "House",
+        "description": "T-Square中缺失对冲轴的宫位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Qualitative_Analysis",
+    "result_template": "得出该T-Square的核心主题（如不安分、探索性）及其影响的生活领域（如婚姻）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "T型三角",
+      "星盘解读技巧"
+    ],
+    "importance": "high",
+    "case_example": "Henry VIII's Jupiter-Neptune-Mars T-Square"
+  },
+  "schema_explanation": "添加了'case_example'字段，因为原文详细拆解了亨利八世的星图作为具体教学案例。"
+}

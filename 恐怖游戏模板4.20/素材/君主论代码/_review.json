@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "summary": "《国家机器》完整实现了全部核心需求：7章第一人称恐怖叙事、15个选择节点、7种不同章末解密小游戏、通过Runtime SDK真实调用imageGenerate生成CG插图与背景图、localStorage存档、恐怖警告弹窗、章节线性解锁、结局页、分享海报、埋点分析，代码分离为多个独立JS/CSS文件，无密钥泄露，静态校验零错误。",
+  "issues": [
+    {
+      "severity": "warning",
+      "description": "第4章连线谜题（renderWire）向 window 注册了 resize 事件监听器，但玩家点击「放弃，回到章节目录」时该监听器未被移除，残留引用已卸载的 canvas 节点，可能在窗口缩放时抛出异常。",
+      "file": "js/game-puzzles.js",
+      "suggestion": "在 renderChapters 或 pz-back 的点击回调中调用 window.removeEventListener，或在 renderPuzzleScene 卸载前统一清理。"
+    },
+    {
+      "severity": "warning",
+      "description": "第7章迷宫谜题（renderMaze）的 keydown 监听器仅在通关时通过 onSolved 路径移除，玩家中途放弃时该监听器仍存在，会导致在章节目录页按方向键触发无效逻辑。",
+      "file": "js/game-puzzles.js",
+      "suggestion": "在 pz-back 按钮点击回调中同样调用 window.removeEventListener 移除该 onKey 监听器。"
+    },
+    {
+      "severity": "warning",
+      "description": "第3章拼图谜题（renderJigsaw）在 imageUrl 为 null（即生图 API 不可用时跳过生成的情况）时，碎片背景图加载失败，拼图呈现为一批空白色块，玩家仍可完成拼放但无法获得视觉内容。",
+      "file": "js/game-puzzles.js",
+      "suggestion": "渲染拼图前检测 imageUrl 是否有效；若为 null，可展示纯色分区占位色块或提示「图像尚未召唤」，避免用户迷惑。"
+    }
+  ]
+}

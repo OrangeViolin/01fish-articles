@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "uuid": "06feef8b-0382-4efc-8516-b8c48dd31805",
+    "name": "根据客色深浅选择治疗方案",
+    "source_ref": {
+      "chunk_id": "chunk_0009",
+      "book_index": 0,
+      "snippet": "其色见浅者，汤液主治，十日已。其见深者，必齐主治"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "面诊患者",
+      "客色（病色）显现者"
+    ],
+    "prerequisites": [
+      "观察到面部鼻部上下左右出现客色"
+    ],
+    "constraints": [
+      "若色赤面脱，则为不治之症"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (观察到面部有客色) THEN 根据色泽深浅分级治疗"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 观察部位：注意客色呈现在鼻部上下左右的不同部位，并观察其深浅。\n2. 浅色处理：\n   - 症状：客色显露浅（病轻）。\n   - 治疗：用五谷汤液调理。\n   - 疗程：约十天痊愈。\n3. 深色处理：\n   - 症状：客色显露深（病重）。\n   - 治疗：必须用汤剂治疗。\n   - 疗程：约二十一天痊愈。\n4. 极深色处理：\n   - 症状：客色显露太深（病更严重）。\n   - 治疗：用药酒治疗。\n   - 疗程：需百日左右才能痊愈。\n5. 死症判断：\n   - 症状：色赤且面容消瘦。\n   - 预后：不治。\n   - 特例：如果气色不赤，面容不消瘦，虽经百日仍可痊愈。\n6. 其他死征：脉短气绝者死；温热病而阴血虚极者死。",
+    "variables": [
+      {
+        "name": "汤液",
+        "type": "Treatment",
+        "description": "五谷汤液"
+      },
+      {
+        "name": "必齐",
+        "type": "Treatment",
+        "description": "汤剂"
+      },
+      {
+        "name": "大（泰）",
+        "type": "Description",
+        "description": "甚、太深"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Plan",
+    "result_template": "根据颜色深浅确定治疗手段（汤液/汤剂/药酒）及预计痊愈时间"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "诊断学",
+      "治疗方案"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "将面色的深浅程度与具体的治疗手段及康复时间建立了明确的映射关系，并包含了死症的识别标准。"
+}

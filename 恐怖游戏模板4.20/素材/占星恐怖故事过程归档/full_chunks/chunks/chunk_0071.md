@@ -1,0 +1,40 @@
+---
+id: chunk_0071
+title: Part Two: Aspect Patterns (Part 2) (Part 1) (Part 2)
+---
+
+Sun-Pluto
+
+This aspect is usually descriptive of a very driven, single-minded, purposeful and even ruthless nature. For many, self-improvement and self-development become the obsession and huge personal transformations can be associated with this combination. Occasionally there are stories of a criminal-turned-saint or a rags-to-riches experience. There is often a decision at some point in the life to live or die, and en route to that decision, many will undergo despair and self-destructive episodes and have to deal with their (usually) markedly poor self-image. Before this happens, there can be a tendency to sabotage their life, and sometimes to throw themselves into the most difficult situations. There is often a very strong tie with the father figure, although there will often have been something remote about him. The death of the father is usually a particularly painful, but ultimately a hugely transformative and revealing, time.
+
+Moon-Mercury
+
+This is a good combination for talking about everyday matters, and potentially for understanding and discussing feelings. Excellent for keeping a journal; maybe everyone with tight contacts between these bodies would benefit from keeping a diary. It can also be associated with imaginative writing, soap operas and kitchen-sink dramas. Also with gossip on the one hand, and with sympathetic communication on the other. It is to be associated with common sense or the reverse. Hard aspects can suggest a head-versus-heart clash and sometimes memory problems. Moon-Mercury can indicate a mother figure who is talkative and sometimes overly rational or irrational, and may describe important relationships with aunts (especially) and uncles (as the siblings of the mother).
+
+Moon-Venus
+
+The combination provides a strong feminine feeling to the chart but the hard aspects especially suggest a clash between the two feminine principles. It is suggestive of loving feelings, of care and consideration given, received or craved for, depending on the aspect and chart overall. Squares especially are sometimes descriptive of the spoilt child, forever showered with gifts or sweets – although sometimes struggling to find more tangible proof of love. Perhaps Mum wants to be out enjoying herself and is assuaging her guilt at neglecting maternal or domestic matters, whether she imagines that this is the case or whether she really does it. Usually there is a strong wish to be cushioned from physical and material hardship and, ever wanting to keep things nice, some with this combination can be over-accommodating, habitually caving in under the slightest pressure. This is sometimes a duo to connect with great consumerism and materialism, and no one enjoys giving and receiving gifts so much as a strongly Moon-Venus type.
+
+Moon-Mars
+
+Direct and authentic in behaviour, to feel is to act for most Moon-Mars people. Rarely content to stay on the periphery of whatever is going on, these individuals have an urge to get involved. Many will have experienced acute domestic discord when young; or the threat can come without it – either the feeling or reality of being raised on a bombsite can sometimes feature. Sensitive to threat, fiercely protective and easily aroused, this can be a very brave but also touchy and sometimes volatile combination, especially where the hard aspects are concerned. Mum will often have been sexually precocious, young and inexperienced in maternal matters. The individual may grow to be angry with her or strongly protective of her. Non-involvement with the maternal figure is not often an option. This combination can also be associated with all aspects of ‘fast food’ (including snatched meals, eating on impulse or when angry) as well as with home decorating and do-it-yourself activities.
+
+Moon-Jupiter
+
+Strongly protective of themselves and others, this combination can be associated with a generous, caring nature. Frequently, warmth and hospitality go with the territory but so do over-eating, over-cooking and greed and wastefulness generally. Hard aspects describe exaggerated feelings and a tendency to get emotional issues, and the day-to-day ups and downs of life, out of proportion. Something of the quality of a big baby (emotionally) can continue into adulthood. Eating patterns can be attached to the person’s religion or other beliefs. Most with these contacts will feel at home among other cultures and may even live abroad. Mother-issues tend to be exaggerated and she may be experienced variously as social-climbing, hysterical or irrational. In mundane charts, this duo is a signature of mass hysteria or at least huge emotional outpourings.
+
+Moon-Saturn
+
+Hard aspects often describe a lack of warmth and emotional softness in early life. Poverty and a feeling of ‘bleak house’ is common, so that material survival, and therefore the need for one or both parents to work all hours, takes precedence over other aspects of family life. Usually there is a strong need to feel secure both emotionally and financially and a disinclination to take risks in these areas. Indicative of a frugal temperament, it is excellent for all situations requiring the management of time or money. Men are often shy with women and sometimes frightened of them. Both sexes can be fearful of being emotionally or domestically responsible for others, although some will become an authority in such matters. This is a contact commonly found in professional mothering situations, catering and the construction trades.
+
+Moon-Uranus
+
+This aspect can indicate wilful behaviour and lightning changes of mood. Frequently it denotes unpredictable happenings in childhood and inconsistency in the parenting that was received. It can indicate touchy behaviour due to an over-sensitivity to rejection and perceived slights. Sometimes the need to be independent emotionally (and in life generally) leads to behaviour that is uncompromising and rejecting of others’ help and care. Thus, feelings of alienation and separation sometimes feature. There is often a need to change their home life frequently and drastically; this can manifest as changes of partner, home, country or merely a penchant for redecorating. Many for whom this combination is strong feel more comfortable living on their own (living independently). Squares between these planets are often a hallmark of the single parent, especially in women’s charts.
+
+Moon-Neptune
+
+This denotes sensitivity, impressionability, an accommodating nature and often a longing for unconditional love, nurturance, succour and security. It is often descriptive of a yearning for the ideal (and often unobtainable) domestic and emotional experience. Physically, this can mean the yearning for (or attainment of) the ideal home but it is also frequently descriptive of domestic chaos, maybe because some with this placement want to escape the drudgery of domestic chores. Early experiences of abandonment often feature; the mother figure may be experienced as weak, unstable or a victim in some way. It can sometimes be associated with addictions or with relationships with co-dependency issues. It is an excellent combination both for the arts and for work in charitable and voluntary sectors.
+
+Moon-Pluto
+
+Those with this contact may feel more comfortable when relating with others for intense but short bursts. Some feel more comfortable living on their own. The feeling of being invaded and intruded upon by mother (sometimes), and by people generally (often), can feed a strong need for privacy. There is usually great sensitivity to treachery and betrayal in and out of the home. Individuals rarely live lightly and the aspect often describes a familiarity with and/or an ability to process crises, sometimes due to early brushes with tragedy, death or mental illness in the family. Not afraid to confront and demolish, Moon-Pluto skills can include the empowering of others, the transforming of family situations and the regeneration of homes and gardens.

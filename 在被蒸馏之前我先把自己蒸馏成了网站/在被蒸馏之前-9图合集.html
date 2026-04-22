@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>在被蒸馏之前 · 9 图图文</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #f5f3ff;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+  .toolbar {
+    position: fixed; top: 20px; right: 20px; z-index: 1000;
+    background: white; padding: 16px; border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(139, 92, 246, 0.25);
+    display: flex; flex-direction: column; gap: 10px; width: 200px;
+  }
+  .toolbar h3 { font-size: 14px; color: #6b21a8; margin-bottom: 4px; }
+  .toolbar button {
+    padding: 10px 14px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    color: white; font-weight: 600; cursor: pointer; font-size: 13px;
+    transition: transform 0.15s;
+  }
+  .toolbar button:hover { transform: translateY(-2px); }
+  .toolbar button.secondary { background: #e9d5ff; color: #6b21a8; }
+  .toolbar .status { font-size: 11px; color: #9333ea; min-height: 14px; }
+
+  .gallery { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  .slide-wrap { position: relative; }
+  .slide-label {
+    position: absolute; top: -28px; left: 0;
+    font-size: 13px; color: #9333ea; font-weight: 600;
+  }
+  .slide-label .dl { margin-left: 12px; color: #ec4899; cursor: pointer; text-decoration: underline; }
+
+  /* 3:4 slide - 1080x1440 */
+  .slide {
+    width: 1080px; height: 1440px;
+    position: relative; overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.15);
+    transform: scale(0.6); transform-origin: top left;
+    margin-bottom: -576px; /* 1440*0.4 to close the gap from scale */
+  }
+  /* wrapper to keep layout consistent after scale */
+  .slide-wrap { height: calc(1440px * 0.6 + 40px); width: calc(1080px * 0.6); margin: 0 auto; }
+
+  /* ========== 通用元素 ========== */
+  .brand-logo {
+    position: absolute; top: 48px; left: 56px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 22px; font-weight: 700; color: #6b21a8; z-index: 10;
+  }
+  .brand-logo .dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+  }
+  .page-num {
+    position: absolute; bottom: 48px; right: 56px;
+    font-size: 18px; color: rgba(107, 33, 168, 0.3); font-weight: 600; z-index: 10;
+  }
+
+  /* ========== Slide 1: 封面 ========== */
+  .slide-1 {
+    background: linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #FDF2F8 100%);
+  }
+  .slide-1 .fox-bg {
+    position: absolute; right: -80px; top: 120px;
+    font-size: 520px; opacity: 0.08; line-height: 1;
+    filter: drop-shadow(0 20px 40px rgba(168, 85, 247, 0.3));
+  }
+  .slide-1 .hot-tag {
+    position: absolute; top: 160px; left: 56px;
+    background: white; padding: 10px 22px; border-radius: 999px;
+    font-size: 20px; color: #9333ea; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.15);
+  }
+  .slide-1 .hot-tag::before { content: '🔥 '; }
+  .slide-1 h1 {
+    position: absolute; top: 280px; left: 56px; right: 56px;
+    font-size: 100px; font-weight: 900; line-height: 1.15;
+    color: #1f1033; letter-spacing: -2px;
+  }
+  .slide-1 h1 .gradient {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .slide-1 .sub {
+    position: absolute; top: 680px; left: 56px; right: 56px;
+    font-size: 34px; color: #6b21a8; font-weight: 500; line-height: 1.5;
+  }
+  .slide-1 .big-fox {
+    position: absolute; bottom: 180px; left: 50%; transform: translateX(-50%);
+    font-size: 360px; line-height: 1;
+    filter: drop-shadow(0 20px 40px rgba(236, 72, 153, 0.25));
+  }
+  .slide-1 .url {
+    position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+    background: white; padding: 14px 32px; border-radius: 999px;
+    font-size: 24px; color: #9333ea; font-weight: 600;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.2);
+  }
+
+  /* ========== Slide 2: 蒸馏热点 ========== */
+  .slide-2 {
+    background: linear-gradient(180deg, #FAF5FF 0%, #FDF4FF 100%);
+    padding: 140px 80px 80px;
+  }
+  .slide-2 .eyebrow {
+    font-size: 22px; color: #9333ea; font-weight: 600; margin-bottom: 12px;
+  }
+  .slide-2 h2 {
+    font-size: 72px; font-weight: 900; color: #1f1033; line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .slide-2 .lead { font-size: 26px; color: #6b21a8; line-height: 1.6; margin-bottom: 56px; }
+  .slide-2 .repo-list { display: flex; flex-direction: column; gap: 20px; }
+  .slide-2 .repo {
+    background: white; padding: 28px 32px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.08);
+    border: 2px solid #f3e8ff;
+  }
+  .slide-2 .repo .name {
+    font-size: 32px; font-weight: 700; color: #1f1033;
+  }
+  .slide-2 .repo .name .at { color: #9333ea; font-weight: 500; }
+  .slide-2 .repo .star {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    color: white; padding: 10px 20px; border-radius: 999px;
+    font-size: 22px; font-weight: 700;
+  }
+  .slide-2 .caption {
+    margin-top: 40px; font-size: 22px; color: #7c3aed;
+    text-align: center; font-style: italic;
+  }
+
+  /* ========== Slide 3: 反转命题 ========== */
+  .slide-3 {
+    background: linear-gradient(180deg, #FAF5FF 0%, #FDF4FF 100%);
+    padding: 140px 80px 100px;
+  }
+  .slide-3 .eyebrow { font-size: 22px; color: #9333ea; font-weight: 600; margin-bottom: 12px; }
+  .slide-3 h2 {
+    font-size: 66px; font-weight: 900; color: #1f1033; line-height: 1.15;
+    margin-bottom: 56px;
+  }
+  .slide-3 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .slide-3 .col {
+    background: white; padding: 40px 32px; border-radius: 24px;
+    border: 2px solid #f3e8ff;
+  }
+  .slide-3 .col.active {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    border: none;
+  }
+  .slide-3 .col .tag {
+    display: inline-block; padding: 8px 18px; border-radius: 999px;
+    font-size: 20px; font-weight: 700; margin-bottom: 20px;
+  }
+  .slide-3 .col:not(.active) .tag { background: #f3e8ff; color: #9333ea; }
+  .slide-3 .col.active .tag { background: rgba(255,255,255,0.25); color: white; }
+  .slide-3 .col .title {
+    font-size: 36px; font-weight: 900; color: #1f1033; margin-bottom: 28px;
+  }
+  .slide-3 .col.active .title { color: white; }
+  .slide-3 .col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .slide-3 .col li {
+    font-size: 22px; line-height: 1.5; color: #4c1d95;
+    padding-left: 28px; position: relative;
+  }
+  .slide-3 .col.active li { color: white; }
+  .slide-3 .col li::before {
+    content: '✗'; position: absolute; left: 0; top: 0;
+    color: #ec4899; font-weight: 900;
+  }
+  .slide-3 .col.active li::before {
+    content: '✓'; color: #fde68a;
+  }
+  .slide-3 .punchline {
+    margin-top: 56px; font-size: 34px; font-weight: 700;
+    color: #9333ea; text-align: center; line-height: 1.4;
+  }
+  .slide-3 .punchline .em {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ========== Slide 4: 产品亮相 ========== */
+  .slide-4 {
+    background: linear-gradient(135deg, #FAF5FF 0%, #FDF4FF 100%);
+    padding: 140px 80px 80px;
+  }
+  .slide-4 .eyebrow { font-size: 22px; color: #9333ea; font-weight: 600; margin-bottom: 12px; }
+  .slide-4 h2 {
+    font-size: 72px; font-weight: 900; color: #1f1033; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .slide-4 h2 .gradient {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .slide-4 .url {
+    font-size: 24px; color: #7c3aed; margin-bottom: 56px; font-weight: 500;
+  }
+  .slide-4 .feats { display: flex; flex-direction: column; gap: 28px; }
+  .slide-4 .feat {
+    background: white; padding: 36px 36px; border-radius: 24px;
+    display: flex; align-items: center; gap: 32px;
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.08);
+    border: 2px solid #f3e8ff;
+  }
+  .slide-4 .feat .icon {
+    width: 120px; height: 120px; border-radius: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 68px; flex-shrink: 0;
+  }
+  .slide-4 .feat:nth-child(1) .icon { background: linear-gradient(135deg, #ddd6fe, #c4b5fd); }
+  .slide-4 .feat:nth-child(2) .icon { background: linear-gradient(135deg, #fbcfe8, #f9a8d4); }
+  .slide-4 .feat:nth-child(3) .icon { background: linear-gradient(135deg, #fed7aa, #fdba74); }
+  .slide-4 .feat .txt .t { font-size: 34px; font-weight: 900; color: #1f1033; margin-bottom: 8px; }
+  .slide-4 .feat .txt .d { font-size: 22px; color: #6b21a8; line-height: 1.5; }
+
+  .slide-4 .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px;
+  }
+  .slide-4 .stat {
+    background: white; padding: 22px 16px; border-radius: 18px; text-align: center;
+    border: 2px solid #f3e8ff;
+  }
+  .slide-4 .stat .num {
+    font-size: 42px; font-weight: 900;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .slide-4 .stat .lbl { font-size: 18px; color: #7c3aed; margin-top: 4px; }
+
+  /* ========== Slide 5: Step 1 丢简历 ========== */
+  .slide-5 {
+    background: linear-gradient(180deg, #FDF4FF 0%, #FAF5FF 100%);
+    padding: 140px 80px 80px;
+  }
+  .slide-5 .step-badge {
+    display: inline-block; padding: 10px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #A855F7, #EC4899); color: white;
+    font-size: 22px; font-weight: 700; margin-bottom: 24px;
+  }
+  .slide-5 h2 {
+    font-size: 78px; font-weight: 900; color: #1f1033; line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .slide-5 .lead {
+    font-size: 28px; color: #6b21a8; line-height: 1.6; margin-bottom: 56px;
+  }
+  .slide-5 .flow {
+    background: white; padding: 40px; border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.1);
+    display: flex; align-items: center; gap: 24px; margin-bottom: 40px;
+  }
+  .slide-5 .flow .pdf {
+    width: 160px; height: 200px; border-radius: 16px;
+    background: linear-gradient(135deg, #ddd6fe, #c4b5fd);
+    display: flex; align-items: center; justify-content: center; font-size: 80px;
+    flex-shrink: 0;
+  }
+  .slide-5 .flow .arrow {
+    font-size: 60px; color: #A855F7; flex-shrink: 0;
+  }
+  .slide-5 .flow .struct { flex: 1; }
+  .slide-5 .flow .struct .row {
+    font-size: 22px; color: #4c1d95; padding: 8px 0;
+    border-bottom: 1px dashed #e9d5ff;
+  }
+  .slide-5 .flow .struct .row:last-child { border-bottom: none; }
+  .slide-5 .flow .struct .row .k { color: #9333ea; font-weight: 600; }
+  .slide-5 .note {
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    padding: 32px; border-radius: 20px; border-left: 6px solid #F59E0B;
+  }
+  .slide-5 .note .t { font-size: 26px; font-weight: 700; color: #78350f; margin-bottom: 8px; }
+  .slide-5 .note .d { font-size: 22px; color: #92400e; line-height: 1.5; }
+
+  /* ========== Slide 6: Step 2 选风格 ========== */
+  .slide-6 {
+    background: linear-gradient(180deg, #FDF4FF 0%, #FAF5FF 100%);
+    padding: 140px 80px 80px;
+  }
+  .slide-6 .step-badge {
+    display: inline-block; padding: 10px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #A855F7, #EC4899); color: white;
+    font-size: 22px; font-weight: 700; margin-bottom: 24px;
+  }
+  .slide-6 h2 {
+    font-size: 78px; font-weight: 900; color: #1f1033; line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .slide-6 .big-num {
+    font-size: 180px; font-weight: 900; line-height: 1;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .slide-6 .big-num-lbl {
+    font-size: 28px; color: #6b21a8; margin-bottom: 40px; font-weight: 600;
+  }
+  .slide-6 .styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .slide-6 .style-card {
+    aspect-ratio: 1;
+    border-radius: 18px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    font-size: 22px; font-weight: 700; color: white;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .slide-6 .style-card.s1 { background: linear-gradient(135deg, #1a1a1a, #2d2d2d); }
+  .slide-6 .style-card.s2 { background: linear-gradient(135deg, #FF6B35, #F7931E); }
+  .slide-6 .style-card.s3 { background: linear-gradient(135deg, #06B6D4, #3B82F6); color: #0F172A; }
+  .slide-6 .style-card.s4 { background: linear-gradient(135deg, #F5E6D3, #E8C39E); color: #4A3728; }
+  .slide-6 .style-card.s5 { background: linear-gradient(135deg, #0F172A, #1E293B); }
+  .slide-6 .style-card.s6 { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #78350f; }
+  .slide-6 .refresh {
+    margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: white; padding: 18px; border-radius: 16px;
+    font-size: 24px; color: #9333ea; font-weight: 600;
+    border: 2px dashed #c4b5fd;
+  }
+
+  /* ========== Slide 7: Step 3 AI 分身 ========== */
+  .slide-7 {
+    background: linear-gradient(180deg, #FDF4FF 0%, #FAF5FF 100%);
+    padding: 140px 80px 80px;
+  }
+  .slide-7 .step-badge {
+    display: inline-block; padding: 10px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #A855F7, #EC4899); color: white;
+    font-size: 22px; font-weight: 700; margin-bottom: 24px;
+  }
+  .slide-7 h2 {
+    font-size: 78px; font-weight: 900; color: #1f1033; line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .slide-7 .lead {
+    font-size: 28px; color: #6b21a8; line-height: 1.5; margin-bottom: 48px;
+  }
+  .slide-7 .animals {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px;
+  }
+  .slide-7 .animal {
+    background: white; aspect-ratio: 1; border-radius: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(168, 85, 247, 0.1);
+    border: 2px solid #f3e8ff;
+  }
+  .slide-7 .animal .emoji { font-size: 90px; line-height: 1; }
+  .slide-7 .animal .name { font-size: 22px; color: #6b21a8; font-weight: 600; margin-top: 8px; }
+  .slide-7 .animal.fox {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+  }
+  .slide-7 .animal.fox .name { color: white; }
+  .slide-7 .chat-demo {
+    background: white; padding: 28px; border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.1);
+  }
+  .slide-7 .chat-demo .msg-user {
+    background: #f3e8ff; padding: 16px 22px; border-radius: 16px 16px 4px 16px;
+    font-size: 22px; color: #4c1d95; margin-bottom: 14px;
+    max-width: 75%; margin-left: auto;
+  }
+  .slide-7 .chat-demo .msg-fox {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    color: white; padding: 16px 22px; border-radius: 16px 16px 16px 4px;
+    font-size: 22px; max-width: 75%;
+  }
+  .slide-7 .chat-demo .msg-fox::before { content: '🦊 '; }
+
+  /* ========== Slide 8: 意外用法 ========== */
+  .slide-8 {
+    background: linear-gradient(180deg, #FAF5FF 0%, #FDF4FF 100%);
+    padding: 140px 80px 80px;
+  }
+  .slide-8 .eyebrow { font-size: 22px; color: #9333ea; font-weight: 600; margin-bottom: 12px; }
+  .slide-8 h2 {
+    font-size: 70px; font-weight: 900; color: #1f1033; line-height: 1.1;
+    margin-bottom: 56px;
+  }
+  .slide-8 h2 .gradient {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .slide-8 .cases { display: flex; flex-direction: column; gap: 28px; }
+  .slide-8 .case {
+    background: white; padding: 36px; border-radius: 24px;
+    display: flex; gap: 28px; align-items: flex-start;
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.08);
+    border: 2px solid #f3e8ff;
+  }
+  .slide-8 .case .num {
+    font-size: 56px; font-weight: 900; line-height: 1;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    flex-shrink: 0; min-width: 72px;
+  }
+  .slide-8 .case .body .t { font-size: 32px; font-weight: 900; color: #1f1033; margin-bottom: 10px; }
+  .slide-8 .case .body .d { font-size: 22px; color: #6b21a8; line-height: 1.55; }
+
+  /* ========== Slide 9: 终钉 + CTA ========== */
+  .slide-9 {
+    background: linear-gradient(135deg, #6B21A8 0%, #A855F7 50%, #EC4899 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 80px 56px;
+  }
+  .slide-9 .fox {
+    font-size: 260px; line-height: 1; margin-bottom: 40px;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+  }
+  .slide-9 .punchline {
+    font-size: 72px; font-weight: 900; color: white; line-height: 1.25;
+    text-align: center; margin-bottom: 24px; letter-spacing: -1px;
+  }
+  .slide-9 .sub {
+    font-size: 28px; color: rgba(255,255,255,0.85); text-align: center;
+    margin-bottom: 56px; line-height: 1.6;
+  }
+  .slide-9 .cta {
+    background: white; color: #6B21A8;
+    padding: 24px 48px; border-radius: 999px;
+    font-size: 32px; font-weight: 900;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    margin-bottom: 24px;
+  }
+  .slide-9 .tip { font-size: 22px; color: rgba(255,255,255,0.8); }
+  .slide-9 .brand-logo { color: white; }
+  .slide-9 .page-num { color: rgba(255,255,255,0.5); }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h3>📥 下载</h3>
+  <button onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="secondary" onclick="downloadOne(0)">仅封面 (1)</button>
+  <div class="status" id="status"></div>
+</div>
+
+<div class="gallery">
+
+  <!-- ========== Slide 1: 封面 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">1 / 9 · 封面 <span class="dl" onclick="downloadOne(0)">下载</span></div>
+    <div class="slide slide-1" id="slide-0">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="fox-bg">🦊</div>
+      <div class="hot-tag">GitHub 热点 · 蒸馏人</div>
+      <h1>在被蒸馏之前<br>我先<span class="gradient">蒸馏了自己</span></h1>
+      <div class="sub">一份简历 → 一个会聊天的个人网站<br>18 种风格 · 附赠 AI 数字分身</div>
+      <div class="big-fox">🦊</div>
+      <div class="url">portfolioai.pdf2app.cn</div>
+      <div class="page-num">1 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 2: 蒸馏热点 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">2 / 9 · 热点现状 <span class="dl" onclick="downloadOne(1)">下载</span></div>
+    <div class="slide slide-2" id="slide-1">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="eyebrow">🔥 GitHub 正在发生的事</div>
+      <h2>大家都在<br>蒸馏别人</h2>
+      <div class="lead">把一个人的公开资料喂给 AI，<br>让它学会模仿。头部项目一万多星。</div>
+      <div class="repo-list">
+        <div class="repo">
+          <div class="name">蒸馏同事<span class="at">.skill</span></div>
+          <div class="star">⭐ 11K+</div>
+        </div>
+        <div class="repo">
+          <div class="name">蒸馏老板<span class="at">.skill</span></div>
+          <div class="star">⭐ 5.2K</div>
+        </div>
+        <div class="repo">
+          <div class="name">蒸馏张雪峰<span class="at">.skill</span></div>
+          <div class="star">⭐ 2.8K</div>
+        </div>
+        <div class="repo">
+          <div class="name">反蒸馏<span class="at">.skill</span></div>
+          <div class="star">⭐ 1.4K</div>
+        </div>
+      </div>
+      <div class="caption">很多人害怕：会不会哪天我就被蒸馏了？</div>
+      <div class="page-num">2 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 3: 反转命题 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">3 / 9 · 反转命题 <span class="dl" onclick="downloadOne(2)">下载</span></div>
+    <div class="slide slide-3" id="slide-2">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="eyebrow">方向反了</div>
+      <h2>最该被蒸馏的<br>是你自己</h2>
+      <div class="compare">
+        <div class="col">
+          <div class="tag">被别人蒸馏</div>
+          <div class="title">被动 · 留肉身</div>
+          <ul>
+            <li>数据被拿走</li>
+            <li>产物归公司</li>
+            <li>担心被替换</li>
+            <li>想要反蒸馏</li>
+          </ul>
+        </div>
+        <div class="col active">
+          <div class="tag">主动蒸馏自己</div>
+          <div class="title">主动 · 留分身</div>
+          <ul>
+            <li>数据你掌控</li>
+            <li>产物归你自己</li>
+            <li>主动被看见</li>
+            <li>放大你的影响</li>
+          </ul>
+        </div>
+      </div>
+      <div class="punchline">与其怕被蒸馏，不如<span class="em">先蒸馏自己</span></div>
+      <div class="page-num">3 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 4: 产品亮相 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">4 / 9 · 产品亮相 <span class="dl" onclick="downloadOne(3)">下载</span></div>
+    <div class="slide slide-4" id="slide-3">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="eyebrow">做了个工具</div>
+      <h2>CreateAnySite<br><span class="gradient">一份简历 = 一个你</span></h2>
+      <div class="url">🔗 portfolioai.pdf2app.cn</div>
+      <div class="feats">
+        <div class="feat">
+          <div class="icon">📄</div>
+          <div class="txt">
+            <div class="t">丢一份简历进去</div>
+            <div class="d">PDF 拖进去即可，AI 自动解析结构</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="icon">✨</div>
+          <div class="txt">
+            <div class="t">18 种风格随便挑</div>
+            <div class="d">水墨、赛博、杂志、电影质感……</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="icon">🦊</div>
+          <div class="txt">
+            <div class="t">附赠会聊天的 AI 分身</div>
+            <div class="d">访客直接跟它问你的情况</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">3 周</div><div class="lbl">开发时间</div></div>
+        <div class="stat"><div class="num">1 人</div><div class="lbl">+ Claude</div></div>
+        <div class="stat"><div class="num">18</div><div class="lbl">视觉风格</div></div>
+        <div class="stat"><div class="num">37K</div><div class="lbl">代码行数</div></div>
+      </div>
+      <div class="page-num">4 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 5: Step 1 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">5 / 9 · Step 1 丢简历 <span class="dl" onclick="downloadOne(4)">下载</span></div>
+    <div class="slide slide-5" id="slide-4">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="step-badge">STEP 1 · 投喂</div>
+      <h2>丢一份简历进去</h2>
+      <div class="lead">不用整理、不用分类、不用填表。<br>拖进去就完事。</div>
+      <div class="flow">
+        <div class="pdf">📄</div>
+        <div class="arrow">→</div>
+        <div class="struct">
+          <div class="row"><span class="k">姓名：</span>自动提取</div>
+          <div class="row"><span class="k">职位：</span>自动提取</div>
+          <div class="row"><span class="k">技能：</span>自动识别</div>
+          <div class="row"><span class="k">项目：</span>自动归类</div>
+          <div class="row"><span class="k">经历：</span>自动排序</div>
+        </div>
+      </div>
+      <div class="note">
+        <div class="t">💡 允许"乱传"</div>
+        <div class="d">PDF、截图、博客链接、作品照片、PRD……随便丢，AI 自己整理。<br>能让 AI 干的事，绝不让人干。</div>
+      </div>
+      <div class="page-num">5 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 6: Step 2 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">6 / 9 · Step 2 选风格 <span class="dl" onclick="downloadOne(5)">下载</span></div>
+    <div class="slide slide-6" id="slide-5">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="step-badge">STEP 2 · 换皮</div>
+      <h2>选一个你喜欢的风格</h2>
+      <div class="big-num">18</div>
+      <div class="big-num-lbl">种视觉风格 · 随机抽 4 · 不满意"换一批"</div>
+      <div class="styles">
+        <div class="style-card s1">暗码终端</div>
+        <div class="style-card s2">大胆活泼</div>
+        <div class="style-card s3">玻璃拟态</div>
+        <div class="style-card s4">复古怀旧</div>
+        <div class="style-card s5">赛博科技</div>
+        <div class="style-card s6">杂志编辑</div>
+      </div>
+      <div class="refresh">🔄 换一批 · 同一份简历 = 18 种长相</div>
+      <div class="page-num">6 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 7: Step 3 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">7 / 9 · Step 3 AI 分身 <span class="dl" onclick="downloadOne(6)">下载</span></div>
+    <div class="slide slide-7" id="slide-6">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="step-badge">STEP 3 · 造分身</div>
+      <h2>送你一只会聊天的小动物</h2>
+      <div class="lead">网站右下角蹲着一只，访客可以直接跟它聊。<br>它吃过你的简历，它认识你。</div>
+      <div class="animals">
+        <div class="animal fox"><div class="emoji">🦊</div><div class="name">狐狸</div></div>
+        <div class="animal"><div class="emoji">🐱</div><div class="name">猫咪</div></div>
+        <div class="animal"><div class="emoji">🐰</div><div class="name">兔子</div></div>
+        <div class="animal"><div class="emoji">🐶</div><div class="name">柴犬</div></div>
+        <div class="animal"><div class="emoji">🦉</div><div class="name">猫头鹰</div></div>
+        <div class="animal"><div class="emoji">🐼</div><div class="name">熊猫</div></div>
+        <div class="animal"><div class="emoji">🐧</div><div class="name">企鹅</div></div>
+        <div class="animal"><div class="emoji">✨</div><div class="name">还会加</div></div>
+      </div>
+      <div class="chat-demo">
+        <div class="msg-user">这人会什么？</div>
+        <div class="msg-fox">他是产品经理，做过 AI 工具、内容平台和游戏化项目～</div>
+      </div>
+      <div class="page-num">7 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 8: 意外用法 ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">8 / 9 · 意外用法 <span class="dl" onclick="downloadOne(7)">下载</span></div>
+    <div class="slide slide-8" id="slide-7">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="eyebrow">做完之后的意外发现</div>
+      <h2>原来还能<br><span class="gradient">这样用</span></h2>
+      <div class="cases">
+        <div class="case">
+          <div class="num">01</div>
+          <div class="body">
+            <div class="t">一次蒸馏 · 多处分发</div>
+            <div class="d">微信名片栏 / 朋友圈 / 招聘对话 / 实体名片二维码。<br>从此不用写"一段话介绍自己"，甩链接就完事。</div>
+          </div>
+        </div>
+        <div class="case">
+          <div class="num">02</div>
+          <div class="body">
+            <div class="t">分享海报自带二维码</div>
+            <div class="d">一键生成带头像、技能标签、二维码的卡片。<br>朋友圈配这张图，反馈比甩文字多三倍。</div>
+          </div>
+        </div>
+        <div class="case">
+          <div class="num">03</div>
+          <div class="body">
+            <div class="t">访客先跟 AI 聊再找你</div>
+            <div class="d">第一次沟通从"你"变成"你的分身"。<br>该筛的筛完，找上门的都是真有兴趣的。</div>
+          </div>
+        </div>
+      </div>
+      <div class="page-num">8 / 9</div>
+    </div>
+  </div>
+
+  <!-- ========== Slide 9: 终钉 + CTA ========== -->
+  <div class="slide-wrap">
+    <div class="slide-label">9 / 9 · 终钉金句 <span class="dl" onclick="downloadOne(8)">下载</span></div>
+    <div class="slide slide-9" id="slide-8">
+      <div class="brand-logo"><span class="dot"></span>01fish</div>
+      <div class="fox">🦊</div>
+      <div class="punchline">与其怕被蒸馏<br>不如先蒸馏自己</div>
+      <div class="sub">一份简历 · 一个网站 · 一个分身<br>不花你十分钟</div>
+      <div class="cta">portfolioai.pdf2app.cn</div>
+      <div class="tip">👆 拖入简历即可 · 免费试用</div>
+      <div class="page-num">9 / 9</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const names = [
+    '01-封面.png',
+    '02-蒸馏热点.png',
+    '03-反转命题.png',
+    '04-产品亮相.png',
+    '05-Step1-丢简历.png',
+    '06-Step2-选风格.png',
+    '07-Step3-AI分身.png',
+    '08-意外用法.png',
+    '09-终钉金句.png'
+  ];
+
+  async function renderSlide(idx) {
+    const el = document.getElementById('slide-' + idx);
+    const canvas = await html2canvas(el, {
+      width: 1080, height: 1440,
+      scale: 1,
+      useCORS: true, backgroundColor: null,
+      windowWidth: 1080, windowHeight: 1440
+    });
+    return canvas;
+  }
+
+  async function downloadOne(idx) {
+    const s = document.getElementById('status');
+    s.textContent = `正在生成 ${names[idx]}...`;
+    const canvas = await renderSlide(idx);
+    canvas.toBlob(blob => {
+      saveAs(blob, names[idx]);
+      s.textContent = '✅ ' + names[idx] + ' 已下载';
+    }, 'image/png');
+  }
+
+  async function downloadAll() {
+    const s = document.getElementById('status');
+    const zip = new JSZip();
+    for (let i = 0; i < 9; i++) {
+      s.textContent = `打包中 ${i+1}/9: ${names[i]}`;
+      const canvas = await renderSlide(i);
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      zip.file(names[i], blob);
+    }
+    s.textContent = '压缩中...';
+    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    saveAs(zipBlob, '在被蒸馏之前-9图合集.zip');
+    s.textContent = '✅ 全部下载完成';
+  }
+</script>
+
+</body>
+</html>

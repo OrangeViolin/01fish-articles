@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "uuid": "be7971b0-2b08-4f6f-8243-61ae2c760b99",
+    "name": "上古圣人之养生原则",
+    "source_ref": {
+      "chunk_id": "chunk_0001",
+      "book_index": 0,
+      "snippet": "上古之人，其知道者，法于阴阳，和于术数...形与神俱"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "养生人群"
+    ],
+    "prerequisites": [
+      "理解阴阳变化规律"
+    ],
+    "constraints": [
+      "不适用于已严重违逆自然规律且病入膏肓者"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (想要健康长寿且避免疾病) THEN (遵循上古养生原则)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 总纲：效法天地阴阳变化规律，运用养生术数调养精气。\n2. 生活习惯：\n   - 饮食有节制\n   - 起居有常规\n   - 不妄行劳作（不过度劳累）\n3. 精神修养（恬惔虚无）：\n   - 适时回避四时不正之气（虚邪贼风）\n   - 思想清静安闲，无欲无求\n   - 真气深藏内守，精神不耗散\n4. 心理与行为规范：\n   - 志意安闲而少欲\n   - 心境安定而无恐惧\n   - 形体虽劳动但不致疲倦\n   - 真气顺调，愿望皆得满足\n   - 吃什么都觉得美，穿什么都舒服\n   - 不羡慕地位高低，自然朴实\n   - 不被嗜好欲望劳扰目力，不被淫乱邪说惑乱心志\n5. 结果：形与神俱（形体与精神协调统一），尽终其天年（活到自然寿命），度百岁乃去。",
+    "variables": [
+      {
+        "name": "阴阳",
+        "type": "concept",
+        "description": "天地变化的规律"
+      },
+      {
+        "name": "术数",
+        "type": "method",
+        "description": "调养精气的养生方法"
+      },
+      {
+        "name": "虚邪贼风",
+        "type": "pathogen",
+        "description": "四时不正之气"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "State",
+    "result_template": "形与神俱，度百岁乃去"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "养生",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "source_chapter": "上古天真论篇第一"
+  },
+  "schema_explanation": "添加了'生活与精神修养'的区分，因为原文分别从行为和心性两个维度详细阐述了养生方法。"
+}

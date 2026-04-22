@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "f0e6f2f2-74e9-444d-8b60-b4f0789edcf1",
+    "name": "冥王星落入第四宫的解读模式",
+    "source_ref": {
+      "chunk_id": "chunk_0125",
+      "book_index": 0,
+      "snippet": "与土地的深层纽带，家族历史的禁忌与阴影，挖掘根源的必要性"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人星盘",
+      "第四宫",
+      "冥王星"
+    ],
+    "prerequisites": [
+      "确认冥王星位于第四宫"
+    ],
+    "constraints": [
+      "需考虑出生年代（如60年代中期）以判断特定世代影响"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (冥王星位于第四宫) THEN 分析与土地的联结、家族秘密及心理转化机制"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **原始联结**：个体通常与土地、自然及史前/人类原始根源有极强的纽带感。\n2. **早期环境创伤**：\n   - 常有从早期环境中被拔出并安置到完全不同环境的经历。\n   - 特殊世代影响：特别是1960年代中期出生、拥有天王星/冥王星合相的人群，这种经历可能对幼童来说充满恐惧。\n3. **文化禁忌与血统**：\n   - 从出生时的文化和时间视角看，个体的根源或父母身份可能被视为禁忌。\n   - 可能仅仅描述了混血血统的情况。\n4. **家族阴影**：家族中可能存在精神疾病或犯罪记录。\n5. **疗愈与成长建议**：\n   - 个体若能弄清之前所有的家族包袱，就能避免无意识地重复自己未意识到的戏剧性事件。\n   - 适合领域：系谱学、考古学和心理学。\n   - 益处：通过挖掘根源能获得巨大的收益。",
+    "variables": [
+      {
+        "name": "世代特征",
+        "type": "boolean",
+        "description": "是否属于60年代中期天王星/冥王星合相出生群体"
+      },
+      {
+        "name": "早期环境变动",
+        "type": "categorical",
+        "description": "连根拔起、环境剧变"
+      },
+      {
+        "name": "家族禁忌类型",
+        "type": "multi-select",
+        "description": "混血、精神疾病、犯罪、身份不明"
+      },
+      {
+        "name": "适应性行为",
+        "type": "descriptive",
+        "description": "通过研究历史、考古或心理学来应对"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "揭示深层的家族动力、潜在创伤以及通过直面历史实现转化的路径"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "深度心理",
+      "家族秘密"
+    ],
+    "importance": "high",
+    "planet": "Pluto",
+    "house": "4th"
+  },
+  "schema_explanation": "增加了'世代特征'变量，因为文本特别提到了60年代中期出生的人群；强调了'家族禁忌'的具体表现形式。"
+}

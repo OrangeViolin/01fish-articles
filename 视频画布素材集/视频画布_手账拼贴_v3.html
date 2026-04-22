@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01fish #001 - 春节7天造了120本书</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; background: #E8E3D9; cursor: grab; }
+        body.dragging { cursor: grabbing; }
+        body.dragging .world { transition: none !important; }
+
+        /* 方格纸底 */
+        .world {
+            position: absolute; width: 3600px; height: 1600px;
+            background: #F2EDE3;
+            background-image:
+                linear-gradient(rgba(26,51,40,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26,51,40,0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+            transform-origin: 0 0;
+            transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+            will-change: transform;
+        }
+
+        /* 卡片通用 */
+        .card {
+            position: absolute; cursor: pointer;
+            transition: box-shadow 0.3s, filter 0.3s;
+        }
+        .card:hover { filter: brightness(1.02); box-shadow: 8px 8px 0 rgba(26,51,40,0.15) !important; }
+        .card.active { z-index: 50 !important; }
+
+        /* 胶带 */
+        .tape { position: absolute; height: 26px; z-index: 10; pointer-events: none; }
+        .tape-tl { top: -13px; left: 28px; transform: rotate(-4deg); }
+        .tape-tr { top: -13px; right: 28px; transform: rotate(3deg); }
+        .tape-bl { bottom: -13px; left: 36px; transform: rotate(3deg); }
+        .tape-br { bottom: -13px; right: 28px; transform: rotate(-2deg); }
+        .tape-w80 { width: 80px; } .tape-w100 { width: 100px; }
+        .tape-red { background: rgba(196,69,54,0.13); }
+        .tape-green { background: rgba(26,51,40,0.09); }
+
+        /* 便签 */
+        .sticky {
+            position: absolute; padding: 10px 14px; font-family: 'Caveat', cursive; font-size: 16px;
+            line-height: 1.4; z-index: 10; box-shadow: 2px 2px 5px rgba(0,0,0,0.07); pointer-events: none;
+        }
+        .sticky-y { background: #FFF8DC; color: #1A3328; }
+        .sticky-p { background: #FFE4E1; color: #C44536; }
+        .sticky-g { background: #E8EDEA; color: #1A3328; }
+
+        /* 连线 */
+        .connector { position: absolute; pointer-events: none; z-index: 5; }
+        .connector path { fill: none; stroke: #1A3328; stroke-width: 2; stroke-dasharray: 8 6; opacity: 0.2; }
+
+        /* === 各卡片样式（与 v2 一致） === */
+        .c1 { left:100px;top:200px;width:580px;height:540px;background:#1A3328;padding:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-1.2deg);box-shadow:6px 6px 0 rgba(26,51,40,0.15);z-index:10; }
+        .c1 .logo { font-family:'Caveat',cursive;font-size:22px;color:#7A8C80;margin-bottom:20px; }
+        .c1 h1 { font-size:42px;color:#F2EDE3;line-height:1.35;font-weight:900;margin-bottom:16px; }
+        .c1 h1 em { font-style:normal;display:inline-block;background:#C44536;padding:2px 10px;transform:rotate(-1deg);font-size:38px; }
+        .c1 .sub { font-family:'Caveat',cursive;font-size:20px;color:#7A8C80; }
+
+        .c2 { left:800px;top:100px;width:460px;height:520px;background:white;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(1deg);border:2px solid #1A3328;box-shadow:5px 5px 0 rgba(26,51,40,0.1);z-index:10; }
+        .c2 .num { font-family:'Caveat',cursive;font-size:120px;font-weight:700;color:#C44536;line-height:1; }
+        .c2 .lbl { font-size:26px;color:#1A3328;font-weight:800;margin-bottom:12px; }
+        .c2 .det { font-size:15px;color:#7A8C80;line-height:2; }
+        .c2 .stamp { margin-top:16px;padding:6px 18px;border:2px solid #C44536;border-radius:3px;font-family:'Caveat',cursive;font-size:20px;color:#C44536;transform:rotate(-4deg); }
+
+        .c3 { left:800px;top:740px;width:520px;height:560px;background:white;padding:36px;display:flex;flex-direction:column;justify-content:center;transform:rotate(-0.5deg);border:2px solid #1A3328;box-shadow:5px 5px 0 rgba(26,51,40,0.1);z-index:10; }
+        .c3 h2 { font-size:26px;color:#1A3328;font-weight:900;margin-bottom:20px; }
+        .c3 .strip { background:#FFE4E1;padding:12px 16px;margin-bottom:8px;border-left:4px solid #C44536;font-size:15px;color:#333;line-height:1.5; }
+        .c3 .strip:nth-child(odd) { transform:rotate(0.3deg); }
+        .c3 .strip:nth-child(even) { transform:rotate(-0.3deg); }
+        .c3 .punchline { margin-top:16px;padding:16px;background:#1A3328;color:#F2EDE3;border-radius:3px;font-size:18px;font-weight:800;line-height:1.5;text-align:center;transform:rotate(0.5deg); }
+        .c3 .punchline span { color:#C44536; }
+
+        .c4 { left:1440px;top:150px;width:500px;height:520px;background:#1A3328;padding:40px;display:flex;flex-direction:column;justify-content:center;transform:rotate(0.7deg);box-shadow:5px 5px 0 rgba(26,51,40,0.2);z-index:10; }
+        .c4 h2 { font-family:'Caveat',cursive;font-size:34px;color:#F2EDE3;font-weight:700;margin-bottom:24px; }
+        .c4 .ticket { background:white;padding:16px 20px;margin-bottom:12px;border-left:5px solid #C44536;display:flex;align-items:flex-start;gap:14px; }
+        .c4 .ticket:nth-child(odd) { transform:rotate(-0.3deg); }
+        .c4 .ticket:nth-child(even) { transform:rotate(0.4deg); }
+        .c4 .tnum { font-family:'Caveat',cursive;font-size:30px;font-weight:700;color:#C44536;min-width:28px;line-height:1; }
+        .c4 .tbody h3 { font-size:17px;color:#1A3328;font-weight:700;margin-bottom:2px; }
+        .c4 .tbody p { font-size:12px;color:#7A8C80;line-height:1.4; }
+        .c4 .foot { text-align:center;color:#7A8C80;font-size:14px;margin-top:12px; }
+
+        .c5 { left:1440px;top:800px;width:540px;height:600px;background:white;padding:36px;display:flex;flex-direction:column;justify-content:center;transform:rotate(-0.6deg);border:2px solid #1A3328;box-shadow:5px 5px 0 rgba(26,51,40,0.1);z-index:10; }
+        .c5 h2 { font-size:26px;color:#1A3328;font-weight:900;margin-bottom:20px; }
+        .c5 .abox { background:#F2EDE3;border:1.5px solid #1A3328;padding:14px 18px;margin-bottom:6px;position:relative; }
+        .c5 .abox h3 { font-size:16px;color:#1A3328;font-weight:800;margin-bottom:3px; }
+        .c5 .abox p { font-size:12px;color:#7A8C80;line-height:1.5; }
+        .c5 .abox .mt { position:absolute;top:-7px;right:14px;width:56px;height:16px;transform:rotate(2deg); }
+        .c5 .abox .mt.red { background:rgba(196,69,54,0.15); }
+        .c5 .abox .mt.grn { background:rgba(26,51,40,0.1); }
+        .c5 .aconn { text-align:center;font-family:'Caveat',cursive;font-size:18px;color:#7A8C80;padding:1px 0; }
+
+        .c6 { left:2120px;top:100px;width:480px;height:540px;background:white;padding:36px;display:flex;flex-direction:column;justify-content:center;transform:rotate(0.5deg);border:2px solid #1A3328;box-shadow:5px 5px 0 rgba(26,51,40,0.1);z-index:10; }
+        .c6 h2 { font-size:26px;color:#1A3328;font-weight:900;margin-bottom:20px; }
+        .c6 .receipt { background:#F2EDE3;padding:18px;border:1px dashed rgba(26,51,40,0.3);font-family:monospace; }
+        .c6 .rrow { display:flex;justify-content:space-between;padding:7px 0;font-size:14px;color:#333;border-bottom:1px dotted rgba(26,51,40,0.15); }
+        .c6 .rrow .v { font-weight:700;color:#1A3328; } .c6 .rrow .v.r { color:#C44536; }
+        .c6 .rtotal { display:flex;justify-content:space-between;padding:10px 0 0;font-size:16px;font-weight:800;color:#C44536; }
+        .c6 .fnote { margin-top:14px;font-family:'Caveat',cursive;font-size:17px;color:#7A8C80;text-align:center;transform:rotate(-1deg); }
+
+        .c7 { left:2120px;top:760px;width:500px;height:520px;background:#1A3328;padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-0.8deg);box-shadow:5px 5px 0 rgba(26,51,40,0.2);z-index:10; }
+        .c7 .qm { font-family:'Caveat',cursive;font-size:72px;color:#C44536;line-height:0.5;margin-bottom:20px; }
+        .c7 .qt { font-size:30px;color:#F2EDE3;font-weight:900;line-height:1.6;margin-bottom:20px; }
+        .c7 .qt em { font-style:normal;display:inline-block;background:#C44536;padding:2px 8px; }
+        .c7 .qs { font-family:'Caveat',cursive;font-size:19px;color:#7A8C80;line-height:1.8; }
+
+        .c8 { left:2780px;top:150px;width:560px;height:540px;background:white;padding:36px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(0.4deg);border:2px solid #1A3328;box-shadow:5px 5px 0 rgba(26,51,40,0.1);z-index:10; }
+        .c8 h2 { font-size:26px;color:#1A3328;font-weight:900;margin-bottom:24px; }
+        .c8 .trk { display:flex;align-items:center;gap:6px;margin-bottom:10px; }
+        .c8 .tag { padding:10px 16px;border-radius:5px;font-size:14px;font-weight:700;border:2px solid #1A3328;background:white;color:#1A3328; }
+        .c8 .tag.hot { background:#C44536;border-color:#C44536;color:white;transform:rotate(-1deg); }
+        .c8 .tag.em { font-size:17px;padding:8px 10px; }
+        .c8 .arr { font-family:'Caveat',cursive;font-size:20px;color:#7A8C80; }
+        .c8 .ins { margin-top:16px;font-size:15px;color:#7A8C80;line-height:1.8; }
+
+        .c9 { left:2780px;top:820px;width:440px;height:440px;background:#1A3328;padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-0.6deg);box-shadow:5px 5px 0 rgba(26,51,40,0.2);z-index:10; }
+        .c9 .fish { font-size:52px;margin-bottom:12px; }
+        .c9 .brand { font-family:'Caveat',cursive;font-size:40px;color:#F2EDE3;font-weight:700;margin-bottom:6px; }
+        .c9 .sl { font-size:15px;color:#7A8C80;line-height:1.7;margin-bottom:20px; }
+        .c9 .cta { display:inline-block;background:#C44536;color:white;padding:12px 32px;font-size:16px;font-weight:700;border-radius:3px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 rgba(0,0,0,0.12); }
+
+        /* === 导航栏 === */
+        .nav-bar {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 6px; z-index: 300;
+            background: rgba(26,51,40,0.9); padding: 8px 16px; border-radius: 28px;
+            backdrop-filter: blur(12px);
+        }
+        .nav-dot {
+            width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(242,237,227,0.3);
+            background: transparent; color: #F2EDE3; font-family: 'Caveat', cursive;
+            font-size: 15px; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+        }
+        .nav-dot:hover { border-color: #F2EDE3; background: rgba(242,237,227,0.1); }
+        .nav-dot.active { background: #C44536; border-color: #C44536; }
+        .nav-overview {
+            width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(242,237,227,0.3);
+            background: transparent; color: #F2EDE3; font-size: 14px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s; margin-right: 8px;
+        }
+        .nav-overview:hover { border-color: #F2EDE3; }
+        .nav-overview.active { background: rgba(242,237,227,0.15); border-color: #F2EDE3; }
+
+        /* === 摄像头（可拖拽） === */
+        .webcam-wrap {
+            position: fixed; bottom: 80px; right: 32px; width: 160px; height: 160px;
+            border-radius: 50%; overflow: hidden; border: 3px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.15); z-index: 200; background: #1A3328; transform: rotate(-2deg);
+            cursor: grab; user-select: none;
+        }
+        .webcam-wrap.dragging { cursor: grabbing; }
+        .webcam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .webcam-wrap.off { display: none; }
+
+        /* === 工具栏（左下角） === */
+        .toolbar {
+            position: fixed; bottom: 24px; left: 24px;
+            display: flex; gap: 6px; z-index: 300;
+            background: rgba(255,255,255,0.95); padding: 6px 10px; border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1); border: 1px solid rgba(26,51,40,0.1);
+        }
+        .tb-btn {
+            width: 44px; height: 44px; border-radius: 10px; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+            background: transparent; transition: all 0.2s;
+        }
+        .tb-btn:hover { background: rgba(26,51,40,0.06); }
+        .tb-btn.active { background: #1A3328; color: white; }
+
+        .tb-rec {
+            background: #C44536 !important; color: white; font-size: 14px; font-weight: 700;
+            width: auto; padding: 0 18px; gap: 6px; border-radius: 22px;
+        }
+        .tb-rec:hover { background: #a33828 !important; }
+        .tb-rec .dot { width: 10px; height: 10px; border-radius: 50%; background: white; }
+
+        /* === 录制状态 === */
+        body.recording .toolbar,
+        body.recording .hint,
+        body.recording .cam-toggle { display: none !important; }
+
+        .rec-indicator {
+            position: fixed; top: 20px; left: 20px; z-index: 400;
+            display: none; align-items: center; gap: 8px;
+            background: rgba(196,69,54,0.9); color: white;
+            padding: 8px 18px; border-radius: 24px; font-size: 14px; font-weight: 700;
+            cursor: pointer; backdrop-filter: blur(8px);
+            animation: rec-pulse 1.5s ease-in-out infinite;
+        }
+        .rec-indicator .rec-dot {
+            width: 10px; height: 10px; border-radius: 50%; background: white;
+        }
+        body.recording .rec-indicator { display: flex; }
+
+        @keyframes rec-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .rec-timer {
+            font-family: 'Caveat', cursive; font-size: 18px; font-variant-numeric: tabular-nums;
+        }
+
+        /* === 实时字幕 === */
+        .subtitle-bar {
+            position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%);
+            z-index: 350; max-width: 80%; text-align: center;
+            pointer-events: none; display: none;
+        }
+        body.recording .subtitle-bar.on { display: block; }
+        .subtitle-text {
+            display: inline-block;
+            background: rgba(0,0,0,0.7); color: #F2EDE3;
+            font-size: 20px; font-weight: 600; line-height: 1.5;
+            padding: 6px 20px; border-radius: 6px;
+            backdrop-filter: blur(6px);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .subtitle-text:empty { display: none; }
+
+        /* 页码 / 提示 */
+        .page-num { position: fixed; top: 20px; right: 28px; font-family: 'Caveat', cursive; font-size: 22px; color: #7A8C80; z-index: 300; }
+        .hint { position: fixed; top: 20px; left: 28px; font-size: 13px; color: #7A8C80; z-index: 300; transition: opacity 0.5s; }
+        .hint.hide { opacity: 0; pointer-events: none; }
+
+        .cam-toggle {
+            position: fixed; bottom: 80px; right: 200px;
+            background: rgba(26,51,40,0.85); color: #F2EDE3; border: none;
+            padding: 8px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; z-index: 200;
+        }
+        .cam-toggle:hover { background: #1A3328; }
+        .cam-toggle.on { background: #C44536; }
+
+        /* === 设置面板 === */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+            z-index: 500; display: none; align-items: center; justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: white; border-radius: 16px; padding: 32px;
+            width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .modal h2 { font-size: 24px; font-weight: 900; color: #1A3328; margin-bottom: 24px; }
+        .modal .close-btn {
+            position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+            border-radius: 50%; border: none; background: #f0f0f0; cursor: pointer;
+            font-size: 18px; display: flex; align-items: center; justify-content: center;
+        }
+        .modal .close-btn:hover { background: #e0e0e0; }
+        .modal .section-label { font-size: 13px; color: #999; margin-bottom: 12px; }
+        .modal .start-rec-btn {
+            width: 100%; padding: 14px; border-radius: 12px; border: none;
+            background: #C44536; color: white; font-size: 16px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .modal .start-rec-btn:hover { background: #a33828; }
+        .modal .info-box {
+            background: #f8f8f8; border-radius: 10px; padding: 14px 16px;
+            margin-bottom: 20px; font-size: 13px; color: #666; line-height: 1.6;
+        }
+        .modal .info-box strong { color: #1A3328; }
+
+
+        /* === 美颜面板 === */
+        .beauty-panel {
+            position: fixed; bottom: 80px; left: 24px;
+            background: rgba(255,255,255,0.97); border-radius: 14px;
+            padding: 16px 20px; z-index: 350; width: 220px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12); border: 1px solid rgba(26,51,40,0.1);
+            display: none;
+        }
+        .beauty-panel.show { display: block; }
+        .bp-title { font-size: 14px; font-weight: 700; color: #1A3328; margin-bottom: 12px; }
+        .bp-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .bp-row:last-child { margin-bottom: 0; }
+        .bp-label { font-size: 12px; color: #666; min-width: 32px; }
+        .bp-row input[type=range] { flex: 1; accent-color: #1A3328; }
+        body.recording .beauty-panel { display: none !important; }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-num" id="pageNum">全景</div>
+    <div class="hint" id="hint">点击卡片放大 · ← → 翻页 · ESC 回全景</div>
+
+    <!-- 摄像头 -->
+    <div class="webcam-wrap off" id="webcam"><video id="camVideo" autoplay playsinline muted></video></div>
+    <button class="cam-toggle" id="camBtn">📷</button>
+
+    <!-- 录制指示器（录制时才显示） -->
+    <div class="rec-indicator" id="recIndicator" title="点击停止录制">
+        <div class="rec-dot"></div>
+        <span>REC</span>
+        <span class="rec-timer" id="recTimer">00:00</span>
+    </div>
+
+    <!-- 实时字幕 -->
+    <div class="subtitle-bar" id="subtitleBar">
+        <span class="subtitle-text" id="subtitleText"></span>
+    </div>
+
+    <!-- 工具栏（左下角） -->
+    <div class="toolbar">
+        <button class="tb-btn" id="btnTeleprompter" title="提词器">📋</button>
+        <button class="tb-btn" id="btnSubtitle" title="实时字幕">💬</button>
+        <button class="tb-btn" id="btnCamToggle" title="摄像头开关">📷</button>
+        <button class="tb-btn" id="btnBeauty" title="美颜">✨</button>
+        <button class="tb-btn tb-rec" id="btnRecord" title="开始录制">
+            <div class="dot"></div>
+            <span>录制</span>
+        </button>
+    </div>
+
+    <!-- 美颜面板 -->
+    <div class="beauty-panel" id="beautyPanel">
+        <div class="bp-title">美颜</div>
+        <div class="bp-row"><span class="bp-label">美白</span><input type="range" min="0" max="100" value="25" id="sliderWhiten"></div>
+        <div class="bp-row"><span class="bp-label">瘦脸</span><input type="range" min="0" max="100" value="12" id="sliderSlim"></div>
+        <div class="bp-row"><span class="bp-label">美牙</span><input type="range" min="0" max="100" value="20" id="sliderTeeth"></div>
+        <div class="bp-row"><span class="bp-label">磨皮</span><input type="range" min="0" max="100" value="10" id="sliderSmooth"></div>
+    </div>
+
+    <!-- 录制设置面板 -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <button class="close-btn" id="closeSettings">&times;</button>
+            <h2>开始录制</h2>
+            <div class="info-box">
+                <strong>16:9 全屏录制</strong><br>
+                点击开始后选择当前标签页。录完自动下载 webm 文件。<br>
+                各平台（视频号/小红书/抖音）都支持 16:9 横屏上传。
+            </div>
+            <button class="start-rec-btn" id="startRecBtn">
+                <div style="width:10px;height:10px;border-radius:50%;background:white;"></div>
+                开始录制
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 导航栏 -->
+    <div class="nav-bar">
+        <button class="nav-overview active" id="navOverview" title="全景">⊞</button>
+        <button class="nav-dot" data-idx="0">1</button>
+        <button class="nav-dot" data-idx="1">2</button>
+        <button class="nav-dot" data-idx="2">3</button>
+        <button class="nav-dot" data-idx="3">4</button>
+        <button class="nav-dot" data-idx="4">5</button>
+        <button class="nav-dot" data-idx="5">6</button>
+        <button class="nav-dot" data-idx="6">7</button>
+        <button class="nav-dot" data-idx="7">8</button>
+        <button class="nav-dot" data-idx="8">9</button>
+    </div>
+
+    <!-- 画布 -->
+    <div class="world" id="world">
+        <!-- 连接线 -->
+        <!-- c1→c2 -->
+        <div class="connector" style="left:680px;top:420px;"><svg width="140" height="60"><path d="M0,30 C40,10 80,50 130,20"/></svg></div>
+        <!-- c2→c3 (vertical) -->
+        <div class="connector" style="left:1000px;top:620px;"><svg width="60" height="140"><path d="M30,0 C10,40 50,100 30,130"/></svg></div>
+        <!-- c2→c4 -->
+        <div class="connector" style="left:1260px;top:320px;"><svg width="200" height="60"><path d="M0,40 C60,10 120,50 180,20"/></svg></div>
+        <!-- c3→c5 (horizontal) -->
+        <div class="connector" style="left:1320px;top:960px;"><svg width="140" height="60"><path d="M0,30 C40,5 80,55 130,25"/></svg></div>
+        <!-- c4→c6 -->
+        <div class="connector" style="left:1940px;top:360px;"><svg width="200" height="60"><path d="M0,30 C60,5 120,55 180,25"/></svg></div>
+        <!-- c5→c7 (horizontal) -->
+        <div class="connector" style="left:1980px;top:1020px;"><svg width="160" height="60"><path d="M0,35 C50,5 100,55 150,20"/></svg></div>
+        <!-- c6→c8 -->
+        <div class="connector" style="left:2600px;top:340px;"><svg width="200" height="60"><path d="M0,30 C60,10 120,50 180,20"/></svg></div>
+        <!-- c7→c9 (horizontal) -->
+        <div class="connector" style="left:2620px;top:1000px;"><svg width="180" height="60"><path d="M0,35 C50,5 120,55 170,20"/></svg></div>
+
+        <!-- 1. 标题 -->
+        <div class="card c1" data-idx="0">
+            <div class="tape tape-tl tape-w100 tape-green"></div><div class="tape tape-tr tape-w80 tape-red"></div>
+            <div class="logo">01fish · #001</div>
+            <h1>春节七天<br>我搓了一座<br><em>让龙虾干活的印书厂</em></h1>
+            <div class="sub">120 本书 · 20 亿 Token · 每月一万本不成问题</div>
+            <div class="sticky sticky-y" style="bottom:-18px;right:-8px;transform:rotate(4deg);font-size:15px;">烧了20亿Token，实现书籍PDF自由 →</div>
+        </div>
+        <!-- 2. 数据 -->
+        <div class="card c2" data-idx="1">
+            <div class="tape tape-tl tape-w80 tape-green"></div><div class="tape tape-br tape-w80 tape-red"></div>
+            <div class="num">120</div><div class="lbl">本书 · 1500万字</div>
+            <div class="det">《语言智能》15章 · 16万字<br>《Verilog HDL 设计原理》12章 · 6万字<br>目录、公式、流程图、代码高亮一个不少</div>
+            <div class="stamp">≈ 一套《二十四史》</div>
+            <div class="sticky sticky-p" style="bottom:-14px;left:-8px;font-size:13px;transform:rotate(-3deg);">不是Demo，是成品书 📖</div>
+        </div>
+        <!-- 3. 痛点 -->
+        <div class="card c3" data-idx="2">
+            <div class="tape tape-tl tape-w100 tape-red"></div><div class="tape tape-tr tape-w80 tape-green"></div>
+            <h2>为什么要造这个？</h2>
+            <div class="strip">📚 阅读快突破 10000 小时，越来越觉得——市面上的书不够用了</div>
+            <div class="strip">✗ 想学时序分析，教材一半篇幅讲布尔代数</div>
+            <div class="strip">✗ 想学大模型，书要么太浅要么太旧</div>
+            <div class="strip">✗ 垂直领域硬核教程，要么过时要么没人写</div>
+            <div class="strip">💡 之前做了 pdf2skills（书→AI技能），转换器有了，完美的书从哪来？</div>
+            <div class="punchline">不是书不够多，是 <span>「恰好适合我的」</span> 不够<br>既然没有，自己造</div>
+        </div>
+        <!-- 4. 三步 -->
+        <div class="card c4" data-idx="3">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div>
+            <h2>怎么用？☕ 三步</h2>
+            <div class="ticket"><span class="tnum">1</span><div class="tbody"><h3>跟龙虾说一句话</h3><p>"帮我写一本 Verilog 相关的书"</p></div></div>
+            <div class="ticket"><span class="tnum">2</span><div class="tbody"><h3>去泡杯咖啡</h3><p>自动拆大纲 → 逐章生成 → 排版导出</p></div></div>
+            <div class="ticket"><span class="tnum">3</span><div class="tbody"><h3>回来拿 PDF</h3><p>12 章 · 6 万字 · 公式代码全齐</p></div></div>
+            <div class="foot" style="color:#7A8C80;">一杯咖啡 = 一本书</div>
+            <div class="sticky sticky-y" style="bottom:-16px;right:-6px;font-size:13px;transform:rotate(3deg);">认真的，就这么简单</div>
+        </div>
+        <!-- 5. 架构 -->
+        <div class="card c5" data-idx="4">
+            <div class="tape tape-tl tape-w100 tape-green"></div><div class="tape tape-br tape-w80 tape-red"></div>
+            <h2>怎么做到的？</h2>
+            <p style="font-size:13px;color:#7A8C80;margin-bottom:12px;">用 Claude Code + Codex 写代码，再让代码驱动 AI 写书——套娃，但很管用</p>
+            <div class="abox"><div class="mt red"></div><h3>① 大纲生成</h3><p>输入主题 → AI 拆章节结构。Prompt 塞满结构化约束：章节数、字数范围、逻辑递进、知识点覆盖。大纲质量 = 书的质量。</p></div>
+            <div class="aconn">↓</div>
+            <div class="abox"><div class="mt grn"></div><h3>② 逐章流式生成</h3><p>每章把前几章摘要 + 当前大纲塞进上下文，解决"写着写着忘了前面"的问题。</p></div>
+            <div class="aconn">↓</div>
+            <div class="abox"><div class="mt red"></div><h3>③ 断点续写</h3><p>精准记录每章生成状态和Token消耗。网断了？API限流了？重启从断点满血复活。</p></div>
+            <div class="aconn">↓</div>
+            <div class="abox"><div class="mt grn"></div><h3>④ 渲染 & 导出</h3><p>LaTeX公式 + Mermaid图表 + 代码高亮 → 一键导出排版精美的PDF</p></div>
+            <div class="sticky sticky-y" style="bottom:-14px;right:-6px;font-size:12px;transform:rotate(3deg);">光调排版CSS就改了十几版 😅</div>
+        </div>
+        <!-- 6. 成本 -->
+        <div class="card c6" data-idx="5">
+            <div class="tape tape-tl tape-w80 tape-red"></div>
+            <h2>算一笔账 🧾</h2>
+            <div class="receipt">
+                <div class="rrow"><span>总消耗</span><span class="v r">20 亿 Token</span></div>
+                <div class="rrow"><span>GLM-5 印书（主力引擎）</span><span class="v">10 亿</span></div>
+                <div class="rrow"><span>Claude+GPT 造系统</span><span class="v">~7 亿</span></div>
+                <div class="rrow"><span>总输出</span><span class="v r">1500 万字</span></div>
+                <div class="rtotal"><span>TOTAL</span><span>≈ 一整套《二十四史》</span></div>
+            </div>
+            <div class="fnote">☝️ 大部分Token花在「造印书厂」而不是「印书」<br>用AI写代码 → 代码驱动AI写书 → 发现问题 → 用AI改代码 → 继续印<br>这个循环跑了整个春节</div>
+        </div>
+        <!-- 7. 金句 -->
+        <div class="card c7" data-idx="6">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div><div class="tape tape-br tape-w80 tape-red"></div>
+            <div class="qm">"</div>
+            <div class="qt">书只是产品<br><em>流水线才是资产</em></div>
+            <div class="qs">福特不是手工造了一辆车<br>而是先造了流水线<br>再让流水线去造车</div>
+            <div style="margin-top:20px;padding-top:16px;border-top:1px dashed rgba(242,237,227,0.2);font-size:14px;color:#7A8C80;line-height:1.6;">一本10分钟生成的、精准覆盖你知识盲区的16万字教程<br>可能比你花68块钱买来、却有70%内容用不上的"经典教材"<br>实用得多</div>
+        </div>
+        <!-- 8. 闭环 -->
+        <div class="card c8" data-idx="7">
+            <div class="tape tape-tl tape-w100 tape-green"></div><div class="tape tape-tr tape-w80 tape-red"></div>
+            <h2>谁需要 & 闭环 🔄</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                <div class="tag">🎯 想系统学新领域，市面上没匹配的书</div>
+                <div class="tag">🔬 方向太细分，出版社不会出</div>
+                <div class="tag">🤖 想把书变成可对话的AI助手</div>
+                <div class="tag">🏢 团队内部培训，比通用教材精准十倍</div>
+            </div>
+            <div class="trk"><div class="tag em">💡 念头</div><span class="arr">→</span><div class="tag hot">Auto Writer</div><span class="arr">→</span><div class="tag">📖 一本书</div></div>
+            <div class="trk"><div class="tag em">📖 PDF</div><span class="arr">→</span><div class="tag hot">pdf2skills</div><span class="arr">→</span><div class="tag">🤖 AI 技能</div></div>
+            <div class="trk"><div class="tag em">🤖 技能</div><span class="arr">→</span><div class="tag hot">📱 手机</div><span class="arr">→</span><div class="tag">🎯 随时调用</div></div>
+            <div class="ins">从「一个念头」到「一本书」再到「一个可对话的知识助手」<br>这条通路，这个春节搓通了</div>
+        </div>
+        <!-- 9. 收尾 -->
+        <div class="card c9" data-idx="8">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div><div class="tape tape-br tape-w80 tape-red"></div>
+            <div class="fish">🐟</div><div class="brand">01fish</div>
+            <div class="sl">现在才120本<br>给点时间，<em style="color:#C44536;">一个月一万本</em>不成问题</div>
+            <div style="font-size:13px;color:#7A8C80;margin:12px 0;">硅基图书馆的门是开着的，去逛逛 →</div>
+            <div class="cta">关注 01fish</div>
+            <div class="sticky sticky-y" style="bottom:-14px;left:-8px;font-size:13px;transform:rotate(-4deg);">造东西的人，记录造东西的故事</div>
+        </div>
+    </div>
+
+    <script>
+        // ========================
+        // 提词器脚本（每页对应的提示）
+        // ========================
+        const SCRIPTS = [
+            `春节七天，我搓了一座让龙虾干活的印书厂。\n\n不是写一篇文章，是写一整本书。\n有目录、有章节、有正文、有公式、有代码块，\n最后一键导出排版精美的PDF。\n\n120本。烧了20亿Token。\n每月一万本不成问题。\n\n[看镜头，停一拍]`,
+            `先看成品。\n\n《语言智能：大模型技术全景》\n15章，16万字。\n从Transformer一路写到AGI。\n\n《Verilog HDL设计原理与实战》\n12章，6万字。公式代码全齐。\n\n不是Demo，是能直接下载、直接阅读的成品书。\n1500万字，约等于一整套《二十四史》。\n\n[让数字沉一下]`,
+            `为什么要干这事？\n\n我在读书App上阅读快突破一万小时了。\n越来越觉得一件事——市面上的书，不够用了。\n\n不是数量不够，是「恰好适合我的」不够。\n\n之前做了pdf2skills，书可以变成AI技能了。\n转换器有了，但完美匹配的书从哪来？\n\n等别人写？太慢。全网搜？太累。\n既然没有，自己造。\n\n[语气坚定]`,
+            `怎么用？三步。\n\n第一步：在微信上跟龙虾说一句——\n"帮我写一本Verilog相关的书"。\n龙虾秒回：好的！\n\n第二步：去泡杯咖啡。\n\n第三步：回来，PDF好了。\n12章，6万字，公式代码全齐。\n\n一杯咖啡的时间，一本书。\n这个印书厂永远不会断货。\n\n[轻松语气]`,
+            `怎么做到的？\n\n用Claude Code和Codex写代码，\n再让代码驱动AI写书——套娃，但很管用。\n\n四层架构：\n大纲生成——prompt塞满结构化约束，大纲质量决定书的质量。\n逐章流式——每章带前几章摘要，解决写着写着忘了的问题。\n断点续写——网断了？API限流了？重启从断点满血复活。\n渲染导出——LaTeX、Mermaid、代码高亮，一键出PDF。\n\n[节奏稍慢，讲清楚]`,
+            `算笔账。\n\n20亿Token——\n10亿给GLM-5写书，它是印书主力，性价比最优。\n7亿给Claude和GPT造系统本身。\n\n重点来了：\n大部分Token花在「造印书厂」而不是「印书」。\n\n用AI写代码→代码驱动AI写书→发现问题→用AI改代码→继续印。\n这个循环跑了整个春节。\n\n流水线造好了，边际成本趋近于零。\n\n[强调"趋近于零"]`,
+            `想通了一件事：\n\n书只是产品，流水线才是资产。\n\n[停两秒]\n\n福特不是手工造了一辆车，\n是先造了流水线，再让流水线去造车。\n\n而且你想——\n一本10分钟生成的、精准覆盖你知识盲区的16万字教程，\n可能比花68块钱买来、却有70%内容用不上的"经典教材"，\n实用得多。\n\n[让金句落地]`,
+            `谁需要这个？\n\n想系统学新领域，市面上没完全匹配的书。\n方向太细分，出版社根本不会出。\n想把书变成可对话的AI助手。\n团队内部培训，比通用教材精准十倍。\n\n真正让我兴奋的是这条闭环：\n一个念头→Auto Writer自动变成一本书→pdf2skills变成AI技能→手机随时调用。\n\n从念头到知识助手，这条通路，这个春节搓通了。\n\n[语气从平到燃]`,
+            `现在才120本。给点时间，一个月一万本不成问题。\n\n认真的。瓶颈不在技术，在API调用速度和成本。\n系统已经全自动了——给它一个主题列表，\n它就像流水线一样一本接一本地印。\n\n硅基图书馆的门是开着的，去逛逛。\n\n我是鱼头头，关注01fish。\n造东西的人，记录造东西的故事。\n\n[看镜头，干脆收]`
+        ];
+
+        // ========================
+        // 画布导航
+        // ========================
+        const world = document.getElementById('world');
+        const cards = document.querySelectorAll('.card');
+        const dots = document.querySelectorAll('.nav-dot');
+        const navOverview = document.getElementById('navOverview');
+        const pageNum = document.getElementById('pageNum');
+        const hint = document.getElementById('hint');
+
+        let currentIdx = -1;
+
+        // 提前声明（避免 TDZ 错误）
+        let prompterWin = null;
+        let prompterDoc = null;
+        let prompterScrolling = false;
+        let prompterScrollTimer = null;
+
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const worldW = 3600, worldH = 1600;
+        const overviewScale = Math.min(vw / worldW, vh / worldH) * 0.85;
+        const overviewX = (vw - worldW * overviewScale) / 2;
+        const overviewY = (vh - worldH * overviewScale) / 2;
+
+        // 画布变换状态
+        let worldTx = overviewX, worldTy = overviewY, worldScale = overviewScale;
+
+        function setWorldTransform(tx, ty, s, animate) {
+            worldTx = tx; worldTy = ty; worldScale = s;
+            if (animate) world.style.transition = 'transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1)';
+            world.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+        }
+
+        function goOverview() {
+            currentIdx = -1;
+            setWorldTransform(overviewX, overviewY, overviewScale, true);
+            cards.forEach(c => c.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            navOverview.classList.add('active');
+            pageNum.textContent = '全景';
+            updateTeleprompter();
+        }
+
+        function goCard(idx) {
+            if (idx < 0 || idx >= cards.length) return;
+            currentIdx = idx;
+            const card = cards[idx];
+            const cl = parseFloat(card.style.left || card.offsetLeft);
+            const ct = parseFloat(card.style.top || card.offsetTop);
+            const cw = card.offsetWidth, ch = card.offsetHeight;
+            const scale = Math.min(vw * 0.75 / cw, vh * 0.75 / ch);
+            const tx = vw / 2 - (cl + cw / 2) * scale;
+            const ty = vh / 2 - (ct + ch / 2) * scale;
+            setWorldTransform(tx, ty, scale, true);
+            cards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            dots.forEach(d => d.classList.remove('active'));
+            dots[idx].classList.add('active');
+            navOverview.classList.remove('active');
+            pageNum.textContent = (idx + 1) + ' / ' + cards.length;
+            updateTeleprompter();
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const idx = parseInt(card.dataset.idx);
+                currentIdx === idx ? goOverview() : goCard(idx);
+            });
+        });
+        dots.forEach(dot => dot.addEventListener('click', () => goCard(parseInt(dot.dataset.idx))));
+        navOverview.addEventListener('click', goOverview);
+
+        goOverview();
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { goOverview(); return; }
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                currentIdx < cards.length - 1 ? goCard(currentIdx + 1) : goOverview();
+            }
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                currentIdx > 0 ? goCard(currentIdx - 1) : currentIdx === 0 ? goOverview() : goCard(cards.length - 1);
+            }
+        });
+
+        setTimeout(() => hint.classList.add('hide'), 5000);
+
+        // ========================
+        // 画布拖拽
+        // ========================
+        let isDragging = false, dragStartX, dragStartY, dragStartTx, dragStartTy;
+        let dragMoved = false;
+
+        document.addEventListener('mousedown', e => {
+            if (e.target.closest('.card, .toolbar, .nav-bar, .nav-dot, .nav-overview, .modal-overlay, .beauty-panel, .webcam-wrap, .cam-toggle, .rec-indicator, button')) return;
+            isDragging = true;
+            dragMoved = false;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            dragStartTx = worldTx;
+            dragStartTy = worldTy;
+            document.body.classList.add('dragging');
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+            worldTx = dragStartTx + dx;
+            worldTy = dragStartTy + dy;
+            world.style.transform = `translate(${worldTx}px, ${worldTy}px) scale(${worldScale})`;
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            document.body.classList.remove('dragging');
+        });
+
+        // ========================
+        // 摄像头
+        // ========================
+        const webcam = document.getElementById('webcam');
+        const camVideo = document.getElementById('camVideo');
+        const camBtn = document.getElementById('camBtn');
+        const btnCamToggle = document.getElementById('btnCamToggle');
+        let camOn = false;
+
+        async function startCam() {
+            try {
+                camVideo.srcObject = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                camOn = true; camBtn.classList.add('on'); camBtn.textContent = '📷 ON';
+                btnCamToggle.classList.add('active');
+                webcam.classList.remove('off');
+            } catch(e) { webcam.classList.add('off'); }
+        }
+        function stopCam() {
+            if (camVideo.srcObject) camVideo.srcObject.getTracks().forEach(t => t.stop());
+            camOn = false; camBtn.classList.remove('on'); camBtn.textContent = '📷';
+            btnCamToggle.classList.remove('active');
+            webcam.classList.add('off');
+        }
+        camBtn.addEventListener('click', () => camOn ? stopCam() : startCam());
+        btnCamToggle.addEventListener('click', () => camOn ? stopCam() : startCam());
+
+        startCam();
+
+        // 摄像头拖拽
+        (function initWebcamDrag() {
+            let dragging = false, offsetX, offsetY;
+            webcam.addEventListener('mousedown', e => {
+                dragging = true;
+                const rect = webcam.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+                webcam.classList.add('dragging');
+                e.preventDefault();
+                e.stopPropagation();
+            });
+            document.addEventListener('mousemove', e => {
+                if (!dragging) return;
+                webcam.style.left = (e.clientX - offsetX) + 'px';
+                webcam.style.top = (e.clientY - offsetY) + 'px';
+                webcam.style.right = 'auto';
+                webcam.style.bottom = 'auto';
+            });
+            document.addEventListener('mouseup', () => {
+                if (!dragging) return;
+                dragging = false;
+                webcam.classList.remove('dragging');
+            });
+        })();
+
+        // ========================
+        // 提词器（弹窗方式，不会被录进视频）
+        // ========================
+        const TELEPROMPTER_CSS = `
+            * { margin:0; padding:0; box-sizing:border-box; }
+            html, body { height:100%; }
+            body { font-family:-apple-system,sans-serif; background:rgba(250,250,250,0.96); color:#333; display:flex; flex-direction:column; }
+            .header { padding:12px 16px; background:white; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between; }
+            .header h2 { font-size:14px; color:#333; display:flex; align-items:center; gap:6px; }
+            .page-label { font-size:13px; font-weight:700; color:#1A3328; }
+            .controls { padding:10px 16px; background:white; border-bottom:1px solid #eee; }
+            .ctrl-row { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+            .ctrl-row:last-child { margin-bottom:0; }
+            .ctrl-label { font-size:12px; color:#666; min-width:50px; }
+            .ctrl-row input[type=range] { flex:1; accent-color:#1A3328; }
+            .play-btn { width:30px; height:30px; border-radius:50%; border:2px solid #1A3328; background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:12px; }
+            .play-btn:hover { background:#1A3328; color:white; }
+            .script-area { padding:16px; flex:1; overflow-y:auto; }
+            .script-text { font-size:20px; line-height:2.0; color:#222; white-space:pre-wrap; font-weight:500; }
+            .script-text .cue { color:#999; font-size:14px; font-weight:400; }
+            .note { padding:8px 16px; font-size:11px; color:#999; border-top:1px solid #eee; text-align:center; }
+        `;
+
+        const TELEPROMPTER_HTML = `
+            <div class="header">
+                <h2>📋 提词器</h2>
+                <span class="page-label" id="pLabel">全景</span>
+            </div>
+            <div class="controls">
+                <div class="ctrl-row">
+                    <button class="play-btn" id="playBtn">▶</button>
+                    <span class="ctrl-label">滚动</span>
+                    <input type="range" id="speedSlider" min="0" max="100" value="30">
+                </div>
+                <div class="ctrl-row">
+                    <span class="ctrl-label" style="margin-left:40px;">透明度</span>
+                    <input type="range" id="opacitySlider" min="20" max="100" value="85">
+                </div>
+            </div>
+            <div class="script-area" id="scriptArea">
+                <div class="script-text" id="scriptText">点击卡片开始...</div>
+            </div>
+            <div class="note">始终置顶 · 不会出现在录制中</div>
+        `;
+
+        async function openTeleprompter() {
+            if (prompterWin && !prompterWin.closed) { prompterWin.focus(); return; }
+
+            try {
+                // Chrome 116+：Document PiP — 始终悬浮在最上层
+                if ('documentPictureInPicture' in window) {
+                    prompterWin = await documentPictureInPicture.requestWindow({ width: 380, height: 480 });
+                    prompterDoc = prompterWin.document;
+                } else {
+                    throw new Error('fallback');
+                }
+            } catch(e) {
+                // 降级为普通弹窗
+                prompterWin = window.open('', 'teleprompter', 'width=380,height=480,top=50,left=50');
+                prompterDoc = prompterWin.document;
+            }
+
+            // 写入样式
+            const style = prompterDoc.createElement('style');
+            style.textContent = TELEPROMPTER_CSS;
+            prompterDoc.head.appendChild(style);
+
+            // 写入内容
+            prompterDoc.body.innerHTML = TELEPROMPTER_HTML;
+
+            // 绑定事件
+            setupTeleprompterEvents();
+            updateTeleprompter();
+        }
+
+        function setupTeleprompterEvents() {
+            if (!prompterDoc) return;
+
+            const opacitySlider = prompterDoc.getElementById('opacitySlider');
+            const playBtn = prompterDoc.getElementById('playBtn');
+            const speedSlider = prompterDoc.getElementById('speedSlider');
+            const scriptArea = prompterDoc.getElementById('scriptArea');
+
+            if (opacitySlider) {
+                opacitySlider.addEventListener('input', () => {
+                    prompterDoc.body.style.opacity = opacitySlider.value / 100;
+                });
+                prompterDoc.body.style.opacity = opacitySlider.value / 100;
+            }
+
+            if (playBtn) {
+                playBtn.addEventListener('click', () => {
+                    prompterScrolling = !prompterScrolling;
+                    playBtn.textContent = prompterScrolling ? '⏸' : '▶';
+                    if (prompterScrolling) {
+                        prompterScrollTimer = setInterval(() => {
+                            if (scriptArea) scriptArea.scrollTop += (parseInt(speedSlider.value) / 50);
+                        }, 16);
+                    } else {
+                        clearInterval(prompterScrollTimer);
+                    }
+                });
+            }
+        }
+
+        function updateTeleprompter() {
+            if (!prompterDoc) return;
+            try {
+                const label = currentIdx === -1 ? '全景' : `第 ${currentIdx + 1} / ${cards.length}`;
+                const rawText = currentIdx === -1
+                    ? '点击卡片进入对应页面\n提词器会自动同步'
+                    : SCRIPTS[currentIdx] || '';
+
+                // 把 [提示] 渲染为小字灰色
+                const html = rawText.replace(/\[([^\]]+)\]/g, '<span class="cue">[$1]</span>');
+
+                const textEl = prompterDoc.getElementById('scriptText');
+                const labelEl = prompterDoc.getElementById('pLabel');
+                const areaEl = prompterDoc.getElementById('scriptArea');
+                if (textEl) textEl.innerHTML = html;
+                if (labelEl) labelEl.textContent = label;
+                if (areaEl) areaEl.scrollTop = 0;
+
+                // 停止自动滚动
+                if (prompterScrolling) {
+                    prompterScrolling = false;
+                    const btn = prompterDoc.getElementById('playBtn');
+                    if (btn) btn.textContent = '▶';
+                    clearInterval(prompterScrollTimer);
+                }
+            } catch(e) {}
+        }
+
+        document.getElementById('btnTeleprompter').addEventListener('click', openTeleprompter);
+
+        // ========================
+        // 录制设置面板
+        // ========================
+        const settingsModal = document.getElementById('settingsModal');
+        const btnRecord = document.getElementById('btnRecord');
+        const recIndicator = document.getElementById('recIndicator');
+        const recTimer = document.getElementById('recTimer');
+
+        btnRecord.addEventListener('click', () => settingsModal.classList.add('show'));
+        document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('show'));
+
+        document.getElementById('startRecBtn').addEventListener('click', () => {
+            settingsModal.classList.remove('show');
+            actualStartRecording();
+        });
+
+        recIndicator.addEventListener('click', stopRecording);
+
+        // ========================
+        // 录制功能
+        // ========================
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recStartTime = 0;
+        let recTimerInterval = null;
+
+        async function actualStartRecording() {
+            try {
+                const displayStream = await navigator.mediaDevices.getDisplayMedia({
+                    video: { displaySurface: 'browser' },
+                    audio: false,
+                    preferCurrentTab: true,
+                    selfBrowserSurface: 'include',
+                    systemAudio: 'exclude'
+                });
+
+                let micStream = null;
+                try {
+                    micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+                } catch(e) { console.warn('麦克风不可用，仅录制画面'); }
+
+                const tracks = [...displayStream.getVideoTracks()];
+                if (micStream) tracks.push(...micStream.getAudioTracks());
+                const combinedStream = new MediaStream(tracks);
+
+                recordedChunks = [];
+                const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+                    ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+                mediaRecorder = new MediaRecorder(combinedStream, { mimeType });
+
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = saveRecording;
+                displayStream.getVideoTracks()[0].onended = () => stopRecording();
+
+                mediaRecorder.start(100);
+                document.body.classList.add('recording');
+                recStartTime = Date.now();
+                recTimerInterval = setInterval(updateRecTimer, 200);
+            } catch(e) {
+                if (e.name !== 'NotAllowedError') alert('录制启动失败: ' + e.message);
+            }
+        }
+
+        function stopRecording() {
+            if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+            mediaRecorder.stop();
+            mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            document.body.classList.remove('recording');
+            clearInterval(recTimerInterval);
+        }
+
+        function saveRecording() {
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const ts = new Date().toISOString().slice(0,19).replace(/[T:]/g, '-');
+            a.href = url;
+            a.download = `01fish-001-${ts}.webm`;
+            a.click();
+            URL.revokeObjectURL(url);
+            recordedChunks = [];
+        }
+
+        function updateRecTimer() {
+            const elapsed = Math.floor((Date.now() - recStartTime) / 1000);
+            const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+            const s = String(elapsed % 60).padStart(2, '0');
+            recTimer.textContent = `${m}:${s}`;
+        }
+
+        // ========================
+        // 实时字幕（Web Speech API）
+        // ========================
+        const subtitleBar = document.getElementById('subtitleBar');
+        const subtitleText = document.getElementById('subtitleText');
+        const btnSubtitle = document.getElementById('btnSubtitle');
+        let subtitleOn = false;
+        let recognition = null;
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        btnSubtitle.addEventListener('click', () => {
+            subtitleOn = !subtitleOn;
+            btnSubtitle.style.background = subtitleOn ? 'rgba(196,69,54,0.8)' : '';
+            subtitleBar.classList.toggle('on', subtitleOn);
+            if (subtitleOn) {
+                startRecognition();
+            } else {
+                stopRecognition();
+                subtitleText.textContent = '';
+            }
+        });
+
+        function startRecognition() {
+            if (!SpeechRecognition) {
+                alert('当前浏览器不支持语音识别，请使用 Chrome');
+                subtitleOn = false;
+                btnSubtitle.style.background = '';
+                subtitleBar.classList.remove('on');
+                return;
+            }
+            recognition = new SpeechRecognition();
+            recognition.lang = 'zh-CN';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onresult = (e) => {
+                let final = '';
+                let interim = '';
+                for (let i = e.resultIndex; i < e.results.length; i++) {
+                    const transcript = e.results[i][0].transcript;
+                    if (e.results[i].isFinal) {
+                        final += transcript;
+                    } else {
+                        interim += transcript;
+                    }
+                }
+                // 显示当前识别文本（最多显示最近的内容）
+                const text = interim || final;
+                if (text) {
+                    // 只保留最近 30 个字，避免字幕太长
+                    subtitleText.textContent = text.slice(-30);
+                }
+                // final 结果 2 秒后清空
+                if (final && !interim) {
+                    setTimeout(() => {
+                        if (subtitleText.textContent === final.slice(-30)) {
+                            subtitleText.textContent = '';
+                        }
+                    }, 2000);
+                }
+            };
+
+            recognition.onerror = (e) => {
+                if (e.error === 'no-speech') return; // 静默时正常
+                console.warn('语音识别错误:', e.error);
+            };
+
+            // 识别结束后自动重启（continuous 模式下浏览器可能中断）
+            recognition.onend = () => {
+                if (subtitleOn) {
+                    try { recognition.start(); } catch(e) {}
+                }
+            };
+
+            try { recognition.start(); } catch(e) {}
+        }
+
+        function stopRecognition() {
+            if (recognition) {
+                recognition.onend = null; // 防止自动重启
+                try { recognition.stop(); } catch(e) {}
+                recognition = null;
+            }
+        }
+
+        // ========================
+        // 美颜滤镜
+        // ========================
+        const beautyPanel = document.getElementById('beautyPanel');
+        const sliderWhiten = document.getElementById('sliderWhiten');
+        const sliderSlim = document.getElementById('sliderSlim');
+        const sliderTeeth = document.getElementById('sliderTeeth');
+        const sliderSmooth = document.getElementById('sliderSmooth');
+
+        document.getElementById('btnBeauty').addEventListener('click', () => {
+            beautyPanel.classList.toggle('show');
+        });
+
+        function applyBeauty() {
+            const w = parseInt(sliderWhiten.value);
+            const t = parseInt(sliderTeeth.value);
+            const sm = parseInt(sliderSmooth.value);
+            const sl = parseInt(sliderSlim.value);
+
+            const brightness = 1 + w * 0.004;
+            const saturate = Math.max(0.65, 1 - w * 0.0035);
+            const contrast = 1 + t * 0.006;
+            const blur = sm * 0.03;
+
+            // 瘦脸：视频始终放大 1.2x 撑满圆框，靠 X/Y 比例差实现瘦脸
+            // slimFactor: 1.0(无瘦脸) → 0.85(最大瘦脸)
+            const slimFactor = 1 - sl * 0.0015;
+            const base = 1.2;                             // 基础放大，保证填满
+            const sx = -(base * slimFactor);              // 镜像 + 横向压缩
+            const sy = base;                              // 纵向不变
+
+            camVideo.style.filter = `brightness(${brightness}) saturate(${saturate}) contrast(${contrast}) blur(${blur}px)`;
+            camVideo.style.transform = `scale(${sx}, ${sy})`;
+        }
+
+        [sliderWhiten, sliderSlim, sliderTeeth, sliderSmooth].forEach(s => {
+            s.addEventListener('input', applyBeauty);
+        });
+        applyBeauty(); // 应用默认美颜
+
+    </script>
+</body>
+</html>

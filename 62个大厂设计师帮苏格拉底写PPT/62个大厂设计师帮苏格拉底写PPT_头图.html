@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=Playfair+Display:wght@700&family=Noto+Serif+SC:wght@700&family=Inter:wght@300;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#222;display:flex;flex-direction:column;align-items:center;padding:50px 20px 80px;font-family:'Noto Sans SC',sans-serif;}
+.toolbar{display:flex;gap:12px;margin-bottom:24px;}
+.toolbar button{padding:10px 24px;border:none;border-radius:8px;background:#C44536;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+.toolbar button:hover{opacity:.85;}
+
+.cover{width:900px;height:383px;position:relative;overflow:hidden;border-radius:8px;}
+.bg{position:absolute;inset:0;background:linear-gradient(135deg,#f5f0e8,#ede6da 60%,#f0ebe2);}
+.bg::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:.4;}
+
+/* 标题 - 左上 */
+.title-zone{position:absolute;left:42px;top:28px;z-index:20;width:310px;}
+.brand{font-size:11px;color:rgba(26,26,24,0.3);font-weight:700;letter-spacing:3px;margin-bottom:10px;}
+.main-title{font-size:52px;font-weight:900;color:#1a1a18;line-height:1.1;white-space:nowrap;}
+.main-title .hl{color:#C44536;}
+.sub-title{font-size:30px;font-weight:900;color:rgba(26,26,24,0.55);line-height:1.25;margin-top:4px;margin-bottom:10px;white-space:nowrap;}
+.tag-row{display:flex;gap:8px;align-items:center;margin-top:-2px;}
+.tag-pill{padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.3px;}
+.tag-red{background:#C44536;color:#fff;}
+.tag-outline{border:1.5px solid rgba(26,26,24,0.15);color:rgba(26,26,24,0.4);}
+
+/* 分隔线 */
+.vline{position:absolute;left:365px;top:35px;bottom:35px;width:1px;background:linear-gradient(180deg,transparent,rgba(26,26,24,0.12),transparent);z-index:5;}
+
+/* PPT卡片：用 transform:scale 完整缩放 */
+.ppt-frame{position:absolute;border-radius:6px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.12),0 1px 3px rgba(0,0,0,0.06);z-index:10;}
+.ppt-frame .viewport{width:640px;height:360px;overflow:hidden;position:relative;}
+.ppt-frame .style-label{position:absolute;bottom:-1px;left:0;right:0;padding:5px 0;text-align:center;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,0.55));letter-spacing:1px;z-index:3;font-family:'Noto Sans SC';}
+
+/* 卡片定位和缩放 */
+.frame-ink{right:32px;top:16px;width:252px;height:142px;transform:rotate(2deg);}
+.frame-ink .viewport{transform:scale(0.394);transform-origin:0 0;}
+.frame-ink .style-label{transform:scale(1) rotate(0deg);}/* label stays readable */
+
+.frame-ted{right:48px;top:174px;width:238px;height:134px;transform:rotate(-2deg);}
+.frame-ted .viewport{transform:scale(0.372);transform-origin:0 0;}
+
+.frame-greek{left:304px;top:228px;width:224px;height:126px;transform:rotate(-3.5deg);}
+.frame-greek .viewport{transform:scale(0.35);transform-origin:0 0;}
+
+.frame-soe{left:36px;top:234px;width:224px;height:126px;transform:rotate(2deg);}
+.frame-soe .viewport{transform:scale(0.35);transform-origin:0 0;}
+
+/* ==== 完整 PPT 页面重现 (640×360 内部空间) ==== */
+
+/* --- 水墨 slide4 神谕 --- */
+.ink-full{width:640px;height:360px;background:#1a1a18;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:'Noto Serif SC',serif;}
+.ink-full .enso{position:absolute;width:200px;height:200px;border:2px solid rgba(184,134,11,0.15);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);}
+.ink-full .t1{font-size:28px;color:#f0ead6;margin-bottom:20px;z-index:2;letter-spacing:8px;}
+.ink-full .t2{font-size:16px;color:rgba(240,234,214,0.6);z-index:2;line-height:2;}
+.ink-full .t3{font-size:18px;color:rgba(240,234,214,0.6);z-index:2;margin-top:6px;font-family:'Noto Serif SC';}
+.ink-full .t4{font-size:42px;color:#b8860b;z-index:2;letter-spacing:12px;margin:20px 0;font-weight:700;}
+.ink-full .t5{font-size:15px;color:rgba(240,234,214,0.5);z-index:2;line-height:2;text-align:center;}
+.ink-full .t6{font-size:17px;color:#c23b22;z-index:2;margin-top:14px;letter-spacing:3px;}
+.ink-full .seal{position:absolute;bottom:20px;right:24px;width:36px;height:36px;border:2px solid #c23b22;display:flex;align-items:center;justify-content:center;font-size:10px;color:#c23b22;z-index:2;transform:rotate(3deg);}
+
+/* --- TED slide12 牛虻 --- */
+.ted-full{width:640px;height:360px;background:#c0392b;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:'Inter','Noto Sans SC',sans-serif;padding:30px 60px;}
+.ted-full .gadfly-svg{margin-bottom:12px;}
+.ted-full .gadfly-svg svg{width:60px;height:60px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;}
+.ted-full .q1{font-size:14px;color:rgba(255,255,255,0.7);text-align:center;margin-bottom:6px;font-weight:300;}
+.ted-full .q2{font-size:26px;color:#fff;text-align:center;font-weight:900;margin-bottom:10px;}
+.ted-full .q3{font-size:14px;color:rgba(255,255,255,0.6);text-align:center;font-weight:300;}
+.ted-full .q4{font-size:16px;color:#fff;text-align:center;font-weight:700;margin-top:4px;}
+
+/* --- 古希腊 封面 --- */
+.greek-full{width:640px;height:360px;background:#2a2a1e;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.greek-full::before,.greek-full::after{content:'';position:absolute;left:10px;right:10px;height:3px;background:repeating-linear-gradient(90deg,#c5a55a 0,#c5a55a 8px,transparent 8px,transparent 14px);}
+.greek-full::before{top:10px;}.greek-full::after{bottom:10px;}
+.greek-full .wreath svg{width:120px;height:120px;}
+.greek-full .g1{font-family:'Playfair Display',serif;font-size:44px;color:#f0ead6;margin-top:8px;font-weight:700;}
+.greek-full .g2{font-family:'Playfair Display',serif;font-size:22px;color:#c5a55a;letter-spacing:6px;margin-top:4px;}
+.greek-full .g3{font-size:16px;color:rgba(240,234,214,0.6);margin-top:16px;font-family:'Noto Sans SC';}
+.greek-full .g4{font-size:13px;color:rgba(240,234,214,0.35);margin-top:8px;font-family:'Noto Sans SC';}
+
+/* --- 国企 slide9 牛虻职能 --- */
+.soe-full{width:640px;height:360px;background:#fff;display:flex;flex-direction:column;padding:18px 22px 14px;position:relative;font-family:'Noto Sans SC',sans-serif;overflow:hidden;}
+.soe-full .bar{width:100%;height:4px;background:linear-gradient(90deg,#900000,transparent);border-radius:999px;margin-bottom:10px;}
+.soe-full .sn{position:absolute;top:10px;right:14px;font-size:10px;font-weight:700;color:#999;letter-spacing:2px;}
+.soe-full .ey{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#900000;margin-bottom:6px;letter-spacing:1px;}
+.soe-full .ey::before{content:'';width:8px;height:8px;border-radius:50%;background:#900000;}
+.soe-full .h2{font-size:24px;font-weight:800;color:#1f1f1f;margin-bottom:8px;line-height:1.3;}
+.soe-full .claim{padding:10px 12px;border-left:4px solid #900000;border-radius:10px;background:linear-gradient(180deg,rgba(144,0,0,0.06),transparent);font-size:12px;color:#1f1f1f;line-height:1.7;margin-bottom:8px;}
+.soe-full .claim .red{color:#900000;font-weight:700;}
+.soe-full .g3{display:flex;gap:6px;margin-bottom:6px;}
+.soe-full .card{flex:1;border:1px solid #d9d9d9;border-radius:10px;padding:6px 8px;background:#fafafa;}
+.soe-full .card .ci{font-size:10px;color:#900000;font-weight:700;margin-bottom:2px;}
+.soe-full .card .tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;background:#efe7df;color:#900000;margin-bottom:3px;}
+.soe-full .card h4{font-size:11px;font-weight:700;color:#1f1f1f;margin-bottom:2px;}
+.soe-full .card p{font-size:9px;color:#666;line-height:1.5;}
+.soe-full .warn{padding:8px 10px;border-left:4px solid #900000;border-radius:10px;background:linear-gradient(180deg,rgba(144,0,0,0.06),transparent);font-size:9px;color:#1f1f1f;line-height:1.6;}
+.soe-full .warn strong{color:#900000;}
+
+/* 装饰 */
+.deco{position:absolute;z-index:5;font-size:8px;color:rgba(26,26,24,0.15);font-weight:700;letter-spacing:1px;}
+.swatch{position:absolute;width:14px;height:14px;border-radius:3px;z-index:5;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="dl()">下载头图 (900×383)</button>
+  <button onclick="dlSq()">下载次图 (200×200)</button>
+</div>
+
+<div class="cover" id="cover">
+  <div class="bg"></div>
+  <div class="vline"></div>
+
+  <!-- 标题 -->
+  <div class="title-zone">
+    <div class="brand">01FISH</div>
+    <div class="main-title">62个大厂<span class="hl">设计师</span></div>
+    <div class="sub-title">帮苏格拉底写申辩篇PPT</div>
+    <div class="tag-row">
+      <span class="tag-pill tag-red">一键出PPT的skill已开源</span>
+      <span class="tag-pill tag-outline">4种风格</span>
+    </div>
+  </div>
+
+  <!-- 水墨 slide4 完整 -->
+  <div class="ppt-frame frame-ink">
+    <div class="viewport">
+      <div class="ink-full">
+        <div class="enso"></div>
+        <div class="t1">神 谕</div>
+        <div class="t2">吾友凯瑞丰，性急之人，往德尔斐问神：</div>
+        <div class="t3">天下有比苏格拉底更智慧的人否？</div>
+        <div class="t4">神曰：无</div>
+        <div class="t5">我闻之大惑。我明明一无所知——但神不妄言。<br>于是我决心以行求证，遍访智者，以驳神谕。</div>
+        <div class="t6">此一念，改吾一生。</div>
+        <div class="seal">印</div>
+      </div>
+    </div>
+    <div class="style-label">水墨中国风</div>
+  </div>
+
+  <!-- TED slide12 完整 -->
+  <div class="ppt-frame frame-ted">
+    <div class="viewport">
+      <div class="ted-full">
+        <div class="gadfly-svg"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="20" ry="12"/><ellipse cx="60" cy="55" rx="8" ry="6"/><path d="M40 52 Q25 35 30 25"/><path d="M80 52 Q95 35 90 25"/><path d="M40 58 Q20 50 15 42"/><path d="M80 58 Q100 50 105 42"/><line x1="55" y1="49" x2="50" y2="40"/><line x1="65" y1="49" x2="70" y2="40"/><line x1="60" y1="72" x2="60" y2="85"/></svg></div>
+        <div class="q1">雅典是一匹高贵的骏马。体型庞大，行动迟缓。</div>
+        <div class="q2">我是神派来叮它的牛虻。</div>
+        <div class="q3">你们可以拍死我。</div>
+        <div class="q4">但之后——谁来叫醒你们？</div>
+      </div>
+    </div>
+    <div class="style-label">TED 演讲风</div>
+  </div>
+
+  <!-- 古希腊 封面 完整 -->
+  <div class="ppt-frame frame-greek">
+    <div class="viewport">
+      <div class="greek-full">
+        <div class="wreath"><svg viewBox="0 0 200 200" fill="none"><g opacity="0.9"><path d="M100 170 C60 160,30 130,25 90" stroke="#c5a55a" stroke-width="2"/><ellipse cx="38" cy="130" rx="12" ry="6" transform="rotate(-30 38 130)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="30" cy="115" rx="12" ry="6" transform="rotate(-40 30 115)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="26" cy="100" rx="11" ry="5.5" transform="rotate(-55 26 100)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="28" cy="85" rx="11" ry="5.5" transform="rotate(-65 28 85)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="34" cy="72" rx="10" ry="5" transform="rotate(-75 34 72)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="42" cy="60" rx="10" ry="5" transform="rotate(-80 42 60)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="52" cy="50" rx="10" ry="5" transform="rotate(-85 52 50)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="64" cy="42" rx="9" ry="5" transform="rotate(10 64 42)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="78" cy="36" rx="9" ry="5" transform="rotate(20 78 36)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="90" cy="33" rx="9" ry="5" transform="rotate(30 90 33)" stroke="#c5a55a" stroke-width="1.5"/><path d="M100 170 C140 160,170 130,175 90" stroke="#c5a55a" stroke-width="2"/><ellipse cx="162" cy="130" rx="12" ry="6" transform="rotate(30 162 130)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="170" cy="115" rx="12" ry="6" transform="rotate(40 170 115)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="174" cy="100" rx="11" ry="5.5" transform="rotate(55 174 100)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="172" cy="85" rx="11" ry="5.5" transform="rotate(65 172 85)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="166" cy="72" rx="10" ry="5" transform="rotate(75 166 72)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="158" cy="60" rx="10" ry="5" transform="rotate(80 158 60)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="148" cy="50" rx="10" ry="5" transform="rotate(85 148 50)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="136" cy="42" rx="9" ry="5" transform="rotate(-10 136 42)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="122" cy="36" rx="9" ry="5" transform="rotate(-20 122 36)" stroke="#c5a55a" stroke-width="1.5"/><ellipse cx="110" cy="33" rx="9" ry="5" transform="rotate(-30 110 33)" stroke="#c5a55a" stroke-width="1.5"/><path d="M95 170 L90 190 M105 170 L110 190" stroke="#c5a55a" stroke-width="1.5"/></g></svg></div>
+        <div class="g1">我的申辩</div>
+        <div class="g2">ἈΠΟΛΟΓΊΑ</div>
+        <div class="g3">苏格拉底 · 致雅典公民法庭</div>
+        <div class="g4">公元前399年 · 我生命的第七十个年头</div>
+      </div>
+    </div>
+    <div class="style-label">古希腊学院风</div>
+  </div>
+
+  <!-- 国企 slide9 完整 -->
+  <div class="ppt-frame frame-soe">
+    <div class="viewport">
+      <div class="soe-full">
+        <div class="bar"></div>
+        <div class="sn">09 / 21</div>
+        <div class="ey">七、社会功能定位</div>
+        <div class="h2">牛虻职能说明</div>
+        <div class="claim">本人系神派驻雅典城邦的<span class="red">"牛虻"</span>——负责唤醒、监督与批评。雅典就像一匹高大但因肥胖而行动迟缓的骏马，需要一只牛虻不断叮咬它，使它保持警醒。</div>
+        <div class="g3">
+          <div class="card"><div class="ci">1</div><div class="tag">证据</div><h4>贫穷证据</h4><p>本人长期处于极度贫困状态。一个图谋不轨的人不会主动选择贫穷。</p></div>
+          <div class="card"><div class="ci">2</div><div class="tag">证据</div><h4>全职投入</h4><p>本人放弃一切私人事务，全部精力用于逐一走访市民，劝勉关注灵魂卓越。</p></div>
+          <div class="card"><div class="ci">3</div><div class="tag">证据</div><h4>零报酬</h4><p>本人从未向任何人收取费用。无论贫富，一视同仁。</p></div>
+        </div>
+        <div class="warn"><strong>请注意：</strong>处死一只牛虻很容易，但此后你们将在昏睡中度过余生。</div>
+      </div>
+    </div>
+    <div class="style-label">国企汇报风</div>
+  </div>
+
+  <!-- 装饰 -->
+  <div class="swatch" style="background:#c5a55a;left:380px;top:125px;transform:rotate(15deg);"></div>
+  <div class="swatch" style="background:#e62b1e;left:398px;top:113px;transform:rotate(-8deg);opacity:.7;"></div>
+  <div class="swatch" style="background:#900000;left:388px;top:138px;transform:rotate(25deg);opacity:.6;"></div>
+  <div class="deco" style="left:420px;top:120px;transform:rotate(-5deg);">Playfair Display</div>
+  <div class="deco" style="left:382px;top:155px;transform:rotate(3deg);font-size:7px;">Noto Serif SC</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+function dl(){
+  const b=event.target;b.textContent='渲染中...';b.style.pointerEvents='none';
+  html2canvas(document.getElementById('cover'),{scale:2,useCORS:true,backgroundColor:'#f5f0e8',width:900,height:383}).then(c=>{
+    const a=document.createElement('a');a.download='头图_900x383.png';a.href=c.toDataURL('image/png');a.click();
+    b.textContent='下载头图 (900×383)';b.style.pointerEvents='';
+  });
+}
+function dlSq(){
+  const b=event.target;b.textContent='渲染中...';b.style.pointerEvents='none';
+  html2canvas(document.getElementById('cover'),{scale:2,useCORS:true,backgroundColor:'#f5f0e8',width:900,height:383}).then(c=>{
+    const sq=document.createElement('canvas');sq.width=400;sq.height=400;
+    const ctx=sq.getContext('2d');ctx.drawImage(c,(c.width-766)/2,0,766,766,0,0,400,400);
+    const a=document.createElement('a');a.download='次图_200x200.png';a.href=sq.toDataURL('image/png');a.click();
+    b.textContent='下载次图 (200×200)';b.style.pointerEvents='';
+  });
+}
+</script>
+</body>
+</html>

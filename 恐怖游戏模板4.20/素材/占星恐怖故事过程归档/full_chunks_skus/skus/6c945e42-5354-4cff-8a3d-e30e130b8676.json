@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "6c945e42-5354-4cff-8a3d-e30e130b8676",
+    "name": "黄道星座与行星的修饰作用关系",
+    "source_ref": {
+      "chunk_id": "chunk_0117",
+      "book_index": 0,
+      "snippet": "The planets are the nouns, the signs are the adjectives."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘解读",
+      "行星落座分析"
+    ],
+    "prerequisites": [
+      "基础占星概念",
+      "行星与星座的定义"
+    ],
+    "constraints": [
+      "不应单独解读太阳星座",
+      "需结合行星间的相位与角度"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析星盘或行星特征) THEN (应用行星为主、星座为辅的原则)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 定义核心角色：将行星视为名词，代表行动者和核心动力；将星座视为形容词，用于描述和修饰行星的表达方式。\n2. 修饰机制：每个行星都会根据其所在的黄道星座位置被修正其表现形式；同理，星盘中每个宫位的活动也会受其宫头星座的修饰。\n3. 优先级判断：在图表解读中，行星本身以及行星与角度（Ascendant, MC等）之间的关系，远比星座本身更为重要。\n4. 太阳星座警示：虽然大众熟悉太阳星座，但不要像报纸专栏那样过度夸大其重要性。太阳星座更多描述的是我们‘努力成为’的样子，而非已经完全拥有的特征。",
+    "variables": [
+      {
+        "name": "Planet",
+        "type": "Entity",
+        "description": "星盘中的行星，代表行动的核心（名词）"
+      },
+      {
+        "name": "Sign",
+        "type": "Entity",
+        "description": "黄道星座，代表修饰能量的方式（形容词）"
+      },
+      {
+        "name": "House Cusp",
+        "type": "Entity",
+        "description": "宫头起始点，其所在的星座修饰该宫位的活动"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Conceptual Model",
+    "result_template": "获得行星受星座修饰后的具体表现形式及优先级层级"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学基础",
+      "原型分析"
+    ],
+    "importance": "high",
+    "theory_origin": "Natal Astrology Principles"
+  },
+  "schema_explanation": "区分名词与形容词的比喻对于理解占星学中各元素的权重至关重要"
+}

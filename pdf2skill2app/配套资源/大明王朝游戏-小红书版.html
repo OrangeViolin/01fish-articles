@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小红书图片 - 一行指令做大明王朝游戏</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 30px 20px 80px; padding-top: 70px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .slide {
+    width: 540px; height: 720px;
+    position: relative; overflow: hidden;
+    border-radius: 8px; margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .bg-dark { position: absolute; inset: 0; background: #1A3328; }
+  .bg-dark::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 15%, rgba(255,255,255,0.03) 0%, transparent 50%),
+      radial-gradient(circle at 20% 85%, rgba(0,0,0,0.08) 0%, transparent 50%);
+  }
+  .bg-light { position: absolute; inset: 0; background: #F2EDE3; }
+  .bg-warm { position: absolute; inset: 0; background: linear-gradient(160deg, #0F1F18 0%, #1A3328 40%, #243830 100%); }
+
+  .brand-tag {
+    position: absolute; top: 24px; left: 28px;
+    display: flex; align-items: center; gap: 8px; z-index: 3;
+  }
+  .brand-tag svg { width: 22px; height: 22px; }
+  .brand-tag span { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+  .brand-tag.light span { color: rgba(255,255,255,0.5); }
+  .brand-tag.dark span { color: rgba(26,51,40,0.4); }
+
+  .page-num {
+    position: absolute; bottom: 24px; right: 28px;
+    font-size: 12px; z-index: 3;
+  }
+  .page-num.light { color: rgba(255,255,255,0.2); }
+  .page-num.dark { color: rgba(26,51,40,0.2); }
+
+  .content {
+    position: absolute; inset: 0; padding: 28px;
+    display: flex; flex-direction: column; z-index: 2;
+  }
+
+  .section-tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; padding: 4px 12px; border-radius: 4px;
+    margin-bottom: 16px; width: fit-content;
+  }
+  .section-tag.on-dark { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+  .section-tag.on-light { background: rgba(26,51,40,0.08); color: rgba(26,51,40,0.5); }
+
+  .accent-bar { width: 36px; height: 3px; background: #C44536; border-radius: 2px; margin-bottom: 20px; }
+
+  .info-row {
+    display: flex; align-items: center;
+    padding: 12px 16px; border-radius: 8px; margin-bottom: 8px;
+  }
+  .info-row.on-dark { background: rgba(255,255,255,0.06); }
+  .info-row.on-light { background: rgba(26,51,40,0.06); }
+  .info-row .label { font-size: 13px; font-weight: 700; min-width: 70px; color: #C44536; }
+  .info-row.on-dark .value { font-size: 13px; color: rgba(242,237,227,0.7); flex: 1; }
+  .info-row.on-light .value { font-size: 13px; color: #555; flex: 1; }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px; display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+  }
+  .toolbar .btn {
+    background: #1A3328; color: #F2EDE3; border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 600; cursor: pointer;
+  }
+  .toolbar .btn.accent { background: #C44536; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn accent" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn" onclick="downloadOne()">下载当前</button>
+  <span class="progress" id="progress" style="color:rgba(255,255,255,0.5);font-size:13px;"></span>
+</div>
+
+<!-- ========== 第 1 张 · 封面 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">1/9</div>
+  <div class="content" style="justify-content:center;align-items:center;text-align:center;padding:50px 40px;">
+    <!-- 顶部小标签 -->
+    <div style="font-size:13px;color:rgba(255,255,255,0.35);letter-spacing:3px;margin-bottom:30px;">CLAUDE CODE × 知识库</div>
+    <!-- 主标题 -->
+    <div style="font-size:44px;font-weight:900;color:#F2EDE3;line-height:1.35;letter-spacing:2px;margin-bottom:20px;">一行指令<br>做了个<span style="color:#C44536;">权谋游戏</span></div>
+    <!-- 分割线 -->
+    <div style="width:48px;height:3px;background:#C44536;border-radius:2px;margin:20px auto;"></div>
+    <!-- 副标题 -->
+    <div style="font-size:18px;color:rgba(242,237,227,0.6);line-height:1.8;letter-spacing:1px;">《大明王朝1566》沉浸式RPG<br>8角色 · 7章回 · 多结局</div>
+    <!-- 底部hook -->
+    <div style="position:absolute;bottom:60px;left:0;right:0;text-align:center;">
+      <div style="font-size:14px;color:rgba(255,255,255,0.3);letter-spacing:1px;">32个字的指令 → 一个完整游戏</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 2 张 · 就这一行 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">2/9</div>
+  <div class="content">
+    <div class="section-tag on-light">THE ONLY INPUT</div>
+    <div style="font-size:26px;font-weight:800;color:#1A3328;line-height:1.3;margin-bottom:6px;">我的全部输入</div>
+    <div style="font-size:13px;color:rgba(26,51,40,0.4);margin-bottom:24px;">就这一行字，没了</div>
+    <div class="accent-bar"></div>
+    <!-- 模拟终端 -->
+    <div style="background:#1A3328;border-radius:12px;padding:20px;margin-bottom:24px;">
+      <div style="display:flex;gap:6px;margin-bottom:14px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#C44536;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+        <span style="font-size:10px;color:rgba(255,255,255,0.3);margin-left:8px;">Claude Code</span>
+      </div>
+      <div style="font-size:15px;line-height:2;color:#F2EDE3;font-weight:600;">
+        "我想基于这个做一个<span style="color:#C44536;">沉浸式游戏</span>，可以任意选角色，做出不同选择，<span style="color:#C44536;">大杀四方</span>"
+      </div>
+    </div>
+    <!-- 数据 -->
+    <div style="display:flex;gap:16px;margin-bottom:24px;">
+      <div style="flex:1;background:rgba(26,51,40,0.06);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:36px;font-weight:900;color:#C44536;">32</div>
+        <div style="font-size:12px;color:#7A8C80;margin-top:4px;">个汉字</div>
+      </div>
+      <div style="flex:1;background:rgba(26,51,40,0.06);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:36px;font-weight:900;color:#C44536;">2</div>
+        <div style="font-size:12px;color:#7A8C80;margin-top:4px;">个逗号</div>
+      </div>
+      <div style="flex:1;background:rgba(26,51,40,0.06);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:36px;font-weight:900;color:#C44536;">1</div>
+        <div style="font-size:12px;color:#7A8C80;margin-top:4px;">杯茶时间</div>
+      </div>
+    </div>
+    <div style="font-size:14px;color:#555;line-height:1.8;text-align:center;">
+      泡了杯茶回来，游戏就做好了<br>不是demo，不是原型，是<strong style="color:#1A3328;">完整可玩的游戏</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 3 张 · 游戏成品展示 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">3/9</div>
+  <div class="content">
+    <div class="section-tag on-dark">GAME OVERVIEW</div>
+    <div style="font-size:26px;font-weight:800;color:#F2EDE3;line-height:1.3;margin-bottom:6px;">游戏有什么</div>
+    <div style="font-size:13px;color:rgba(242,237,227,0.4);margin-bottom:20px;">一杯茶的产出</div>
+    <div class="accent-bar"></div>
+    <!-- 四宫格 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;">
+      <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;margin-bottom:6px;">8</div>
+        <div style="font-size:16px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">个可选角色</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;">嘉靖帝 · 海瑞 · 严嵩<br>胡宗宪 · 戚继光 · 沈一石<br>吕芳 · 张居正</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;margin-bottom:6px;">7</div>
+        <div style="font-size:16px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">个章回</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;">风起云涌 · 改稻为桑<br>毁堤淹田 · 血战台州<br>严党倒台 · 治安疏 · 帝崩</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;margin-bottom:6px;">6</div>
+        <div style="font-size:16px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">个势力派系</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;">帝心 · 严党 · 清流<br>内廷 · 军方 · 民心</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;margin-bottom:6px;">4+</div>
+        <div style="font-size:16px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">个结局</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;">权倾天下 · 青史留名<br>逍遥世外 · 折戟沉沙</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 4 张 · 角色卡 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">4/9</div>
+  <div class="content">
+    <div class="section-tag on-light">CHARACTERS</div>
+    <div style="font-size:26px;font-weight:800;color:#1A3328;line-height:1.3;margin-bottom:6px;">每个角色都有「味道」</div>
+    <div style="font-size:13px;color:rgba(26,51,40,0.4);margin-bottom:20px;">属性精确对应原著设定</div>
+    <div class="accent-bar"></div>
+    <!-- 角色列表 -->
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="info-row on-light">
+        <div class="label" style="min-width:60px;">嘉靖帝</div>
+        <div class="value" style="color:#555;">智谋98 · 清廉20 · 银两500 · <strong style="color:#1A3328;">天子一怒：罢免任意官员</strong></div>
+      </div>
+      <div class="info-row on-light">
+        <div class="label" style="min-width:60px;">海 瑞</div>
+        <div class="value" style="color:#555;">清廉100 · 银两10 · <strong style="color:#1A3328;">铁骨铮铮：清廉越高抵抗越强</strong></div>
+      </div>
+      <div class="info-row on-light">
+        <div class="label" style="min-width:60px;">严 嵩</div>
+        <div class="value" style="color:#555;">政治98 · 银两800 · <strong style="color:#1A3328;">权倾朝野：调动门生故吏</strong></div>
+      </div>
+      <div class="info-row on-light">
+        <div class="label" style="min-width:60px;">戚继光</div>
+        <div class="value" style="color:#555;">武力100 · 生命120 · <strong style="color:#1A3328;">鸳鸯阵：伤害翻倍</strong></div>
+      </div>
+      <div class="info-row on-light">
+        <div class="label" style="min-width:60px;">沈一石</div>
+        <div class="value" style="color:#555;">银两2000 · 声望40 · <strong style="color:#1A3328;">金钱开路：砸钱解决一切</strong></div>
+      </div>
+      <div class="info-row on-light">
+        <div class="label" style="min-width:60px;">胡宗宪</div>
+        <div class="value" style="color:#555;">文武双全 · <strong style="color:#1A3328;">总督令：调动戚家军</strong></div>
+      </div>
+    </div>
+    <!-- 点评 -->
+    <div style="border-left:3px solid #C44536;padding:12px 16px;margin-top:20px;background:rgba(26,51,40,0.04);border-radius:0 8px 8px 0;">
+      <div style="font-size:13px;color:#555;line-height:1.8;font-style:italic;">"海瑞从头穷到尾，但清廉值就是他的铠甲；沈一石有钱但没尊严——可以买通所有人，但买不回自己的命"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 5 张 · 怎么做到的 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">5/9</div>
+  <div class="content">
+    <div class="section-tag on-dark">HOW IT WORKS</div>
+    <div style="font-size:26px;font-weight:800;color:#F2EDE3;line-height:1.3;margin-bottom:6px;">关键不在AI</div>
+    <div style="font-size:13px;color:rgba(242,237,227,0.4);margin-bottom:20px;">在AI读到的东西</div>
+    <div class="accent-bar"></div>
+    <!-- 流程图 -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:24px;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:14px 20px;text-align:center;">
+          <div style="font-size:28px;">📖</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:6px;">一本小说</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);">50万字</div>
+        </div>
+        <div style="color:rgba(255,255,255,0.3);font-size:22px;">→</div>
+        <div style="background:rgba(196,69,54,0.15);border:1px solid rgba(196,69,54,0.3);border-radius:12px;padding:14px 20px;text-align:center;">
+          <div style="font-size:28px;">🧩</div>
+          <div style="font-size:12px;color:#C44536;margin-top:6px;font-weight:600;">结构化知识库</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);">298个SKU</div>
+        </div>
+        <div style="color:rgba(255,255,255,0.3);font-size:22px;">→</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:14px 20px;text-align:center;">
+          <div style="font-size:28px;">🎮</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:6px;">完整游戏</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);">一行指令</div>
+        </div>
+      </div>
+    </div>
+    <!-- 知识库结构 -->
+    <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:16px;font-family:'SF Mono','Menlo',monospace;">
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+        <span style="font-size:9px;color:rgba(255,255,255,0.3);margin-left:6px;">workspace/</span>
+      </div>
+      <div style="font-size:11px;line-height:2.2;color:rgba(255,255,255,0.5);">
+        <div>├── mapping.md <span style="color:rgba(255,255,255,0.25);"># 路由表</span></div>
+        <div>├── eureka.md <span style="color:rgba(255,255,255,0.25);"># 跨领域洞察</span></div>
+        <div>└── skus/</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;├── factual/ <span style="color:#C44536;font-weight:600;">175个</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;├── procedural/ <span style="color:#C44536;font-weight:600;">123个</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;└── relational/ <span style="color:rgba(255,255,255,0.25);"># 关系图谱</span></div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.5);text-align:center;margin-top:16px;line-height:1.8;">
+      <strong style="color:#F2EDE3;">砖头烧好了，AI只需要按图纸砌墙</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 6 张 · 知识库里有什么 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">6/9</div>
+  <div class="content">
+    <div class="section-tag on-light">KNOWLEDGE BASE</div>
+    <div style="font-size:26px;font-weight:800;color:#1A3328;line-height:1.3;margin-bottom:6px;">298个知识单元长什么样</div>
+    <div style="font-size:13px;color:rgba(26,51,40,0.4);margin-bottom:20px;">颗粒度细到令人发指</div>
+    <div class="accent-bar"></div>
+    <!-- 两列 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="background:rgba(26,51,40,0.06);border-radius:10px;padding:14px;">
+        <div style="font-size:14px;font-weight:700;color:#C44536;margin-bottom:10px;">事实型 × 175</div>
+        <div style="font-size:12px;color:#555;line-height:2;">
+          · 嘉靖三十九年国库收支<br>
+          · 沈一石二十年全部账目<br>
+          · 戚家军鸳鸯阵具体战术<br>
+          · 海瑞家族家规与习俗<br>
+          · 北镇抚司诏狱建筑结构<br>
+          · 锦衣卫选拔标准
+        </div>
+      </div>
+      <div style="background:rgba(26,51,40,0.06);border-radius:10px;padding:14px;">
+        <div style="font-size:14px;font-weight:700;color:#C44536;margin-bottom:10px;">程序型 × 123</div>
+        <div style="font-size:12px;color:#555;line-height:2;">
+          · 廷杖行刑标准操作流程<br>
+          · 皇帝秘密召见外臣程序<br>
+          · 官场危机三思法<br>
+          · 鸳鸯阵战术部署方法<br>
+          · 对上级拉拢的应对策略<br>
+          · 中医针灸急救流程
+        </div>
+      </div>
+    </div>
+    <!-- 关系型 -->
+    <div style="background:rgba(26,51,40,0.06);border-radius:10px;padding:14px;margin-top:12px;">
+      <div style="font-size:14px;font-weight:700;color:#C44536;margin-bottom:6px;">关系型知识</div>
+      <div style="font-size:12px;color:#555;line-height:1.8;">完整人物关系网 · 派系标签树 · 术语词汇表 · 跨领域洞察</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 7 张 · 洞察亮点 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">7/9</div>
+  <div class="content">
+    <div class="section-tag on-dark">KEY INSIGHT</div>
+    <div style="font-size:26px;font-weight:800;color:#F2EDE3;line-height:1.3;margin-bottom:6px;">核心洞察</div>
+    <div style="font-size:13px;color:rgba(242,237,227,0.4);margin-bottom:20px;">差距不在AI的能力，在知识的结构</div>
+    <div class="accent-bar"></div>
+    <!-- 对比 -->
+    <div style="display:flex;gap:12px;margin-bottom:24px;">
+      <div style="flex:1;background:rgba(255,255,255,0.04);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:10px;">给AI一本PDF</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8;">只能做总结<br>只能做问答<br>只能做摘要</div>
+      </div>
+      <div style="flex:1;background:rgba(196,69,54,0.1);border-radius:12px;padding:18px;border:1px solid rgba(196,69,54,0.2);">
+        <div style="font-size:14px;color:#C44536;font-weight:700;margin-bottom:10px;">给AI结构化知识库</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.8;">能做游戏<br>能做应用<br>能做任何创造性产品</div>
+      </div>
+    </div>
+    <!-- 比喻 -->
+    <div style="border-left:3px solid #C44536;padding:14px 18px;background:rgba(255,255,255,0.03);border-radius:0 10px 10px 0;margin-bottom:20px;">
+      <div style="font-size:14px;color:rgba(255,255,255,0.7);line-height:2;font-style:italic;">同样是面粉——散装只能蒸馒头<br>做成面条、饺子皮、面包胚——<br><strong style="color:#F2EDE3;">能做的菜就无限多了</strong></div>
+    </div>
+    <!-- 金句 -->
+    <div style="text-align:center;margin-top:auto;">
+      <div style="font-size:18px;font-weight:800;color:#F2EDE3;line-height:1.6;">一个好的知识库<br>是一切创造的起点</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 8 张 · 还能做什么 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">8/9</div>
+  <div class="content">
+    <div class="section-tag on-light">POSSIBILITIES</div>
+    <div style="font-size:26px;font-weight:800;color:#1A3328;line-height:1.3;margin-bottom:6px;">同一个知识库，还能做</div>
+    <div style="font-size:13px;color:rgba(26,51,40,0.4);margin-bottom:20px;">一句话 = 一个产品</div>
+    <div class="accent-bar"></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:24px;">🕸️</div>
+        <div><div style="font-size:14px;font-weight:700;color:#1A3328;">人物关系可视化网站</div><div style="font-size:11px;color:#7A8C80;">交互式派系关系图谱</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:24px;">🎓</div>
+        <div><div style="font-size:14px;font-weight:700;color:#1A3328;">明朝政治AI导师</div><div style="font-size:11px;color:#7A8C80;">跟嘉靖学权谋，跟海瑞学做人</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:24px;">📊</div>
+        <div><div style="font-size:14px;font-weight:700;color:#1A3328;">权谋策略分析工具</div><div style="font-size:11px;color:#7A8C80;">输入困境，输出严嵩/海瑞视角建议</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:24px;">📚</div>
+        <div><div style="font-size:14px;font-weight:700;color:#1A3328;">「跟着嘉靖学管理」课程</div><div style="font-size:11px;color:#7A8C80;">从帝王术到现代企业治理</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:24px;">❓</div>
+        <div><div style="font-size:14px;font-weight:700;color:#1A3328;">原著深度问答知识库</div><div style="font-size:11px;color:#7A8C80;">问任何细节都能引经据典回答</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 第 9 张 · CTA ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">9/9</div>
+  <div class="content" style="justify-content:center;align-items:center;text-align:center;">
+    <!-- 金句 -->
+    <div style="font-size:28px;font-weight:900;color:#F2EDE3;line-height:1.5;margin-bottom:30px;letter-spacing:1px;">32个字<br>一杯茶<br>一个完整的<span style="color:#C44536;">大明王朝</span></div>
+    <div style="width:48px;height:3px;background:#C44536;border-radius:2px;margin-bottom:30px;"></div>
+    <!-- 游戏链接 -->
+    <div style="border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:16px 28px;margin-bottom:20px;width:100%;max-width:380px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:2px;margin-bottom:6px;">PLAY NOW</div>
+      <div style="font-size:14px;color:#C44536;font-weight:600;">orangeviolin.github.io/ming1566-game</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:6px;">手机浏览器直接打开就能玩</div>
+    </div>
+    <!-- 微信 -->
+    <div style="border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 28px;width:100%;max-width:380px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:2px;margin-bottom:6px;">CONTACT</div>
+      <div style="font-size:22px;color:#C44536;font-weight:800;letter-spacing:2px;">18501790646</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:6px;">备注「大明」聊知识库工具</div>
+    </div>
+    <!-- 底部 -->
+    <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center;">
+      <div style="font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:1px;">AI撰写 · 人类主导 · 知识库驱动</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SCALE = 2;
+async function renderSlide(s) {
+  return html2canvas(s, { scale: SCALE, useCORS: true, backgroundColor: null, width: 540, height: 720, logging: false });
+}
+function canvasToBlob(c) { return new Promise(r => c.toBlob(r, 'image/png')); }
+async function downloadAll() {
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const zip = new JSZip();
+  for (let i = 0; i < slides.length; i++) {
+    progress.textContent = `渲染第 ${i+1}/${slides.length} 张...`;
+    const canvas = await renderSlide(slides[i]);
+    zip.file(`小红书-${String(i+1).padStart(2,'0')}.png`, await canvasToBlob(canvas));
+  }
+  progress.textContent = '打包中...';
+  saveAs(await zip.generateAsync({type:'blob'}), '大明王朝游戏-小红书-全部.zip');
+  progress.textContent = `${slides.length} 张已下载`;
+}
+async function downloadOne() {
+  const slides = document.querySelectorAll('.slide');
+  const vc = window.innerHeight / 2;
+  let idx = 0, min = Infinity;
+  slides.forEach((s,i) => {
+    const d = Math.abs(s.getBoundingClientRect().top + 360 - vc);
+    if (d < min) { min = d; idx = i; }
+  });
+  const canvas = await renderSlide(slides[idx]);
+  saveAs(await canvasToBlob(canvas), `小红书-${String(idx+1).padStart(2,'0')}.png`);
+}
+</script>
+</body>
+</html>

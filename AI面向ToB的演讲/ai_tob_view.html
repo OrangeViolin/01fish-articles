@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ToB 的困局与转向</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-dark: #0a0a0f;
+    --bg-slide: #101018;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --accent-glow: rgba(108, 92, 231, 0.3);
+    --text: #e8e8f0;
+    --text-dim: #8888a0;
+    --text-bright: #ffffff;
+    --surface: #1a1a28;
+    --surface-light: #24243a;
+    --danger: #ff6b6b;
+    --success: #51cf66;
+    --warning: #ffd43b;
+    --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    --gradient-2: linear-gradient(135deg, #fd79a8, #fdcb6e);
+    --gradient-3: linear-gradient(135deg, #00b894, #00cec9);
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+    background: var(--bg-slide);
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  .slide-number {
+    position: absolute;
+    top: 28px;
+    left: 40px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .slide-content {
+    max-width: 1120px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--text-bright);
+  }
+
+  h1 .highlight {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: var(--text-bright);
+  }
+
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--accent-light);
+    margin-bottom: 16px;
+  }
+
+  p, li {
+    font-size: 1.35rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+    color: var(--text-dim);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .big-quote {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    max-width: 950px;
+    color: var(--text-bright);
+    position: relative;
+    padding: 40px 0;
+  }
+
+  .big-quote::before {
+    content: '\201C';
+    position: absolute;
+    top: -20px;
+    left: -30px;
+    font-size: 8rem;
+    color: var(--accent);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+  }
+
+  .big-quote .em {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    flex: 1;
+    min-width: 240px;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .card .icon {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: block;
+    color: var(--accent-light);
+  }
+
+  .card h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 1rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .stat-block {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .stat-number {
+    font-size: 5rem;
+    font-weight: 900;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .stat-unit {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dim);
+  }
+
+  .stat-label {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  ul.clean {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul.clean li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 1.2rem;
+  }
+
+  ul.clean li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+  }
+
+  .slide-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .slide-table th {
+    background: var(--accent);
+    color: white;
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .slide-table td {
+    padding: 14px 20px;
+    font-size: 1.02rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: var(--surface);
+    vertical-align: top;
+  }
+
+  .slide-table tr:last-child td { border-bottom: none; }
+
+  .slide-table tr:hover td { background: var(--surface-light); }
+
+  .code-block {
+    background: #0d0d14;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 16px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--accent-light);
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .tag.purple { background: rgba(108,92,231,0.2); color: var(--accent-light); }
+  .tag.pink { background: rgba(253,121,168,0.2); color: #fd79a8; }
+  .tag.green { background: rgba(0,184,148,0.2); color: #00b894; }
+  .tag.yellow { background: rgba(255,212,59,0.2); color: #ffd43b; }
+
+  .compare-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .compare-col {
+    flex: 1;
+    min-width: 320px;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .compare-col.highlighted {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--accent-glow);
+  }
+
+  .compare-col h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 12px;
+  }
+
+  .compare-col p,
+  .compare-col li {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+  }
+
+  .steps {
+    display: flex;
+    gap: 16px;
+    margin-top: 28px;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .step {
+    flex: 1;
+    min-width: 180px;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+
+  .step .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .step h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 6px;
+  }
+
+  .step p {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .step-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--gradient-1);
+    transition: width 0.4s ease;
+    z-index: 100;
+  }
+
+  .nav-hint {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    opacity: 0.5;
+    z-index: 100;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide.active .animate-in {
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+  .slide.active .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .slide.active .delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .slide.active .delay-3 { animation-delay: 0.4s; opacity: 0; }
+  .slide.active .delay-4 { animation-delay: 0.55s; opacity: 0; }
+  .slide.active .delay-5 { animation-delay: 0.7s; opacity: 0; }
+
+  .title-slide {
+    background: radial-gradient(ellipse at 30% 50%, rgba(108,92,231,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(253,121,168,0.08) 0%, transparent 50%),
+                var(--bg-slide);
+  }
+
+  .title-slide h1 {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .title-slide .subtitle {
+    text-align: center;
+    font-size: 1.4rem;
+  }
+
+  .title-meta {
+    text-align: center;
+    margin-top: 48px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+
+  .end-slide {
+    background: radial-gradient(ellipse at 50% 50%, rgba(108,92,231,0.2) 0%, transparent 60%),
+                var(--bg-slide);
+  }
+
+  .end-slide h1 {
+    font-size: 3rem;
+    text-align: center;
+  }
+
+  .takeaway-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 32px;
+    max-width: 760px;
+  }
+
+  .takeaway-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    font-size: 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .takeaway-list li:last-child { border-bottom: none; }
+
+  .takeaway-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .slide { padding: 40px 32px; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; }
+    .big-quote { font-size: 1.6rem; }
+    .card-row, .compare-row, .steps { flex-direction: column; }
+    .step-arrow { transform: rotate(90deg); justify-content: center; }
+    .title-slide h1 { font-size: 2.6rem; }
+    .stat-number { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <div class="slide title-slide active" data-slide="0">
+    <div class="slide-content" style="text-align:center;">
+      <h1 class="animate-in delay-1">AI ToB 的<span class="highlight">困局与转向</span></h1>
+      <p class="subtitle animate-in delay-2">从国内项目制，到海外产品化</p>
+      <div class="title-meta animate-in delay-3">
+        <p>给两位老师的汇报 &nbsp;|&nbsp; 2026年3月28日</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="1">
+    <span class="slide-number">01 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">核心判断</h3>
+      <h2 class="animate-in delay-2">我们正在从 <span class="highlight">国内 ToB</span> 走向 <span class="highlight">海外 ToC</span></h2>
+      <div class="animate-in delay-3" style="margin-top:24px;">
+        <div class="big-quote">
+          不是因为我们不懂 ToB，<br>而是因为我们做 ToB 太久，<br>已经看清它的<span class="em">结构性约束</span>。
+        </div>
+      </div>
+      <ul class="clean animate-in delay-4" style="margin-top:16px;">
+        <li>AI 看起来在全面进入企业，但中国 ToB 不自动等于好商业模式</li>
+        <li>对产品团队来说，真正稀缺的是可复用产品和最快的反馈回路</li>
+        <li>所以我们的转型同时发生在两个方向：<strong>ToB 到 ToC</strong>，<strong>国内到海外</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="2">
+    <span class="slide-number">02 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">一线视角</h3>
+      <h2 class="animate-in delay-2">我们是从长期金融 ToB 交付现场看这个行业</h2>
+      <div class="card-row animate-in delay-3">
+        <div class="card">
+          <span class="icon">01</span>
+          <h4>服务对象</h4>
+          <p>上交所、深交所、北交所、银行间，以及招行、平安银行、宁波银行等金融机构。</p>
+          <div style="margin-top:12px;">
+            <span class="tag purple">交易所</span>
+            <span class="tag purple">银行间</span>
+            <span class="tag pink">银行</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon">02</span>
+          <h4>能力重心</h4>
+          <p>NLP、AI、LLM 驱动的文档审核、知识管理、流程智能，这些都不是 PPT 里的伪需求。</p>
+          <div style="margin-top:12px;">
+            <span class="tag green">文档审核</span>
+            <span class="tag green">知识管理</span>
+            <span class="tag green">流程智能</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon">03</span>
+          <h4>得到的结论</h4>
+          <p>我们当然看到了真实需求，也看到了更深的天花板: 很多问题不是技术做不到，而是生态不支持。</p>
+        </div>
+      </div>
+      <div class="animate-in delay-4" style="margin-top:22px;padding:16px 20px;background:rgba(255,212,59,0.08);border-radius:12px;border-left:3px solid var(--warning);">
+        <p style="font-size:1.05rem;color:var(--warning);font-weight:600;">
+          所以这不是“站在外面评价 ToB”，而是“在里面做过很多年之后的判断”。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="3">
+    <span class="slide-number">03 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">现实现场</h3>
+      <h2 class="animate-in delay-2">国内 ToB 的问题，不是缺需求，而是体系很乱</h2>
+      <div class="card-row animate-in delay-3">
+        <div class="card" style="border-left:3px solid var(--danger);">
+          <h4 style="color:var(--danger);">采购逻辑</h4>
+          <p>技术采购经常走人力外包制，按驻场、工时、交付周期来算，不按产品复用和真实使用来算。</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--warning);">
+          <h4 style="color:var(--warning);">交付逻辑</h4>
+          <p>大量项目一立项就被定制化吞没，需求越做越散，产品很难真正长出来。</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent-light);">
+          <h4 style="color:var(--accent-light);">模型逻辑</h4>
+          <p>内部模型部署限制极大，最好模型进不去，能进去的模型往往又不够强，资源申请也很慢。</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--success);">
+          <h4 style="color:var(--success);">组织逻辑</h4>
+          <p>项目里消耗最大的常常不是技术，而是政治、协调、权限、合规和跨部门组织问题。</p>
+        </div>
+      </div>
+      <div class="animate-in delay-4" style="margin-top:24px;">
+        <div class="big-quote" style="font-size:1.8rem;">
+          很多时候，处理组织问题的时间，<br>比处理技术问题的时间<span class="em">还要长</span>。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="4">
+    <span class="slide-number">04 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">结构冲突</h3>
+      <h2 class="animate-in delay-2">AI 产品成立的条件，和国内 ToB 的运行方式正面冲突</h2>
+      <div class="compare-row animate-in delay-3">
+        <div class="compare-col">
+          <h4>AI 产品真正需要的条件</h4>
+          <ul class="clean" style="margin-top:8px;">
+            <li style="font-size:1.02rem;">持续接入最强模型，能力随模型升级而升级</li>
+            <li style="font-size:1.02rem;">快速试错，反馈周期按天或按周算</li>
+            <li style="font-size:1.02rem;">标准化工作流，可以在多个客户之间复用</li>
+            <li style="font-size:1.02rem;">价值由真实使用频次和效果来定义</li>
+          </ul>
+        </div>
+        <div class="compare-col highlighted">
+          <h4>国内 ToB 的典型现实</h4>
+          <ul class="clean" style="margin-top:8px;">
+            <li style="font-size:1.02rem;">模型准入最慢，最好模型常常不能直接用</li>
+            <li style="font-size:1.02rem;">反馈链条很长，需求被层层转译</li>
+            <li style="font-size:1.02rem;">方案以项目制和定制交付为主，难以产品化</li>
+            <li style="font-size:1.02rem;">价值常被预算和关系定义，而不是用户行为定义</li>
+          </ul>
+        </div>
+      </div>
+      <div class="animate-in delay-4" style="margin-top:24px;padding:16px 20px;background:rgba(255,107,107,0.1);border-radius:12px;border-left:3px solid var(--danger);">
+        <p style="font-size:1.08rem;color:var(--danger);font-weight:600;">
+          所以我的判断不是“国内 ToB 没有需求”，而是“很多需求会被交付方式和组织成本吞掉”。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="5">
+    <span class="slide-number">05 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">转向原因</h3>
+      <h2 class="animate-in delay-2">为什么我们会选择从国内 ToB 转向海外 ToC</h2>
+      <div class="compare-row animate-in delay-3">
+        <div class="compare-col" style="opacity:0.72;">
+          <h4>继续深耕国内 ToB</h4>
+          <p style="font-size:1.15rem;margin-top:12px;">优点是单笔预算大、需求真实、行业门槛高。</p>
+          <p style="margin-top:8px;">但代价是反馈慢、定制重、模型受限、组织成本高。</p>
+        </div>
+        <div class="compare-col highlighted">
+          <h4>转向海外 ToC</h4>
+          <p style="font-size:1.15rem;margin-top:12px;">单客付费可能更小，但反馈更直接，最好模型可用，全球市场更大。</p>
+          <p style="margin-top:8px;">更重要的是，产品可以靠用户行为而不是靠项目关系生长。</p>
+        </div>
+      </div>
+      <div class="steps animate-in delay-4">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>保留 ToB 能力</h4>
+          <p>保留对复杂业务、文档和知识工程的理解。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>压缩成产品</h4>
+          <p>把原来靠项目交付的能力，做成用户可以自助使用的产品。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>面向全球用户</h4>
+          <p>在海外 ToC 市场验证共性需求和更健康的商业闭环。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="6">
+    <span class="slide-number">06 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">有限认知下的生态观察</h3>
+      <h2 class="animate-in delay-2">友商大致分成四类，最难的是“通用平台”</h2>
+      <table class="slide-table animate-in delay-3">
+        <tr>
+          <th>类型</th>
+          <th>典型做法</th>
+          <th>我看到的特点</th>
+        </tr>
+        <tr>
+          <td>算力与基础设施</td>
+          <td>卖显卡、租算力、云资源</td>
+          <td>商业最直接，现金流最清楚，但离具体业务价值最远。</td>
+        </tr>
+        <tr>
+          <td>数据与知识工程</td>
+          <td>文档解析、知识库、数据治理、后处理</td>
+          <td>离真实场景最近，但很容易重新掉回项目制和人力密集交付。</td>
+        </tr>
+        <tr>
+          <td>垂直场景应用</td>
+          <td>医药知识服务、营销匹配、金融文档工具</td>
+          <td>可以做出小而美的公司，但规模化往往卡在复用率和续费逻辑。</td>
+        </tr>
+        <tr>
+          <td>通用平台与智能体平台</td>
+          <td>工作流平台、agent 平台、统一入口</td>
+          <td>叙事最大，但落地最难，因为客户真正缺的不是一个平台，而是可执行的具体工作流。</td>
+        </tr>
+      </table>
+      <div class="animate-in delay-4" style="margin-top:18px;padding:16px 20px;background:rgba(108,92,231,0.1);border-radius:12px;border-left:3px solid var(--accent);">
+        <p style="font-size:1.02rem;color:var(--accent-light);font-weight:600;">
+          这页只基于有限认知做非完整地图。我的粗判断是: 平台最容易讲故事，垂直工作流最有机会真正交付价值。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="7">
+    <span class="slide-number">07 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">企业 AI 化的前提</h3>
+      <h2 class="animate-in delay-2">企业先变成<span class="highlight">文档</span>，AI 才能变成<span class="highlight">劳动力</span></h2>
+      <div class="animate-in delay-3" style="margin-top:20px;">
+        <div class="big-quote">
+          真正的 AI 转型，<br>不是先买一个模型，<br>而是先把流程、规则、判断<br>写成机器读得懂的<span class="em">文档体系</span>。
+        </div>
+      </div>
+      <div class="card-row animate-in delay-4">
+        <div class="card" style="text-align:center;">
+          <span class="icon">WHY</span>
+          <h4>人</h4>
+          <p>负责人做判断、承担后果、处理模糊和价值取舍。</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <span class="icon">HOW</span>
+          <h4>文档</h4>
+          <p>把 SOP、模板、规则、边界、决策框架写清楚。</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <span class="icon">DO</span>
+          <h4>Agent</h4>
+          <p>读取文档、调用工具、执行工作流，承担可复制部分。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="8">
+    <span class="slide-number">08 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">路径建议</h3>
+      <h2 class="animate-in delay-2">企业的 AI 化转型，应该先从内部真实流程生发出来</h2>
+      <div class="steps animate-in delay-3">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>先建试验田</h4>
+          <p>先找一块能接触最好模型、能快速试错的内部场景。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>选对流程</h4>
+          <p>优先做文档重、后处理重、重复度高的工作流。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>先文档化</h4>
+          <p>把规则、模板、判断条件和异常处理写下来。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>再 agent 化</h4>
+          <p>先做助理，再做执行者，不要一上来就追求全自动。</p>
+        </div>
+      </div>
+      <div class="animate-in delay-4" style="margin-top:28px;">
+        <table class="slide-table">
+          <tr><th>不建议</th><th>更建议</th></tr>
+          <tr><td>先做一个大而全的平台</td><td>先拿一个高频流程打穿，做出真实效率收益</td></tr>
+          <tr><td>先谈全面 AI 化</td><td>先证明一个团队、一条流程能稳定跑通</td></tr>
+          <tr><td>先买模型，再想怎么用</td><td>先明确哪类知识和流程值得被文档化与 agent 化</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="9">
+    <span class="slide-number">09 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">对我们的启发</h3>
+      <h2 class="animate-in delay-2">ToB 经验不是包袱，前提是把它压缩成产品，而不是继续扩成项目</h2>
+      <div class="card-row animate-in delay-3">
+        <div class="card">
+          <span class="icon">KEEP</span>
+          <h4>我们保留什么</h4>
+          <p>复杂行业理解、文档处理能力、知识工程经验，以及对企业真实痛点的判断。</p>
+        </div>
+        <div class="card">
+          <span class="icon">DROP</span>
+          <h4>我们主动放弃什么</h4>
+          <p>纯项目制定制、围绕组织关系的长周期消耗、以及只能靠驻场和人头扩张的模式。</p>
+        </div>
+        <div class="card">
+          <span class="icon">BET</span>
+          <h4>我们正在下注什么</h4>
+          <p>海外市场、ToC 产品、自助式工作流，以及让用户自己完成大部分价值实现。</p>
+        </div>
+      </div>
+      <div class="animate-in delay-4" style="margin-top:28px;padding:18px 22px;background:linear-gradient(135deg, rgba(0,184,148,0.12), rgba(108,92,231,0.08));border-radius:14px;border:1px solid rgba(255,255,255,0.06);">
+        <p style="font-size:1.18rem;line-height:1.75;color:var(--text);">
+          这不是对 ToB 的否定，而是把多年 ToB 沉淀下来的深需求，翻译成全球用户愿意直接购买的产品形态。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide end-slide" data-slide="10">
+    <span class="slide-number">10 / 10</span>
+    <div class="slide-content" style="text-align:center;">
+      <h1 class="animate-in delay-1">三个<span class="highlight">结论</span></h1>
+      <ul class="takeaway-list animate-in delay-2" style="margin:32px auto 0;">
+        <li>
+          <span class="takeaway-num">1</span>
+          <span><strong style="color:var(--danger);">中国 AI ToB 有大量真实需求</strong>，但不自动等于健康的商业模式。</span>
+        </li>
+        <li>
+          <span class="takeaway-num">2</span>
+          <span><strong style="color:var(--warning);">我们从国内 ToB 转向海外 ToC</strong>，本质上是在重新选择反馈速度、模型能力和产品复用率。</span>
+        </li>
+        <li>
+          <span class="takeaway-num">3</span>
+          <span><strong style="color:var(--success);">企业 AI 化最终会从内部生发</strong>，先文档化，再工作流化，再 agent 化。</span>
+        </li>
+      </ul>
+      <div class="animate-in delay-3" style="margin-top:48px;">
+        <div class="big-quote" style="font-size:1.8rem;">
+          未来比的不是谁先“采购了 AI”，<br>而是谁先把自己的知识和流程，<br>写成机器可以执行的<span class="em">系统</span>。<br><br>
+          <span style="font-size:1.15rem;color:var(--text-dim);-webkit-text-fill-color:var(--text-dim);">请老师批评指正。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+<div class="nav-hint" id="navHint">← → 翻页 &nbsp;|&nbsp; F 全屏</div>
+
+<script>
+(function () {
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  function go(n) {
+    if (n < 0 || n >= total || n === current) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add(n > current ? 'exit-left' : '');
+    setTimeout(() => slides[current === 0 ? 0 : current].classList.remove('exit-left'), 600);
+
+    const prev = current;
+    current = n;
+    slides[current].classList.remove('exit-left');
+    slides[current].classList.add('active');
+
+    setTimeout(() => {
+      slides[prev].classList.remove('exit-left');
+    }, 600);
+
+    document.getElementById('progressBar').style.width = (current / (total - 1) * 100) + '%';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) dx < 0 ? go(current + 1) : go(current - 1);
+  });
+
+  document.addEventListener('click', e => {
+    const x = e.clientX / window.innerWidth;
+    if (x > 0.75) go(current + 1);
+    else if (x < 0.25) go(current - 1);
+  });
+
+  setTimeout(() => { document.getElementById('navHint').style.opacity = '0'; }, 5000);
+})();
+</script>
+</body>
+</html>

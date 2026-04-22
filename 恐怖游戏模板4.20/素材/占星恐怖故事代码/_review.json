@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "summary": "核心功能全部实现：6 章叙事流程、选择节点、章末解密游戏（6 种不同类型）、CG 插图（通过 Runtime imageGenerate API 在运行时生成并缓存至 localStorage）、恐怖警告弹窗、章节主页、结局页、localStorage 存档、AppInsight 埋点、RuntimeShare 分享均正常接入，无 critical 级别问题。",
+  "issues": [
+    {
+      "severity": "warning",
+      "description": "AppInsight 初始化（init + enableErrorTracking）放在 DOMContentLoaded 回调里，而非紧随 SDK script 标签之后。_analytics_sdk.md 建议在 head 内 SDK 加载后立即初始化，以确保 autoTrackPageView 能捕获到最准确的首屏加载时序指标（page_load_time、dom_ready_time）。",
+      "file": "js/app.js",
+      "suggestion": "在 index.html 的 app-insight.js 脚本标签后，添加内联 script 立即调用 AppInsight.init({ autoTrackPageView: true }) 和 AppInsight.enableErrorTracking()，而不是延迟到 DOMContentLoaded 之后执行。"
+    },
+    {
+      "severity": "warning",
+      "description": "从存档恢复进度时，renderNarrative 直接从 state.segIdx 所指的段落开始渲染，不会重放之前已读段落，玩家会看到一段孤立的文字，缺乏上下文。",
+      "file": "js/app.js",
+      "suggestion": "在恢复进度时，可将之前段落以静态方式（无动画）批量渲染到页面，或在章节主页明确提示『从第 N 段继续』，让玩家有机会从头重读该章节。"
+    },
+    {
+      "severity": "warning",
+      "description": "renderHub 中有注释 「// If replaying a done chapter, just show narrative (no re-puzzle)」，但实际实现并未区分已完成与当前章节——已完成章节点击后同样进入叙事流程并最终触发解密谜题界面。",
+      "file": "js/app.js",
+      "suggestion": "在章节点击处理中，对 isDone 为 true 的章节跳过 renderPuzzle（可在叙事结束时直接返回 renderHub）；或删除该注释，使代码与行为一致。"
+    },
+    {
+      "severity": "warning",
+      "description": "警告弹窗的 modal body 内容（w.body）包含 HTML <em> 标签，直接以字符串拼接插入 innerHTML，未经 esc() 处理。内容为硬编码静态字符串无安全风险，但与代码库其他地方统一使用 esc() 的风格不一致。",
+      "file": "js/app.js",
+      "suggestion": "由于内容完全由 game_data.js 静态定义，当前实现无实际 XSS 风险，可保留不变；若未来该字段改为动态内容，务必先做 XSS 处理。"
+    }
+  ]
+}

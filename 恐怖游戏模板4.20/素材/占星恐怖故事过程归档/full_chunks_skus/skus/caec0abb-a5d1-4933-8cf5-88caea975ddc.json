@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "uuid": "caec0abb-a5d1-4933-8cf5-88caea975ddc",
+    "name": "天蝎座的生理支配与星盘解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0159",
+      "book_index": 0,
+      "snippet": "Scorpio governs the reproductive and excretory organs... Scorpio on a House Cusp"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中的天蝎座配置",
+      "位于天蝎座的行星",
+      "处于天蝎座宫头的宫位"
+    ],
+    "prerequisites": [
+      "需要确认星盘中天蝎座的位置、落入行星或宫头位置"
+    ],
+    "constraints": [
+      "死亡或濒死体验的解释需结合其他星盘指标确认"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星盘中有天蝎座强调 OR 行星落入天蝎座 OR 宫头为天蝎座) THEN 应用此解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 生理部位与健康关联：\n   - 支配部位：生殖器官、直肠和膀胱。\n   - 健康建议：为了保持良好的健康状况，情感不应被压抑；对于星座特征强烈的人尤为重要。\n\n2. 行星落入天蝎座（Planets in Scorpio）的解读：\n   - 基础反应：该行星倾向于表现出强烈、热情和隐秘的反应。\n   - 外在表现：对于随意的观察者，行星传达的信息可能不会完全显露。\n   - 深度与转化：天蝎座为行星方程增加深度，有时甚至涉及死亡或濒死体验。\n   - 限制条件：关于死亡/濒死的体验必须要有其他指向相同方向的星盘因素配合才为真。\n\n3. 天蝎座在宫头（Scorpio on a House Cusp）的解读：\n   - 核心要求：在生活该领域，个人坚持或注定要遭遇一定程度的深度和热情。个人在此领域无法轻松地生活。\n   - 特定宫位逻辑：\n     * 第3、9或11宫宫头：暗示对心理学或神秘学的兴趣，可能具有研究天赋。\n     * 关系宫位（第3、5、7、8或11宫）宫头：暗示在该类型的关系中存在复杂的情感纽带。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "针对特定生理部位、行星表现或生活领域提供深度、隐秘及潜在转化危机的解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "生理对应",
+      "相位解读"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "增加了特定宫位（3/9/11宫 vs 关系宫位）的详细区别，以确保解读的精确性。"
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>配图 3 · 规则逐条过 + 63 分报告</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 20px; right: 20px;
+    background: rgba(0,0,0,0.85); padding: 12px 16px;
+    border-radius: 8px; z-index: 100;
+  }
+  .toolbar button {
+    background: #C44536; color: white; border: none;
+    padding: 10px 18px; border-radius: 6px; font-size: 13px;
+    font-weight: 700; cursor: pointer;
+  }
+  .toolbar button:hover { background: #A83A2C; }
+
+  .cover {
+    width: 800px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .bg-base {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(196,69,54,0.16) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 85%, rgba(196,69,54,0.10) 0%, transparent 55%),
+      linear-gradient(120deg, #1F3A2E 0%, #1A3328 50%, #0F1F18 100%);
+  }
+  .noise {
+    position: absolute; inset: 0; opacity: 0.28;
+    background-image:
+      radial-gradient(circle at 22% 26%, rgba(242,237,227,0.05) 0%, transparent 3%),
+      radial-gradient(circle at 78% 35%, rgba(242,237,227,0.04) 0%, transparent 3%),
+      radial-gradient(circle at 44% 78%, rgba(196,69,54,0.06) 0%, transparent 4%);
+  }
+
+  .brand {
+    position: absolute; top: 26px; left: 32px;
+    display: flex; align-items: center; gap: 10px;
+    z-index: 10;
+  }
+  .brand svg { width: 26px; height: 26px; }
+  .brand-text {
+    color: rgba(242,237,227,0.72); font-size: 15px;
+    font-weight: 700; letter-spacing: 2px;
+  }
+
+  .page {
+    position: absolute; bottom: 24px; right: 32px;
+    color: rgba(242,237,227,0.25);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 3px; z-index: 10;
+  }
+
+  .title-block {
+    position: absolute; top: 74px; left: 32px; right: 32px;
+    z-index: 5;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 4px;
+    padding: 4px 10px; border-radius: 3px;
+    background: rgba(196,69,54,0.18); color: #C44536;
+    border: 1px solid rgba(196,69,54,0.4);
+    margin-bottom: 12px;
+  }
+  .title {
+    font-size: 30px; font-weight: 900;
+    color: #F2EDE3; line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+  .title .accent { color: #C44536; }
+  .subtitle {
+    margin-top: 8px;
+    font-size: 13px;
+    color: rgba(242,237,227,0.6);
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .showcase {
+    position: absolute;
+    top: 220px;
+    left: 32px; right: 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    z-index: 5;
+  }
+
+  .left-col {
+    flex: 1.1;
+    display: flex; flex-direction: column;
+    align-items: center;
+  }
+  .phone {
+    width: 100%;
+    height: 380px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #F2EDE3;
+    border: 2px solid rgba(242,237,227,0.22);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+    position: relative;
+  }
+  .phone img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    display: block;
+  }
+  .cap {
+    margin-top: 12px;
+    display: flex; align-items: center; gap: 8px;
+    color: #F2EDE3;
+    font-size: 14px; font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .cap .num {
+    color: #C44536;
+    font-size: 22px; font-weight: 900;
+  }
+
+  .right-col {
+    flex: 1;
+    display: flex; flex-direction: column;
+    gap: 14px;
+  }
+  .big-num {
+    display: flex; align-items: baseline; gap: 8px;
+    color: #C44536;
+    font-weight: 900;
+    text-shadow: 0 3px 14px rgba(196,69,54,0.4);
+  }
+  .big-num .n { font-size: 96px; line-height: 1; letter-spacing: -4px; }
+  .big-num .unit { font-size: 20px; color: #F2EDE3; font-weight: 800; letter-spacing: 2px; }
+
+  .bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(242,237,227,0.1);
+    margin-top: -4px;
+  }
+  .bar .b1 { flex: 20; background: #7A8C80; }
+  .bar .b2 { flex: 30; background: #E6A23C; }
+  .bar .b3 { flex: 50; background: #C44536; }
+
+  .scale {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: rgba(242,237,227,0.5);
+    font-family: 'SF Mono', Menlo, monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .legend {
+    display: flex; flex-direction: column; gap: 8px;
+    margin-top: 6px;
+  }
+  .lg-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(242,237,227,0.05);
+    border: 1px solid rgba(242,237,227,0.1);
+    font-size: 13px;
+    color: rgba(242,237,227,0.82);
+  }
+  .lg-row .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .lg-row.safe .dot { background: #7A8C80; }
+  .lg-row.warn .dot { background: #E6A23C; }
+  .lg-row.danger .dot { background: #C44536; }
+  .lg-row .range {
+    font-family: 'SF Mono', Menlo, monospace;
+    color: rgba(242,237,227,0.5);
+    font-size: 12px; margin-left: auto;
+  }
+
+  .quote {
+    position: absolute; bottom: 50px; left: 32px; right: 32px;
+    text-align: center;
+    color: rgba(242,237,227,0.6);
+    font-size: 13px;
+    letter-spacing: 2px;
+    z-index: 5;
+    padding-top: 14px;
+    border-top: 1px solid rgba(242,237,227,0.12);
+  }
+  .quote strong {
+    color: #F2EDE3; font-weight: 800;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadImg()">下载配图 3 (800×720)</button>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="bg-base"></div>
+    <div class="noise"></div>
+
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(242,237,227,0.72)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(242,237,227,0.4)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(242,237,227,0.72)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(242,237,227,0.72)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(242,237,227,0.72)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="brand-text">01fish</div>
+    </div>
+
+    <div class="title-block">
+      <span class="tag">20 条规则 · 逐条过</span>
+      <div class="title">AI 查完合同，<span class="accent">给你一份风险分</span></div>
+      <div class="subtitle">通过 · 不适用 · 不通过 — 每一条都标上法规原文</div>
+    </div>
+
+    <div class="showcase">
+      <div class="left-col">
+        <div class="phone"><img src="result-通过规则列表.jpg" alt="规则列表"></div>
+        <div class="cap"><span class="num">20</span><span>条规则逐条过</span></div>
+      </div>
+
+      <div class="right-col">
+        <div class="big-num">
+          <span class="n">63</span>
+          <span class="unit">/ 100</span>
+        </div>
+        <div class="bar">
+          <div class="b1"></div>
+          <div class="b2"></div>
+          <div class="b3"></div>
+        </div>
+        <div class="scale">
+          <span>0</span><span>20</span><span>50</span><span>100</span>
+        </div>
+        <div class="legend">
+          <div class="lg-row safe">
+            <span class="dot"></span>
+            <span>这合同挺周正，可以签</span>
+            <span class="range">0–20</span>
+          </div>
+          <div class="lg-row warn">
+            <span class="dot"></span>
+            <span>有几个坑，改完再签</span>
+            <span class="range">21–50</span>
+          </div>
+          <div class="lg-row danger">
+            <span class="dot"></span>
+            <span>坑比月球还多，换一家</span>
+            <span class="range">51–100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      每一条风险都带 <strong>原文溯源</strong> · 不是"感觉有问题"，是"第几条那句话就是问题"
+    </div>
+
+    <div class="page">03 / 03</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadImg() {
+      const el = document.getElementById('cover');
+      const canvas = await html2canvas(el, {
+        scale: 2,
+        backgroundColor: null,
+        useCORS: true,
+        allowTaint: true,
+        logging: false
+      });
+      canvas.toBlob((blob) => {
+        saveAs(blob, '配图-03-规则与评分-800x720.png');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "uuid": "9824d977-fb4c-47e5-a97c-c2e35f9e4b27",
+    "name": "五脏六腑痹证的症状与治疗",
+    "source_ref": {
+      "chunk_id": "chunk_0018",
+      "book_index": 0,
+      "snippet": "肺痹者，烦满喘而呕...五脏有俞，六腑有合"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "脏腑痹证患者"
+    ],
+    "prerequisites": [
+      "痹证已内传脏腑",
+      "区分五脏或六腑病变"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (痹病客于五脏六腑) THEN (根据具体脏腑表现症状并施治)"
+  },
+  "core_logic": {
+    "logic_type": "Process|Heuristic",
+    "execution_body": "1. 五脏痹症状：\n   - 肺痹：烦满喘而呕。\n   - 心痹：脉不通，烦则心下鼓，暴上气而喘，嗌干善噫，厥气上则恐。\n   - 肝痹：夜卧则惊，多饮数小便，上为引如怀（少腹引痛如怀孕）。\n   - 肾痹：善胀，尻以代踵（能坐不能行），脊以代头（背曲头俯）。\n   - 脾痹：四肢解墯，发咳呕汁，上为大塞。\n2. 六腑痹症状：\n   - 肠痹：数饮而出不得，中气喘争，时发飧泄。\n   - 胞痹：少腹膀胱按之内痛，若沃以汤，涩于小便，上为清涕。\n3. 阴气（五脏精气）失调致痹：\n   - 淫气喘息，痹聚在肺。\n   - 淫气忧思，痹聚在心。\n   - 淫气遗溺，痹聚在肾。\n   - 淫气乏竭，痹聚在肝。\n   - 淫气肌绝，痹聚在脾。\n4. 预后判断：\n   - 入脏者死。\n   - 留连筋骨间者疼久。\n   - 留皮肤间者易已。\n   - 风气胜者，其人易已。\n5. 针刺治疗原则：\n   - 五脏有俞，六腑有合。\n   - 循脉之分，各有所发，各随其过（病所）则病瘳。\n   - 腑痹病因：食饮居处为其病本（饮食不节，居处失宜），风寒湿中其俞，食饮应之，循俞入舍其腑。",
+    "variables": [
+      {
+        "name": "病变脏腑",
+        "type": "String",
+        "description": "心、肝、脾、肺、肾、肠、胞等"
+      },
+      {
+        "name": "症状特征",
+        "type": "String",
+        "description": "特定的脏腑功能失调表现"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Treatment|Prognosis",
+    "result_template": "根据病变脏腑选取俞穴或合穴治疗，并判断预后（死、疼久、易已）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸",
+      "症状学",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "source_chapter": "痹论篇"
+  },
+  "schema_explanation": "custom_attributes中添加了source_chapter以标识原文出处"
+}

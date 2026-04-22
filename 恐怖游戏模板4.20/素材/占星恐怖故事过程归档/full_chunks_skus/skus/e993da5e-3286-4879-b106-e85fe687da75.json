@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "uuid": "e993da5e-3286-4879-b106-e85fe687da75",
+    "name": "巨蟹座上升、月亮-天王星合相及冥王星在天底的解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0129",
+      "book_index": 0,
+      "snippet": "Kelly’s Cancer Ascendant suggests that she goes out into the world wanting to protect others."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Natal Chart",
+      "Planetary Aspects",
+      "House Placements"
+    ],
+    "prerequisites": [
+      "Identification of Ascendant sign",
+      "Identification of Moon aspects and house",
+      "Identification of IC aspects"
+    ],
+    "constraints": [
+      "Interpretation may shift if using Equal House system vs Placidus"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF interpreting specific chart placements (Cancer Ascendant, Moon-Uranus conjunction, Pluto on IC) THEN apply these heuristic meanings"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "根据特定的配置应用以下解读逻辑：\n1. **巨蟹座上升**:\n   - 解读为个体步入世界时渴望保护他人。\n   - 由于月亮落入第四宫，个体热切于保护家庭、隐私、家园和根基。\n   - 星盘可能表现出与母亲的紧密纽带。\n2. **太阳（白羊座）四分巨蟹座上升**:\n   - 火星守护的白羊座中的太阳四分巨蟹座上升，表现出一种“极具保护欲”的特质，这与月亮-火星接触有关。\n3. **月亮-天王星合相**:\n   - **一般影响**: 增加了巨蟹座上升已显示的敏感性和易怒感，暗示倾向于极易感到被拒绝。这种对拒绝的敏感性可能导致不愿寻求帮助。\n   - **早期经历**: 与父母教养方式不一致（未必是父母的“过错”）、早期生活中的情感断裂和震惊相关，并伴随被拒绝感。\n   - **第四宫语境**: 若落入第四宫，频繁搬家的可能性增加，且对“被连根拔起”的描述更为具体。\n   - **心理需求**: 个体不喜欢感觉受困，习惯独立和情感自给自足；是一个需要空间的女人——需要随心所欲地生活和居住的空间；需要知道可以随时改变居住地或同居者。\n4. **月亮在第四宫**:\n   - 可能表现出爱国情结。\n   - 肯定暗示无论住在哪里，家都需要是一个避难所。\n5. **冥王星在天底(IC)**:\n   - 描述了早年被迫连根拔起的经历。\n   - 象征意义：鉴于冥王星（有时是天蝎座行星）可被视为黑色的象征，这非常描述了她的牙买加生父和作为铁匠的外祖父。第四宫的天蝎座木星也同样描述了这一点。\n6. **等宫制视角的转换**:\n   - **宫位移动**: 若选择从等宫制视角查看星图，月亮/天王星合相移至第三宫。\n   - **第三宫解读**: 描述母亲嫁给（天秤座）老校友，以及母亲自己在几乎是学生时就成为了母亲。也是完美指征描述了获得继兄弟姐妹的惊喜——母亲再婚后生的以及亲生父亲那边的（多年后凯利短暂见过面）。\n   - **天秤座解读**: 月亮落入天秤座描述了凯利的母亲坚持礼貌和良好的举止，并且事情总是整洁的（天秤座喜欢秩序）。\n   - **名字指征**: 凭借其甜蜜的金星守护，月亮也象征母亲的名字“Pamela”，意为“蜂蜜”。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Psychological Profile",
+    "result_template": "A narrative interpretation of personality traits, family dynamics, and early life experiences."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "相位"
+    ],
+    "importance": "high",
+    "system_sensitivity": "Placidus vs Equal House"
+  },
+  "schema_explanation": "Added 'system_sensitivity' because the text explicitly distinguishes meanings between Placidus and Equal House systems."
+}

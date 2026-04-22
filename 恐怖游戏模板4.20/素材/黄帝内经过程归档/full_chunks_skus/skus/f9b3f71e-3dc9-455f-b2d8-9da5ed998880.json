@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "f9b3f71e-3dc9-455f-b2d8-9da5ed998880",
+    "name": "平人标准与阴阳邪气来源",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "阴阳匀平，以充其形，九候若一，命曰平人...其生于阴者，得之饮食居处，阴阳喜怒"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "健康人（平人）",
+      "患者"
+    ],
+    "prerequisites": [
+      "检查阴阳俞会",
+      "观察九候",
+      "询问病史（生活习惯、情绪）"
+    ],
+    "constraints": [
+      "需区分外感（阳）与内伤（阴）的致病因素"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (判断机体健康状态或追溯疾病来源) THEN 应用此逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 生理常态机制：\n   - 基础结构：阴与阳皆有俞会\n   - 气机流转：阳注于阴，阴满之外\n2. 健康人（平人）判定标准（需同时满足）：\n   - 阴阳匀平\n   - 以充其形\n   - 九候若一\n3. 邪气产生来源分类：\n   - 生于阳（外感）：得之风雨、寒、暑\n   - 生于阴（内伤）：得之饮食、居处、阴阳（生活起居失常）、喜怒（情绪失调）",
+    "variables": [
+      {
+        "name": "九候",
+        "type": "Diagnostic_Sign",
+        "description": "三部九候脉诊结果的一致性"
+      },
+      {
+        "name": "致病因素",
+        "type": "Etiology",
+        "description": "风雨寒暑或饮食居处喜怒"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Classification",
+    "result_template": "输出机体状态（平人/非平人）及病邪来源分类（生于阳/生于阴）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "病因病机",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "tcm_concept": "平人"
+  },
+  "schema_explanation": "custom_attributes增加了tcm_concept字段以标识核心中医概念（平人），domain_tags用于标记领域知识分类。"
+}

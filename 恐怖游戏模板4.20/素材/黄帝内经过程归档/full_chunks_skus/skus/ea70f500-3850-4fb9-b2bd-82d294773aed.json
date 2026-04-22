@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "ea70f500-3850-4fb9-b2bd-82d294773aed",
+    "name": "夏季养生法",
+    "source_ref": {
+      "chunk_id": "chunk_0001",
+      "book_index": 0,
+      "snippet": "夏三月，此谓蕃秀...逆之则伤心，秋为痎疟"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "所有人"
+    ],
+    "prerequisites": [
+      "夏季（农历四、五、六月）"
+    ],
+    "constraints": [
+      "无"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (当前为夏季) THEN (执行夏季养生法则)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 自然特征：蕃秀（草木繁茂华美），天地气交（阴阳之气上下交通），万物华实（开花结果）。\n2. 起居作息：夜卧早起。\n3. 环境适应：无厌于日（不要厌恶白天长、太阳大）。\n4. 精神情志：\n   - 使志无怒（心中没有郁怒）\n   - 使华英成秀（使容色显得秀美）\n   - 使气得泄（使腠理宣通，气机疏泄）\n   - 若所爱在外（精神饱满地与外界相适应，像有所爱在外一样）\n5. 原理：此夏气之应，养长之道也。\n6. 违背后果：\n   - 直接伤害：伤心\n   - 间接后果（秋病）：秋为痎疟（秋天患疟疾）\n   - 机理：奉收者少（夏天长养基础差，供给秋天收敛能力差）。",
+    "variables": [
+      {
+        "name": "蕃秀",
+        "type": "concept",
+        "description": "万物繁茂秀美的状态"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Health_Outcome",
+    "result_template": "顺应夏气，养心护长；若逆之则伤心，致秋痎疟"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "季节养生",
+      "四时",
+      "心病预防"
+    ],
+    "importance": "high",
+    "source_chapter": "四气调神大论篇第二"
+  },
+  "schema_explanation": "详细提取了夏季养生的精神宣泄要求和具体的起居禁忌。"
+}

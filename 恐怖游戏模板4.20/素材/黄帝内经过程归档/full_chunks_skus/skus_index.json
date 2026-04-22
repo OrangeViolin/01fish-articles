@@ -1,0 +1,926 @@
+{
+  "metadata": {
+    "total_skus": 131,
+    "source_chunks_dir": "to_skills/ab78eebe-ec4f-4cc8-a745-0be8a10e29be/full_chunks",
+    "output_language": "Chinese"
+  },
+  "skus": [
+    {
+      "uuid": "e91f1365-4fdf-4738-b25e-124d4b7c4bb3",
+      "name": "医患标本相得治疗原则",
+      "source_chunk": "chunk_0008",
+      "logic_type": "Heuristic",
+      "file": "skus/e91f1365-4fdf-4738-b25e-124d4b7c4bb3.json"
+    },
+    {
+      "uuid": "a640311f-4312-435d-8bdf-500d9e3489e8",
+      "name": "候、气、时、年历法定义与治病顺时原则",
+      "source_chunk": "chunk_0006",
+      "logic_type": "Definition_Heuristic",
+      "file": "skus/a640311f-4312-435d-8bdf-500d9e3489e8.json"
+    },
+    {
+      "uuid": "3dc65282-97c6-43e8-b059-b3631cf3e686",
+      "name": "天地四时气候失常对万物生机的影响及顺应养生法",
+      "source_chunk": "chunk_0003",
+      "logic_type": "Process",
+      "file": "skus/3dc65282-97c6-43e8-b059-b3631cf3e686.json"
+    },
+    {
+      "uuid": "e043aaa7-ba3f-4b49-93a1-c5577e672992",
+      "name": "秋季养收养生法则",
+      "source_chunk": "chunk_0002",
+      "logic_type": "Process",
+      "file": "skus/e043aaa7-ba3f-4b49-93a1-c5577e672992.json"
+    },
+    {
+      "uuid": "64d4be72-1844-4e10-8938-91612d9dc911",
+      "name": "冬季养藏养生法则",
+      "source_chunk": "chunk_0002",
+      "logic_type": "Process",
+      "file": "skus/64d4be72-1844-4e10-8938-91612d9dc911.json"
+    },
+    {
+      "uuid": "60987f50-ce61-4f2a-98d0-e1c7e1fb47c0",
+      "name": "天地阴阳交通与生气保护机制",
+      "source_chunk": "chunk_0002",
+      "logic_type": "Heuristic",
+      "file": "skus/60987f50-ce61-4f2a-98d0-e1c7e1fb47c0.json"
+    },
+    {
+      "uuid": "be7971b0-2b08-4f6f-8243-61ae2c760b99",
+      "name": "上古圣人之养生原则",
+      "source_chunk": "chunk_0001",
+      "logic_type": "Heuristic",
+      "file": "skus/be7971b0-2b08-4f6f-8243-61ae2c760b99.json"
+    },
+    {
+      "uuid": "88ca9e68-9bca-4fd0-a93c-ff55efdf5962",
+      "name": "女子七岁生长发育周期",
+      "source_chunk": "chunk_0001",
+      "logic_type": "Process",
+      "file": "skus/88ca9e68-9bca-4fd0-a93c-ff55efdf5962.json"
+    },
+    {
+      "uuid": "f8224f64-442d-4acb-b0aa-1ba7327e0ed1",
+      "name": "男子八岁生长发育周期",
+      "source_chunk": "chunk_0001",
+      "logic_type": "Process",
+      "file": "skus/f8224f64-442d-4acb-b0aa-1ba7327e0ed1.json"
+    },
+    {
+      "uuid": "6f1a2694-0d79-401e-908e-6d4b244cc8d9",
+      "name": "老年生育规律与养生境界分级",
+      "source_chunk": "chunk_0001",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6f1a2694-0d79-401e-908e-6d4b244cc8d9.json"
+    },
+    {
+      "uuid": "44996e0b-0ad0-4211-82fb-eb7acc252462",
+      "name": "春季养生法",
+      "source_chunk": "chunk_0001",
+      "logic_type": "Process",
+      "file": "skus/44996e0b-0ad0-4211-82fb-eb7acc252462.json"
+    },
+    {
+      "uuid": "ea70f500-3850-4fb9-b2bd-82d294773aed",
+      "name": "夏季养生法",
+      "source_chunk": "chunk_0001",
+      "logic_type": "Process",
+      "file": "skus/ea70f500-3850-4fb9-b2bd-82d294773aed.json"
+    },
+    {
+      "uuid": "12b30ba8-0c06-4db8-a86b-c2cd0ca29963",
+      "name": "秋季养生法",
+      "source_chunk": "chunk_0001",
+      "logic_type": "Process",
+      "file": "skus/12b30ba8-0c06-4db8-a86b-c2cd0ca29963.json"
+    },
+    {
+      "uuid": "06439b19-81e4-4021-a9d9-7189f61a045f",
+      "name": "四时逆从与脏器病变",
+      "source_chunk": "chunk_0004",
+      "logic_type": "Decision_Tree",
+      "file": "skus/06439b19-81e4-4021-a9d9-7189f61a045f.json"
+    },
+    {
+      "uuid": "8e7cbe82-0e2c-4f89-a1d8-50829c4331a1",
+      "name": "阳气失常与六淫致病",
+      "source_chunk": "chunk_0004",
+      "logic_type": "Process",
+      "file": "skus/8e7cbe82-0e2c-4f89-a1d8-50829c4331a1.json"
+    },
+    {
+      "uuid": "fbc90c99-6017-4750-afd0-58d64f3a9b04",
+      "name": "五味偏嗜与五脏损伤",
+      "source_chunk": "chunk_0004",
+      "logic_type": "Heuristic",
+      "file": "skus/fbc90c99-6017-4750-afd0-58d64f3a9b04.json"
+    },
+    {
+      "uuid": "d06c0f49-0508-4324-98b3-a0c2688de1b1",
+      "name": "五季风邪与脏腑病位对应",
+      "source_chunk": "chunk_0004",
+      "logic_type": "Mapping",
+      "file": "skus/d06c0f49-0508-4324-98b3-a0c2688de1b1.json"
+    },
+    {
+      "uuid": "0089cb4c-1eb6-4fe9-8a37-9b67decaa46b",
+      "name": "五行属性归类与生克乘侮",
+      "source_chunk": "chunk_0004",
+      "logic_type": "Formula",
+      "file": "skus/0089cb4c-1eb6-4fe9-8a37-9b67decaa46b.json"
+    },
+    {
+      "uuid": "00cd5615-c369-4469-ac0b-729f7c0e486c",
+      "name": "阳明经病变症状的病理机制",
+      "source_chunk": "chunk_0014",
+      "logic_type": "Decision_Tree",
+      "file": "skus/00cd5615-c369-4469-ac0b-729f7c0e486c.json"
+    },
+    {
+      "uuid": "75a18ace-3658-4f43-a02c-d2ccfde559bc",
+      "name": "阴阳偏胜病证诊断与预后",
+      "source_chunk": "chunk_0005",
+      "logic_type": "Decision_Tree",
+      "file": "skus/75a18ace-3658-4f43-a02c-d2ccfde559bc.json"
+    },
+    {
+      "uuid": "b3d41a94-faab-453a-9fa6-e7799c486e24",
+      "name": "人体衰老进程与气衰规律",
+      "source_chunk": "chunk_0005",
+      "logic_type": "Process",
+      "file": "skus/b3d41a94-faab-453a-9fa6-e7799c486e24.json"
+    },
+    {
+      "uuid": "fa681188-3f1c-470e-aa4c-a6f50ced2785",
+      "name": "十二脏腑官职与生理功能",
+      "source_chunk": "chunk_0005",
+      "logic_type": "Heuristic",
+      "file": "skus/fa681188-3f1c-470e-aa4c-a6f50ced2785.json"
+    },
+    {
+      "uuid": "d3070281-4b1f-4e78-a416-87a9d86da4c8",
+      "name": "疾病传变层次与治疗策略",
+      "source_chunk": "chunk_0005",
+      "logic_type": "Process",
+      "file": "skus/d3070281-4b1f-4e78-a416-87a9d86da4c8.json"
+    },
+    {
+      "uuid": "2bf547c5-177d-4dff-a137-bed8ba41acf9",
+      "name": "三阴三阳开阖枢理论",
+      "source_chunk": "chunk_0005",
+      "logic_type": "Formula",
+      "file": "skus/2bf547c5-177d-4dff-a137-bed8ba41acf9.json"
+    },
+    {
+      "uuid": "154a14c7-6796-43ef-a476-191d74e25a15",
+      "name": "九候脉诊与预后判断",
+      "source_chunk": "chunk_0011",
+      "logic_type": "Decision_Tree",
+      "file": "skus/154a14c7-6796-43ef-a476-191d74e25a15.json"
+    },
+    {
+      "uuid": "1fd86b0d-c4c9-4afd-860a-d98b36c3e32c",
+      "name": "脉象与时令死期预测",
+      "source_chunk": "chunk_0011",
+      "logic_type": "Heuristic",
+      "file": "skus/1fd86b0d-c4c9-4afd-860a-d98b36c3e32c.json"
+    },
+    {
+      "uuid": "3f79c39a-e0ef-4715-acc7-6cdd1f370d6d",
+      "name": "饮食水谷精气输布生理",
+      "source_chunk": "chunk_0011",
+      "logic_type": "Process",
+      "file": "skus/3f79c39a-e0ef-4715-acc7-6cdd1f370d6d.json"
+    },
+    {
+      "uuid": "e954dfee-5822-4669-80ba-99a19e92d26b",
+      "name": "五脏病愈甚持起规律",
+      "source_chunk": "chunk_0011",
+      "logic_type": "Formula",
+      "file": "skus/e954dfee-5822-4669-80ba-99a19e92d26b.json"
+    },
+    {
+      "uuid": "6fa7f9a8-9627-4008-87f2-f64bacda5671",
+      "name": "五味入五脏与饮食禁忌",
+      "source_chunk": "chunk_0011",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6fa7f9a8-9627-4008-87f2-f64bacda5671.json"
+    },
+    {
+      "uuid": "2eb947a7-7bca-468c-bd5b-8e4b3f6c50a0",
+      "name": "经脉气血多少与刺法",
+      "source_chunk": "chunk_0011",
+      "logic_type": "Process",
+      "file": "skus/2eb947a7-7bca-468c-bd5b-8e4b3f6c50a0.json"
+    },
+    {
+      "uuid": "39a9d848-479d-4231-99e9-6f62b6d0ef9d",
+      "name": "五脏阳气竭绝水肿的治疗法则",
+      "source_chunk": "chunk_0009",
+      "logic_type": "Process",
+      "file": "skus/39a9d848-479d-4231-99e9-6f62b6d0ef9d.json"
+    },
+    {
+      "uuid": "06feef8b-0382-4efc-8516-b8c48dd31805",
+      "name": "根据客色深浅选择治疗方案",
+      "source_chunk": "chunk_0009",
+      "logic_type": "Decision_Tree",
+      "file": "skus/06feef8b-0382-4efc-8516-b8c48dd31805.json"
+    },
+    {
+      "uuid": "63e8258f-3cdf-4c30-ad15-e3d4e941b67d",
+      "name": "病色顺逆与阴阳预后判断",
+      "source_chunk": "chunk_0009",
+      "logic_type": "Heuristic",
+      "file": "skus/63e8258f-3cdf-4c30-ad15-e3d4e941b67d.json"
+    },
+    {
+      "uuid": "513cd74f-d6ce-49c2-9f8f-c65cb7b9b8c0",
+      "name": "四时针刺法与胸腹刺禁忌",
+      "source_chunk": "chunk_0009",
+      "logic_type": "Process",
+      "file": "skus/513cd74f-d6ce-49c2-9f8f-c65cb7b9b8c0.json"
+    },
+    {
+      "uuid": "f1539bbf-63a8-457b-90e4-90f0bca318e7",
+      "name": "脉象胃气与四时平病死脉判断",
+      "source_chunk": "chunk_0009",
+      "logic_type": "Decision_Tree",
+      "file": "skus/f1539bbf-63a8-457b-90e4-90f0bca318e7.json"
+    },
+    {
+      "uuid": "37cf4b48-af83-4741-8458-063c0c744571",
+      "name": "五法并立与治神",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Heuristic",
+      "file": "skus/37cf4b48-af83-4741-8458-063c0c744571.json"
+    },
+    {
+      "uuid": "1d47a1e7-6825-4700-b34c-5e5a5cc6ce35",
+      "name": "针刺天时宜忌",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Decision_Tree",
+      "file": "skus/1d47a1e7-6825-4700-b34c-5e5a5cc6ce35.json"
+    },
+    {
+      "uuid": "ae9a3a55-174c-47a7-a4ce-ce8f5fa3baa1",
+      "name": "泻必用方与补必用员",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Process",
+      "file": "skus/ae9a3a55-174c-47a7-a4ce-ce8f5fa3baa1.json"
+    },
+    {
+      "uuid": "e1e21d32-c2d6-4a87-b95f-ef1c6cb76443",
+      "name": "候气与补泻具体操作",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Process",
+      "file": "skus/e1e21d32-c2d6-4a87-b95f-ef1c6cb76443.json"
+    },
+    {
+      "uuid": "7b60268b-c124-43c8-84b7-e6cb385eab9f",
+      "name": "诸病虚实预后判断",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Decision_Tree",
+      "file": "skus/7b60268b-c124-43c8-84b7-e6cb385eab9f.json"
+    },
+    {
+      "uuid": "ba21d094-e37b-41e8-a644-327f61e96e63",
+      "name": "阳明厥逆预后生死判定",
+      "source_chunk": "chunk_0015",
+      "logic_type": "Decision_Tree",
+      "file": "skus/ba21d094-e37b-41e8-a644-327f61e96e63.json"
+    },
+    {
+      "uuid": "05022456-a50f-4f49-a91c-16020733288a",
+      "name": "阳明热盛狂症病机与症状解析",
+      "source_chunk": "chunk_0015",
+      "logic_type": "Heuristic",
+      "file": "skus/05022456-a50f-4f49-a91c-16020733288a.json"
+    },
+    {
+      "uuid": "658fbddf-3566-4b83-ad91-8c164e5d5245",
+      "name": "气血虚实判定与大厥预后",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/658fbddf-3566-4b83-ad91-8c164e5d5245.json"
+    },
+    {
+      "uuid": "f9b3f71e-3dc9-455f-b2d8-9da5ed998880",
+      "name": "平人标准与阴阳邪气来源",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Decision_Tree",
+      "file": "skus/f9b3f71e-3dc9-455f-b2d8-9da5ed998880.json"
+    },
+    {
+      "uuid": "1c61e3cd-c743-4def-a98f-629217ffcbc0",
+      "name": "血气虚实产生机制与并走病理判定",
+      "source_chunk": "chunk_0022",
+      "logic_type": "Decision_Tree|Heuristic",
+      "file": "skus/1c61e3cd-c743-4def-a98f-629217ffcbc0.json"
+    },
+    {
+      "uuid": "1101f6db-539b-4c2b-92f6-7e0a472084c1",
+      "name": "伤寒六经传变规律",
+      "source_chunk": "chunk_0016",
+      "logic_type": "Process",
+      "file": "skus/1101f6db-539b-4c2b-92f6-7e0a472084c1.json"
+    },
+    {
+      "uuid": "725a23d6-7189-42b9-a769-26b32c5b4285",
+      "name": "热病预后判断与治疗原则",
+      "source_chunk": "chunk_0016",
+      "logic_type": "Decision_Tree",
+      "file": "skus/725a23d6-7189-42b9-a769-26b32c5b4285.json"
+    },
+    {
+      "uuid": "fe98728b-6a68-4208-b980-3656348d50bb",
+      "name": "热病饮食禁忌与遗热机理",
+      "source_chunk": "chunk_0016",
+      "logic_type": "Heuristic",
+      "file": "skus/fe98728b-6a68-4208-b980-3656348d50bb.json"
+    },
+    {
+      "uuid": "d3e31ba5-7004-41f6-88bf-b2cbe2c0bb1d",
+      "name": "五脏热病诊断与针刺治疗",
+      "source_chunk": "chunk_0016",
+      "logic_type": "Decision_Tree",
+      "file": "skus/d3e31ba5-7004-41f6-88bf-b2cbe2c0bb1d.json"
+    },
+    {
+      "uuid": "1dccd1c0-2d02-40be-8660-35c682e142d7",
+      "name": "疟疾发病机理与发作类型",
+      "source_chunk": "chunk_0016",
+      "logic_type": "Process",
+      "file": "skus/1dccd1c0-2d02-40be-8660-35c682e142d7.json"
+    },
+    {
+      "uuid": "c84e537f-b3e1-4d77-bf16-a30af6f53dbd",
+      "name": "疟疾针刺时机与禁忌",
+      "source_chunk": "chunk_0016",
+      "logic_type": "Process",
+      "file": "skus/c84e537f-b3e1-4d77-bf16-a30af6f53dbd.json"
+    },
+    {
+      "uuid": "0a5fbe9c-f949-4f1e-9afd-f3fe2c8ee125",
+      "name": "腰痛的经脉辨证与刺法",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Decision_Tree|Process",
+      "file": "skus/0a5fbe9c-f949-4f1e-9afd-f3fe2c8ee125.json"
+    },
+    {
+      "uuid": "743ac622-7caa-4cf0-9ad3-b77b2bbd5382",
+      "name": "风邪致病与五脏风证诊断",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Heuristic|Decision_Tree",
+      "file": "skus/743ac622-7caa-4cf0-9ad3-b77b2bbd5382.json"
+    },
+    {
+      "uuid": "d58d7981-8d93-4732-9755-0e1f96b66dfe",
+      "name": "痹证的病因与五体分类",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Classification|Decision_Tree",
+      "file": "skus/d58d7981-8d93-4732-9755-0e1f96b66dfe.json"
+    },
+    {
+      "uuid": "9824d977-fb4c-47e5-a97c-c2e35f9e4b27",
+      "name": "五脏六腑痹证的症状与治疗",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Process|Heuristic",
+      "file": "skus/9824d977-fb4c-47e5-a97c-c2e35f9e4b27.json"
+    },
+    {
+      "uuid": "4a5279ab-3fc8-4a1e-b533-4ccc93845edc",
+      "name": "痿证的病因病机与独取阳明治法",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Process|Heuristic",
+      "file": "skus/4a5279ab-3fc8-4a1e-b533-4ccc93845edc.json"
+    },
+    {
+      "uuid": "a616562c-20f7-48de-b28b-7c629385d20b",
+      "name": "厥证的寒热病机与六经厥逆",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Decision_Tree|Process",
+      "file": "skus/a616562c-20f7-48de-b28b-7c629385d20b.json"
+    },
+    {
+      "uuid": "d8bda048-f313-4eb0-a922-b2ae83564448",
+      "name": "温疟与瘅疟的病机与症状",
+      "source_chunk": "chunk_0017",
+      "logic_type": "Decision_Tree",
+      "file": "skus/d8bda048-f313-4eb0-a922-b2ae83564448.json"
+    },
+    {
+      "uuid": "289f7afb-d005-4a61-bb3e-f87368dbf794",
+      "name": "疟疾的针刺治疗法则",
+      "source_chunk": "chunk_0017",
+      "logic_type": "Process",
+      "file": "skus/289f7afb-d005-4a61-bb3e-f87368dbf794.json"
+    },
+    {
+      "uuid": "65e60526-4179-48b1-a751-a524fb44e011",
+      "name": "脏腑寒热相移病变规律",
+      "source_chunk": "chunk_0017",
+      "logic_type": "Heuristic",
+      "file": "skus/65e60526-4179-48b1-a751-a524fb44e011.json"
+    },
+    {
+      "uuid": "41c8fcb9-bda8-4a34-8b64-ea848e6d63e2",
+      "name": "咳嗽的病因、分类与治法",
+      "source_chunk": "chunk_0017",
+      "logic_type": "Decision_Tree",
+      "file": "skus/41c8fcb9-bda8-4a34-8b64-ea848e6d63e2.json"
+    },
+    {
+      "uuid": "eabc5170-b344-4f07-a0bf-7c44a2498926",
+      "name": "疼痛的病机与九气为病",
+      "source_chunk": "chunk_0017",
+      "logic_type": "Heuristic",
+      "file": "skus/eabc5170-b344-4f07-a0bf-7c44a2498926.json"
+    },
+    {
+      "uuid": "0dbb09b7-1bac-47a5-a39e-9720928b8a42",
+      "name": "误刺致命后果与禁忌部位",
+      "source_chunk": "chunk_0020",
+      "logic_type": "Decision_Tree",
+      "file": "skus/0dbb09b7-1bac-47a5-a39e-9720928b8a42.json"
+    },
+    {
+      "uuid": "be6d3171-b019-4ce8-b479-03b77971c876",
+      "name": "针刺患者状态禁忌",
+      "source_chunk": "chunk_0020",
+      "logic_type": "Heuristic",
+      "file": "skus/be6d3171-b019-4ce8-b479-03b77971c876.json"
+    },
+    {
+      "uuid": "7ca18fe5-bf19-4735-a4ba-24dd0d7c49d0",
+      "name": "虚实异常脉证诊断",
+      "source_chunk": "chunk_0020",
+      "logic_type": "Decision_Tree",
+      "file": "skus/7ca18fe5-bf19-4735-a4ba-24dd0d7c49d0.json"
+    },
+    {
+      "uuid": "793a0e7d-a100-4cce-80d5-20da29383322",
+      "name": "针刺补泻手法与要领",
+      "source_chunk": "chunk_0020",
+      "logic_type": "Process",
+      "file": "skus/793a0e7d-a100-4cce-80d5-20da29383322.json"
+    },
+    {
+      "uuid": "38d8b38b-2e79-4052-9743-f8f6d1ffb219",
+      "name": "痹证（筋肌骨）针刺疗法",
+      "source_chunk": "chunk_0020",
+      "logic_type": "Process",
+      "file": "skus/38d8b38b-2e79-4052-9743-f8f6d1ffb219.json"
+    },
+    {
+      "uuid": "c34eb184-b836-49c9-92a3-95aa76b13d90",
+      "name": "皮部络脉色诊与病邪传变",
+      "source_chunk": "chunk_0020",
+      "logic_type": "Process",
+      "file": "skus/c34eb184-b836-49c9-92a3-95aa76b13d90.json"
+    },
+    {
+      "uuid": "3a6cb72b-9fd7-411f-8f72-89054aa0ea01",
+      "name": "足六经与手经厥逆证治",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Decision_Tree",
+      "file": "skus/3a6cb72b-9fd7-411f-8f72-89054aa0ea01.json"
+    },
+    {
+      "uuid": "a105f84e-4af7-4923-93d7-da0b64518004",
+      "name": "胃脘痈诊断与卧不安、不得偃仰病机",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Heuristic",
+      "file": "skus/a105f84e-4af7-4923-93d7-da0b64518004.json"
+    },
+    {
+      "uuid": "72d87576-dcb1-4692-94a0-5329484b7ed7",
+      "name": "颈痈、怒狂与酒风的辨证施治",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Process",
+      "file": "skus/72d87576-dcb1-4692-94a0-5329484b7ed7.json"
+    },
+    {
+      "uuid": "a01df856-fba5-410c-900c-9c0df108e825",
+      "name": "奇病论：妊娠哑、息积、伏梁与疹筋",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Process",
+      "file": "skus/a01df856-fba5-410c-900c-9c0df108e825.json"
+    },
+    {
+      "uuid": "382f97d6-8039-42d7-ba0a-fa38922e6f3e",
+      "name": "奇病论：口苦口甜、厥逆头痛与癃病",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Decision_Tree",
+      "file": "skus/382f97d6-8039-42d7-ba0a-fa38922e6f3e.json"
+    },
+    {
+      "uuid": "b086e650-78dc-427f-9192-a0a9d47a505c",
+      "name": "脉象与疾病预后判断（大奇论）",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Decision_Tree",
+      "file": "skus/b086e650-78dc-427f-9192-a0a9d47a505c.json"
+    },
+    {
+      "uuid": "4bd2ccdd-f8a6-44e2-acb8-3cb071e4f2b3",
+      "name": "针刺深浅与五脏损伤禁忌",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Process",
+      "file": "skus/4bd2ccdd-f8a6-44e2-acb8-3cb071e4f2b3.json"
+    },
+    {
+      "uuid": "abc85779-e1ad-46d1-99e7-4ee28083df52",
+      "name": "虚实病机与成因判定",
+      "source_chunk": "chunk_0024",
+      "logic_type": "Decision_Tree",
+      "file": "skus/abc85779-e1ad-46d1-99e7-4ee28083df52.json"
+    },
+    {
+      "uuid": "03f57b39-6d2e-4ad0-9b43-99d4d660246f",
+      "name": "针刺泻实法（大泻）",
+      "source_chunk": "chunk_0024",
+      "logic_type": "Process",
+      "file": "skus/03f57b39-6d2e-4ad0-9b43-99d4d660246f.json"
+    },
+    {
+      "uuid": "eab879f5-12ea-4118-b05a-bd358c69bdfa",
+      "name": "针刺补虚法（追之）",
+      "source_chunk": "chunk_0024",
+      "logic_type": "Process",
+      "file": "skus/eab879f5-12ea-4118-b05a-bd358c69bdfa.json"
+    },
+    {
+      "uuid": "dce26d5a-886f-48c2-a9f2-d22e2e91e79b",
+      "name": "缪刺法原理与适应症",
+      "source_chunk": "chunk_0024",
+      "logic_type": "Heuristic",
+      "file": "skus/dce26d5a-886f-48c2-a9f2-d22e2e91e79b.json"
+    },
+    {
+      "uuid": "56498bd3-cd72-4139-bef5-07383ddb6e17",
+      "name": "尸厥急救刺法",
+      "source_chunk": "chunk_0024",
+      "logic_type": "Process",
+      "file": "skus/56498bd3-cd72-4139-bef5-07383ddb6e17.json"
+    },
+    {
+      "uuid": "f62be6ea-b23a-46ea-8d78-517be2f92b29",
+      "name": "四时刺逆禁忌",
+      "source_chunk": "chunk_0024",
+      "logic_type": "Decision_Tree",
+      "file": "skus/f62be6ea-b23a-46ea-8d78-517be2f92b29.json"
+    },
+    {
+      "uuid": "cd3e3414-47ae-48f1-802d-df12065638f4",
+      "name": "天干纪年与五运统岁规则",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Mapping_Rule",
+      "file": "skus/cd3e3414-47ae-48f1-802d-df12065638f4.json"
+    },
+    {
+      "uuid": "efe7501b-6482-482c-8c38-7ceb6e9d8325",
+      "name": "地支纪年与六气司天规则",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Mapping_Rule",
+      "file": "skus/efe7501b-6482-482c-8c38-7ceb6e9d8325.json"
+    },
+    {
+      "uuid": "271d081a-1d50-4b23-a740-2e0ae18aed4f",
+      "name": "司天与在泉的对应关系",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Decision_Matrix",
+      "file": "skus/271d081a-1d50-4b23-a740-2e0ae18aed4f.json"
+    },
+    {
+      "uuid": "42031384-6c69-41b9-84b5-f1370fb7799a",
+      "name": "五运太过与不及的病理变化",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Heuristic",
+      "file": "skus/42031384-6c69-41b9-84b5-f1370fb7799a.json"
+    },
+    {
+      "uuid": "e60ead4a-6a1c-463b-bbba-7a3537774807",
+      "name": "主气六步的时序推演",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Process_Sequence",
+      "file": "skus/e60ead4a-6a1c-463b-bbba-7a3537774807.json"
+    },
+    {
+      "uuid": "f37c41a1-7fa6-48a6-a73f-db69fb03ac72",
+      "name": "六气承制（亢害承制）规律",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Natural_Law",
+      "file": "skus/f37c41a1-7fa6-48a6-a73f-db69fb03ac72.json"
+    },
+    {
+      "uuid": "557784b5-f016-43cf-8351-980381c4e056",
+      "name": "五运之气的德化政令变灾判定与调节机制",
+      "source_chunk": "chunk_0027",
+      "logic_type": "Heuristic & Classification System",
+      "file": "skus/557784b5-f016-43cf-8351-980381c4e056.json"
+    },
+    {
+      "uuid": "df1a953c-8c0e-4b2b-9533-113937a13742",
+      "name": "六气主时顺序与亢承制原理",
+      "source_chunk": "chunk_0026",
+      "logic_type": "Process",
+      "file": "skus/df1a953c-8c0e-4b2b-9533-113937a13742.json"
+    },
+    {
+      "uuid": "3dc2648e-690b-41a4-80dd-2ea8066e61f1",
+      "name": "天符、岁会及太乙天符分类与病候",
+      "source_chunk": "chunk_0026",
+      "logic_type": "Decision_Tree",
+      "file": "skus/3dc2648e-690b-41a4-80dd-2ea8066e61f1.json"
+    },
+    {
+      "uuid": "df05a615-44ac-4ad2-b9ee-8b617273fc8c",
+      "name": "六气步位时间计算与始终刻分",
+      "source_chunk": "chunk_0026",
+      "logic_type": "Formula",
+      "file": "skus/df05a615-44ac-4ad2-b9ee-8b617273fc8c.json"
+    },
+    {
+      "uuid": "ebd91bbe-a2fb-4a8e-bbba-1fff35121545",
+      "name": "五运太过的气化规律与病变",
+      "source_chunk": "chunk_0026",
+      "logic_type": "Heuristic",
+      "file": "skus/ebd91bbe-a2fb-4a8e-bbba-1fff35121545.json"
+    },
+    {
+      "uuid": "2c77cdef-d61d-4dc1-89f3-339aa5105e5e",
+      "name": "五运不及的气化规律与复气病变",
+      "source_chunk": "chunk_0026",
+      "logic_type": "Heuristic",
+      "file": "skus/2c77cdef-d61d-4dc1-89f3-339aa5105e5e.json"
+    },
+    {
+      "uuid": "810d6cf5-c6a6-4377-bda1-31e5310e055a",
+      "name": "五星应常不应卒原则",
+      "source_chunk": "chunk_0028",
+      "logic_type": "Heuristic",
+      "file": "skus/810d6cf5-c6a6-4377-bda1-31e5310e055a.json"
+    },
+    {
+      "uuid": "6fcf83bf-3f21-4348-ab56-a29412436135",
+      "name": "五星运行征兆与灾变预测",
+      "source_chunk": "chunk_0028",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6fcf83bf-3f21-4348-ab56-a29412436135.json"
+    },
+    {
+      "uuid": "521303d8-b384-47bc-8f59-c3288f8c49bd",
+      "name": "五运平气之纪",
+      "source_chunk": "chunk_0028",
+      "logic_type": "Concept_Definition",
+      "file": "skus/521303d8-b384-47bc-8f59-c3288f8c49bd.json"
+    },
+    {
+      "uuid": "10c75cdd-5fdf-4b8a-ae7f-cac3331ba5be",
+      "name": "五运不及与胜气规律",
+      "source_chunk": "chunk_0028",
+      "logic_type": "Process",
+      "file": "skus/10c75cdd-5fdf-4b8a-ae7f-cac3331ba5be.json"
+    },
+    {
+      "uuid": "71d7e031-27d7-4447-b853-4801c025efa6",
+      "name": "五运太过与复气规律",
+      "source_chunk": "chunk_0028",
+      "logic_type": "Process",
+      "file": "skus/71d7e031-27d7-4447-b853-4801c025efa6.json"
+    },
+    {
+      "uuid": "32c22e55-6b93-491f-8bda-cb224ab24480",
+      "name": "地理方位与治疗原则",
+      "source_chunk": "chunk_0028",
+      "logic_type": "Heuristic",
+      "file": "skus/32c22e55-6b93-491f-8bda-cb224ab24480.json"
+    },
+    {
+      "uuid": "d675654b-3e60-4a83-9d9c-99f523ae4c0a",
+      "name": "少阳司天之年气候与病变规律",
+      "source_chunk": "chunk_0030",
+      "logic_type": "Process",
+      "file": "skus/d675654b-3e60-4a83-9d9c-99f523ae4c0a.json"
+    },
+    {
+      "uuid": "3cd579da-8340-4552-8a62-8b7ffd562523",
+      "name": "太阴司天之年气候与病变规律",
+      "source_chunk": "chunk_0030",
+      "logic_type": "Process",
+      "file": "skus/3cd579da-8340-4552-8a62-8b7ffd562523.json"
+    },
+    {
+      "uuid": "bdefb461-24c4-4c97-862c-56303cea67ef",
+      "name": "用药饮食远避原则（四畏）",
+      "source_chunk": "chunk_0030",
+      "logic_type": "Heuristic",
+      "file": "skus/bdefb461-24c4-4c97-862c-56303cea67ef.json"
+    },
+    {
+      "uuid": "d6f32df3-567a-45fc-b708-6d94a983b4c6",
+      "name": "岁运常数推演与药食宜忌",
+      "source_chunk": "chunk_0030",
+      "logic_type": "Formula_Lookup",
+      "file": "skus/d6f32df3-567a-45fc-b708-6d94a983b4c6.json"
+    },
+    {
+      "uuid": "cfe8d4f5-92b1-4a32-81fd-6a1d06ca268a",
+      "name": "五运郁发机制",
+      "source_chunk": "chunk_0030",
+      "logic_type": "Process",
+      "file": "skus/cfe8d4f5-92b1-4a32-81fd-6a1d06ca268a.json"
+    },
+    {
+      "uuid": "232bc05b-e463-4a18-910b-c5077d8b09f8",
+      "name": "经脉穴位分布统计",
+      "source_chunk": "chunk_0021",
+      "logic_type": "Catalog",
+      "file": "skus/232bc05b-e463-4a18-910b-c5077d8b09f8.json"
+    },
+    {
+      "uuid": "0018e144-3813-43a2-8fed-24fbce456da2",
+      "name": "水病五十七穴治疗法",
+      "source_chunk": "chunk_0021",
+      "logic_type": "Therapeutic_Protocol",
+      "file": "skus/0018e144-3813-43a2-8fed-24fbce456da2.json"
+    },
+    {
+      "uuid": "5ef80692-7c1f-4c7c-9d0e-8b810005d385",
+      "name": "灸寒热二十九处法",
+      "source_chunk": "chunk_0021",
+      "logic_type": "Process",
+      "file": "skus/5ef80692-7c1f-4c7c-9d0e-8b810005d385.json"
+    },
+    {
+      "uuid": "1526fe17-d8c7-41c3-8e23-116f9a2308fb",
+      "name": "四时针刺取穴原则",
+      "source_chunk": "chunk_0021",
+      "logic_type": "Heuristic",
+      "file": "skus/1526fe17-d8c7-41c3-8e23-116f9a2308fb.json"
+    },
+    {
+      "uuid": "83796125-880c-4fda-a23d-b5aafca24c58",
+      "name": "热病五十九俞治疗法",
+      "source_chunk": "chunk_0021",
+      "logic_type": "Therapeutic_Protocol",
+      "file": "skus/83796125-880c-4fda-a23d-b5aafca24c58.json"
+    },
+    {
+      "uuid": "8f62bc94-6e95-4e01-8411-4659437a11f6",
+      "name": "神气血形志虚实补泻法",
+      "source_chunk": "chunk_0021",
+      "logic_type": "Decision_Tree",
+      "file": "skus/8f62bc94-6e95-4e01-8411-4659437a11f6.json"
+    },
+    {
+      "uuid": "66fa369a-7954-4c0a-8b18-dab3c42180b0",
+      "name": "病机十九条辨证法则",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Decision_Tree",
+      "file": "skus/66fa369a-7954-4c0a-8b18-dab3c42180b0.json"
+    },
+    {
+      "uuid": "b3d2a206-2a30-4891-8c2c-7c8443e361bb",
+      "name": "正治与反治原则",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Heuristic",
+      "file": "skus/b3d2a206-2a30-4891-8c2c-7c8443e361bb.json"
+    },
+    {
+      "uuid": "0068bc18-258c-4073-a02b-cdccc13ae57c",
+      "name": "方剂组成与大小制度",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Process",
+      "file": "skus/0068bc18-258c-4073-a02b-cdccc13ae57c.json"
+    },
+    {
+      "uuid": "e4320dd5-adc0-4a68-a4d5-bf70f75b5867",
+      "name": "五味阴阳属性与功效",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Classification",
+      "file": "skus/e4320dd5-adc0-4a68-a4d5-bf70f75b5867.json"
+    },
+    {
+      "uuid": "1c1cc748-475d-4abe-91dd-248b5e31ba5c",
+      "name": "诊治五过（疏五过）",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Checklist",
+      "file": "skus/1c1cc748-475d-4abe-91dd-248b5e31ba5c.json"
+    },
+    {
+      "uuid": "a62900c8-5e4d-44ae-adc1-10473d26637f",
+      "name": "医生诊疗四失",
+      "source_chunk": "chunk_0034",
+      "logic_type": "Heuristic",
+      "file": "skus/a62900c8-5e4d-44ae-adc1-10473d26637f.json"
+    },
+    {
+      "uuid": "3af4447c-81fb-4774-a75b-29c65c9ba43b",
+      "name": "五脏气虚梦境诊断",
+      "source_chunk": "chunk_0034",
+      "logic_type": "Decision_Tree",
+      "file": "skus/3af4447c-81fb-4774-a75b-29c65c9ba43b.json"
+    },
+    {
+      "uuid": "e3b58c1c-b4bd-4b6a-a6bb-7bdb70057154",
+      "name": "依发病时节预测死期",
+      "source_chunk": "chunk_0034",
+      "logic_type": "Decision_Tree",
+      "file": "skus/e3b58c1c-b4bd-4b6a-a6bb-7bdb70057154.json"
+    },
+    {
+      "uuid": "7dbd0224-7f45-4250-8daf-177081bbb7a8",
+      "name": "五郁发作诊断与征兆",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Decision_Tree",
+      "file": "skus/7dbd0224-7f45-4250-8daf-177081bbb7a8.json"
+    },
+    {
+      "uuid": "d84ee6f1-de32-45be-ab01-e72c8330ea95",
+      "name": "五运六气发作时令与微甚规律",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Heuristic",
+      "file": "skus/d84ee6f1-de32-45be-ab01-e72c8330ea95.json"
+    },
+    {
+      "uuid": "1d6a3e6b-555a-435e-ad96-f70411c17b77",
+      "name": "六气时化与司化之常",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Lookup_Table",
+      "file": "skus/1d6a3e6b-555a-435e-ad96-f70411c17b77.json"
+    },
+    {
+      "uuid": "229121b3-482b-4037-9181-1b4cdd76f295",
+      "name": "六气致病规律",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Mapping",
+      "file": "skus/229121b3-482b-4037-9181-1b4cdd76f295.json"
+    },
+    {
+      "uuid": "7a0bb2e5-2115-48b8-9f91-59c3b11c36c8",
+      "name": "五郁治法",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Process",
+      "file": "skus/7a0bb2e5-2115-48b8-9f91-59c3b11c36c8.json"
+    },
+    {
+      "uuid": "d8a46773-e0e6-420d-80bb-1fe3bf3844b7",
+      "name": "六气在泉淫胜治法",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Formula",
+      "file": "skus/d8a46773-e0e6-420d-80bb-1fe3bf3844b7.json"
+    },
+    {
+      "uuid": "de694497-8bfc-4083-ad24-8d9a1180a046",
+      "name": "在泉之气与司天之气治法",
+      "source_chunk": "chunk_0032",
+      "logic_type": "Decision_Tree",
+      "file": "skus/de694497-8bfc-4083-ad24-8d9a1180a046.json"
+    },
+    {
+      "uuid": "4f9fff28-38c5-41d8-be67-d058735bd645",
+      "name": "邪气反胜治法",
+      "source_chunk": "chunk_0032",
+      "logic_type": "Decision_Tree",
+      "file": "skus/4f9fff28-38c5-41d8-be67-d058735bd645.json"
+    },
+    {
+      "uuid": "d9bc91a6-9fb8-4d0f-a7ce-7a37258d46b0",
+      "name": "六气相胜与复气治法",
+      "source_chunk": "chunk_0032",
+      "logic_type": "Decision_Tree",
+      "file": "skus/d9bc91a6-9fb8-4d0f-a7ce-7a37258d46b0.json"
+    },
+    {
+      "uuid": "ba1a67d1-ba16-449a-9456-793d5996651c",
+      "name": "客主之气治法",
+      "source_chunk": "chunk_0032",
+      "logic_type": "Heuristic",
+      "file": "skus/ba1a67d1-ba16-449a-9456-793d5996651c.json"
+    },
+    {
+      "uuid": "a5e6847f-ea01-4022-ba52-1333df98933e",
+      "name": "五味补泻原则",
+      "source_chunk": "chunk_0032",
+      "logic_type": "Formula",
+      "file": "skus/a5e6847f-ea01-4022-ba52-1333df98933e.json"
+    },
+    {
+      "uuid": "ca22ca21-05fd-43f4-b172-101dbcac69b5",
+      "name": "方剂大小与气味原则",
+      "source_chunk": "chunk_0032",
+      "logic_type": "Process",
+      "file": "skus/ca22ca21-05fd-43f4-b172-101dbcac69b5.json"
+    },
+    {
+      "uuid": "0ec22814-ac27-4dfe-8c24-c71bb7848bd0",
+      "name": "脾与胃津液运行机制",
+      "source_chunk": "chunk_0013",
+      "logic_type": "Process",
+      "file": "skus/0ec22814-ac27-4dfe-8c24-c71bb7848bd0.json"
+    }
+  ]
+}

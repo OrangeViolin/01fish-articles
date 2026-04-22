@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "d941a30c-4352-4608-85bf-990a2fb30264",
+    "name": "星盘中位点的定义、多重性与激活规则",
+    "source_ref": {
+      "chunk_id": "chunk_0131",
+      "book_index": 0,
+      "snippet": "At their midpoint, two factors in a chart will powerfully interact..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘因子（行星、四角、交点、凯龙星等）",
+      "中位点结构"
+    ],
+    "prerequisites": [
+      "具备基础的星盘数据（行星位置度数）"
+    ],
+    "constraints": [
+      "仅使用紧密容许度（通常为1度）",
+      "计算ASC/MC中位点需要极其精确的出生时间"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析星盘中两个因子之间的能量交互 OR 检查是否有第三体激活该中位点) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **定义**：中位点是星盘中任意两个因子在黄道经度上的中点。\n2. **多重性（8个中位点）**：任意两个因子实际上存在8个中位点，这些点位由与原始中点成45度倍数的相位构成（即：0度、45度、半四分相、90度、135度、补八分相、180度）。\n3. **直接与间接中位点**：\n   - 最短弧度（中点）及其对冲点（180度）被称为‘直接’中位点。\n   - 其他所有点（如四分、补八分等）被称为‘间接’中位点。\n   - 实践中，无论是直接还是间接，所有中位点的效力是同等的。\n4. **激活机制**：\n   - **本命激活**：如果第三个因子恰好落在中位点上（即在‘该’处），该能量将激活并与另外两个因子结合。符号表示法：PL=SO/MO（冥王星落在太阳/月亮中点）。\n   - **动态激活**：大多数中点是‘空’的（无本命天体覆盖），但可以通过行运、推运或方向激活。\n5. **容许度限制**：仅使用紧密容许度，通常为1度。\n6. **关键中位点**：\n   - **太阳/月亮中位点**：总是值得检查，当行星落在此处时，效应可能非常显著。\n   - **ASC/MC中位点**：也很重要，但由于四角移动极快，计算它取决于出生时间非常准确。",
+    "variables": [
+      {
+        "name": "Factor 1 / Factor 2",
+        "type": "Object",
+        "description": "构成中点的基础星盘因子（如太阳、月亮等）"
+      },
+      {
+        "name": "Direct Midpoint",
+        "type": "Coordinate",
+        "description": "两个因子之间的最短弧度中点及其对冲点"
+      },
+      {
+        "name": "Third Factor",
+        "type": "Object",
+        "description": "落在中点上从而激活结构的第三个星体或点"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别出具体的活跃中位点结构（如 PL=SO/MO），并根据其性质解释能量的互动与整合"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "中点理论",
+      "星盘解读"
+    ],
+    "importance": "high",
+    "calculation_complexity": "medium"
+  },
+  "schema_explanation": "添加了'calculation_complexity'字段，因为中点计算涉及特定的数学转换，虽然本单元侧重理论，但后续计算关联度高。"
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01fish 绿色方案对比</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    color: #ccc;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    padding: 40px 20px 80px;
+  }
+  h1 { text-align: center; font-size: 22px; color: #fff; margin-bottom: 6px; letter-spacing: 2px; }
+  .page-sub { text-align: center; font-size: 13px; color: #666; margin-bottom: 50px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 36px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .option { display: flex; flex-direction: column; align-items: center; }
+
+  .option-label {
+    font-size: 15px; color: #aaa; margin-bottom: 10px; letter-spacing: 1px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .option-swatch {
+    width: 18px; height: 18px; border-radius: 4px; display: inline-block;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+  }
+  .option-hex { font-family: monospace; font-size: 12px; color: #666; }
+
+  /* ========== 封面卡片 ========== */
+  .cover {
+    width: 620px;
+    height: 264px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .cover:hover { transform: scale(1.02); }
+
+  .cover-bg {
+    position: absolute; inset: 0;
+  }
+  .cover-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255,255,255,0.035) 0%, transparent 50%),
+      radial-gradient(circle at 15% 80%, rgba(0,0,0,0.06) 0%, transparent 50%);
+  }
+
+  .brand {
+    position: absolute;
+    top: 20px; left: 26px;
+    display: flex; align-items: center; gap: 8px;
+    z-index: 2;
+  }
+  .brand svg { width: 24px; height: 24px; }
+  .brand-name {
+    font-size: 12px; font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1px;
+  }
+
+  .title-area {
+    position: absolute;
+    left: 26px; right: 26px;
+    top: 50%; transform: translateY(-50%);
+    z-index: 2;
+  }
+  .main-title {
+    font-size: 34px; font-weight: 900;
+    color: #FFFFFF; line-height: 1.3; letter-spacing: 1px;
+  }
+  .sub-title {
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.45);
+    margin-top: 8px; letter-spacing: 1px;
+  }
+
+  .deco {
+    position: absolute;
+    bottom: 20px; right: 26px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    z-index: 2;
+  }
+  .accent-line {
+    position: absolute;
+    left: 26px; bottom: 68px;
+    width: 36px; height: 3px;
+    background: #E8594A;
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  /* 分割线 */
+  .divider {
+    grid-column: 1 / -1;
+    border-top: 1px solid #333;
+    margin: 10px 0;
+  }
+  .section-title {
+    grid-column: 1 / -1;
+    font-size: 14px; color: #555;
+    text-align: center; letter-spacing: 2px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>01fish 绿色方案对比</h1>
+<p class="page-sub">点击看大图感受 · 选定一种作为品牌主色</p>
+
+<div class="grid">
+
+<!-- ====== 第一组：偏蓝绿 ====== -->
+<div class="section-title">— 偏蓝绿调 —</div>
+
+<!-- 1. 藏绿 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#2B4A3E;"></span>
+    ① 藏绿
+    <span class="option-hex">#2B4A3E</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#2B4A3E;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+<!-- 2. 青碧 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#1F4B43;"></span>
+    ② 青碧
+    <span class="option-hex">#1F4B43</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#1F4B43;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+<!-- ====== 第二组：正绿 ====== -->
+<div class="section-title">— 正绿调 —</div>
+
+<!-- 3. 墨绿 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#1A3A2A;"></span>
+    ③ 墨绿
+    <span class="option-hex">#1A3A2A</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#1A3A2A;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+<!-- 4. 松绿 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#2D5740;"></span>
+    ④ 松绿
+    <span class="option-hex">#2D5740</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#2D5740;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+<!-- ====== 第三组：偏暗/黑绿 ====== -->
+<div class="section-title">— 偏暗·沉稳 —</div>
+
+<!-- 5. 黛绿 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#1C3330;"></span>
+    ⑤ 黛绿
+    <span class="option-hex">#1C3330</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#1C3330;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+<!-- 6. 苍绿 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#2A3F2E;"></span>
+    ⑥ 苍绿
+    <span class="option-hex">#2A3F2E</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#2A3F2E;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+<!-- ====== 第四组：偏暖绿 ====== -->
+<div class="section-title">— 偏暖·文气 —</div>
+
+<!-- 7. 竹绿 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#3B5E4A;"></span>
+    ⑦ 竹绿
+    <span class="option-hex">#3B5E4A</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#3B5E4A;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+<!-- 8. 橄榄绿 -->
+<div class="option">
+  <div class="option-label">
+    <span class="option-swatch" style="background:#3D4A2F;"></span>
+    ⑧ 橄榄绿
+    <span class="option-hex">#3D4A2F</span>
+  </div>
+  <div class="cover">
+    <div class="cover-bg" style="background:#3D4A2F;"></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#E8594A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#E8594A"/><circle cx="16" cy="16.3" r="0.7" fill="white"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span class="brand-name">01fish</span>
+    </div>
+    <div class="accent-line"></div>
+    <div class="title-area">
+      <div class="main-title">装上这个 Skill<br>让 Claude Code<br>像大师一样帮你设计游戏</div>
+    </div>
+    <div class="deco">◆</div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+
+</body>
+</html>

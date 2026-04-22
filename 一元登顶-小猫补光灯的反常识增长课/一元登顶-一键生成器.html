@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一元登顶 · 一键生成完整排版</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    color: #fff;
+    font-family: -apple-system, 'PingFang SC', sans-serif;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .header {
+    text-align: center;
+    max-width: 800px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #C44536;
+    margin-bottom: 12px;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.8;
+  }
+
+  .status {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .status-item:last-child { border-bottom: none; }
+
+  .status-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-text {
+    flex: 1;
+    font-size: 14px;
+  }
+
+  .status-text.loading { color: #ffa500; }
+  .status-text.done { color: #4caf50; }
+  .status-text.error { color: #f44336; }
+
+  .btn-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #C44536 0%, #a03628 100%);
+    color: #F2EDE3;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196,69,54,0.4);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.15);
+  }
+
+  .preview {
+    width: 100%;
+    max-width: 800px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: none;
+  }
+
+  .preview.show { display: block; }
+
+  iframe {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #ffa500;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>一元登顶 · 一键生成完整排版</h1>
+    <p>
+      自动将头图和配图嵌入文章排版，生成可直接复制到公众号的完整HTML<br>
+      点击下方按钮开始生成，稍等片刻即可复制
+    </p>
+  </div>
+
+  <div class="status">
+    <div class="status-item">
+      <div class="status-icon" id="icon-1">⏳</div>
+      <div class="status-text" id="text-1">等待开始...</div>
+    </div>
+    <div class="status-item">
+      <div class="status-icon" id="icon-2">⏳</div>
+      <div class="status-text" id="text-2">等待开始...</div>
+    </div>
+    <div class="status-item">
+      <div class="status-icon" id="icon-3">⏳</div>
+      <div class="status-text" id="text-3">等待开始...</div>
+    </div>
+    <div class="status-item">
+      <div class="status-icon" id="icon-4">⏳</div>
+      <div class="status-text" id="text-4">等待开始...</div>
+    </div>
+    <div class="status-item">
+      <div class="status-icon" id="icon-5">⏳</div>
+      <div class="status-text" id="text-5">等待开始...</div>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn-primary" id="btn-generate">🚀 开始生成</button>
+    <button class="btn-secondary" id="btn-copy" disabled>📋 复制完整内容</button>
+    <button class="btn-secondary" id="btn-preview">👁️ 预览效果</button>
+  </div>
+
+  <div class="preview" id="preview"></div>
+
+  <!-- 隐藏的 iframe 用于加载图片 -->
+  <iframe id="frame-header"></iframe>
+  <iframe id="frame-images"></iframe>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const BASE_PATH = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+
+    let generatedHTML = '';
+    let imageData = {
+      header: null,
+      img1: null,
+      img2: null,
+      img3: null,
+      img4: null
+    };
+
+    function updateStatus(step, icon, text, className = '') {
+      document.getElementById(`icon-${step}`).textContent = icon;
+      const textEl = document.getElementById(`text-${step}`);
+      textEl.textContent = text;
+      textEl.className = `status-text ${className}`;
+    }
+
+    async function loadIframe(src) {
+      return new Promise((resolve, reject) => {
+        const iframe = document.createElement('iframe');
+        iframe.style.position = 'absolute';
+        iframe.style.left = '-9999px';
+        iframe.style.top = '-9999px';
+        iframe.onload = () => resolve(iframe);
+        iframe.onerror = reject;
+        iframe.src = src;
+        document.body.appendChild(iframe);
+      });
+    }
+
+    async function captureElement(iframe, selector, scale = 2) {
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      const element = doc.querySelector(selector);
+      if (!element) throw new Error(`Element ${selector} not found`);
+
+      const canvas = await html2canvas(element, {
+        scale: scale,
+        backgroundColor: null,
+        logging: false,
+        useCORS: true,
+        windowWidth: element.scrollWidth,
+        windowHeight: element.scrollHeight
+      });
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function generateImages() {
+      try {
+        // Step 1: 渲染头图
+        updateStatus(1, '⏳', '正在渲染头图...', 'loading');
+        const headerIframe = await loadIframe(BASE_PATH + '一元登顶-头图.html');
+        await new Promise(r => setTimeout(r, 1000)); // 等待渲染
+        imageData.header = await captureElement(headerIframe, '#cover-main', 2);
+        headerIframe.remove();
+        updateStatus(1, '✅', '头图渲染完成', 'done');
+
+        // Step 2: 渲染配图
+        updateStatus(2, '⏳', '正在渲染配图1-4...', 'loading');
+        const imgIframe = await loadIframe(BASE_PATH + '一元登顶-配图.html');
+        await new Promise(r => setTimeout(r, 1500)); // 等待渲染
+
+        const slides = imgIframe.contentDocument.querySelectorAll('.slide');
+        imageData.img1 = await captureElement(imgIframe, '.slide:nth-of-type(1)', 2);
+        imageData.img2 = await captureElement(imgIframe, '.slide:nth-of-type(2)', 2);
+        imageData.img3 = await captureElement(imgIframe, '.slide:nth-of-type(3)', 2);
+        imageData.img4 = await captureElement(imgIframe, '.slide:nth-of-type(4)', 2);
+        imgIframe.remove();
+        updateStatus(2, '✅', '配图1-4渲染完成', 'done');
+
+        // Step 3: 读取排版模板
+        updateStatus(3, '⏳', '正在加载排版模板...', 'loading');
+        const response = await fetch(BASE_PATH + '一元登顶-完整排版.html');
+        let html = await response.text();
+        updateStatus(3, '✅', '排版模板加载完成', 'done');
+
+        // Step 4: 嵌入图片
+        updateStatus(4, '⏳', '正在嵌入图片到排版...', 'loading');
+
+        // 替换占位符为实际图片
+        const placeholders = [
+          { name: '头图', data: imageData.header, width: '100%', style: 'max-width: 680px; margin: 0 auto; display: block; border-radius: 8px;' },
+          { name: '配图1', data: imageData.img1, width: '100%', style: 'max-width: 680px; margin: 0 auto; display: block;' },
+          { name: '配图2', data: imageData.img2, width: '100%', style: 'max-width: 680px; margin: 0 auto; display: block;' },
+          { name: '配图3', data: imageData.img3, width: '100%', style: 'max-width: 680px; margin: 0 auto; display: block;' },
+          { name: '配图4', data: imageData.img4, width: '100%', style: 'max-width: 680px; margin: 0 auto; display: block;' }
+        ];
+
+        placeholders.forEach(({ name, data, width, style }) => {
+          const imgTag = `<div style="text-align: center; margin: 2em 0;"><img src="${data}" style="${style}" alt="${name}"></div>`;
+          const regex = new RegExp(`<div[^>]*>\\s*<div[^>]*>📷 在此处插入【${name}】</div>[\\s\\S]*?</div>\\s*</div>`, 'g');
+          html = html.replace(regex, imgTag);
+        });
+
+        // 更新顶部提示
+        html = html.replace(
+          /<div class="tip"[^>]*>[\s\S]*?<\/div>/,
+          '<div class="tip">💡 全选(Cmd+A)复制(Cmd+C)后粘贴到公众号编辑器 · 图片已自动嵌入</div>'
+        );
+
+        generatedHTML = html;
+        updateStatus(4, '✅', '图片嵌入完成', 'done');
+
+        // Step 5: 完成
+        updateStatus(5, '✅', '全部完成！可以复制了', 'done');
+        document.getElementById('btn-copy').disabled = false;
+
+      } catch (error) {
+        console.error(error);
+        updateStatus(5, '❌', '生成失败：' + error.message, 'error');
+        alert('生成失败：' + error.message + '\n\n请确保头图.html和配图.html在同一目录下');
+      }
+    }
+
+    document.getElementById('btn-generate').addEventListener('click', async () => {
+      document.getElementById('btn-generate').disabled = true;
+      document.getElementById('btn-generate').textContent = '⏳ 生成中...';
+      await generateImages();
+      document.getElementById('btn-generate').textContent = '✅ 生成完成';
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      if (!generatedHTML) return;
+
+      // 创建临时 div
+      const temp = document.createElement('div');
+      temp.innerHTML = generatedHTML;
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+
+      // 选择内容区域
+      const content = temp.querySelector('.content');
+      if (!content) {
+        alert('未找到内容区域');
+        return;
+      }
+
+      // 选中并复制
+      const range = document.createRange();
+      range.selectNodeContents(content);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      try {
+        document.execCommand('copy');
+        alert('✅ 已复制！\n\n现在可以直接粘贴到公众号编辑器了');
+      } catch (err) {
+        alert('❌ 复制失败，请手动复制预览区域的内容');
+      }
+
+      selection.removeAllRanges();
+      temp.remove();
+    });
+
+    document.getElementById('btn-preview').addEventListener('click', () => {
+      if (!generatedHTML) {
+        alert('请先生成内容');
+        return;
+      }
+
+      const preview = document.getElementById('preview');
+      preview.innerHTML = generatedHTML;
+      preview.classList.toggle('show');
+
+      const btn = document.getElementById('btn-preview');
+      btn.textContent = preview.classList.contains('show') ? '🙈 隐藏预览' : '👁️ 预览效果';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "aae95737-ed76-4de1-8963-6aa71a579802",
+    "name": "金星与女性原则",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Venus represents women in the role of maiden or femme fatale."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "金星",
+      "月亮",
+      "女性形象"
+    ],
+    "prerequisites": [
+      "区分月亮与金星的女性面向"
+    ],
+    "constraints": [
+      "需结合全盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析女性形象或伴侣类型) THEN 区分月亮与金星"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "金星与月亮在女性原则中的区分：\n1. 月亮：\n   - 描述女性中可能被称为'母性'的方面\n2. 金星：\n   - 代表少女或致命女人的女性角色\n3. 在异性恋男性的星盘中：\n   - 金星通常投射到外部\n   - 非常字面地描述他的女性恋人\n   - 男性的月亮也描述他生活中的女性\n   - 月亮和金星两个形象可能和谐或冲突\n4. 经典场景：\n   - 男性娶了他的女性形象之一\n   - 但感觉被剥夺了另一个\n   - 与体现缺失特征的女性有外遇\n5. 同性恋男性：\n   - 更可能爱上由太阳或火星描述的男性\n   - 而不是金星\n6. 同性恋女性：\n   - 可能被体现月亮、金星或火星的女性吸引\n7. 所有人：\n   - 第五宫和第七宫及其守护星也提供关系选择的许多线索",
+    "variables": [
+      {
+        "name": "月亮位置",
+        "type": "行星位置",
+        "description": "月亮所在位置"
+      },
+      {
+        "name": "金星位置",
+        "type": "行星位置",
+        "description": "金星所在位置"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "区分月亮（母性）与金星（恋人）代表的女性形象"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "关系分析"
+    ],
+    "importance": "high",
+    "source_section": "The Feminine Principle"
+  },
+  "schema_explanation": "区分月亮与金星的女性面向是关系分析的关键"
+}

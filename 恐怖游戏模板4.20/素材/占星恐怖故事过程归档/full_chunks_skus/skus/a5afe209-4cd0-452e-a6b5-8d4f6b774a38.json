@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "uuid": "a5afe209-4cd0-452e-a6b5-8d4f6b774a38",
+    "name": "木星占星综合解读指南",
+    "source_ref": {
+      "chunk_id": "chunk_0128",
+      "book_index": 0,
+      "snippet": "in practice, the aspects to Jupiter and its house position are always going to be far more important than its sign position."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Natal Charts (本命盘)",
+      "Medical Astrology (医疗占星)",
+      "Planetary Symbolism (行星象征)"
+    ],
+    "prerequisites": [
+      "Basic understanding of astrological houses, signs, and aspects",
+      "Knowledge of Jupiter's role as the 'greater benefic'"
+    ],
+    "constraints": [
+      "Do not rely solely on sign position unless Jupiter is rising or prominent",
+      "Symbolic interpretations (like uncles/aunts) are traditional associations"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析木星在星盘中的影响 OR 诊断由木星触发的健康问题) THEN (应用以下解读逻辑与象征关联)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 分析木星的负面特质 (Extravagance/铺张浪费):\n   - 定义1: 漫无边际地超越适当界限，偏离常规或限制。\n   - 定义2: 处于挥霍、狂野或浪费的状态，超越 propriety (礼节) 或 duty (责任) 的界限；缺乏节制；过量。特指：过度的金钱开支；虚荣且不必要的开支；挥霍；浪费； lavishness (慷慨/挥霍)； unreasonableness (不讲理)； recklessness (鲁莽)。\n   - 定义3: 享乐而非必需品；奢侈品。\n\n2. 确认社会与象征关联:\n   - 亲属关系:\n     * 传统上主要关联 \"Uncles\" (叔伯/舅舅)。\n     * 历史原因: 叔伯通常在家庭中扮演导师角色，且经济条件较好，能提供指导和经济资助。\n     * 语言俚语: 'Uncle' 是典当商 的俚语，这是一个受木星统治的行业。\n     * 扩展关联: 可能也包含 \"Aunts\" (阿姨)，但需更多证据确认。\n   - 金属关联:\n     * 对应金属: Tin (锡)。\n     * 特性: 可延展的物质。\n     * 功能: 添加到其他金属中以使其延展 (使合金看起来比实际多); 主要用于保护性能 (如涂层，防止其他金属被腐蚀或化学侵蚀)。\n\n3. 评估生理与病理关联 (Medical Astrology):\n   - 对应器官: 肝脏 (身体最大的腺体，重 2-4 磅 / 1-2 公斤)。\n   - 生理机制 (对应木星作为 'Greater Benefic' 大吉星的心理):\n     * 筛选对身体有益的物质。\n     * 拥有比任何其他器官更强的再生能力。\n     * 解毒药物和酒精 (保护身体免受有害物质侵害，帮助身体 'get away with abusing our body')。\n     * 去饱和脂肪 (Fats 本身也可能归因于木星)，将其转化为身体可用的形式。\n   - 病理触发机制:\n     * 根本原因: \"Excesses\" (某种形式的过量)。\n     * 倾向状态: Surfeit (过度饮食/过量)，congestion (充血)，fullness (饱满)，over-production (过度生产)。\n   - 具体病症:\n     * 生长物: 各种生长物，包括 cancerous growths (恶性肿瘤/癌症)。\n     * 体型: Obesity (肥胖)。\n   - 体型对比逻辑:\n     * Saturn (土星) 强连接个人行星 -> 倾向于 leanness (消瘦)。\n     * Jupiter (木星) 连接 Sun, Moon, Ascendant (上升点) 或其 Ruler (守护星) -> 倾向于 corpulence (肥胖)。\n\n4. 执行星盘解读的优先级规则:\n   - 核心原则: Aspects (相位) 和 House Position (宫位) 总是比 Sign Position (星座位置) 重要得多。\n   - 例外情况: 如果 Jupiter is rising (位于上升点) 或 prominently placed elsewhere (在其他位置显著放置)，则 Sign Position (星座位置) 会更有趣/更重要。\n   - 解读警示:\n     * 以下解释仅供参考，旨在引导思考。\n     * 案例: 宗教团体 (如 Quakers 贵格会) 可能强烈振动于 Aquarius (水瓶座)，但在统计上，成员的 Jupiter 不一定更多落在 Aquarius。\n     * 复合影响: 即使星座不符 (如 Quaker 的 Jupiter 在 Sagittarius)，也可通过其他配置 (如 Jupiter tightly square Uranus 落在 Eleventh House) 获得该原型特质。",
+    "variables": [
+      {
+        "name": "Jupiter_Aspects",
+        "type": "Astrological_Aspect",
+        "description": "The angular relationships Jupiter forms with other planets"
+      },
+      {
+        "name": "Jupiter_House",
+        "type": "House_Position",
+        "description": "The astrological house where Jupiter is located"
+      },
+      {
+        "name": "Jupiter_Sign",
+        "type": "Zodiac_Sign",
+        "description": "The zodiac sign where Jupiter is located"
+      },
+      {
+        "name": "Liver_Condition",
+        "type": "Physiological_State",
+        "description": "State of the liver, representing detoxification and filtration"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation_Profile",
+    "result_template": "提供关于木星在星盘中的核心解读重点 (相位/宫位优先)，及其相关的生理健康倾向 (肝脏、肥胖风险) 和象征意义 (铺张浪费、叔叔/阿姨、锡) 的综合分析。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "医疗占星",
+      "神话象征"
+    ],
+    "importance": "high",
+    "source_reference": "Webster’s Revised Unabridged Dictionary, 1996 (for Extravagance definition)"
+  },
+  "schema_explanation": "Added 'domain_tags' to categorize the astrological vs medical content. 'source_reference' was included to credit the specific dictionary definition used in the text."
+}

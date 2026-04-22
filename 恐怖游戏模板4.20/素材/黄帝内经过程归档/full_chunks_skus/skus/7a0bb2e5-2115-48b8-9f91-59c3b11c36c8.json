@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "uuid": "7a0bb2e5-2115-48b8-9f91-59c3b11c36c8",
+    "name": "五郁治法",
+    "source_ref": {
+      "chunk_id": "chunk_0031",
+      "book_index": 0,
+      "snippet": "木郁达之，火郁发之，土郁夺之，金郁泄之，水郁折之"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "五郁",
+      "治疗原则"
+    ],
+    "prerequisites": [
+      "确诊为五郁之病"
+    ],
+    "constraints": [
+      "注意假借之气无禁忌"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (五郁之甚) THEN 应用相应治法"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 基本治则：\n   - 木郁达之：木气抑郁，应舒畅条达它。\n   - 火郁发之：火气抑郁，应发越发散它。\n   - 土郁夺之：土气抑郁，应攻下夺除它。\n   - 金郁泄之：金气抑郁，应疏泄它。\n   - 水郁折之：水气抑郁，应抑制折减它。\n\n2. 调气原则：\n   - 然调其气：治疗目的是调和气机。\n   - 过者折之，以其畏也：对于太过的气，折其势，利用其相畏（相制）的药物来泻它。\n\n3. 特殊情况（假者）：\n   - 有假其气，则无禁也：如果气有假借（如主气不足，客气胜，出现非时之气），则不必遵守“用寒远寒，用热远热”的禁忌。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Treatment_Strategy",
+    "result_template": "确定针对五郁的治疗大法（达、发、夺、泄、折）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医",
+      "治则治法",
+      "五运六气"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "提取了治疗五郁的核心法则，即著名的“五郁治法”，并补充了调气和假借之气的处理原则。"
+}

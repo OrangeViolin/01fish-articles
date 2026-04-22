@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "6190506c-fade-4c60-9236-ab2275c243bb",
+    "name": "冥王星掌管领域与象征意义",
+    "source_ref": {
+      "chunk_id": "chunk_0083",
+      "book_index": 0,
+      "snippet": "Pluto rules plutonium... plutocracy... subterranean..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘分析",
+      "占星学解读",
+      "社会现象分析"
+    ],
+    "prerequisites": [
+      "了解冥王星的基本占星定义"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (分析冥王星的影响范围或对应事物) THEN (应用以下分类规则)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "根据以下类别识别冥王星掌管的领域及其象征逻辑：\n1. **喜剧与禁忌**：\n   - 冥王星在喜剧演员星盘中通常非常显著（例如合相四角）。\n   - 笑声是一种释放机制，其核心在于看到权贵被拉下神坛（降格）。\n   - 笑话内容常涉及禁忌话题，喜剧家说了“不可说”的话。\n\n2. **金属与矿物**：\n   - **钚**：由Glenn Seaborg等人于1940年秘密发现（1946年公开），天然铀矿中微量存在。1千克相当于约2200万千瓦时的热能。\n   - **化石燃料**：掌管石油和煤炭，由数百万年前的有机物质在岩层重压下，经长时间的热量和压力转化而成。\n\n3. **社会权力与地下世界**：\n   - **显性/隐性权力**：掌握社会真正实权的组织、个人及行业（如跨国公司、媒体大亨、制药公司）。真正的财富和权力（如财阀统治）是不可见的。\n   - **犯罪地下世界**：如黑帮，以沉默、不可见的方式行使权力，属于冥王星范畴。\n   - **地下设施**：任何地下的事物，包括深渊、下水道、排水系统、管道工程、隧道及地下铁路。",
+    "variables": [
+      {
+        "name": "Symbolic_Object",
+        "type": "Entity",
+        "description": "待分析的事物、现象或职业"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Classification",
+    "result_template": "若对象符合上述分类，则归为冥王星掌管领域"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "冥王星",
+      "象征主义"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "添加了详细的子类别以涵盖文本中分散的象征意义"
+}

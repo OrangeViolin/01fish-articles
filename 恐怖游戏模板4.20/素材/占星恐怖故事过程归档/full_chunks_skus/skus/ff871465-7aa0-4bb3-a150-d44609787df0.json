@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "ff871465-7aa0-4bb3-a150-d44609787df0",
+    "name": "缺乏土象元素的解读与干预",
+    "source_ref": {
+      "chunk_id": "chunk_0093",
+      "book_index": 0,
+      "snippet": "Difficulty with the earth element often manifests as an individual being out of touch..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星 chart",
+      "个人心理分析"
+    ],
+    "prerequisites": [
+      "出生图中缺乏土象星座行星"
+    ],
+    "constraints": [
+      "不适用于土象元素平衡的 chart"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (birth_chart.lack_of_element == 'Earth') THEN apply this analysis"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 识别主要表现：个体可能与身体、金钱或‘物品’脱节；或相反，对世俗世界过度沉迷（天真地欣赏自然）。\n2. 检查身体相关行为：是否存在对身体着迷或展示身体的行为（如模特、穿着极少或过紧、参与天体营活动）。\n3. 评估健康焦虑（疑病症）：个体是否将每次疼痛误解为绝症，而实际上可能只是忘记吃饭（身体饥饿）。\n4. 评估成瘾倾向：个体是否表现出缺乏‘知足’或‘停止’的能力，从而助长成瘾性格。\n5. 应用修正系数：\n   - 如果星盘中土星被强调：降低成瘾倾向的可能性。\n   - 如果海王星强：增加成瘾倾向的可能性。\n6. 检查日常生活障碍：是否存在笨拙、丢东西或陷入债务的情况。\n7. 建议干预疗法：任何身体接触活动，如园艺、瑜伽、按摩或简单的体育锻炼，旨在帮助个体意识到身体并非外星或分离的存在。",
+    "variables": [
+      {
+        "name": "saturn_status",
+        "type": "enum [emphasized, neutral, weak]",
+        "description": "土星在 chart 中的强弱状态"
+      },
+      {
+        "name": "neptune_status",
+        "type": "enum [strong, neutral, weak]",
+        "description": "海王星在 chart 中的强弱状态"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis & Advice",
+    "result_template": "识别出土象缺失的具体表现（如脱节、疑病症、成瘾风险），并根据土星/海王星状态调整风险评估，提供物理疗法建议。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "元素缺失"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "添加了修正系数变量（土星/海王星），因为源文本明确指出了它们对成瘾倾向的具体调节作用。"
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>考古侦探 - 二维码海报</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column;
+    align-items: center; padding: 70px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+    display: flex; gap: 12px; padding: 12px 20px; justify-content: center;
+  }
+  .toolbar button {
+    padding: 8px 20px; border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1); color: #fff; border-radius: 6px;
+    cursor: pointer; font-size: 14px;
+  }
+  .toolbar button:hover { background: rgba(255,255,255,0.2); }
+
+  .poster {
+    width: 900px; height: 500px;
+    position: relative; overflow: hidden;
+    border-radius: 8px;
+  }
+
+  /* 游戏截图背景 */
+  .bg {
+    position: absolute; inset: 0;
+    background: url('考古侦探-images/00-游戏标题页-full.jpg') center/cover no-repeat;
+  }
+
+  /* 底部渐变遮罩 - 右下角加深放二维码 */
+  .overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, transparent 40%, rgba(10,6,2,0.7) 75%, rgba(10,6,2,0.9) 100%),
+      linear-gradient(270deg, rgba(10,6,2,0.6) 0%, transparent 40%);
+  }
+
+  /* 品牌角标 */
+  .brand {
+    position: absolute; top: 20px; left: 24px;
+    display: flex; align-items: center; gap: 8px; z-index: 3;
+  }
+  .brand svg { width: 24px; height: 24px; }
+  .brand span {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* 右下角二维码区域 */
+  .qr-area {
+    position: absolute;
+    bottom: 28px; right: 36px;
+    display: flex; align-items: center; gap: 16px;
+    z-index: 3;
+  }
+
+  .qr-text {
+    text-align: right;
+  }
+  .qr-text .label {
+    font-size: 14px; font-weight: 700;
+    color: #D4A844;
+    letter-spacing: 2px;
+  }
+  .qr-text .hint {
+    font-size: 11px;
+    color: rgba(212,168,68,0.5);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .qr-box {
+    width: 100px; height: 100px;
+    background: #F2EDE3;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .qr-box img {
+    width: 100%; height: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+
+  /* 左下角文案 */
+  .bottom-left {
+    position: absolute;
+    bottom: 32px; left: 36px;
+    z-index: 3;
+  }
+  .bottom-left .title {
+    font-size: 28px; font-weight: 900;
+    color: #D4A844;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  .bottom-left .sub {
+    font-size: 14px;
+    color: rgba(212,168,68,0.6);
+    margin-top: 4px;
+    letter-spacing: 2px;
+  }
+  .bottom-left .tags {
+    display: flex; gap: 8px; margin-top: 8px;
+  }
+  .bottom-left .tags span {
+    font-size: 10px;
+    color: rgba(212,168,68,0.4);
+    padding: 2px 8px;
+    border: 1px solid rgba(212,168,68,0.15);
+    border-radius: 3px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="download()">下载海报 PNG</button>
+  </div>
+
+  <div class="poster" id="poster">
+    <div class="bg"></div>
+    <div class="overlay"></div>
+
+    <!-- 品牌角标 -->
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      </svg>
+      <span>01fish</span>
+    </div>
+
+    <!-- 左下标题 -->
+    <div class="bottom-left">
+      <div class="title">赛博考古</div>
+      <div class="sub">AI 在线挖殷墟车马坑</div>
+      <div class="tags">
+        <span>7 遗址</span>
+        <span>14 工具</span>
+        <span>18 队员</span>
+      </div>
+    </div>
+
+    <!-- 右下二维码 -->
+    <div class="qr-area">
+      <div class="qr-text">
+        <div class="label">扫码开挖</div>
+        <div class="hint">浏览器直接玩</div>
+      </div>
+      <div class="qr-box">
+        <img src="考古侦探_游戏二维码.png" alt="扫码试玩" />
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function download() {
+      const el = document.getElementById('poster');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: null });
+      canvas.toBlob(blob => saveAs(blob, '考古侦探_二维码海报.png'));
+    }
+  </script>
+</body>
+</html>

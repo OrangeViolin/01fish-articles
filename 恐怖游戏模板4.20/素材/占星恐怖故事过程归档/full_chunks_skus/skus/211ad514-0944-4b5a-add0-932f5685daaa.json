@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "211ad514-0944-4b5a-add0-932f5685daaa",
+    "name": "木星的负面表现与社会高位关联",
+    "source_ref": {
+      "chunk_id": "chunk_0127",
+      "book_index": 0,
+      "snippet": "Jupiter associated with politicians, clergy, hypocrisy, grandiosity, war, and high places."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "行星（木星/Jupiter）",
+      "占星学解读",
+      "第十一宫（11th House）",
+      "宙斯神话原型"
+    ],
+    "prerequisites": [
+      "对木星作为扩张行星的基础认知",
+      "对占星学宫位（特别是第十一宫）的理解",
+      "对神话原型（宙斯）的基础了解"
+    ],
+    "constraints": [
+      "此规则侧重于木星的阴影面和特定领域的表现，不涵盖其通常的仁慈或幸运特质"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析星盘中木星的影响 OR 探究木星的心理原型 OR 解读第十一宫配置) THEN (应用本知识单元识别其负面表现、社会关联及战争倾向)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 识别职业关联：木星与以下通过“信仰”进行交易的职业有关：\n   - 政治家\n   - 神职人员\n   - 销售人员\n   - 各类推广者\n   (特征：神父说“上帝存在”而非“可能存在”，推销员说“这是最好的”而非“可能是最好的”，表现为绝对的确定性)\n\n2. 分析阴影面 - 信仰与伪善：\n   - 信仰的阴影面是“怀疑”。\n   - 宙斯擅长虚张声势和“伪善”。\n   - 伪善定义：假装、伪装，给予虚假的美德或善良表象。\n   - 语言特征：当人们表现伪善（即“伪造”时），倾向于使用典型的木星式风格：夸大的信念或空洞的言辞。\n\n3. 识别宏大与膨胀：\n   - 在木星模式下，个体可能表现出“宏大”：充满宏大的计划，且易于“膨胀”。\n   - 具体表现：因虚荣、骄傲、浮夸和不恰当的观念而自大。\n   - 证据实例：Françoise 和 Michel Gauquelin 的研究表明木星与演员和政治家有关（如格伦达·杰克逊、罗纳德·里根、阿诺·施瓦辛格、克林特·伊斯特伍德）。\n\n4. 评估与战争的联系：\n   - 神话根源：宙斯是好战的神（也是战神火星的父亲）。\n   - 战争诱因：战争不可避免地因宗教问题或一个文化群体相对于另一个群体的财富而爆发，这些均属木星范畴。\n   - 升级机制：由于其夸大的倾向，木星有能力将仅仅是紧张的局面夸大到变成煽动性局面的程度。\n\n5. 解读“高位之神”与社会地位：\n   - 社会地位：高位之人通常拥有财富和影响力。\n   - 第十一宫指标：如果木星位于第十一宫（朋友宫），暗示拥有“身居高位的朋友”。\n   - 社会倾向：与星盘中的任何社会因素相关联，木星的影响倾向于“向上爬”。\n\n6. 分析庇护及其极端形式：\n   - 正面/中性庇护：木星类型的人可能会寻求保护他人。\n   - 负面极端：如果表现出过度的优越感，该类型可能变得“自以为是”或“居高临下”。\n   - 行为结果：对社会地位较低者表现出屈尊俯就的行为。\n   - 最终特质：势利、傲慢和自大都是木星肆虐时可能出现的特质。",
+    "variables": [
+      {
+        "name": "Jupiter_Position",
+        "type": "Astrological_Position",
+        "description": "木星在星盘中的位置（特别是第十一宫）"
+      },
+      {
+        "name": "Behavioral_Style",
+        "type": "String",
+        "description": "个体的行为模式（如夸张、空洞言辞、宏大计划）"
+      },
+      {
+        "name": "Social_Context",
+        "type": "Context",
+        "description": "所处的社会环境（涉及宗教、财富、阶层差异的语境）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别出木星在特定配置下可能表现出的伪善、宏大、战争煽动性、社会攀爬欲以及傲慢等负面或高层级特质"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星心理学",
+      "神话原型"
+    ],
+    "importance": "high",
+    "mythological_reference": "Zeus",
+    "shadow_traits": "Hypocrisy, Grandiosity, Snobbery"
+  },
+  "schema_explanation": "添加了 'mythological_reference' 和 'shadow_traits' 字段，因为该知识单元高度依赖于希腊神话（宙斯）的特征来解释行星的心理阴影面，这些字段有助于追踪概念的根源和具体的表现形式。"
+}

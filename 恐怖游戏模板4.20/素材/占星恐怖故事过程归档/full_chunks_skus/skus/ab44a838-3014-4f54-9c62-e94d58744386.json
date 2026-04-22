@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "ab44a838-3014-4f54-9c62-e94d58744386",
+    "name": "水星在水瓶座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "People with this sceptical and fairly objective Mercury come to their ideas and opinions independently."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在水瓶座的人"
+    ],
+    "prerequisites": [
+      "水星在水瓶座的位置"
+    ],
+    "constraints": [
+      "需综合全盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在水瓶座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在水瓶座的特质：\n1. 思维独立性：\n   - 怀疑和相当客观的水星\n   - 独立形成自己的想法和观点\n   - 可能听取他人的观点，但不会全盘接受\n2. 社会态度：\n   - 在更广阔的世界中，倾向于质疑政治宣传和广告用语\n3. 真理追求：\n   - 对他们所看到的真理感兴趣\n   - 当被告知某事时，通常问自己的第一个问题是：'这是真的吗？'\n4. 兴趣领域：\n   - 许多人对人性感兴趣\n   - 对自然世界感兴趣\n   - 知识渊博，兴趣广泛\n5. 负面倾向：\n   - 也可能产生令人恼火的自以为是万事通\n   - 可以描述有强烈信念的人\n   - 不害怕反驳他人，无论是否合适\n6. 直接性：\n   - 典型的水星在水瓶座的人不害怕把砖头叫做砖头\n   - 同样，如果他们告诉你'你看起来很棒'，他们是认真的\n   - 真诚是这里的座右铭\n7. 思维开放性：\n   - 可能有开放的心态\n   - 但一旦下定决心，就不容易改变",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "水瓶座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在水瓶座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Aquarius"
+  },
+  "schema_explanation": "水星在水瓶座的独立思维特征"
+}

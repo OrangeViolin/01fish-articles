@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "fbc90c99-6017-4750-afd0-58d64f3a9b04",
+    "name": "五味偏嗜与五脏损伤",
+    "source_ref": {
+      "chunk_id": "chunk_0004",
+      "book_index": 0,
+      "snippet": "阴之所生，本在五味...味过于酸，肝气以津，脾气乃绝。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "五脏",
+      "形体",
+      "阴精"
+    ],
+    "prerequisites": [
+      "饮食摄入",
+      "五味"
+    ],
+    "constraints": [
+      "饮食偏嗜（过量）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (长期偏嗜某一种味道) THEN (损伤对应的脏器及相关组织)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 基础原理：阴精的产生根源于五味，但五脏也会因五味过偏而受损。\n2. 具体损伤规则：\n   - 味过于酸：肝气津液偏聚（过盛），脾气因此衰竭（木克土）。\n   - 味过于咸：大骨气劳伤，肌肉短缩，心气抑滞（水克火）。\n   - 味过于苦：心气喘满，肾气不平衡（火不生土/水火不济）。\n   - 味过于甘：脾气濡滞（湿盛），胃气转薄/薄弱（土气壅滞）。\n   - 味过于辛：筋脉败坏（弛缓），精神颓靡（金克木）。\n3. 调和原则：谨和五味，使骨正筋柔，气血流畅，腠理致密，骨气精强，从而长有天命。",
+    "variables": [
+      {
+        "name": "五味",
+        "type": "概念",
+        "description": "酸、苦、甘、辛、咸"
+      },
+      {
+        "name": "濡滞",
+        "type": "症状",
+        "description": "湿气阻滞，脾气不运"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Dietary_Guideline",
+    "result_template": "过酸伤脾、过咸伤心、过苦伤肾、过甘伤胃、过辛伤肝/筋"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "饮食",
+      "药性理论",
+      "藏象学说"
+    ],
+    "importance": "medium",
+    "source_chapter": "生气通天论篇第三"
+  },
+  "schema_explanation": "详细列出了五种味道过量摄入对五脏及其相克脏器的具体伤害。"
+}

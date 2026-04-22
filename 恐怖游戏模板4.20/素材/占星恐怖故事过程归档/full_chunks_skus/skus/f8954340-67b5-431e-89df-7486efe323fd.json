@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "uuid": "f8954340-67b5-431e-89df-7486efe323fd",
+    "name": "半人马小行星的轨道特征与运行规律",
+    "source_ref": {
+      "chunk_id": "chunk_0060",
+      "book_index": 0,
+      "snippet": "The Centaurs are minor planets... have very elliptical orbits."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "半人马小行星",
+      "凯龙星",
+      "福波斯",
+      "涅索斯"
+    ],
+    "prerequisites": [
+      "基础天文学概念（轨道、近日点、远日点、天文单位AU）",
+      "黄道十二星座知识"
+    ],
+    "constraints": [
+      "不适用于轨道接近圆形的行星",
+      "不适用于未提及的其他小行星"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析半人马小行星的运行轨迹、行运时间或与太阳的距离) THEN (应用此轨道特征知识)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **轨道定义与位置**：半人马小行星属于小行星，其特征是穿越木星与冥王星之间一个或多个其他天体的轨道路径。\n2. **轨道形状特征**：拥有非常椭圆的轨道。\n3. **运行速度与行运时间逻辑**：\n   - 由于轨道呈椭圆形，天体在不同区域的运行速度不同。\n   - **加速现象**：当运行至椭圆轨道较窄的部分时，它们在占星学上会“飞速穿过”某些星座。\n   - **减速现象**：在椭圆轨道长边的部分，它们需要更长的时间才能行运经过星座。\n4. **具体行运时间案例（以凯龙星 Chiron 为例）**：\n   - 在双鱼座和白羊座停留：约 8 年。\n   - 在处女座和天秤座停留：仅约 2 年。\n5. **公转周期数据**：\n   - 凯龙星：约 50 年。\n   - 福波斯：约 90 年。\n   - 涅索斯：约 124 年。\n6. **与太阳距离的变化逻辑**：\n   - 椭圆轨道导致轨道不同部分与太阳的距离存在巨大差异。\n   - **凯龙星距离数据**：\n     - 平均距离：13.73 AU。\n     - 近日点：8.453 AU。\n     - 远日点：18.899 AU。\n7. **自转周期**：凯龙星的自转周期为 5.9 小时。",
+    "variables": [
+      {
+        "name": "AU",
+        "type": "Unit",
+        "description": "天文单位，地球到太阳的平均距离"
+      },
+      {
+        "name": "Perihelion",
+        "type": "Point",
+        "description": "近日点，轨道上离太阳最近的点"
+      },
+      {
+        "name": "Aphelion",
+        "type": "Point",
+        "description": "远日点，轨道上离太阳最远的点"
+      },
+      {
+        "name": "Orbital Period",
+        "type": "Duration",
+        "description": "绕太阳公转一周所需的时间"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "获得该天体在不同星座的停留时长、完整的公转周期以及在不同轨道点与太阳的具体距离数值。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "天文学",
+      "半人马小行星",
+      "轨道力学"
+    ],
+    "importance": "high",
+    "bridge_concept": "占星学与天文学的桥梁"
+  },
+  "schema_explanation": "添加了 'bridge_concept' 字段，因为原文明确提到半人马小行星是占星与天文学之间历史性沟通的桥梁，这是理解该天体重要性的核心背景。"
+}

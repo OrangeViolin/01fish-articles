@@ -1,0 +1,10 @@
+---
+id: chunk_0107
+title: and an Illustration of T-Squares (Part 1) (Part 2)
+---
+
+The T-square is consistent with Henry’s obsession with having children but also goes some way to accounting for his dislike of paperwork and his formidable intellect, for both Saturn and Pluto will work to strip the mental faculties of needless clutter and aid concentration. Saturn opposes Mercury very precisely and gives the potential for extraordinary mental self-control and discipline, while the link with Pluto gives a compulsive need to know, to analyse and to ferret out information. Falling in Leo, Henry’s Mercury suggests that he would take pride in his knowledge, and certainly would not want to be thought ignorant. It shows, along with Saturn falling in the Fifth, his interest in drama and in the arts generally. The T-square can also be associated with a penchant for negative thinking, for exacting standards, and for smelling rats even when they may not exist. As he got older Henry became suspicious to the point of being paranoid, helped along no doubt by the genuine intrigue and treachery of the times. The T-square would have also favoured all sports and other activities that required hand/eye co-ordination.
+
+Although it is not my intention to comment on the entirety of Henry’s chart, it is worth commenting on one or two other chart factors. Firstly, Venus tightly conjunct the MC (and South Node): Henry is famous (MC) for his many (Gemini) love affairs with women (Venus). He is famous for his love of pleasure generally and also for writing and performing many songs, both secular and religious, including ‘Greensleeves’, which apparently he didn’t write. The conjunction is indicative of his popularity with the public; he was mostly well-loved throughout his reign. I know little about Henry’s father beyond the fact that, unlike his son, Henry VII was a strongly peace-loving man. He loved money and his urge towards peace may have been partly because he didn’t want to waste money on war; all of this is suggested by Venus conjunct Henry’s MC.
+
+![](../Images/image-PL94TABG.jpg)

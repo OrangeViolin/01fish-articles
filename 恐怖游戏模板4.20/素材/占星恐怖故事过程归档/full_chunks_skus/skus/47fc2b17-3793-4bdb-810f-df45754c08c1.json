@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "uuid": "47fc2b17-3793-4bdb-810f-df45754c08c1",
+    "name": "月亮的外部关系与环境象征",
+    "source_ref": {
+      "chunk_id": "chunk_0065",
+      "book_index": 0,
+      "snippet": "Moon is descriptive of how good we are at accommodating others... represents women... represents the public."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "关系分析",
+      "居住环境分析",
+      "世俗占星"
+    ],
+    "prerequisites": [
+      "月亮的星座、宫位及相位",
+      "IC 及其守护星"
+    ],
+    "constraints": [
+      "对于具体的房屋物理属性，IC 和第四宫可能更准确"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析居住环境、两性关系中的女性角色、或公众形象) THEN (应用月亮的外部象征)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **容纳与适应能力**：\n   - 描述个人容纳他人和适应各种日常生活情况的能力。\n   - 描述共同生活的体验（例如：整洁或杂乱）。\n\n2. **家庭 象征**：\n   - **物理层面**：描述家庭环境和装饰、生活方式、居住地点（如海外、海边、教堂旁等）。\n   - **情感层面**：家庭是安全的地方，像“成人的子宫”，是退隐处和情感/身体锚地。\n   - **功能性**：它是外出进行“太阳”活动的基地。\n   - *注*：虽然 IC、IC 的相位、IC 的守护星和第四宫的行星通常更具体，但月亮特别代表了情感和氛围上的家。\n\n3. **女性原则**：\n   - **一般意义**：与金星一起，甚至更甚于金星，代表作为一个整体的女性。\n   - **照顾者**：对每个人来说，都描述了重要的照顾人物。\n   - **异性恋男性**：几乎总是描述他的女性伴侣或他体验女性的方式。\n   - *投射效应*：投射的能量（如男性将月亮狮子座的特质投射到伴侣身上）往往比个人内在体验更具戏剧性和画面感。\n\n4. **公众与大众**：\n   - **一般意义**：代表作为一个整体的公众和大众的感觉。\n   - **公众人物**：电视名人、成功的政治家等通常有显著的月亮（如合相上升点或中天），因为他们的技能在于感受观众的脉搏并做出反应。\n   - **世俗占星**：月亮总是用来描述人民。",
+    "variables": [
+      {
+        "name": "Home",
+        "type": "Concept",
+        "description": "家庭，包括物理环境、情感氛围及安全感来源"
+      },
+      {
+        "name": "Feminine Principle",
+        "type": "Archetype",
+        "description": "女性原则，涉及女性形象、照顾者及女性伴侣"
+      },
+      {
+        "name": "The Public",
+        "type": "Group",
+        "description": "公众群体及大众情绪"
+      },
+      {
+        "name": "Ascendant/MC",
+        "type": "Point",
+        "description": "上升点或中天，月亮在此显著意味着与公众连接的能力"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "关于居住风格、人际关系中的女性互动模式、以及公众影响力的综合描述"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "环境占星",
+      "亲密关系",
+      "世俗占星"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "将家庭、女性和公众归为一类，因为它们都涉及月亮如何象征个体与外部世界（环境、他人、群体）的关系。"
+}

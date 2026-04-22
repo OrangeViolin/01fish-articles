@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "ff871465-7aa0-4bb3-a150-d44609787df0",
+    "name": "缺乏土象与水象元素的解读与干预",
+    "source_ref": {
+      "chunk_id": "chunk_0093",
+      "book_index": 0,
+      "snippet": "Difficulty with the earth element often manifests as an individual being out of touch... The main difficulty in having a lack of water can be in processing feelings."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星 chart",
+      "个人心理分析"
+    ],
+    "prerequisites": [
+      "出生图中缺乏土象星座行星",
+      "出生图中缺乏水象星座行星"
+    ],
+    "constraints": [
+      "不适用于土象元素平衡的 chart",
+      "不适用于水象元素平衡的 chart"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (birth_chart.lack_of_element == 'Earth' OR birth_chart.lack_of_element == 'Water') THEN apply this analysis"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 识别目标元素：\n   - 若缺乏土象元素，进入土象分析流程。\n   - 若缺乏水象元素，进入水象分析流程。\n\n2. 土象元素缺失分析：\n   a. 识别主要表现：个体可能与身体、金钱或‘物品’脱节；或相反，对世俗世界过度沉迷（天真地欣赏自然）。\n   b. 检查身体相关行为：是否存在对身体着迷或展示身体的行为（如模特、穿着极少或过紧、参与天体营活动）。\n   c. 评估健康焦虑（疑病症）：个体是否将每次疼痛误解为绝症，而实际上可能只是忘记吃饭（身体饥饿）。\n   d. 评估成瘾倾向：个体是否表现出缺乏‘知足’或‘停止’的能力，从而助长成瘾性格。\n   e. 应用修正系数：\n      - 如果星盘中土星被强调：降低成瘾倾向的可能性。\n      - 如果海王星强：增加成瘾倾向的可能性。\n   f. 检查日常生活障碍：是否存在笨拙、丢东西或陷入债务的情况。\n   g. 建议干预疗法：任何身体接触活动，如园艺、瑜伽、按摩或简单的体育锻炼，旨在帮助个体意识到身体并非外星或分离的存在。\n\n3. 水象元素缺失分析：\n   a. 识别核心困难：个体在处理情感方面存在障碍。\n   b. 评估情感连接（场景 A - 少数情况）：个体可能完全与情感脱节，缺乏同理心。原因通常是早期创伤经历导致情感被痛苦地彻底压抑。\n   c. 评估情感控制（场景 B - 更常见）：情感丰富存在，但关系复杂且控制力弱。比喻：像垫圈坏掉的水龙头，情感来去无常（willy-nilly）。\n   d. 检查过度敏感：个体是否将小冲突（如与爱人争吵）误解为灾难性事件（关系结束）。\n   e. 检查防御机制：个体是否表现出易怒、防御性强或情感‘生肉’般敏感的状态。\n   f. 识别激情模式：是否存在周期性的‘伟大的激情’（grand passion），即情感依恋强烈到感觉‘溺水’。\n   g. 描述表达风格：倾向于以感伤的方式表达情感，并被幼稚或腻歪的情感表达所吸引。\n   h. 建议艺术疗法：利用音乐或绘画等艺术形式作为情感表达的出口。\n   i. 推荐社交环境：任何涉及人际互动的场合都有助于缓解水象缺失。",
+    "variables": [
+      {
+        "name": "saturn_status",
+        "type": "enum [emphasized, neutral, weak]",
+        "description": "土星在 chart 中的强弱状态，用于土象缺失分析中的成瘾倾向修正。"
+      },
+      {
+        "name": "neptune_status",
+        "type": "enum [strong, neutral, weak]",
+        "description": "海王星在 chart 中的强弱状态，用于土象缺失分析中的成瘾倾向修正。"
+      },
+      {
+        "name": "trauma_history",
+        "type": "boolean",
+        "description": "是否有早期创伤经历，用于水象缺失分析中判断场景 A（情感脱节）的适用性。"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis & Advice",
+    "result_template": "根据所缺乏的元素，提供针对性诊断与建议：\n- 对于土象缺失：识别出具体表现（如脱节、疑病症、成瘾风险），并根据土星/海王星状态调整风险评估，提供物理疗法建议。\n- 对于水象缺失：识别出具体表现（如情感脱节、控制力弱、过度敏感、‘伟大的激情’），并建议艺术疗法和社交接触作为干预手段。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "情感分析",
+      "元素缺失"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs。合并了两个关于元素缺失的知识单元，保留了各自完整的分析流程、变量和干预建议。触发条件合并为对土象或水象缺失的判断。"
+}

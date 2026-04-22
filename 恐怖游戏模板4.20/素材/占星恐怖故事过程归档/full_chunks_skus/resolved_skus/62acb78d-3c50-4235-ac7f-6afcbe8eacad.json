@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "uuid": "62acb78d-3c50-4235-ac7f-6afcbe8eacad",
+    "name": "星盘中父母象征因子的判定与深度解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0151",
+      "book_index": 0,
+      "snippet": "both the Fourth and Tenth Houses, and the MC/IC signs and rulers, describe both parents. Saturn square Neptune/Pluto: she lost her father through death... Moon in Libra describes that aspect of both her and her mother that wanted to keep things nice and harmonious."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命星盘",
+      "父母心理分析",
+      "个人传记分析"
+    ],
+    "prerequisites": [
+      "需要准确的出生时间以确定宫位轴线",
+      "已识别出父母象征因子",
+      "已知具体的相位关系（如刑、半刑等）"
+    ],
+    "constraints": [
+      "该规则基于特定占星学流派观点（文中所述作者观点）",
+      "解读需结合具体生活背景（如时代、家庭环境）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 需要解读星盘中的父母形象 OR 需要解读父母性格、健康状况及对当事人的心理影响 THEN 应用以下象征因子识别与解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic_Decision_Tree",
+    "execution_body": "1. 父母象征因子的识别规则：\n   - 基础判定规则：\n     * 第四宫和第十宫：均描述双亲。\n     * 天顶（MC）和天底（IC）的星座及守护星：均描述双亲。\n     * 这意味着双亲将共享许多相同的象征因子。\n   - 特定星座规则：\n     * 落入巨蟹座（Cancer）的行星：通常特指母亲。\n     * 落入摩羯座（Capricorn）的行星：在某种程度上描述父亲。\n   - 核心行星象征：\n     * 月亮：特指母亲的关键象征因子。\n     * 太阳：父亲的传统象征因子。\n     * 土星：父亲的另一个传统象征因子。\n   - 阿加莎案例中的具体父母象征因子列表：\n     A. 双亲共享/通用象征因子：\n        - 双子座的海王星：因为落在第十宫。\n        - 双子座的冥王星：因为落在第十宫且是第四宫的守护星。\n        - 射手座的火星：因为在第四宫且是第四宫的守护星。\n        - 天蝎座的金星：因为是MC（天顶）的守护星。\n        - 金牛座和天蝎座：因为落在MC/IC轴线上。\n     B. 母亲的额外象征因子：\n        - 位于第二宫的天秤座月亮：月亮专门关联母亲。\n     C. 父亲的额外象征因子：\n        - 太阳：传统象征因子（文中注：它与火星有刑相位，与金星有半刑相位）。\n        - 土星：传统象征因子（文中注：它与海王星/冥王星有刑相位）。\n\n2. 基于象征因子的深度解读规则：\n   - 父亲特质与命运的解读（以阿加莎父亲Fred为例）：\n     * 性格与行为：\n       - 太阳半刑金星（加上金牛座在MC）：表现为‘非常随和的人’，受欢迎，喜欢招待朋友，懒惰，‘简单而充满爱心’，但‘没有出色的特征’，不太聪明。\n       - 火星在射手座：表现为他是外国人（美国人），有很好的幽默感，慷慨得过分，随和。\n       - 太阳刑火星（火星在第四宫且是IC守护星）：显示他对运动的兴趣（板球俱乐部主席）。\n     * 健康与死亡：\n       - 土星刑海王星/冥王星：父亲在孩子11岁时去世；描述了父亲形象的软弱，想要逃避责任，扭曲的责任感，以及未确诊的疾病（死因不明）。阿加莎认为他的健康被持续的经济担忧拖垮（土星/海王星特质）。\n       - 太阳刑火星：暗示可能死于心脏病发作。\n     * 经济状况：\n       - 家庭早期富裕，后因受托人管理不善、运气不好、建议不佳或投资失败，经济状况恶化，父亲去世后变得相对贫困。\n     * 对孩子的心理影响：\n       - 土星上升：让孩子感到对父亲生病、死亡、贫困及母亲随后的疾病负有责任（即使潜意识里）。\n       - 这种‘寻找责任人’的心理是阿加莎创作侦探小说的无意识动机（试图证明自己不是那个有罪的人，或者找出谁该为父亲的死负责）。\n   - 母亲特质与命运的解读（以阿加莎母亲Clara为例）：\n     * 性格与行为：\n       - 海王星/冥王星在双子座：容易厌倦，喜欢从一个话题跳到另一个话题，能同时思考好几件事，谈话内容令人兴奋，具有‘天然的神秘倾向’，非常直觉，可能有超视力。\n       - 月亮在天秤座（及第二宫）：希望保持事物美好和谐，害怕任何形式的公开尴尬，尽力在所有社交场合表现得体，取悦他人，从他人角度看问题。母亲负责打理家庭财务（月亮在第二宫）。\n     * 健康与死亡：\n       - 海王星/冥王星在双子座：死于72岁，死因是支气管问题。\n       - 火星在第四宫且刑太阳：父亲去世后，母亲开始心脏病发作，发作很突然，常让阿加莎在半夜惊醒。\n     * 对孩子的心理影响与创作主题：\n       - 土星在处女座上升：以相当焦虑的态度对待世界和周围的人，写作成为逃避和控制焦虑的手段。\n       - 月亮在第二宫与木星及海王星/冥王星形成大三合：其中月亮与木星的紧密相位描述了保持乐观和积极的能力，以及相信某种自然正义的需求。\n       - 作品风格：阿加莎的侦探小说中正义最终得到平衡（好人幸福，坏人被抓，但通常是以最体面的方式），没有粗俗、丑陋或暴力的东西占上风。次要的爱情故事线由天秤座的月亮、水星（也在天秤座）以及落在第三宫（写作宫）的金星描述。",
+    "variables": [
+      {
+        "name": "4th/10th Houses",
+        "type": "House",
+        "description": "第四宫与第十宫"
+      },
+      {
+        "name": "MC/IC",
+        "type": "Axis",
+        "description": "天顶与天底轴线"
+      },
+      {
+        "name": "Sign Rulers",
+        "type": "Planet",
+        "description": "星座守护星"
+      },
+      {
+        "name": "Saturn square Neptune/Pluto",
+        "type": "Aspect",
+        "description": "土星刑海王星/冥王星"
+      },
+      {
+        "name": "Sun square Mars",
+        "type": "Aspect",
+        "description": "太阳刑火星"
+      },
+      {
+        "name": "Moon in Libra",
+        "type": "Placement",
+        "description": "月亮落天秤座"
+      },
+      {
+        "name": "Grand Trine",
+        "type": "Aspect",
+        "description": "大三合相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "List_Interpretation",
+    "result_template": "1. 识别出代表父母亲的具体行星、宫位及配置组合。2. 生成关于父母性格、关键生活事件、健康状况以及对子女心理投射的详细描述。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "本命占星",
+      "家庭心理学",
+      "心理占星",
+      "相位解读",
+      "人物分析"
+    ],
+    "importance": "high",
+    "case_study": "Agatha Christie",
+    "psychological_theme": "Guilt and Responsibility"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs。合并了父母象征因子的识别规则与基于这些因子（相位、落座、宫位）的深度解读规则。custom_attributes中的domain_tags标识了该知识属于占星学中的家庭与心理解读领域；case_study字段标明了该规则的具体应用实例来源；psychological_theme强调了核心的心理动力学主题（内疚与责任）。"
+}

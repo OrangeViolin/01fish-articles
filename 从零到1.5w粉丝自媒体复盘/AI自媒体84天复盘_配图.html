@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AI自媒体 84 天复盘 - 配图 9 张</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px 20px 80px; min-height: 100vh; }
+
+  .toolbar { position: fixed; top: 10px; right: 10px; z-index: 1000; background: rgba(26,51,40,0.95); padding: 12px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); max-width: 220px; }
+  .toolbar h3 { color: #C44536; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+  .toolbar button { width: 100%; padding: 7px 10px; border: 1px solid rgba(196,69,54,0.6); background: transparent; color: #F2EDE3; font-size: 11px; cursor: pointer; border-radius: 4px; font-family: inherit; margin-bottom: 4px; text-align: left; }
+  .toolbar button:hover { background: #C44536; }
+  .toolbar .solid { background: #C44536; color: #fff; font-weight: 700; border: none; }
+
+  .slide-label { color: #C44536; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin: 30px 0 10px; padding: 6px 14px; background: rgba(196,69,54,0.1); border-left: 3px solid #C44536; }
+
+  .slide { width: 800px; position: relative; overflow: hidden; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 6px 30px rgba(0,0,0,0.4); padding: 50px 55px 42px; }
+
+  .slide.dark { background: #1A3328; color: #F2EDE3; }
+  .slide.light { background: #F2EDE3; color: #1A3328; }
+  .slide.gradient-dark { background: linear-gradient(135deg, #0F1F18 0%, #1A3328 100%); color: #F2EDE3; }
+
+  .brand-c { position: absolute; top: 22px; left: 28px; display: flex; align-items: center; gap: 7px; }
+  .brand-c svg { width: 24px; height: 24px; }
+  .brand-c .bt { font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+  .slide.dark .brand-c .bt, .slide.gradient-dark .brand-c .bt { color: rgba(255,255,255,0.5); }
+  .slide.light .brand-c .bt { color: rgba(26,51,40,0.5); }
+
+  .page-num { position: absolute; right: 28px; bottom: 22px; font-size: 11px; letter-spacing: 2px; }
+  .slide.dark .page-num, .slide.gradient-dark .page-num { color: rgba(255,255,255,0.25); }
+  .slide.light .page-num { color: rgba(26,51,40,0.3); }
+
+  .sec-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px; padding: 4px 10px; border-radius: 4px; margin-bottom: 14px; }
+  .slide.dark .sec-tag, .slide.gradient-dark .sec-tag { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55); }
+  .slide.light .sec-tag { background: rgba(26,51,40,0.08); color: rgba(26,51,40,0.55); }
+
+  .title-main { font-size: 26px; font-weight: 900; line-height: 1.25; margin-bottom: 22px; letter-spacing: -0.3px; }
+  .slide.light .title-main { color: #1A3328; }
+
+  .hl { color: #C44536; }
+
+  /* Table style */
+  .t { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .t th { text-align: left; padding: 10px 12px; font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .t td { padding: 11px 12px; font-size: 14px; vertical-align: middle; }
+  .slide.dark .t th, .slide.gradient-dark .t th { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.55); border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .slide.dark .t tr, .slide.gradient-dark .t tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .slide.dark .t td, .slide.gradient-dark .t td { color: #F2EDE3; }
+  .slide.light .t th { background: rgba(26,51,40,0.06); color: rgba(26,51,40,0.55); border-bottom: 1px solid rgba(26,51,40,0.15); }
+  .slide.light .t tr { border-bottom: 1px solid rgba(26,51,40,0.08); }
+  .slide.light .t td { color: #1A3328; }
+
+  /* ========= 配图 1：先看结果 ========= */
+  #s1 { min-height: 560px; padding-bottom: 50px; }
+  #s1 .big-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 6px; }
+  #s1 .stat { background: rgba(196,69,54,0.1); border: 1px solid rgba(196,69,54,0.35); border-radius: 10px; padding: 18px 20px; }
+  #s1 .stat .lab { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 2px; font-weight: 600; margin-bottom: 6px; }
+  #s1 .stat .val { font-size: 34px; font-weight: 900; color: #F2EDE3; line-height: 1; }
+  #s1 .stat .val .u { font-size: 16px; color: #C44536; margin-left: 4px; }
+  #s1 .stat .sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 6px; }
+  #s1 .stat.hi { background: #C44536; border-color: #C44536; }
+  #s1 .stat.hi .lab { color: rgba(255,255,255,0.8); }
+  #s1 .stat.hi .val { color: #fff; }
+  #s1 .stat.hi .val .u { color: rgba(255,255,255,0.9); }
+  #s1 .stat.hi .sub { color: rgba(255,255,255,0.8); }
+
+  /* ========= 配图 2：4 阶段 ========= */
+  #s2 { height: 480px; }
+  #s2 .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 4px; }
+  #s2 .ph { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px 14px; position: relative; }
+  #s2 .ph .num { position: absolute; top: 10px; right: 12px; font-size: 30px; font-weight: 900; color: rgba(196,69,54,0.25); line-height: 1; font-family: Georgia, serif; }
+  #s2 .ph .name { font-size: 15px; font-weight: 800; color: #F2EDE3; margin-bottom: 4px; }
+  #s2 .ph .date { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 1px; margin-bottom: 12px; }
+  #s2 .ph .fans { font-size: 20px; font-weight: 900; color: #C44536; margin-bottom: 4px; }
+  #s2 .ph .grow { font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: 12px; }
+  #s2 .ph .desc { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.55; }
+  #s2 .ph.peak { background: rgba(196,69,54,0.12); border-color: rgba(196,69,54,0.5); }
+
+  /* ========= 配图 3：Top 10 文章 ========= */
+  #s3 { padding: 40px 50px; }
+  #s3 .t td:nth-child(1) { font-family: Georgia, serif; font-size: 16px; font-weight: 900; color: rgba(26,51,40,0.4); width: 30px; }
+  #s3 .t td:nth-child(3) { text-align: right; font-weight: 800; color: #C44536; font-family: Georgia, serif; white-space: nowrap; }
+  #s3 .t td:nth-child(4) { text-align: right; color: rgba(26,51,40,0.55); font-size: 12px; width: 65px; font-family: Georgia, serif; }
+  #s3 .t tr:first-child td:nth-child(1) { color: #C44536; font-size: 20px; }
+  #s3 .t tr:first-child td:nth-child(3) { color: #C44536; font-size: 16px; }
+
+  /* ========= 配图 4：史记数据 ========= */
+  #s4 { min-height: 520px; padding-bottom: 50px; }
+  #s4 .sji-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; margin-top: 10px; }
+  #s4 .sji { background: rgba(196,69,54,0.08); border: 1px solid rgba(196,69,54,0.3); border-radius: 10px; padding: 18px 20px; }
+  #s4 .sji .l { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1.5px; font-weight: 600; margin-bottom: 8px; }
+  #s4 .sji .v { font-size: 32px; font-weight: 900; color: #F2EDE3; line-height: 1; font-family: Georgia, serif; }
+  #s4 .sji .v .s { font-size: 16px; color: rgba(255,255,255,0.6); }
+  #s4 .sji.big { background: #C44536; border-color: #C44536; }
+  #s4 .sji.big .l { color: rgba(255,255,255,0.8); }
+  #s4 .sji.big .v { color: #fff; font-size: 44px; }
+  #s4 .hl-box { margin-top: 18px; padding: 16px 20px; background: rgba(255,255,255,0.04); border-left: 3px solid #C44536; border-radius: 4px; }
+  #s4 .hl-box .t1 { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 5px; }
+  #s4 .hl-box .t2 { font-size: 16px; color: #F2EDE3; font-weight: 700; }
+
+  /* ========= 配图 5：生态位三选 ========= */
+  #s5 { height: 470px; }
+  #s5 .niche { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 6px; }
+  #s5 .nc { border-radius: 10px; padding: 22px 20px; height: 220px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  #s5 .nc.bad { background: rgba(26,51,40,0.06); border: 1px solid rgba(26,51,40,0.1); }
+  #s5 .nc.good { background: #1A3328; }
+  #s5 .nc .mark { font-size: 46px; font-weight: 900; line-height: 1; }
+  #s5 .nc.bad .mark { color: rgba(26,51,40,0.25); }
+  #s5 .nc.good .mark { color: #C44536; }
+  #s5 .nc .ty { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  #s5 .nc.bad .ty { color: #1A3328; }
+  #s5 .nc.good .ty { color: #F2EDE3; }
+  #s5 .nc .rs { font-size: 12px; line-height: 1.55; }
+  #s5 .nc.bad .rs { color: rgba(26,51,40,0.6); }
+  #s5 .nc.good .rs { color: rgba(255,255,255,0.7); }
+  #s5 .my-pos { margin-top: 20px; font-size: 15px; color: #1A3328; text-align: center; font-weight: 600; }
+  #s5 .my-pos .pp { color: #C44536; font-weight: 900; font-size: 18px; }
+
+  /* ========= 配图 6：content-pipeline ========= */
+  #s6 { padding: 40px 50px; }
+  #s6 .t td:nth-child(1) { width: 120px; color: rgba(255,255,255,0.6); font-weight: 600; }
+  #s6 .t td:nth-child(2) { font-family: 'SF Mono', Menlo, monospace; font-size: 13px; color: #C44536; }
+  #s6 .t td:nth-child(2)::before { content: '→ '; color: rgba(255,255,255,0.3); font-family: inherit; }
+
+  /* ========= 配图 7：ip-coach 7 阶段 ========= */
+  #s7 { padding: 40px 50px; }
+  #s7 .phase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  #s7 .pp { background: rgba(26,51,40,0.04); border: 1px solid rgba(26,51,40,0.08); border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  #s7 .pp .idx { width: 30px; height: 30px; border-radius: 50%; background: #C44536; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0; font-family: Georgia, serif; }
+  #s7 .pp .ct { flex: 1; }
+  #s7 .pp .ct .n { font-size: 13px; font-weight: 800; color: #1A3328; margin-bottom: 2px; }
+  #s7 .pp .ct .d { font-size: 11px; color: rgba(26,51,40,0.55); line-height: 1.4; }
+  #s7 .pp.hi { background: rgba(196,69,54,0.08); border-color: rgba(196,69,54,0.3); }
+
+  /* ========= 配图 8：四步思维流程 ========= */
+  #s8 { min-height: 520px; padding: 50px 60px 55px; }
+  #s8 .flow { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  #s8 .step { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; border-left: 3px solid #C44536; }
+  #s8 .step .n { font-family: Georgia, serif; font-size: 22px; font-weight: 900; color: #C44536; width: 32px; }
+  #s8 .step .txt { flex: 1; }
+  #s8 .step .txt .lb { font-size: 15px; font-weight: 800; color: #F2EDE3; margin-bottom: 3px; }
+  #s8 .step .txt .dc { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* ========= 配图 0：文章目录 ========= */
+  #s0 { min-height: 520px; padding-bottom: 45px; }
+  #s0 .toc-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  #s0 .toc-row { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: rgba(26,51,40,0.04); border: 1px solid rgba(26,51,40,0.08); border-radius: 10px; }
+  #s0 .toc-row .idx { font-family: Georgia, serif; font-size: 26px; font-weight: 900; color: #C44536; width: 36px; text-align: center; flex-shrink: 0; line-height: 1; }
+  #s0 .toc-row .body { flex: 1; }
+  #s0 .toc-row .title { font-size: 15px; font-weight: 800; color: #1A3328; margin-bottom: 4px; line-height: 1.3; }
+  #s0 .toc-row .kw { font-size: 11px; color: rgba(26,51,40,0.55); letter-spacing: 0.5px; }
+  #s0 .toc-row.star { background: rgba(196,69,54,0.08); border-color: rgba(196,69,54,0.35); position: relative; }
+  #s0 .toc-row.star::after { content: '⭐'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+  #s0 .hint { margin-top: 18px; padding: 12px 18px; background: #1A3328; color: #F2EDE3; border-radius: 8px; font-size: 12px; text-align: center; }
+  #s0 .hint .ac { color: #C44536; font-weight: 700; }
+
+  /* ========= 配图 9：内容系统三件事 ========= */
+  #s9 { min-height: 540px; padding-bottom: 50px; }
+  #s9 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  #s9 .tk { background: rgba(26,51,40,0.04); border: 1px solid rgba(26,51,40,0.1); border-radius: 10px; padding: 24px 20px; text-align: center; min-height: 200px; display: flex; flex-direction: column; }
+  #s9 .tk .role { font-size: 10px; color: #C44536; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+  #s9 .tk .icon { font-size: 36px; margin-bottom: 12px; }
+  #s9 .tk .tt { font-size: 20px; font-weight: 900; color: #1A3328; margin-bottom: 10px; }
+  #s9 .tk .dc { font-size: 12px; color: rgba(26,51,40,0.65); line-height: 1.6; text-align: left; }
+  #s9 .final { margin-top: 22px; padding: 14px 20px; background: #1A3328; color: #F2EDE3; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 600; }
+  #s9 .final .ac { color: #C44536; }
+
+  /* SVG brand */
+  .bs-d { stroke: rgba(255,255,255,0.5); }
+  .bs-l { stroke: rgba(26,51,40,0.5); }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h3>下载配图（2x 高清）</h3>
+  <button onclick="dl(0)">配图 0 · 文章目录</button>
+  <button onclick="dl(1)">配图 1 · 先看结果</button>
+  <button onclick="dl(2)">配图 2 · 4 阶段表</button>
+  <button onclick="dl(3)">配图 3 · Top 10 文章</button>
+  <button onclick="dl(4)">配图 4 · 史记数据</button>
+  <button onclick="dl(5)">配图 5 · 生态位三选</button>
+  <button onclick="dl(6)">配图 6 · content-pipeline</button>
+  <button onclick="dl(7)">配图 7 · ip-coach 7 阶段</button>
+  <button onclick="dl(8)">配图 8 · 四步思维</button>
+  <button onclick="dl(9)">配图 9 · 内容系统三件事</button>
+  <button class="solid" onclick="dlAll()">全部下载 (ZIP)</button>
+</div>
+
+<!-- ========== 配图 0：文章目录 ========== -->
+<div class="slide-label">配图 0 · 放在「这篇文章你会读到什么」位置</div>
+<div class="slide light" id="s0">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-l" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">0/9</div>
+  <div class="sec-tag">TABLE OF CONTENTS</div>
+  <div class="title-main">这篇文章你会读到<span class="hl">什么</span></div>
+  <div class="toc-list">
+    <div class="toc-row"><div class="idx">一</div><div class="body"><div class="title">时间线索与 4 阶段复盘</div><div class="kw">沉默期 / 爬升期 / 引爆期 / 稳态期 · 含前 100 粉、生态位、品牌、社群、审美、短板</div></div></div>
+    <div class="toc-row"><div class="idx">二</div><div class="body"><div class="title">爆款与选题：一篇 10w+ 到底是怎么来的</div><div class="kw">50 亿 token / 抄作业 / 反光板 / 素材技巧</div></div></div>
+    <div class="toc-row"><div class="idx">三</div><div class="body"><div class="title">工具链 + 一步到位不可能</div><div class="kw">Claude Code / content-pipeline / tech-radar / ip-coach</div></div></div>
+    <div class="toc-row star"><div class="idx">四</div><div class="body"><div class="title">从 0 到 1，我每次脑子里走的那条线</div><div class="kw">敢干 / 定位 / 系统 / 感受迭代</div></div></div>
+    <div class="toc-row"><div class="idx">五</div><div class="body"><div class="title">今天晚上就能做完的四件事</div><div class="kw">工具链一键装 · 开始 > 完美</div></div></div>
+  </div>
+  <div class="hint">如果你只想拿走一件事 → 直接拉到 <span class="ac">第四节 · 那条线</span></div>
+</div>
+
+<!-- ========== 配图 1 ========== -->
+<div class="slide-label">配图 1 · 放在「先把数据放上来」后面</div>
+<div class="slide gradient-dark" id="s1">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-d" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">1/9</div>
+  <div class="sec-tag">THE NUMBERS</div>
+  <div class="title-main">先看 84 天的<span class="hl">成绩单</span></div>
+  <div class="big-grid">
+    <div class="stat hi"><div class="lab">爆款单篇阅读</div><div class="val">10w<span class="u">+</span></div><div class="sub">《史记开源项目》 · 15,000+ 转发 · 1 万+ 新增关注</div></div>
+    <div class="stat"><div class="lab">累计粉丝</div><div class="val">1.58<span class="u">万</span></div><div class="sub">0 → 约 15,800</div></div>
+    <div class="stat"><div class="lab">累计阅读人次</div><div class="val">34.4<span class="u">万</span></div><div class="sub">344,309 人</div></div>
+    <div class="stat"><div class="lab">读者社群</div><div class="val">35<span class="u">个</span></div><div class="sub">每群约 200 人 · 累计 7,000+ 人</div></div>
+    <div class="stat"><div class="lab">TOP 10 阅读占比</div><div class="val">79<span class="u">%</span></div><div class="sub">幂律分布 · 约 27.3 万阅读</div></div>
+    <div class="stat"><div class="lab">起号周期</div><div class="val">84<span class="u">天</span></div><div class="sub">2026-01-22 → 04-15 · 12 周</div></div>
+  </div>
+</div>
+
+<!-- ========== 配图 2 ========== -->
+<div class="slide-label">配图 2 · 放在「4 阶段复盘表」位置</div>
+<div class="slide dark" id="s2">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-d" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">2/9</div>
+  <div class="sec-tag">84 DAYS · 4 PHASES</div>
+  <div class="title-main">84 天，<span class="hl">分成四段</span></div>
+  <div class="phases">
+    <div class="ph"><div class="num">1</div><div class="name">沉默期</div><div class="date">1/22 – 2/18 · 第 1-27 天</div><div class="fans">0 → ~100</div><div class="grow">日均 个位数</div><div class="desc">几乎零反馈，每一篇都像丢进井里。最难的一段路。</div></div>
+    <div class="ph"><div class="num">2</div><div class="name">爬升期</div><div class="date">2/18 – 3/18 · 第 28-56 天</div><div class="fans">100 → ~5,000</div><div class="grow">日均 100-300</div><div class="desc">2/14 品牌统一。找到生态位。工具链成型。社群开始积累。</div></div>
+    <div class="ph peak"><div class="num">3</div><div class="name">引爆期</div><div class="date">3/18 – 4/01 · 第 57-70 天</div><div class="fans">5K → ~14K</div><div class="grow">峰值 日增 1,089</div><div class="desc">史记爆款日。整条曲线从缓坡变成陡坡。爆款激活一整批内容。</div></div>
+    <div class="ph"><div class="num">4</div><div class="name">稳态期</div><div class="date">4/01 – 4/15 · 第 71-84 天</div><div class="fans">14K → 1.58 万</div><div class="grow">日均 100-200</div><div class="desc">爆款余波衰减。沉淀系统。把内容原则从感觉写成规矩。</div></div>
+  </div>
+</div>
+
+<!-- ========== 配图 3 ========== -->
+<div class="slide-label">配图 3 · 放在「阅读量分布 Top 10」表格位置</div>
+<div class="slide light" id="s3">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-l" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">3/9</div>
+  <div class="sec-tag">POWER LAW · TOP 10</div>
+  <div class="title-main">Top 10 文章占了<span class="hl"> 79% 的阅读</span></div>
+  <table class="t">
+    <thead><tr><th></th><th>文章</th><th>阅读</th><th>占比</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>《史记开源项目》</td><td>108,352</td><td>31.5%</td></tr>
+      <tr><td>02</td><td>给《史记》装上语法高亮</td><td>29,425</td><td>8.6%</td></tr>
+      <tr><td>03</td><td>用 CC 把《大明王朝 1566》变成 Agent 游戏</td><td>28,650</td><td>8.3%</td></tr>
+      <tr><td>04</td><td>pdf2skill：一键把专业期刊变成 AI 技能</td><td>28,053</td><td>8.2%</td></tr>
+      <tr><td>05</td><td>pdf2app：把书变成可以玩儿的 APP</td><td>24,992</td><td>7.3%</td></tr>
+      <tr><td>06</td><td>装上这个 Skill，让 Claude Code 变成内容生产线</td><td>21,699</td><td>6.3%</td></tr>
+      <tr><td>07</td><td>Claude Code 安装与使用教程（新手超详细版）</td><td>11,053</td><td>3.2%</td></tr>
+      <tr><td>08</td><td>装上这个 Skill 让 CC 像大师一样帮你设计游戏</td><td>9,623</td><td>2.8%</td></tr>
+      <tr><td>09</td><td>pdf2game：一本推理笔记变成无限推理游戏</td><td>6,810</td><td>2.0%</td></tr>
+      <tr><td>10</td><td>不是所有好东西都是总结出来的…</td><td>6,101</td><td>1.8%</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px; font-size:12px; color:rgba(26,51,40,0.55); text-align:right;">合计 <strong style="color:#C44536;">273,758</strong> 阅读，占总阅读 <strong style="color:#C44536;">79%</strong></div>
+</div>
+
+<!-- ========== 配图 4 ========== -->
+<div class="slide-label">配图 4 · 放在「史记开源项目的数据」表格位置</div>
+<div class="slide gradient-dark" id="s4">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-d" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">4/9</div>
+  <div class="sec-tag">THE ONE · 爆款单篇</div>
+  <div class="title-main">《史记开源项目》— <span class="hl">一篇 10w+ 的全景</span></div>
+  <div class="sji-grid">
+    <div class="sji big"><div class="l">阅读</div><div class="v">10w+</div></div>
+    <div class="sji"><div class="l">转发</div><div class="v">15,000<span class="s">+</span></div></div>
+    <div class="sji"><div class="l">新增关注</div><div class="v">1<span class="s">万+</span></div></div>
+    <div class="sji"><div class="l">点赞</div><div class="v">3,303</div></div>
+    <div class="sji"><div class="l">推荐</div><div class="v">1,903</div></div>
+    <div class="sji"><div class="l">评论</div><div class="v">373</div></div>
+  </div>
+  <div class="hl-box">
+    <div class="t1">为什么能成？真实投入：</div>
+    <div class="t2">实打实烧进去了 <span style="color:#C44536;">50 亿 token</span> · 一个人持续往里灌注时间、注意力、热爱</div>
+  </div>
+</div>
+
+<!-- ========== 配图 5 ========== -->
+<div class="slide-label">配图 5 · 放在「生态位三类内容」表格位置</div>
+<div class="slide light" id="s5">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-l" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">5/9</div>
+  <div class="sec-tag">POSITIONING · 三选一</div>
+  <div class="title-main">AI 自媒体内容，我只能做<span class="hl">一种</span></div>
+  <div class="niche">
+    <div class="nc bad"><div class="mark">✕</div><div><div class="ty">热点新闻</div><div class="rs">快不过别人。速度战不是我的优势。</div></div></div>
+    <div class="nc bad"><div class="mark">✕</div><div><div class="ty">深度调查</div><div class="rs">没有一手采访资源。这是媒体机构的活。</div></div></div>
+    <div class="nc good"><div class="mark">✓</div><div><div class="ty">实践类</div><div class="rs">真正动手做 AI 的文科生极少。生态位空，而我正好在里面。</div></div></div>
+  </div>
+  <div class="my-pos">所以我的定位就是 → <span class="pp">动手做 AI 的文科生</span></div>
+</div>
+
+<!-- ========== 配图 6 ========== -->
+<div class="slide-label">配图 6 · 放在「content-pipeline 能做什么」表格位置</div>
+<div class="slide dark" id="s6">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-d" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">6/9</div>
+  <div class="sec-tag">CONTENT PIPELINE · 一条龙</div>
+  <div class="title-main">写这篇用的那个 <span class="hl">skill</span></div>
+  <table class="t" style="margin-top:8px;">
+    <thead><tr><th>场景</th><th>一句话触发</th></tr></thead>
+    <tbody>
+      <tr><td>收素材</td><td>"记一笔：xxx"</td></tr>
+      <tr><td>出稿</td><td>说"出稿"，它自动读素材、写文章、选风格</td></tr>
+      <tr><td>公众号排版</td><td>说"排版"，生成 01fish 主题预览 HTML</td></tr>
+      <tr><td>做封面</td><td>说"做头图"，生成可下载的 HTML</td></tr>
+      <tr><td>转小红书</td><td>贴链接说"转小红书"，做 8-10 张轮播图</td></tr>
+      <tr><td>做播客</td><td>说"讲书播客"，生成 15 分钟百家讲坛风脚本</td></tr>
+      <tr><td>一键分发</td><td>说"全平台发布"</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px; font-size:12px; color:rgba(255,255,255,0.45); font-family:'SF Mono',Menlo,monospace;">github.com/OrangeViolin/content-pipeline</div>
+</div>
+
+<!-- ========== 配图 7 ========== -->
+<div class="slide-label">配图 7 · 放在「ip-coach 7 阶段」表格位置</div>
+<div class="slide light" id="s7">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-l" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">7/9</div>
+  <div class="sec-tag">IP-COACH · 7 STAGES</div>
+  <div class="title-main">陪你把定位问清楚的 <span class="hl">7 个阶段</span></div>
+  <div class="phase-grid">
+    <div class="pp"><div class="idx">1</div><div class="ct"><div class="n">现状盘点</div><div class="d">把你手里已有的素材挖出来</div></div></div>
+    <div class="pp hi"><div class="idx">2</div><div class="ct"><div class="n">生态位定位（最关键）</div><div class="d">让你自己说出"只有我能写"的定位</div></div></div>
+    <div class="pp"><div class="idx">3</div><div class="ct"><div class="n">平台规则解码</div><div class="d">搞清楚你选的平台奖励什么</div></div></div>
+    <div class="pp"><div class="idx">4</div><div class="ct"><div class="n">抄作业对象选定</div><div class="d">选 3 个可以"借壳换料"的账号</div></div></div>
+    <div class="pp"><div class="idx">5</div><div class="ct"><div class="n">人脉地图</div><div class="d">盘点你现在就能 DM 的 5 个人</div></div></div>
+    <div class="pp"><div class="idx">6</div><div class="ct"><div class="n">第一个里程碑</div><div class="d">定义一个具体、可庆祝的完成点</div></div></div>
+    <div class="pp" style="grid-column: 1/3;"><div class="idx">7</div><div class="ct"><div class="n">承诺机制 · 交棒 /goal</div><div class="d">把一切锚定到真实的人和时间；自动交给 /goal 拆解为日常计划</div></div></div>
+  </div>
+  <div style="margin-top:14px; font-size:11px; color:rgba(26,51,40,0.5); font-family:'SF Mono',Menlo,monospace; text-align:right;">github.com/OrangeViolin/ip-coach</div>
+</div>
+
+<!-- ========== 配图 8 ========== -->
+<div class="slide-label">配图 8 · 放在「从 0 到 1 的四步思维」小节开头</div>
+<div class="slide dark" id="s8">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-d" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">8/9</div>
+  <div class="sec-tag">THE MINDSET · 脑子里那条线</div>
+  <div class="title-main">我每次从 0 开始<span class="hl">做事的那条线</span></div>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><div class="txt"><div class="lb">敢干 · 立刻开始做</div><div class="dc">无头苍蝇乱飞没问题，不要担心丢脸，先练手感。第一步必须很烂。</div></div></div>
+    <div class="step"><div class="n">02</div><div class="txt"><div class="lb">定位 · 想明白你是谁</div><div class="dc">定位 = 回答"为什么你是独特且稀缺的"。这个问题回答不了，别的事都免谈。</div></div></div>
+    <div class="step"><div class="n">03</div><div class="txt"><div class="lb">系统 · 构建可迭代的方法论</div><div class="dc">工具链 + 流程 + 自动化。系统永远大于散兵作战（天才除外）。</div></div></div>
+    <div class="step"><div class="n">04</div><div class="txt"><div class="lb">感受迭代 · 找到"网感"的感觉</div><div class="dc">感受语感、文风、热点，和系统一起持续调。99 步托着你的这一步。</div></div></div>
+  </div>
+</div>
+
+<!-- ========== 配图 9 ========== -->
+<div class="slide-label">配图 9 · 放在「一个必须说清楚的事：一步到位不可能」位置</div>
+<div class="slide light" id="s9">
+  <div class="brand-c"><svg viewBox="0 0 32 32"><circle class="bs-l" cx="13" cy="16" r="10" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><div class="bt">01FISH</div></div>
+  <div class="page-num">9/9</div>
+  <div class="sec-tag">CONTENT SYSTEM · 三件事</div>
+  <div class="title-main">做一个内容系统，靠<span class="hl">三件事叠在一起</span></div>
+  <div class="three">
+    <div class="tk"><div class="role">地基</div><div class="icon">🧭</div><div class="tt">定位清晰</div><div class="dc">你是谁、你要给谁看、你有什么别人没有的东西。没想明白之前，再好的工具跑起来都是在加速一个错误的方向。</div></div>
+    <div class="tk"><div class="role">承重墙</div><div class="icon">⚙️</div><div class="tt">系统完善</div><div class="dc">工具链、选题流、社群运营、素材记录、写作框架、分发流程。单独一个都没用，拼成一套才开始有复利。</div></div>
+    <div class="tk"><div class="role">水泥</div><div class="icon">🔁</div><div class="tt">持续迭代</div><div class="dc">没有一次定位是终稿的，没有一个系统是一锤子买卖。这一篇数据好为什么？把反馈灌回系统里。</div></div>
+  </div>
+  <div class="final">一步到位不可能。<span class="ac">装 skill 是"开始"的方式，不是"完成"的方式。</span></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const names = {
+  0: '配图0-文章目录',
+  1: '配图1-先看结果',
+  2: '配图2-4阶段复盘',
+  3: '配图3-Top10文章',
+  4: '配图4-史记爆款数据',
+  5: '配图5-生态位三选',
+  6: '配图6-content-pipeline',
+  7: '配图7-ip-coach 7阶段',
+  8: '配图8-四步思维',
+  9: '配图9-内容系统三件事'
+};
+async function dl(n) {
+  const el = document.getElementById('s' + n);
+  const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+  canvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = names[n] + '.png';
+    a.click();
+  });
+}
+async function dlAll() {
+  const zip = new JSZip();
+  for (let i = 0; i <= 9; i++) {
+    const el = document.getElementById('s' + i);
+    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+    const blob = await new Promise(r => canvas.toBlob(r));
+    zip.file(names[i] + '.png', blob);
+  }
+  const content = await zip.generateAsync({ type: 'blob' });
+  saveAs(content, '84天复盘_配图10张.zip');
+}
+</script>
+</body>
+</html>

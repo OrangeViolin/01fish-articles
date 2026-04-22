@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "87c2772a-0a1e-42b2-8c1f-6dfaed3061e0",
+    "name": "特征分类描述规则",
+    "source_ref": {
+      "chunk_id": "chunk_0076",
+      "book_index": 0,
+      "snippet": "• Scattered. Anxious | • Narrow"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "待分析对象",
+      "特征实体"
+    ],
+    "prerequisites": [
+      "具备可观察的特征数据"
+    ],
+    "constraints": [
+      "无明确约束条件"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要对对象进行特征识别或分类) THEN (应用此描述规则)"
+  },
+  "core_logic": {
+    "logic_type": "Classification",
+    "execution_body": "1. 获取待分析对象的特征表现数据。\n2. 将对象的特征与以下预定义类别进行匹配：\n   - 类别 1：Scattered. Anxious（中文释义：分散的. 焦虑的）\n   - 类别 2：Narrow（中文释义：狭窄的）\n3. 根据匹配结果，将对象归类到对应的特征描述中。\n4. 保留原始英文术语以确保分类的准确性。",
+    "variables": [
+      {
+        "name": "characteristic",
+        "type": "String",
+        "description": "对象表现出的具体特征"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Label",
+    "result_template": "返回对象的特征分类标签（Scattered. Anxious 或 Narrow）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "特征分析",
+      "分类学"
+    ],
+    "importance": "medium",
+    "source_language": "English"
+  },
+  "schema_explanation": "添加了 'source_language' 字段，因为源文本为英文术语，保留原始语言对于准确理解概念至关重要。"
+}

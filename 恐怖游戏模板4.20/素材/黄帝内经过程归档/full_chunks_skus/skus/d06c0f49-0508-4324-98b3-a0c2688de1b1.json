@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "d06c0f49-0508-4324-98b3-a0c2688de1b1",
+    "name": "五季风邪与脏腑病位对应",
+    "source_ref": {
+      "chunk_id": "chunk_0004",
+      "book_index": 0,
+      "snippet": "东风生于春，病在肝，俞在颈项；南风生于夏，病在心，俞在胸胁。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "五脏",
+      "针灸穴位",
+      "身体部位"
+    ],
+    "prerequisites": [
+      "季节变化",
+      "八方之风"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (特定季节的风邪伤人) THEN (病变发生在特定脏腑及特定身体部位)"
+  },
+  "core_logic": {
+    "logic_type": "Mapping",
+    "execution_body": "1. 季节、脏腑与病位对应关系：\n   - 春季（东风）：病在肝，俞（反应点）在颈项。常见病：鼻流清涕、鼻出血（鼽衄）。\n   - 夏季（南风）：病在心，俞在胸胁。常见病：胸胁病。\n   - 长夏（中央土）：病在脾，俞在脊。常见病：洞泄、寒中（里寒）。\n   - 秋季（西风）：病在肺，俞在肩背。常见病：风疟。\n   - 冬季（北风）：病在肾，俞在腰股。常见病：痹厥（关节病、逆冷）。\n2. 传变规律：春伤于风，夏为洞泄；夏伤于暑，秋为痎疟；秋伤于湿，冬为咳嗽；冬伤于寒，春必温病。\n3. 预防原则：冬不按跷（冬天不过度扰动筋骨），则春夏不发生上述相应疾病。",
+    "variables": [
+      {
+        "name": "俞",
+        "type": "概念",
+        "description": "精气输注、反应病变的部位"
+      },
+      {
+        "name": "洞泄",
+        "type": "病症",
+        "description": "急泻、完谷不化"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis_Reference",
+    "result_template": "春季查颈项肝，夏季查胸胁心，秋季查肩背肺，冬季查腰股肾"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "五运六气",
+      "病因病机",
+      "预防"
+    ],
+    "importance": "medium",
+    "source_chapter": "金匮真言论篇第四"
+  },
+  "schema_explanation": "建立了季节、风向、五脏、身体病痛部位及俞穴之间的严格映射关系。"
+}

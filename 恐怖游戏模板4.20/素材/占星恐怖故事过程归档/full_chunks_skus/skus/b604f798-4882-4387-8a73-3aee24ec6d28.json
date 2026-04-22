@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "b604f798-4882-4387-8a73-3aee24ec6d28",
+    "name": "水星在双鱼座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "A common manifestation of Mercury here, in its fall, is of an individual having a weak sense of direction."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在双鱼座的人"
+    ],
+    "prerequisites": [
+      "水星在双鱼座的位置"
+    ],
+    "constraints": [
+      "水星在落陷位置"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在双鱼座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在双鱼座的特质：\n1. 位置状态：\n   - 在其落陷位置\n2. 方向感：\n   - 常见表现是方向感弱\n   - 很容易迷路，即使在熟悉的地方\n3. 思维特点：\n   - 这不是一个非常批判性的水星位置\n   - 过度敏感和易受影响可能导致误解和事实扭曲\n4. 同理心能力：\n   - 可能有显著的进入他人头脑的能力\n   - 反映他们的观点和想法\n   - 可以是一个非常同理心的位置\n5. 特殊能力：\n   - 一些有水星在此的人几乎能够心灵感应地渗透他人的思想\n6. 感官问题：\n   - 有时与对声音的敏感有关\n   - 有时发音问题可能出现\n7. 特殊天赋：\n   - 一些人可能有绝对音高\n   - 或模仿天赋（许多印象派有水星在此）\n   - 尤其是如果双子座在星盘中也很强\n8. 学习方式：\n   - 可能有对体验式学习价值的欣赏\n   - 这是与舞蹈或戏剧治疗相关的位置\n   - 有时与通过舞蹈或音乐媒介交流相关",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "双鱼座（落陷位置）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在双鱼座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Pisces"
+  },
+  "schema_explanation": "水星在落陷位置的解读"
+}

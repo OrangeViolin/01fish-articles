@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "c1ce29e6-7c10-4b23-9188-edbd68561fbf",
+    "name": "水星与偷窃说谎",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Our Mercury will say something about the way each of us lies, our reasons for lying and our manner of doing so."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "偷窃行为",
+      "说谎行为"
+    ],
+    "prerequisites": [
+      "理解水星的信息传播功能"
+    ],
+    "constraints": [
+      "心理分析层面，非道德判断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析说谎和偷窃倾向) THEN 考察水星位置"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星与偷窃、说谎的关系：\n1. 神话依据：\n   - 某些版本中，赫尔墨斯出生五分钟后就偷窃\n   - 偷窃和早熟行为常与过早断奶相关\n   - 过早断奶不仅指母乳，更指良好的养育\n   - 宙斯、迈亚和赫拉作为父母都相当缺席\n2. 反社会行为的心理根源：\n   - 常与被父母（尤其是母亲形象）拒绝的感觉相关\n3. 与父母不亲近的积极面：\n   - 必须足智多谋的祝福\n   - 走向世界并实验——尝试这个，尝试那个\n   - 四处游荡\n   - 强烈的保护性母婴纽带会抑制这种倾向，从而抑制实验的天赋\n4. 赫尔墨斯与母牛的故事：\n   - 用一只母牛制作了里拉琴和龟壳\n   - 这里我们有了原始的说谎者\n5. 水星描述的说谎维度：\n   - 我们每个人说谎的方式\n   - 说谎的原因\n   - 说谎的方式\n6. 水星与信息传播：\n   - 几乎所有传播的信息最多只是半真半假\n   - 事实可能具有误导性：大多数事实实际上是观点或故事\n   - 也许所有想法都是偷来的——很少有完全原创的\n7. 偷窃的广义理解：\n   - 水星确实描述通常意义上的偷窃\n   - 但也有更抽象的方式思考什么构成偷窃",
+    "variables": [
+      {
+        "name": "说谎方式",
+        "type": "行为模式",
+        "description": "个体说谎的风格和原因"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "理解个体说谎和偷窃行为的心理模式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析"
+    ],
+    "importance": "medium",
+    "source_section": "Theft and Lying"
+  },
+  "schema_explanation": "偷窃和说谎是水星的阴影面"
+}

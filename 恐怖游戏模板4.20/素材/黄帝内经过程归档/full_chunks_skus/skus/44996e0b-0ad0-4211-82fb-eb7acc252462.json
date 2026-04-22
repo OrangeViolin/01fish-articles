@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "44996e0b-0ad0-4211-82fb-eb7acc252462",
+    "name": "春季养生法",
+    "source_ref": {
+      "chunk_id": "chunk_0001",
+      "book_index": 0,
+      "snippet": "春三月，此谓发陈...逆之则伤肝，夏为寒变"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "所有人"
+    ],
+    "prerequisites": [
+      "春季（农历正、二、三月）"
+    ],
+    "constraints": [
+      "无"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (当前为春季) THEN (执行春季养生法则)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 自然特征：发陈（推陈出新），天地俱生，万物以荣。\n2. 起居作息：夜卧早起。\n3. 身体活动：广步于庭（在庭院缓步漫步）。\n4. 服饰体态：被发缓形（披开束发，舒缓形体，松解衣带）。\n5. 精神情志：\n   - 使志生（使神志随着生发之气而舒畅）\n   - 生而勿杀（多给予、生养，不要杀伐、剥夺、惩罚）\n6. 原理：此春气之应，养生之道也。\n7. 违背后果：\n   - 直接伤害：伤肝\n   - 间接后果（夏病）：夏为寒变（夏天发生寒变之病）\n   - 机理：奉长者少（春天生养基础差，供给夏天盛长条件差）。",
+    "variables": [
+      {
+        "name": "发陈",
+        "type": "concept",
+        "description": "推陈出新的春季生发之气"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Health_Outcome",
+    "result_template": "顺应春气，养肝护生；若逆之则伤肝，致夏寒变"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "季节养生",
+      "四时",
+      "肝病预防"
+    ],
+    "importance": "high",
+    "source_chapter": "四气调神大论篇第二"
+  },
+  "schema_explanation": "详细提取了春季养生的行为规范、情志要求及违背后的因果链条。"
+}

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识处理的演进式方法论 - 01fish 配图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 10% 8%, rgba(196,69,54,.18), transparent 16%),
+      radial-gradient(circle at 88% 10%, rgba(226,180,90,.14), transparent 14%),
+      linear-gradient(180deg, #161616 0%, #111111 100%);
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    padding: 86px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: rgba(0,0,0,.82);
+    backdrop-filter: blur(12px);
+  }
+  .toolbar button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-main { background: #C44536; color: #fff; }
+  .btn-sec { background: rgba(255,255,255,.14); color: #fff; }
+  .tip {
+    margin-bottom: 12px;
+    color: rgba(255,255,255,.45);
+    font-size: 13px;
+    letter-spacing: .4px;
+    text-align: center;
+  }
+  .canvas-wrap {
+    width: min(860px, 100%);
+    display: flex;
+    justify-content: center;
+  }
+  .sheet {
+    width: 800px;
+    min-height: 1120px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    box-shadow: 0 26px 80px rgba(0,0,0,.34);
+    background:
+      radial-gradient(circle at top left, rgba(196,69,54,.08), transparent 20%),
+      radial-gradient(circle at 92% 8%, rgba(226,180,90,.12), transparent 16%),
+      linear-gradient(180deg, #F5F0E6 0%, #F2EDE3 100%);
+  }
+  .brand {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(26,51,40,.42);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .brand svg { width: 19px; height: 19px; }
+  .page {
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    color: rgba(26,51,40,.26);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+  }
+  .content {
+    padding: 64px 42px 38px;
+    color: #183227;
+  }
+  .tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(26,51,40,.08);
+    color: rgba(26,51,40,.48);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .title {
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 900;
+    color: #183227;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(26,51,40,.68);
+    margin-bottom: 22px;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .formula-card {
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(26,51,40,.08);
+    border-radius: 16px;
+    padding: 14px 14px 13px;
+    min-height: 112px;
+  }
+  .formula-card .small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: rgba(26,51,40,.38);
+    margin-bottom: 8px;
+  }
+  .formula-card .main {
+    font-size: 22px;
+    line-height: 1.28;
+    font-weight: 900;
+    color: #183227;
+  }
+  .formula-card .accent {
+    color: #C44536;
+  }
+  .section {
+    margin-top: 16px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(26,51,40,.06);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #1A3328;
+  }
+  .section-head .label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.46);
+  }
+  .section-head .name {
+    font-size: 24px;
+    font-weight: 900;
+    color: #F2EDE3;
+  }
+  .section-head .note {
+    font-size: 12px;
+    color: rgba(255,255,255,.5);
+  }
+  .section-body {
+    background: rgba(255,255,255,.44);
+    padding: 18px 18px 20px;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .stage {
+    position: relative;
+    border-radius: 18px;
+    padding: 16px 14px 16px;
+    background: rgba(255,255,255,.76);
+    border: 1px solid rgba(26,51,40,.08);
+    min-height: 252px;
+  }
+  .stage-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: #fff;
+    background: #C44536;
+    margin-bottom: 12px;
+  }
+  .stage-title {
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 900;
+    color: #183227;
+    margin-bottom: 10px;
+  }
+  .stage-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(26,51,40,.7);
+    margin-bottom: 14px;
+  }
+  .stage-foot {
+    font-size: 12px;
+    line-height: 1.65;
+    color: rgba(26,51,40,.5);
+    padding-top: 12px;
+    border-top: 1px dashed rgba(26,51,40,.12);
+  }
+  .arrow-strip {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 12px;
+    color: rgba(26,51,40,.18);
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .panel {
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(26,51,40,.06);
+    background: rgba(255,255,255,.44);
+  }
+  .panel-dark {
+    background: linear-gradient(180deg, #1A3328 0%, #15271f 100%);
+    color: #F2EDE3;
+  }
+  .panel-title {
+    padding: 18px 20px 6px;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 900;
+  }
+  .panel-sub {
+    padding: 0 20px 18px;
+    font-size: 12px;
+    color: rgba(26,51,40,.54);
+  }
+  .panel-dark .panel-sub { color: rgba(255,255,255,.46); }
+  .mini-list {
+    padding: 0 18px 18px;
+    display: grid;
+    gap: 12px;
+  }
+  .mini-card {
+    border-radius: 16px;
+    padding: 14px 14px 13px;
+  }
+  .mini-card.light {
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(26,51,40,.08);
+  }
+  .mini-card.dark {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .mini-card .line1 {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .mini-card.light .line1 { color: #183227; }
+  .mini-card.dark .line1 { color: #F2EDE3; }
+  .mini-card .line2 {
+    font-size: 13px;
+    line-height: 1.72;
+  }
+  .mini-card.light .line2 { color: rgba(26,51,40,.66); }
+  .mini-card.dark .line2 { color: rgba(255,255,255,.62); }
+  .value-list {
+    padding: 2px 20px 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .value-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 14px 14px 12px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(26,51,40,.08);
+  }
+  .value-num {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(196,69,54,.12);
+    color: #C44536;
+    font-weight: 900;
+  }
+  .value-num span:first-child { font-size: 22px; line-height: 1; }
+  .value-num span:last-child { font-size: 10px; letter-spacing: 1px; }
+  .value-title {
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 900;
+    color: #183227;
+    margin-bottom: 4px;
+  }
+  .value-desc {
+    font-size: 13px;
+    line-height: 1.72;
+    color: rgba(26,51,40,.66);
+  }
+  .footnote {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(26,51,40,.05);
+    color: rgba(26,51,40,.62);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  @media (max-width: 860px) {
+    body { padding-left: 12px; padding-right: 12px; }
+    .canvas-wrap { overflow-x: auto; justify-content: flex-start; }
+    .sheet { flex-shrink: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn-main" onclick="downloadPng()">下载 PNG</button>
+    <button class="btn-sec" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+  <div class="tip">01fish 配图 · 单页信息图 · 1600px 宽导出</div>
+
+  <div class="canvas-wrap">
+    <div class="sheet" id="poster">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.45)" stroke-width="2.2" fill="none"/>
+          <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.24)" stroke-width="1.2" fill="none"/>
+          <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+          <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+          <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+          <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.45)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.45)" stroke-width="1.5" fill="none"/>
+        </svg>
+        <span>01fish</span>
+      </div>
+      <div class="page">INFOGRAPHIC 01</div>
+
+      <div class="content" id="export-root">
+        <div class="tag">KNOWLEDGE METHOD</div>
+        <div class="title">知识处理的演进式方法论</div>
+        <div class="subtitle">
+          核心不是先设计一套完美系统，而是从真实问题里反复提炼：先记录，后判断，再抽象，最后固化。
+        </div>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="small">PRINCIPLE 01</div>
+            <div class="main">演进 <span class="accent">&gt;</span> 设计</div>
+            <div class="subtitle" style="font-size:12px; line-height:1.7; margin:8px 0 0; color:rgba(26,51,40,.58);">多总结，少设计</div>
+          </div>
+          <div class="formula-card">
+            <div class="small">PRINCIPLE 02</div>
+            <div class="main">聚焦 <span class="accent">&gt;</span> 全面</div>
+            <div class="subtitle" style="font-size:12px; line-height:1.7; margin:8px 0 0; color:rgba(26,51,40,.58);">一次只做一件事</div>
+          </div>
+          <div class="formula-card">
+            <div class="small">PRINCIPLE 03</div>
+            <div class="main">实践 <span class="accent">&gt;</span> 理论</div>
+            <div class="subtitle" style="font-size:12px; line-height:1.7; margin:8px 0 0; color:rgba(26,51,40,.58);">好东西都是总结出来的</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="label">FOUR LAYERS</div>
+              <div class="name">四层递进</div>
+            </div>
+            <div class="note">从现象到方法的最短闭环</div>
+          </div>
+          <div class="section-body">
+            <div class="stages">
+              <div class="stage">
+                <div class="stage-num">1</div>
+                <div class="stage-title">观察现象</div>
+                <div class="stage-desc">先别急着解释世界。先把具体场景、具体动作、具体问题记下来。</div>
+                <div class="stage-foot">动作：记录案例<br>目标：留下可回看的原始材料</div>
+              </div>
+              <div class="stage">
+                <div class="stage-num">2</div>
+                <div class="stage-title">识别关键</div>
+                <div class="stage-desc">从一堆细节里找出真正影响结果的点，判断哪些值得继续投入。</div>
+                <div class="stage-foot">动作：评估价值<br>目标：避免把噪音当规律</div>
+              </div>
+              <div class="stage">
+                <div class="stage-num">3</div>
+                <div class="stage-title">提取模式</div>
+                <div class="stage-desc">把重复出现的有效做法压缩成模式，开始看到可迁移的规律。</div>
+                <div class="stage-foot">动作：发掘规律<br>目标：从个案走向复用</div>
+              </div>
+              <div class="stage">
+                <div class="stage-num">4</div>
+                <div class="stage-title">固化方法</div>
+                <div class="stage-desc">把模式写成文档、模板或工具，让它能稳定复现，而不是只存在脑子里。</div>
+                <div class="stage-foot">动作：文档化沉淀<br>目标：让经验变成系统资产</div>
+              </div>
+            </div>
+            <div class="arrow-strip">
+              <span>→</span>
+              <span>→</span>
+              <span>→</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="panel panel-dark">
+            <div class="panel-title">三小原则</div>
+            <div class="panel-sub">低摩擦起步，靠小闭环逼近正确答案</div>
+            <div class="mini-list">
+              <div class="mini-card dark">
+                <div class="line1">小粒度</div>
+                <div class="line2">从一个真实小问题开始，不追求一上来覆盖全部场景。</div>
+              </div>
+              <div class="mini-card dark">
+                <div class="line1">小工具</div>
+                <div class="line2">用最轻的表单、清单、模板先承载方法，先降低使用门槛。</div>
+              </div>
+              <div class="mini-card dark">
+                <div class="line1">小周期</div>
+                <div class="line2">尽快得到反馈，尽快修正，把迭代速度当成方法质量的一部分。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">价值导向</div>
+            <div class="panel-sub">知识处理的意义，不在“看起来系统”，而在“减少真实损耗”</div>
+            <div class="value-list">
+              <div class="value-item">
+                <div class="value-num"><span>01</span><span>VALUE</span></div>
+                <div>
+                  <div class="value-title">防止重复犯错</div>
+                  <div class="value-desc">把隐性知识显性化，让踩过的坑不再只靠记忆维持。</div>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-num"><span>02</span><span>VALUE</span></div>
+                <div>
+                  <div class="value-title">降低认知负荷</div>
+                  <div class="value-desc">把判断路径标准化，让人少想一遍“这次该怎么开始”。</div>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-num"><span>03</span><span>VALUE</span></div>
+                <div>
+                  <div class="value-title">提高复用效率</div>
+                  <div class="value-desc">模式一旦可迁移，同类问题就能复用同一套处理框架。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footnote">
+          这套方法论的关键，不是先做大而全的知识系统，而是把“案例 → 规律 → 方法 → 文档”的链条跑顺。
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  async function downloadPng() {
+    const node = document.getElementById('poster');
+    const width = 800;
+    const height = Math.ceil(node.getBoundingClientRect().height);
+    const styles = Array.from(document.querySelectorAll('style')).map((tag) => tag.textContent).join('\n');
+    const serialized = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+        <foreignObject width="100%" height="100%">
+          <div xmlns="http://www.w3.org/1999/xhtml">
+            <style>${styles}</style>
+            ${node.outerHTML}
+          </div>
+        </foreignObject>
+      </svg>
+    `;
+    const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement('canvas');
+      canvas.width = width * 2;
+      canvas.height = height * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      ctx.fillStyle = '#F2EDE3';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      const link = document.createElement('a');
+      link.download = '知识处理的演进式方法论_01fish配图.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      alert('当前浏览器未允许 SVG foreignObject 导出，可改用“打印 / 导出 PDF”，或在 Chrome 中打开此文件。');
+    };
+    img.src = url;
+  }
+</script>
+</body>
+</html>

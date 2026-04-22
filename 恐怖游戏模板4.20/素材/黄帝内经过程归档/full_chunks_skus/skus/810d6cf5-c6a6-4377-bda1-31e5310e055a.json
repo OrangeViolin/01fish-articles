@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "uuid": "810d6cf5-c6a6-4377-bda1-31e5310e055a",
+    "name": "五星应常不应卒原则",
+    "source_ref": {
+      "chunk_id": "chunk_0028",
+      "book_index": 0,
+      "snippet": "卒然而动者，气之交变也，其不应焉。故曰：应常不应卒。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "五运之气",
+      "五星"
+    ],
+    "prerequisites": [
+      "五运太过或不及",
+      "五星运行观测"
+    ],
+    "constraints": [
+      "不适用于突然的气候交变（气之交变）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (五运随天道而行) THEN (五星与岁运相应); IF (卒然而动/气之交变) THEN (五星不应)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 基本原则：五运如果随天道而行，肯定与五星相应。\n2. 例外情况：突然而来的胜复变动，是由于气候的交相变化，五星不和它相应。\n3. 结论：所谓“五星应常规而不应突变”，就是这个道理。\n4. 对应关系：五星各从其天运之气（岁运）进行对应。",
+    "variables": [
+      {
+        "name": "五运",
+        "type": "Concept",
+        "description": "木、火、土、金、水五运的太过、不及"
+      },
+      {
+        "name": "五星",
+        "type": "Object",
+        "description": "岁星（木）、荧惑（火）、镇星（土）、太白（金）、辰星（水）"
+      },
+      {
+        "name": "气之交变",
+        "type": "Condition",
+        "description": "气候突然发生的胜复变动"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Decision",
+    "result_template": "判断五星变化是否代表岁运的正常征应"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "五运六气",
+      "天文历法"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "提取了关于五星与五运对应关系的核心原则，区分了常规与突变情况下的不同表现。"
+}

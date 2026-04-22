@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "eab879f5-12ea-4118-b05a-bd358c69bdfa",
+    "name": "针刺补虚法（追之）",
+    "source_ref": {
+      "chunk_id": "chunk_0024",
+      "book_index": 0,
+      "snippet": "持针勿置，以定其意，候呼内针，气出针入...是谓追之。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "虚证患者",
+      "精气不足者"
+    ],
+    "prerequisites": [
+      "确定患者为虚证",
+      "医者定神定志"
+    ],
+    "constraints": [
+      "不适用于实证",
+      "需严格配合呼吸"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (确诊为虚证且气不足) THEN 执行补虚操作"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 准备阶段：拿着针先不要立即刺入（持针勿置），必须定神定志（以定其意）。\n2. 进针时机：等待病人呼气之时下针（候呼内针）。\n3. 进针手法：呼气出而针入（气出针入）。此时针孔四周紧密，使精气没有地方泄去。\n4. 留针与出针：\n   - 待气正实的时候（方实），迅速把针拔出（疾出针）。\n   - 气入而针出（气入针出）。\n5. 封闭机制：\n   - 针下的热气不能随针而出（热不得还）。\n   - 等于堵住了散失之路，闭塞其门。\n6. 效果：邪气散去，人的精气得以保存。\n7. 总体原则：不论入针还是出针都要不失时机（动无后时），使已得之气不致外泄，未至之气能够引导而来。\n\n此法称为“追之”（补法）。",
+    "variables": [
+      {
+        "name": "呼吸相位",
+        "type": "Physiological",
+        "description": "呼气时进针"
+      },
+      {
+        "name": "针孔密闭性",
+        "type": "State",
+        "description": "需封闭以防精气外泄"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "精气得以保存并充实，实现补虚效果。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸",
+      "治则治法"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "详细拆解了补法的全过程，特别是“候呼内针”和“闭塞其门”以保存精气的核心逻辑。"
+}

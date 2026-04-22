@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "f1ef5d98-37ac-42a5-a191-ef9c626f0354",
+    "name": "金星与爱情亲密关系",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Venus is significator or at least co-significator of all expressions of love."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "金星",
+      "爱情",
+      "亲密关系"
+    ],
+    "prerequisites": [
+      "理解不同类型的爱"
+    ],
+    "constraints": [
+      "火星也参与性欲方面"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析爱情和亲密关系) THEN 考察金星位置"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "金星与爱情、亲密关系的关系：\n1. 爱的类型：\n   - 情欲之爱\n   - 兄弟之爱\n   - 精神之爱\n   - 母性之爱\n2. 关系特征：\n   - 强烈的喜欢感\n   - 感情\n   - 温柔\n   - 奉献\n   - 尤其是有火星参与时，淫欲的激情和欲望\n3. 金星的角色：\n   - 所有爱情表达的象征星或至少共同象征星\n   - 尤其是浪漫爱情\n4. 浪漫爱情：\n   - 可能有也可能没有性结果\n   - 但总是有性光环\n5. 性爱中的角色区分：\n   - 金星代表性爱中被动、吸引、分享的方面\n   - 与其伙伴火星不同，火星的工作是追逐和征服\n   - 金星可与调情和前戏相关\n   - 火星与穿透相关\n6. 更广泛的意义：\n   - 金星是最广泛意义上的爱情和享受的象征星\n   - 描述我们对所有社交互动的态度\n   - 描述我们是否是派对动物\n   - 是否善于社交、不善社交或反社交",
+    "variables": [
+      {
+        "name": "爱情类型",
+        "type": "类型",
+        "description": "不同类型的爱"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述个体在爱情和亲密关系中的态度和模式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "关系分析"
+    ],
+    "importance": "high",
+    "source_section": "Venus, Love and Intimacy"
+  },
+  "schema_explanation": "爱情和亲密关系是金星的核心领域"
+}

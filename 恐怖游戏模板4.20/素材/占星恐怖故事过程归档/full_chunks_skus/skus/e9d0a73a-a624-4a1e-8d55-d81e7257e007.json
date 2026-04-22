@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "e9d0a73a-a624-4a1e-8d55-d81e7257e007",
+    "name": "社会行星在第六宫的配置",
+    "source_ref": {
+      "chunk_id": "chunk_0089",
+      "book_index": 0,
+      "snippet": "Jupiter in the Sixth implies work concerned with future..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星",
+      "土星"
+    ],
+    "prerequisites": [
+      "行星落入第六宫"
+    ],
+    "constraints": [
+      "仅限社会行星"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (社会行星位于第六宫) THEN (根据具体行星应用特征)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 木星在第六宫：\n   - 工作性质：与未来有关的工作（出版、教育、法律、旅行）；以运气为特征的职业（股市、博彩）。\n   - 运势：无论实际工作是什么，通常很幸运地找到工作。\n   - 同事：常来自不同文化和背景，有助于个人了解世界。\n   - 健康：因过度放纵食物或饮酒而受损，导致肝脏压力；生长障碍和生长物（如癌症）也可能被指出，但治疗结果通常非常积极。\n   - 兴趣：通常喜爱马。\n\n2. 土星在第六宫：\n   - 极端表现：疑病症患者，对身体崩溃的焦虑导致负责健康并努力保持健康。\n   - 身体管理：健身狂热者的标志，将身体作为防御，甚至使其坚硬如石。\n   - 工作态度：工作狂，不害怕承担责任，愿意投入时间，通常有很强的组织技能。\n   - 职业类型：涉及规划、结构、效率、组织或遵守时间表（火车司机、建筑师）。\n   - 限制：可能因害怕晋升带来的责任而止步不前；或表示负责任的工作、害怕责任或工作机会匮乏（如高失业率地区）。\n   - 家庭影响：父亲的工作生活可能深受疾病影响。\n   - 宠物：饲养甲壳类、爬行动物或两栖动物（或其他皮厚生物）。",
+    "variables": [
+      {
+        "name": "Planet",
+        "type": "Celestial Body",
+        "description": "具体的社会行星（木、土）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "描述工作与未来/结构的关系、健康管理的纪律性及职业限制"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "社会行星"
+    ],
+    "importance": "high",
+    "planet_group": "Social"
+  },
+  "schema_explanation": "添加了planet_group字段以区分行星层级"
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "f94b0f3c-30f2-4641-8ca4-a49f1f4b47e8",
+    "name": "水星与思维功能",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury nevertheless has much to say about our mental processes."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "思维过程"
+    ],
+    "prerequisites": [
+      "星盘分析"
+    ],
+    "constraints": [
+      "无法从星盘判断智力水平"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析思维处理方式) THEN 考察水星位置"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星与思维功能的关系：\n1. 重要限制：无法从星盘判断智力\n   - 智力很大程度上是习得的\n   - 因此智力本身也是水星过程\n2. 水星描述的思维维度：\n   - 如何消化信息\n   - 如何处理信息\n   - 根据个人世界观（由星盘其他部分显示）进行信息处理\n3. 赫尔墨斯作为众神信使的象征：\n   - 唯一能去任何地方的神\n   - 能与凡人对话\n   - 能与神对话\n   - 能在两者之间传递信息\n4. 思维的无界限性：\n   - 身体可能无法到达任何地方\n   - 但在头脑中应该能够到达任何地方",
+    "variables": [
+      {
+        "name": "信息处理方式",
+        "type": "模式",
+        "description": "个体处理信息的独特方式"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述个体的思维处理特征和认知风格"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "认知心理学"
+    ],
+    "importance": "medium",
+    "source_section": "Mental Functioning"
+  },
+  "schema_explanation": "思维功能是水星的核心领域之一"
+}

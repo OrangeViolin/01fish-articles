@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "05490e03-0c06-435f-a51f-2de1b7c59509",
+    "name": "水星落入第四宫",
+    "source_ref": {
+      "chunk_id": "chunk_0124",
+      "book_index": 0,
+      "snippet": "家庭环境中充满沟通和活动，可能有游牧倾向，早年教育背景多样。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人本命星盘"
+    ],
+    "prerequisites": [
+      "水星位于第四宫"
+    ],
+    "constraints": [
+      "受落座星座和整体星盘影响"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星位于第四宫) THEN 应用以下沟通与环境模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 教育背景：有些人接受家庭教育，而另一些人则被送往寄宿学校。\n2. 智力氛围：许多人来自一个餐桌上经常有讨论的家庭环境，有时这表明具有知识分子背景。\n3. 家庭活动：无论情况如何，家庭环境中往往有很多进出往来，以及大量的沟通——也许每个房间都有电话、收音机、报纸、杂志和电视。\n4. 环境创造：个体可能来自这种背景，或者自己创造这种环境。\n5. 职业倾向：可能涉足房地产事务。\n6. 性格特质：根据落座位置和整体星盘，这里的水星可能会给本性增加一种游牧、不安分的特质。这非常适合住在拖车或其他类型移动房屋的人。\n7. 父母与手足：有些人的父母从事教育或传播工作。兄弟姐妹可能扮演父母的角色。",
+    "variables": [
+      {
+        "name": "水星",
+        "type": "行星",
+        "description": "代表沟通、思维、学习方式和兄弟姐妹"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "描述家庭中的智力交流氛围、居住流动性以及与房地产或教育相关的家庭联系。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "沟通模式"
+    ],
+    "importance": "medium",
+    "schema_explanation": "标准结构"
+  },
+  "schema_explanation": "标准结构"
+}

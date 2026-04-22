@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "844a9913-53db-4027-95e7-c366b19be222",
+    "name": "水元素特征与情感解读",
+    "source_ref": {
+      "chunk_id": "chunk_0091",
+      "book_index": 0,
+      "snippet": "Water... lubricates, cleanses... goes to the lowest point. Emotional security."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星图",
+      "巨蟹座",
+      "天蝎座",
+      "双鱼座"
+    ],
+    "prerequisites": [
+      "星图中有水元素强调"
+    ],
+    "constraints": [
+      "过度发展会导致情感淹没、依赖性或界限模糊"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析水元素巨蟹座、天蝎座或双鱼座) OR (评估情感深度、安全感和潜意识) THEN 应用此描述"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心特质分析：\n   - 形式多样（溪流、雨、池塘、海），湿润、润滑、清洁、无生命不可存。\n   - 无自身形状，随容器变色，且总是流向最低点。\n   - 比其他元素更内向和低沉。\n\n2. 情感归属：\n   - 关注情感安全和归属感。\n   - 巨蟹座：家庭提供归属感。\n   - 天蝎座：紧张亲密关系。\n   - 双鱼座：与宇宙合二为一的感觉，精神归属。\n\n3. 行为模式：\n   - 反射性：像水在杯中一样，反映所陪伴的人。\n   - 印象深：易受影响（天蝎座较弱），吸收周围感觉、微妙差别。\n   - 理想情况：吸收所需的，其余流走。\n\n4. 防御机制：\n   - 因敏感感到脆弱暴露，倾向于保护性（通常是自我保护）和保密。\n   - “静水流深”：所见即所得，更多内容潜藏水下。\n\n5. 共情能力：\n   - 最佳状态：最具共情力和反应力的元素，能感同身受。\n\n6. 过度发展 的表现：\n   - “水logged”：被吸收的东西淹没和压倒。\n   - 界限模糊：不知道自己在哪里结束，他人从哪里开始。\n   - 粘人、需求多、依赖、非理性、操纵性强，过度认同周围发生的一切。",
+    "variables": [
+      {
+        "name": "Emotional_Depth",
+        "type": "Psychological",
+        "description": "个体感受和处理情感细微差别的深度"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "描述个体的情感敏感度、归属感需求、共情能力及情绪淹没的风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "元素分析",
+      "情感心理"
+    ],
+    "importance": "high",
+    "element_type": "Water"
+  },
+  "schema_explanation": "element_type标识水元素，聚焦于深层情感和潜意识领域的知识提取。"
+}

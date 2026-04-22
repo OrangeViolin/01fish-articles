@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "c72ed142-f3bd-4b9f-9cd6-a63de58e578d",
+    "name": "第十一宫核心主题与功能",
+    "source_ref": {
+      "chunk_id": "chunk_0164",
+      "book_index": 0,
+      "snippet": "Traditionally the Eleventh House is associated with friends, groups, hopes and wishes."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图第十一宫分析"
+    ],
+    "prerequisites": [
+      "理解第十宫与第十一宫的递进关系"
+    ],
+    "constraints": [
+      "需与第五宫形成对比理解，不能孤立解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析第十一宫的基本含义和功能 THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 第十一宫传统关联领域：\n   - 朋友、团体、希望与愿望\n   - 关键词：兄弟情谊（fraternity）——为共同目的或兴趣而联合的人群\n\n2. 第十宫与第十一宫的递进关系：\n   - 第十宫：为自己做事、追求地位、社会位置、实现父母抱负（无论是否实现或被意识理解）——本质上是自我提升\n   - 第十一宫：开始思考社会、与他人共处、为某种社会事业运用在第十宫获得的权威\n\n3. 团体活动类型：\n   - 社交型：与朋友共度时光、加入扶轮社、妇女协会\n   - 社会事业型：支持环保团体、加入抗议团体\n   - 兴趣型：加入音乐家乐队、共济会、园艺团体\n   - 核心特征：与朋友在一起的同时以某种方式推动社会进步\n\n4. 政治特质分析：\n   - 与第五宫对比：第五宫可能独自制陶，第十一宫则与一群制陶者一起\n   - 共同目的、共同价值观、亲属般的联结感\n   - 政治性来源：当个体为共同目的聚集时，他们希望他人加入他们的事业，或希望该事业对所有人开放\n   - 希望与愿望：团体所有成员共享的、关于团结他们的事业或主题的未来愿景\n\n5. 团体中的角色定位：\n   - 第十一宫描述我们在团体中的状态、与多人相处的方式\n   - 适用场景：包括某些工作环境（团队工作）\n   - 核心定位：平等者中的平等——既不是老板也不是下属\n   - 社会约束：与同龄人的社会规范和价值观绑定——这是星盘中与同辈压力相关的区域\n\n6. 与第五宫的对比框架：\n   - 娱乐：第五宫关联娱乐，第十一宫更偏向大众娱乐（全国性体育赛事或音乐会）\n   - 焦点：第五宫以艺术家为中心，第十一宫事物变得去中心化\n   - 玩耍与玩伴：第五宫关于玩耍（孩子学习社交的方式），第十一宫关注玩伴\n   - 特殊性：第五宫个体关注自己特殊、重要、独特；第十一宫传递的信息是'没有人比其他人更特殊'\n   - 行星意义：第十一宫的行星展示我们对社会及所加入的小团体和团队的个体贡献",
+    "variables": [
+      {
+        "name": "house_theme",
+        "type": "Concept",
+        "description": "宫位核心主题"
+      },
+      {
+        "name": "group_dynamics",
+        "type": "Pattern",
+        "description": "团体动态模式"
+      },
+      {
+        "name": "peer_relationship",
+        "type": "Relationship",
+        "description": "同辈关系类型"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供第十一宫的基础框架理解，用于指导后续行星落点解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "第十一宫"
+    ],
+    "importance": "high",
+    "house_number": 11,
+    "theme": "团体与社交"
+  },
+  "schema_explanation": "添加theme字段标识宫位核心主题，便于知识分类"
+}

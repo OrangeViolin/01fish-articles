@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "394bf148-03d3-43b7-8a75-ae7fa7fdfbab",
+    "name": "水星在白羊座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Other people are inevitably going to feel rather slow to the Mercury in Aries person."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在白羊座的人"
+    ],
+    "prerequisites": [
+      "水星在白羊座的位置"
+    ],
+    "constraints": [
+      "需结合太阳位置综合分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在白羊座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在白羊座的特质：\n1. 思维特点：\n   - 别人不可避免地会感觉相当慢\n   - 喜欢快速直击要点——问题的核心\n   - 不绕弯子\n   - 快速思维\n   - 快速说话\n   - 通常直率\n2. 决策能力：\n   - 即时决策能力\n   - 有时能快速找到问题的解决方案\n3. 负面倾向：\n   - 谈判和看到他人观点可能不太容易\n   - 可能有过早下结论的倾向\n   - 可能为他人说话或做决定\n4. 课堂和沟通情境：\n   - 迫不及待地想给出答案\n   - 本质上是在竞争说'我知道'\n5. 学习行为：\n   - 经常是在书上写字的人（在文本上留下个人印记）\n   - 或划线或高亮要点\n6. 太阳也在白羊座时：这些特质更加明显",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "白羊座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在白羊座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Aries"
+  },
+  "schema_explanation": "星座位置解读是占星学的核心应用"
+}

@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "2c741989-aebe-4d11-8ac4-96e504f5bfee",
+    "name": "行星相位解读通用指南",
+    "source_ref": {
+      "chunk_id": "chunk_0070",
+      "book_index": 0,
+      "snippet": "They will tend to be more accurate when the aspect is a tight one..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘",
+      "行星相位"
+    ],
+    "prerequisites": [
+      "相位类型（主要相位）",
+      "相位容许度"
+    ],
+    "constraints": [
+      "五分角",
+      "十二分之五角",
+      "十二分之七角"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要解读星盘中的行星组合) THEN (应用本指南)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 准确性判断：\n   - 相位越紧密，解读通常越准确。\n   - 当相位为合相或硬相位时，这些注释最为准确。\n2. 软相位处理：\n   - 宽松的软相位效果通常可以忽略不计。\n   - 对于紧密的软相位，解读应结合注释本身对三分相或六分相的理解，从而得出更柔和、更恰当的解读。\n3. 适用范围调整：\n   - 虽然内容主要针对人类星盘解读，但很容易调整用于其他类型的图表研究及预测工作。\n4. 适用相位限制：\n   - 这些注释仅适用于主要相位。\n   - 不适用于梅花相位、五分相和七分相，这些相位必须单独研究。\n5. 参考资源：\n   - 如需更详细的行星组合解读帮助，请参阅《Aspects in Astrology》一书。",
+    "variables": [
+      {
+        "name": "aspect_tightness",
+        "type": "String",
+        "description": "相位的紧密程度（紧密/宽松）"
+      },
+      {
+        "name": "aspect_type",
+        "type": "String",
+        "description": "相位类型（合相、硬相位、软相位）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "获得针对特定相位性质的调整后解读策略。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "相位分析"
+    ],
+    "importance": "high",
+    "source_reference": "Aspects in Astrology (Element, 1989, Rider, 2001)"
+  },
+  "schema_explanation": "添加'source_reference'字段是因为文本明确提到了详细参考书籍，这对进一步研究至关重要。"
+}

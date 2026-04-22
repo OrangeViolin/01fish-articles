@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "307e070b-d5b2-4424-84b1-3898047be445",
+    "name": "冥王星在第十宫的解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0164",
+      "book_index": 0,
+      "snippet": "Pluto in the Tenth House... careers in refuse, sewage, psychology..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中有冥王星落在第十宫的个体"
+    ],
+    "prerequisites": [
+      "已确认冥王星位于第十宫"
+    ],
+    "constraints": [
+      "需结合整体星盘综合分析，不能仅凭此单一配置下结论"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 冥王星位于第十宫 THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 职业领域可能性分析：\n   - 冥王星在第十宫可能指向的职业领域包括：垃圾处理、污水处理、心理学、殡葬业、医学、核能及核研究\n   - 这些职业的共同特征：涉及转化、净化、深层心理或危险元素\n\n2. 权威关系动态分析：\n   - 核心主题：对被权威人物支配的恐惧\n   - 根源追溯：通常源于早期生活中有支配型父母或其他威胁性、令人恐惧的权威人物的经历\n   - 心理影响：可能导致个体将广阔世界本身视为可怕之地\n   - 应对机制：选择一个可以躲避公众审视的职业\n\n3. 权力动态的双向可能性：\n   - 冥王星所在之处是'我们可以迫害他人或被他人迫害'的地方\n   - 路径A：被系统压垮\n   - 路径B：被权力位置吸引，在那里可以感到'不可战胜'\n\n4. 职场破坏主题：\n   - 破坏老板或被老板破坏（如果此人出名，则被公众破坏）是明显的主题\n   - 权力斗争是核心议题\n\n5. 职业风险预警：\n   - 在职业生涯中至少被裁员一次的可能性很高\n   - 这是此配置的典型职业生命周期特征",
+    "variables": [
+      {
+        "name": "pluto_position",
+        "type": "House",
+        "description": "冥王星所在宫位，此处特指第十宫"
+      },
+      {
+        "name": "authority_dynamics",
+        "type": "Pattern",
+        "description": "与权威人物的关系模式"
+      },
+      {
+        "name": "career_field",
+        "type": "List",
+        "description": "潜在职业领域列表"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供关于职业选择倾向、权威关系模式、潜在职场挑战的综合解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "冥王星"
+    ],
+    "importance": "high",
+    "house_number": 10,
+    "planet": "Pluto"
+  },
+  "schema_explanation": "添加house_number和planet字段以便于分类检索和知识管理"
+}

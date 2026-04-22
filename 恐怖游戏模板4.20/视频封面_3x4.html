@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>把古籍扔给 AI - 视频封面 3:4</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Long+Cang&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px;
+    font-family: -apple-system, 'PingFang SC', sans-serif;
+  }
+
+  .toolbar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    background: rgba(0,0,0,0.8);
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: flex;
+    gap: 12px;
+  }
+  .toolbar button {
+    background: #C44536;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .toolbar button:hover { background: #A73A2C; }
+  .toolbar .info {
+    color: #aaa;
+    font-size: 12px;
+    align-self: center;
+  }
+
+  /* 3:4 竖版封面 1080 x 1440 */
+  .cover {
+    width: 1080px;
+    height: 1440px;
+    position: relative;
+    overflow: hidden;
+    background: #0a0404;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+  }
+
+  /* 背景：红黑纹理 */
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(196,69,54,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 80%, rgba(120,20,20,0.35) 0%, transparent 50%),
+      linear-gradient(180deg, #0a0404 0%, #1a0808 40%, #0a0404 100%);
+  }
+
+  /* 血管纹路 */
+  .veins {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 85%, rgba(180,30,30,0.15) 0%, transparent 8%),
+      radial-gradient(circle at 88% 15%, rgba(180,30,30,0.1) 0%, transparent 6%);
+    mix-blend-mode: screen;
+  }
+
+  /* 噪点叠加 */
+  .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='0.8'/></svg>");
+  }
+
+  /* 顶部钩子 */
+  .hook {
+    position: absolute;
+    top: 80px;
+    left: 60px;
+    right: 60px;
+    z-index: 10;
+    text-align: center;
+  }
+  .hook-line1 {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 62px;
+    color: #f4ebd4;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(196,69,54,0.3);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hook-line2 {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 72px;
+    color: #C44536;
+    letter-spacing: 6px;
+    font-weight: 900;
+    text-shadow:
+      0 0 20px rgba(196,69,54,0.6),
+      0 4px 12px rgba(0,0,0,0.9),
+      2px 2px 0 #3a0a0a;
+    line-height: 1.2;
+  }
+  .hook-tail {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 120px;
+    color: #C44536;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow:
+      0 0 30px rgba(196,69,54,0.7),
+      0 6px 16px rgba(0,0,0,0.95),
+      3px 3px 0 #3a0a0a;
+    margin-top: 20px;
+    letter-spacing: 12px;
+  }
+
+  /* 中部主视觉区 */
+  .visual {
+    position: absolute;
+    top: 520px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 820px;
+    height: 540px;
+    z-index: 5;
+    border: 4px solid #3a1a1a;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.8),
+      0 0 40px rgba(196,69,54,0.3),
+      inset 0 0 80px rgba(0,0,0,0.4);
+    overflow: hidden;
+    background: #000;
+  }
+  .visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.1) saturate(1.15);
+  }
+  .visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.5) 100%),
+      linear-gradient(0deg, transparent 80%, rgba(0,0,0,0.3) 100%);
+    pointer-events: none;
+  }
+
+  /* 印章 */
+  .stamp {
+    position: absolute;
+    top: 540px;
+    right: 90px;
+    width: 110px;
+    height: 110px;
+    z-index: 8;
+    border: 5px solid #C44536;
+    background: rgba(196,69,54,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transform: rotate(-8deg);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  }
+  .stamp-text {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #C44536;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(196,69,54,0.5);
+  }
+  .stamp-en {
+    font-family: serif;
+    color: rgba(196,69,54,0.7);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* 底部标题区 */
+  .title-block {
+    position: absolute;
+    bottom: 80px;
+    left: 60px;
+    right: 60px;
+    z-index: 10;
+    text-align: center;
+  }
+  .subtitle {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 44px;
+    color: #d8c9a3;
+    letter-spacing: 8px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    margin-bottom: 20px;
+  }
+  .main-title {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 96px;
+    color: #f4ebd4;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-shadow:
+      0 0 24px rgba(196,69,54,0.4),
+      0 6px 12px rgba(0,0,0,0.95),
+      3px 3px 0 #1a0404;
+    line-height: 1.1;
+  }
+  .main-title .accent {
+    color: #C44536;
+    text-shadow:
+      0 0 30px rgba(196,69,54,0.9),
+      0 6px 12px rgba(0,0,0,0.95),
+      3px 3px 0 #1a0404;
+  }
+
+  /* 角标 */
+  .brand {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 20;
+    color: rgba(244,235,212,0.7);
+    font-size: 18px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    background: rgba(0,0,0,0.3);
+    padding: 8px 14px;
+    border: 1px solid rgba(196,69,54,0.4);
+    backdrop-filter: blur(4px);
+  }
+  .brand .dot {
+    color: #C44536;
+    margin: 0 2px;
+  }
+
+  /* 右下角提示 */
+  .tag {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    z-index: 20;
+    color: rgba(244,235,212,0.5);
+    font-size: 16px;
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+
+  /* 左侧竖排装饰 */
+  .side-deco {
+    position: absolute;
+    top: 90px;
+    right: 50px;
+    z-index: 10;
+    writing-mode: vertical-rl;
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 22px;
+    color: rgba(196,69,54,0.6);
+    letter-spacing: 8px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+  }
+  .side-deco-left {
+    right: auto;
+    left: 50px;
+    color: rgba(244,235,212,0.35);
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="info">1080 × 1440 · 3:4</span>
+    <button onclick="downloadCover()">下载 PNG</button>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="bg-layer"></div>
+    <div class="veins"></div>
+    <div class="noise"></div>
+
+    <div class="brand">01fish<span class="dot">·</span>中式恐怖</div>
+
+    <div class="side-deco side-deco-left">子时·勿照镜</div>
+    <div class="side-deco">青线上游·按内关</div>
+
+    <div class="hook">
+      <div class="hook-line1">我以为继承的是老药铺</div>
+      <div class="hook-line2">没想到继承的是</div>
+      <div class="hook-tail">......</div>
+    </div>
+
+    <div class="visual">
+      <img src="黄帝内经.png" alt="黄帝内经">
+    </div>
+
+    <div class="stamp">
+      <div class="stamp-text">高能</div>
+      <div class="stamp-en">WARNING</div>
+    </div>
+
+    <div class="title-block">
+      <div class="subtitle">把任意古籍扔进 AI</div>
+      <div class="main-title">变成<span class="accent">恐怖游戏</span></div>
+    </div>
+
+    <div class="tag">// pdf2app 生成</div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+  async function downloadCover() {
+    const el = document.getElementById('cover');
+    const canvas = await html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#0a0404',
+      width: 1080,
+      height: 1440
+    });
+    const link = document.createElement('a');
+    link.download = '恐怖游戏模板_视频封面_1080x1440.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+</script>
+</body>
+</html>

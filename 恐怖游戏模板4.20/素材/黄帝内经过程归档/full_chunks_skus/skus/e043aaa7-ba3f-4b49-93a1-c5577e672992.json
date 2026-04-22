@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "e043aaa7-ba3f-4b49-93a1-c5577e672992",
+    "name": "秋季养收养生法则",
+    "source_ref": {
+      "chunk_id": "chunk_0002",
+      "book_index": 0,
+      "snippet": "秋季三个月，是草木自然成熟的季节...使意志保持安定"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人类",
+      "养生人群"
+    ],
+    "prerequisites": [
+      "处于秋季（农历七、八、九月）"
+    ],
+    "constraints": [
+      "不适用于其他季节",
+      "违背此法则会导致后续季节疾病"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (当前季节 = 秋季) THEN 执行秋季养生程序"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 环境认知：秋季是草木自然成熟（容平）的季节，天气劲急，地气清明。\n2. 起居作息：应当早卧早起，活动时间与鸡相仿（早卧早起，与鸡俱兴）。\n3. 精神调养（核心）：使意志保持安定。\n   - 具体方法：精神内守，不急不躁（精神内守不急不躁）。\n   - 目的：使秋天肃杀之气得以平和，不使意志外驰。\n4. 生理效应：使肺气得到匀整（使肺气得到匀整）。\n5. 理论依据：这是适应秋天“收养”的道理。\n6. 违背后果：\n   - 直接后果：损伤肺气。\n   - 延时后果：到了冬天会生飧泄病（完谷不化的泄泻）。\n   - 推理：因为秋天收养的基础差，供给冬天潜藏之气的能力也就差了。",
+    "variables": [
+      {
+        "name": "作息时间",
+        "type": "Time",
+        "description": "早卧早起，与鸡俱兴"
+      },
+      {
+        "name": "精神状态",
+        "type": "State",
+        "description": "安定、内守、不急不躁、不外驰"
+      },
+      {
+        "name": "目标脏腑",
+        "type": "Organ",
+        "description": "肺"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Health_Status",
+    "result_template": "若实施正确，肺气匀整，冬季不患飧泄；若实施错误，损肺气，冬季患飧泄"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医",
+      "季节养生",
+      "四时",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "season": "Autumn"
+  },
+  "schema_explanation": "增加了season字段以明确适用的季节，importance设为high因为涉及到阴阳平衡的核心原则"
+}

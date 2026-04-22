@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "88ca9e68-9bca-4fd0-a93c-ff55efdf5962",
+    "name": "女子七岁生长发育周期",
+    "source_ref": {
+      "chunk_id": "chunk_0001",
+      "book_index": 0,
+      "snippet": "女子七岁，肾气盛...二七而天癸至...七七，任脉虚...无子也"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "女性"
+    ],
+    "prerequisites": [
+      "肾气正常发育"
+    ],
+    "constraints": [
+      "先天禀赋不足者可能不符合此规律"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (女性年龄增长) THEN (根据年龄判断生理状态)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 七岁：肾气充盛，牙齿更换，毛发生长。\n2. 二七（14岁）：\n   - 天癸（先天肾之精水）发育成熟\n   - 任脉通畅\n   - 太冲脉旺盛\n   - 月事（月经）按时而下\n   - 具备生育能力（有子）\n3. 三七（21岁）：肾气平和充盛，智齿（真牙）生长，身高长到极点。\n4. 四七（28岁）：筋骨坚强，毛发长到极点，身体最强壮。\n5. 五七（35岁）：阳明脉衰，面部开始枯槁，头发开始脱落。\n6. 六七（42岁）：三阳脉（太阳、阳明、少阳）之气在上部衰退，面部全部枯槁，头发开始变白。\n7. 七七（49岁）：\n   - 任脉空虚\n   - 太冲脉衰微\n   - 天癸枯竭\n   - 地道不通（断经）\n   - 形体衰老，不再具备生育能力（无子）。",
+    "variables": [
+      {
+        "name": "天癸",
+        "type": "substance",
+        "description": "促进生殖机能发育成熟的物质"
+      },
+      {
+        "name": "任脉/太冲脉",
+        "type": "meridian",
+        "description": "主调月经、妊育胎儿的经脉"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Physiological_State",
+    "result_template": "根据年龄判断肾气充盛程度及生殖能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "生理学",
+      "女性健康",
+      "生命周期"
+    ],
+    "importance": "high",
+    "source_chapter": "上古天真论篇第一"
+  },
+  "schema_explanation": "提取了具体的年龄节点和对应的生理变化，这是中医妇科生理的核心基础。"
+}

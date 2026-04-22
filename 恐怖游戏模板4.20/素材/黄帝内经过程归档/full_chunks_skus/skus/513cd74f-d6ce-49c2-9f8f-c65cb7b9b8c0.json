@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "513cd74f-d6ce-49c2-9f8f-c65cb7b9b8c0",
+    "name": "四时针刺法与胸腹刺禁忌",
+    "source_ref": {
+      "chunk_id": "chunk_0009",
+      "book_index": 0,
+      "snippet": "春刺散俞...冬刺俞窍于分理...中心者环死，中脾者五日死"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "针刺治疗",
+      "四时病证",
+      "胸腹部位针刺"
+    ],
+    "prerequisites": [
+      "根据季节进行针刺",
+      "或需要在胸腹部位施针"
+    ],
+    "constraints": [
+      "必须严格避开五脏"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要施针) THEN 根据季节选择部位/深度；IF (刺胸腹) THEN 必须避开五脏"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 春季刺法：\n   - 部位：经脉散俞穴及肌肉分理。\n   - 手法：出血即止针。\n   - 效果：病重者气得流通渐愈；病轻者随即痊愈。\n2. 夏季刺法：\n   - 部位：孙络的俞穴（络俞）。\n   - 手法：见血即止针（刺之浅些）。\n   - 效果：邪气去，穴孔闭合，痛病消除。\n3. 秋季刺法：\n   - 部位：皮肤。\n   - 手法：循按肌肉纹理宣散气血，或浅或深。\n   - 终止：观察病人神色改变即止针。\n4. 冬季刺法：\n   - 部位：深在的俞窍，到达分理之间。\n   - 手法：病重者直刺深刺；病轻者散布其针。\n5. 胸腹刺禁忌与后果：\n   - 必须先用布缠着胸腹，从单布上进针。\n   - 中伤心脏：顷刻死亡（环死）。\n   - 中伤脾脏：五日死。\n   - 中伤肾脏：七日死。\n   - 中伤肺脏：五日死。\n   - 中伤膈膜（伤中）：病虽暂愈，不过一年必死。\n   - 手法要求：进针敏捷；刺肿病用摇针；刺经脉病勿摇针。",
+    "variables": [
+      {
+        "name": "散俞",
+        "type": "Location",
+        "description": "散在各经的一般经穴"
+      },
+      {
+        "name": "络俞",
+        "type": "Location",
+        "description": "浅在络脉间的俞穴"
+      },
+      {
+        "name": "俞窍",
+        "type": "Location",
+        "description": "各经深在的穴位"
+      },
+      {
+        "name": "环死",
+        "type": "Outcome",
+        "description": "顷刻就死"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action|Alert",
+    "result_template": "执行符合季节规律的针刺操作；若误伤五脏，根据脏器不同产生特定的死亡时间"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸",
+      "四时",
+      "禁忌",
+      "医疗安全"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "详细规定了春夏秋冬四季的针刺部位、深浅和手法，并明确列出了胸腹针刺误伤五脏的致死时限，属于关键的安全操作规范。"
+}

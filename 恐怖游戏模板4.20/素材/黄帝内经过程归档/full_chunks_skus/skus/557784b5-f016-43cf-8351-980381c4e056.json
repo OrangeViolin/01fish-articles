@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "557784b5-f016-43cf-8351-980381c4e056",
+    "name": "五运之气的德化政令变灾判定与调节机制",
+    "source_ref": {
+      "chunk_id": "chunk_0027",
+      "book_index": 0,
+      "snippet": "五运之气的作用如同权衡一样，太过的就加以抑制，不及的就加以辅助。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "五运六气",
+      "五脏",
+      "四时气候（风、热、湿、燥、寒）",
+      "万物生长化收藏过程"
+    ],
+    "prerequisites": [
+      "观察日月星辰的运行",
+      "观察寒暑的更移",
+      "观察特定方位（五方）的气象征兆"
+    ],
+    "constraints": [
+      "若丢失这些规律，天地四时之气就会闭塞不通",
+      "气之动乱触遇而作，发无常会，需仔细观察德化政令灾变之候"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF（观察到气象变化、季节特征或人体病理反应）THEN（应用五运德化政令变灾属性及权衡调节规则进行分析）"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic & Classification System",
+    "execution_body": "1. **一般调节原理（权衡机制）**：\n   - 五运之气的作用如同权衡一样，必须保持动态平衡。\n   - **处理规则**：\n     * 太过的运：加以抑制（太过的就加以抑制）。\n     * 不及的运：加以辅助（不及的就加以辅助）。\n     * 正常气化：有正常的感应（正常的气化，有正常的感应）。\n     * 异常气化：使其复原（异常的气化，就使其复原）。\n   - **自然法则**：此为万物生长化收藏的自然道理，若丢失此规律，天地四时之气闭塞不通。\n   - **参照标准**：天地的动静参照日月星辰运行；阴阳的往来参照寒暑更移。\n\n2. **水运不及的特定判读逻辑**（示例应用）：\n   - **情况A（吉象/助益）**：\n     - 条件：四维之月（辰戌丑未月）出现湿润埃云的正常气候。\n     - 感应：时常有和风生发的感应。\n   - **情况B（凶象/灾害）**：\n     - 条件：四维之月出现尘埃迷暗、暴雨如注的气候变化。\n     - 感应：时常有暴风飞扬，摇折草木。\n   - **灾害定位**：\n     - 方位：北方。\n     - 脏腑：肾脏。\n     - 病位：内在腰脊骨髓，外在谿谷踹膝。\n\n3. **五方五行德化政令变灾属性表**（核心映射）：\n   - **东方（木）**：德敷和，化生荣，政舒启，令风，变振发，灾散落。\n   - **南方（火）**：德彰显，化蕃茂，政明曜，令热，变销烁，灾燔熵。\n   - **中央（土）**：德潺蒸，化丰备，政安静，令湿，变骤注，灾霖溃。\n   - **西方（金）**：德清洁，化紧敛，政劲切，令燥，变肃杀，灾苍陨。\n   - **北方（水）**：德凄沧，化清谧，政凝肃，令寒，变溧冽，灾冰雪霜雹。\n   - **应用原则**：观察气之动，综合德、化、政、令、变、灾各方面，万物由此而生，人体亦随之产生感应。",
+    "variables": [
+      {
+        "name": "five_movements_state",
+        "type": "Enum",
+        "description": "五运的状态：平气、不及、太过"
+      },
+      {
+        "name": "climate_indicators",
+        "type": "Object",
+        "description": "气象征兆，包括湿润埃云、尘埃迷暗、暴雨等"
+      },
+      {
+        "name": "six_attributes",
+        "type": "List",
+        "description": "德、化、政、令、变、灾六个维度的属性表现"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnostic Judgment & Prediction",
+    "result_template": "根据观察到的德、化、政、令、变、灾征兆，判断五行之气所处的状态（太过/不及/平气），并预测其对万物生长及人体脏腑（特别是肾、肝等对应脏腑）的具体影响和灾害方向。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "五运六气"
+    ],
+    "importance": "high",
+    "reference_text": "素问·五常政大论"
+  },
+  "schema_explanation": "added 'reference_text' to identify the classic TCM source origin; structured 'execution_body' into General Principle, Specific Example (Water Movement), and Classification Mapping to ensure MECE coverage of the dense theoretical content."
+}

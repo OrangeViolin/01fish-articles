@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "2bf547c5-177d-4dff-a137-bed8ba41acf9",
+    "name": "三阴三阳开阖枢理论",
+    "source_ref": {
+      "chunk_id": "chunk_0005",
+      "book_index": 0,
+      "snippet": "是故三阳之离合也，太阳为开，阳明为阖，少阳为枢... 太阴为开，厥阴为阖，少阴为枢。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "经络",
+      "气机升降"
+    ],
+    "prerequisites": [
+      "了解手足三阴三阳经络名称"
+    ],
+    "constraints": "基于经脉根结与离合理论"
+  },
+  "trigger": {
+    "condition_logic": "IF (分析经络功能属性或气机运动) THEN 应用开阖枢理论"
+  },
+  "core_logic": {
+    "logic_type": "Formula",
+    "execution_body": "1. 三阳经（手足太阳、阳明、少阳）的离合：\n   - 太阳：功能为“开”（主表，卫外），根起于至阴穴，结于命门（目），称为阴中之阳。\n   - 阳明：功能为“阖”（主里，受纳），根起于厉兑穴，称为阴中之阳（或合于太阴）。\n   - 少阳：功能为“枢”（介乎表里之间，转运），根起于窍阴穴，称为阴中之少阳。\n   - 总称：搏而勿浮，命曰一阳。\n\n2. 三阴经（手足太阴、少阴、厥阴）的离合：\n   - 太阴：功能为“开”（三阴之表），根起于隐白穴，称为阴中之阴。\n   - 厥阴：功能为“阖”（三阴之里），根起于大敦穴，称为阴之绝阴。\n   - 少阴：功能为“枢”（介乎表里之间），根起于涌泉穴，称为阴中之少阴。\n   - 总称：搏而勿沉，名曰一阴。\n\n3. 核心原理：三经之间不得相失（相互协调），虽有开阖枢之别，实则为一个整体（一阳、一阴）。",
+    "variables": [
+      {
+        "name": "开",
+        "type": "Function",
+        "description": "宣发、向外输布的功能"
+      },
+      {
+        "name": "阖",
+        "type": "Function",
+        "description": "受纳、闭合、贮藏的功能"
+      },
+      {
+        "name": "枢",
+        "type": "Function",
+        "description": "枢纽、转运、调节表里的功能"
+      },
+      {
+        "name": "根",
+        "type": "Point",
+        "description": "经脉下端的起始穴位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Theoretical_Model",
+    "result_template": "某经络功能为[开/阖/枢]，起于[穴位名]，归属于[三阳/三阴]系统。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "经络理论",
+      "气化",
+      "阴阳五行"
+    ],
+    "importance": "high",
+    "source_section": "阴阳离合论篇第六"
+  },
+  "schema_explanation": "提取了经典的三阴三阳“开阖枢”理论，明确了每条经脉的功能属性（开、阖、枢）及其对应的具体根穴部位。"
+}

@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "uuid": "d521705d-f448-4c8b-b942-beec98e9875f",
+    "name": "土星在边界、权威与规则中的作用",
+    "source_ref": {
+      "chunk_id": "chunk_0160",
+      "book_index": 0,
+      "snippet": "土星在所有情境下都掌管边界以及强加和执行限制..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人际互动",
+      "社会结构",
+      "家庭动态"
+    ],
+    "prerequisites": [
+      "了解宫位含义"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (分析社会规则、父亲形象或限制性结构) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Process_Model",
+    "execution_body": "1. 边界与规则：\n   - 掌管物理边界（墙壁、树篱）和心理边界。\n   - 涉及强加和执行限制，无论是自我施加的（自我控制、自律）还是外部强加的（家庭、雇主、国家）。\n   - 规则旨在防止未受控制和未开化的行为，提供保护。\n2. 服从与契约：\n   - 遵守规则意味着服从和纪律。\n   - 契约明确了行为界限和责任，节省时间并提高清晰度。\n3. 父亲形象：\n   - 土星是描述父亲的潜在指标之一。\n   - 在西方社会，常描述父亲需要学习或教导我们的领域。\n   - 描述童年时期所有其他权威人物，以及有时作为管教者的母亲。\n   - 土星的显著程度通常指示童年严格度、工作、权威人物的感觉及物质匮乏程度。\n4. 恐惧与防御：\n   - 过多规则或执行过严会产生恐惧和焦虑。\n   - 恐惧使我们避开危险，但也抑制行为和创造力。\n   - 防御机制：过度防御会阻碍进步，防御不足则导致脆弱。\n   - 焦虑时，人们渴望结构、组织和明确性以获得控制感。\n5. 质量保证与监狱隐喻：\n   - 与高标准和 '良好' 行为有关，未达标时产生内疚。\n   - 内在良心防止我们触犯社会规则（坐牢）。\n   - 违规后果：被关在最高墙后（监狱），这是一种高度土星化的环境隐喻。\n   - 土星所在的宫位可能会感觉有点像监狱。",
+    "variables": [
+      {
+        "name": "Boundaries",
+        "type": "concept",
+        "description": "物理或心理的限制界限"
+      },
+      {
+        "name": "Discipline",
+        "type": "concept",
+        "description": "自我或外部施加的行为约束"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "揭示个体在规则、纪律、权威关系及防御机制方面的表现"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "社会占星",
+      "家庭动态"
+    ],
+    "importance": "medium",
+    "mythology_ref": "Kronos"
+  },
+  "schema_explanation": "引入神话参考（Kronos）以解释权威和吞噬/压制主题"
+}

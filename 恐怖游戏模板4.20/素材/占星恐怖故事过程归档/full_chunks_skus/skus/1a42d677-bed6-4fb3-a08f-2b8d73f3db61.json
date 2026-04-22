@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "1a42d677-bed6-4fb3-a08f-2b8d73f3db61",
+    "name": "金牛座位于宫头的行为特征",
+    "source_ref": {
+      "chunk_id": "chunk_0135",
+      "book_index": 0,
+      "snippet": "In this house, one might want value for money..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "宫头",
+      "金牛座"
+    ],
+    "prerequisites": [
+      "星盘中有金牛座位于某宫宫头"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (金牛座位于某宫的宫头) THEN 应用以下解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 追求性价比与价值：\n   - 在该生活领域，个体通常希望“物有所值”。\n   - 示例：一位女性在第二宫宫头有金牛座，她表示她会购买名牌服装，但只在打折时购买。\n\n2. 行为倾向与风格：\n   - 坚持久经考验的事物：倾向于固守已验证的方法。\n   - 传统主义：表现得更加传统。\n   - 务实：脚踏实地。\n   - 核心动机：受“自我保存”事务驱使。\n\n3. 他人认知：\n   - 在该生活领域，可能以现实和可靠著称。\n\n4. 占有欲表现：\n   - 在该生活领域有时会表现出占有欲。\n   - 特殊情况示例：金牛座位于第七宫宫头，可能暗示：\n     a) 倾向于吸引占有欲强的伴侣；或者\n     b) 个体对自己的伴侣表现出占有欲。",
+    "variables": [
+      {
+        "name": "House Position",
+        "type": "Astrological House",
+        "description": "金牛座所在的宫位，指代具体的生活领域"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "在该生活领域中，个体表现为追求价值、固守传统、务实可靠，且可能表现出占有欲。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫头解读",
+      "金牛座"
+    ],
+    "importance": "medium",
+    "sign_mode": "Fixed (固定宫)"
+  },
+  "schema_explanation": "添加'sign_mode'以区分金牛座的固定宫特质，解释其为何固守传统。"
+}

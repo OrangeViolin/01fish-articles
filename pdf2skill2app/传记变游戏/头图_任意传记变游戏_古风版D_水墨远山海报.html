@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>头图D｜水墨远山海报</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #181818;
+    padding: 72px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; gap: 12px; padding: 14px 22px;
+    background: rgba(8,8,8,.9);
+  }
+  button { border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .main-btn { background: #c44536; color: #fff; }
+  .sub-btn { background: #4d4d4d; color: #fff; }
+  .hint { margin-left: auto; color: rgba(255,255,255,.5); font-size: 13px; display: flex; align-items: center; }
+
+  .cover {
+    width: 900px; height: 383px; position: relative; overflow: hidden; border-radius: 10px;
+    background: linear-gradient(180deg, #f8f3e7 0%, #f2ebdd 46%, #ede4d2 100%);
+    box-shadow: 0 20px 46px rgba(0,0,0,.34);
+  }
+  .paper, .mist, .frame, .mountain-back, .mountain-mid, .mountain-front, .branch {
+    position: absolute; inset: 0;
+  }
+  .paper {
+    background:
+      radial-gradient(circle at 16% 18%, rgba(118,108,88,.12), transparent 0 14%),
+      radial-gradient(circle at 78% 16%, rgba(140,124,100,.08), transparent 0 10%),
+      radial-gradient(circle at 74% 84%, rgba(120,112,92,.06), transparent 0 13%);
+    opacity: .95;
+  }
+  .mist {
+    background:
+      radial-gradient(ellipse at 22% 68%, rgba(255,255,255,.6), transparent 0 30%),
+      radial-gradient(ellipse at 60% 40%, rgba(255,255,255,.68), transparent 0 38%),
+      radial-gradient(ellipse at 80% 70%, rgba(255,255,255,.48), transparent 0 24%);
+    filter: blur(6px);
+  }
+  .mountain-back::before, .mountain-mid::before, .mountain-front::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  }
+  .mountain-back::before {
+    left: 390px; width: 420px; height: 170px; bottom: 96px;
+    background: linear-gradient(180deg, rgba(134,126,110,.12), rgba(120,112,98,.06));
+    clip-path: polygon(0 100%, 12% 70%, 22% 60%, 30% 44%, 42% 54%, 50% 36%, 62% 48%, 72% 30%, 84% 44%, 100% 100%);
+  }
+  .mountain-mid::before {
+    left: 280px; width: 520px; height: 126px; bottom: 52px;
+    background: linear-gradient(180deg, rgba(126,118,102,.17), rgba(110,102,90,.08));
+    clip-path: polygon(0 100%, 10% 78%, 18% 84%, 30% 58%, 38% 64%, 48% 42%, 60% 54%, 70% 34%, 82% 52%, 100% 100%);
+  }
+  .mountain-front::before {
+    left: 0; width: 430px; height: 110px; bottom: 0;
+    background: linear-gradient(180deg, rgba(98,92,80,.22), rgba(82,78,68,.12));
+    clip-path: polygon(0 100%, 0 74%, 10% 58%, 20% 66%, 32% 38%, 40% 54%, 54% 28%, 70% 52%, 84% 34%, 100% 100%);
+  }
+  .branch::before, .branch::after {
+    content: ""; position: absolute; background: rgba(62,58,50,.54); border-radius: 3px;
+    transform-origin: left center;
+  }
+  .branch::before { left: -12px; top: 48px; width: 218px; height: 4px; transform: rotate(-19deg); }
+  .branch::after { left: 120px; top: 102px; width: 132px; height: 3px; transform: rotate(18deg); }
+  .leaf { position: absolute; width: 9px; height: 16px; background: rgba(64,60,52,.62); border-radius: 100% 20% 100% 20%; }
+  .town {
+    position: absolute; right: 96px; bottom: 58px; width: 240px; height: 90px; opacity: .4;
+  }
+  .roof { position: absolute; background: rgba(116,108,92,.52); clip-path: polygon(0 100%, 8% 44%, 50% 0, 92% 44%, 100% 100%, 84% 82%, 50% 58%, 16% 82%); }
+  .roof.r1 { left: 0; top: 28px; width: 76px; height: 18px; }
+  .roof.r2 { left: 68px; top: 18px; width: 94px; height: 24px; }
+  .roof.r3 { left: 154px; top: 6px; width: 70px; height: 18px; }
+  .pillar { position: absolute; width: 3px; background: rgba(110,102,88,.42); }
+  .pillar.p1 { left: 182px; top: 24px; height: 40px; }
+  .pillar.p2 { left: 204px; top: 24px; height: 40px; }
+  .pillar.p3 { left: 194px; top: 24px; height: 40px; }
+  .frame { inset: 12px; border: 1px solid rgba(72,68,60,.14); border-radius: 8px; }
+  .brand {
+    position: absolute; left: 22px; top: 18px; display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: rgba(70,74,65,.38); letter-spacing: 1px;
+  }
+  .brand-mark { width: 22px; height: 22px; border: 1.4px solid rgba(70,74,65,.28); border-radius: 50%; position: relative; }
+  .brand-mark::before {
+    content: ""; position: absolute; left: 5px; top: 8px; width: 9px; height: 5px; background: #c44536; border-radius: 50% 55% 55% 50%;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; left: 2px; top: 8px; border-top: 2px solid transparent; border-bottom: 2px solid transparent; border-right: 4px solid #c44536;
+  }
+  .seal {
+    position: absolute; right: 142px; top: 54px; width: 52px; height: 52px; border: 2px solid rgba(196,69,54,.76);
+    color: #c44536; border-radius: 6px; transform: rotate(-4deg);
+    display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-size: 15px; letter-spacing: 3px; font-weight: 700;
+    background: rgba(255,250,240,.32);
+  }
+  .title-wrap {
+    position: absolute; left: 126px; top: 100px; width: 620px;
+    text-align: center;
+  }
+  .title {
+    font-size: 33px; line-height: 1.7; color: #2f2a24; font-weight: 700;
+    text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  }
+  .meta {
+    margin-top: 16px; font-size: 13px; letter-spacing: 4px; color: rgba(84,78,68,.52);
+  }
+  .poem {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 28px;
+    font-size: 12px; letter-spacing: 4px; color: rgba(84,78,68,.4);
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="main-btn" onclick="downloadCover('main')">下载头图 900×383</button>
+    <button class="sub-btn" onclick="downloadCover('square')">下载次图 200×200</button>
+    <div class="hint">古风版D · 更接近你给的参考图：淡墨、远山、亭台、留白</div>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="paper"></div>
+    <div class="mist"></div>
+    <div class="mountain-back"></div>
+    <div class="mountain-mid"></div>
+    <div class="mountain-front"></div>
+    <div class="branch"></div>
+    <div class="leaf" style="left:72px;top:60px;transform:rotate(28deg);"></div>
+    <div class="leaf" style="left:86px;top:74px;transform:rotate(2deg);"></div>
+    <div class="leaf" style="left:108px;top:64px;transform:rotate(-12deg);"></div>
+    <div class="leaf" style="left:124px;top:92px;transform:rotate(18deg);"></div>
+    <div class="leaf" style="left:148px;top:110px;transform:rotate(56deg);"></div>
+    <div class="leaf" style="left:174px;top:84px;transform:rotate(20deg);"></div>
+    <div class="town">
+      <div class="roof r1"></div><div class="roof r2"></div><div class="roof r3"></div>
+      <div class="pillar p1"></div><div class="pillar p2"></div><div class="pillar p3"></div>
+    </div>
+    <div class="frame"></div>
+    <div class="brand"><div class="brand-mark"></div><span>01fish · ink poster</span></div>
+    <div class="seal">试为TA</div>
+    <div class="title-wrap">
+      <div class="title">任意传记变游戏，我用AI玩儿了<br>韩愈和武则天人生剧本，有点上头</div>
+      <div class="meta">传记 · 游戏 · 人生分支 · 古风互动</div>
+    </div>
+    <div class="poem">人入其境，才懂其心</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover(type) {
+      const el = document.getElementById('cover');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+      if (type === 'square') {
+        const size = 400;
+        const sx = (canvas.width - size) / 2;
+        const sy = (canvas.height - size) / 2;
+        const c2 = document.createElement('canvas');
+        c2.width = size; c2.height = size;
+        c2.getContext('2d').drawImage(canvas, sx, sy, size, size, 0, 0, size, size);
+        c2.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版D_次图.png'), 'image/png');
+      } else {
+        canvas.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版D_头图.png'), 'image/png');
+      }
+    }
+  </script>
+</body>
+</html>

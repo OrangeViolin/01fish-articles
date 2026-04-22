@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "5b723cb8-8fb3-43d0-a4aa-0880299adb49",
+    "name": "水星与沟通风格及谈判交易",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury will have much to say about our style of communicating. Mercury in the horoscope will show how skilled an individual may be at negotiating and making deals."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "沟通方式",
+      "商业活动"
+    ],
+    "prerequisites": [
+      "水星位置及相位"
+    ],
+    "constraints": [
+      "需综合整个水星复合体分析",
+      "商业成功还涉及其他因素"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析沟通风格) THEN 考察水星及其相位；IF (分析谈判和交易能力) THEN 考察水星位置"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星描述的沟通风格维度：\n1. 声音特质：\n   - 低沉/高亢/大声/轻声细语\n2. 说话方式：\n   - 口吃/语速快/语速慢\n3. 语气态度：\n   - 愤怒/讽刺/礼貌/无聊/其他\n4. 书信习惯：\n   - 立即回信/不回信\n   - 写长信/短信\n   - 内容风格：事实性/华丽辞藻/情感丰富/机智幽默\n5. 电话使用：\n   - 喜爱/厌恶\n   - 整天打电话/躲在答录机后面\n6. 关键因素：水星的相位特别重要\n\n水星与谈判交易的关系：\n1. 神话依据：\n   - 赫尔墨斯被委托制定条约\n   - 赫尔墨斯的第二项工作是促进商业\n   - 赫尔墨斯是利润之神（无论合法或非法——水星功能完全是非道德的）\n   - 雄辩之神\n   - 博彩之神\n2. 现实应用：\n   - 我们一直在制定条约——与任何人达成任何协议\n   - 成功的条约/交易：所有方都满意\n3. 水星涉及的领域：\n   - 任何类型的交易\n   - 任何交换\n   - 任何涉及代理人或中间人的情况\n   - 旅行社、文学代理人等\n4. 零售贸易中的代理人：\n   - 批发商：生产者与顾客之间的中介\n   - 店主：制造商与消费者之间的中间人\n5. 买卖涉及：\n   - 大量人际网络\n   - 大量讨论\n6. 商人的艺术：用微妙而有说服力的言语克服买家的犹豫\n7. 赫尔墨斯是雄辩之神，Logos之神",
+    "variables": [
+      {
+        "name": "水星相位",
+        "type": "相位列表",
+        "description": "水星与其他行星形成的相位"
+      },
+      {
+        "name": "谈判能力",
+        "type": "技能评估",
+        "description": "个体谈判和达成交易的能力水平"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述个体的沟通风格特征，并评估其谈判技能和商业能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "沟通分析",
+      "商业分析"
+    ],
+    "importance": "high",
+    "source_section": "Communication - How we talk, Negotiation, Deals and Trading"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs"
+}

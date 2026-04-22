@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苏格拉底PPT — 国企汇报风 & TED演讲风 配图</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0f0f0f;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 40px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-row button {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #2d6a4f, #40916c);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45,106,79,.5);
+  }
+
+  /* === illustration canvas === */
+  .illustration {
+    width: 900px;
+    height: 600px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .illustration .bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #1A3328 0%, #14281f 60%, #1A3328 100%);
+  }
+  .illustration .panel-title {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,.75);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .illustration .label {
+    position: absolute;
+    top: 16px;
+    left: 24px;
+    color: rgba(255,255,255,.55);
+    font-size: 13px;
+    letter-spacing: 1px;
+    z-index: 2;
+  }
+
+  .grid {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    z-index: 2;
+  }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .cell .style-label {
+    color: rgba(255,255,255,.5);
+    font-size: 11px;
+  }
+
+  /* mini-slide */
+  .mini-slide {
+    width: 420px;
+    height: 236px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.35);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ============================================================
+     SHARED NATIONAL ENTERPRISE (SOE) STYLES
+     ============================================================ */
+
+  /* --- SOE: top red gradient rule --- */
+  .soe-top-rule {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #900000, transparent);
+    z-index: 5;
+  }
+
+  /* --- SOE: eyebrow --- */
+  .soe-eyebrow {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 8px; font-weight: 700; color: #900000;
+    letter-spacing: 0.5px;
+  }
+  .soe-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #900000;
+  }
+
+  /* --- SOE: slide number --- */
+  .soe-slide-num {
+    position: absolute; top: 10px; right: 14px;
+    font-size: 7px; color: #999; z-index: 5;
+  }
+
+  /* --- SOE: claim-box --- */
+  .soe-claim-box {
+    border-left: 3px solid #900000;
+    background: linear-gradient(135deg, rgba(144,0,0,0.08), rgba(144,0,0,0.02));
+    padding: 6px 8px;
+    border-radius: 0 6px 6px 0;
+    font-size: 8px; font-weight: 600; line-height: 1.5;
+    color: #1f1f1f;
+  }
+  .soe-claim-box .red { color: #900000; }
+
+  /* ============================================================
+     PANEL 1: SOE TOP (Slides 1, 2, 5, 9)
+     ============================================================ */
+
+  /* --- SOE Cover (Slide 1) --- */
+  .soe1-cover {
+    background: #fff;
+    padding: 0;
+  }
+  .soe1-cover .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .soe1-cover .main-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1f1f1f;
+    line-height: 1.2;
+    margin: 4px 0 6px;
+  }
+  .soe1-cover .subtitle {
+    font-size: 7px; color: #999; margin-bottom: 8px;
+  }
+  .soe1-cover .agenda {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .soe1-cover .agenda-row {
+    display: flex; align-items: center; gap: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eee;
+  }
+  .soe1-cover .agenda-row:last-child { border-bottom: none; }
+  .soe1-cover .agenda-idx {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #900000; color: #fff;
+    font-size: 8px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .soe1-cover .agenda-text {
+    font-size: 8px; color: #333;
+  }
+  .soe1-cover .agenda-text strong { font-size: 8.5px; }
+  .soe1-cover .agenda-text .detail { font-size: 7px; color: #999; }
+
+  /* --- SOE Background (Slide 2) --- */
+  .soe1-bg {
+    background: #fff;
+    padding: 0;
+  }
+  .soe1-bg .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .soe1-bg .sec-title {
+    font-size: 12px; font-weight: 800; color: #1f1f1f; margin-top: 2px;
+  }
+  .soe1-bg .stat-row {
+    display: flex; gap: 8px; margin-top: 4px;
+  }
+  .soe1-bg .stat-card {
+    flex: 1;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .soe1-bg .stat-card .num {
+    font-size: 22px; font-weight: 900; color: #900000; line-height: 1.1;
+  }
+  .soe1-bg .stat-card .unit {
+    font-size: 8px; color: #900000; font-weight: 700;
+  }
+  .soe1-bg .stat-card .lbl {
+    font-size: 7px; color: #999; margin-top: 2px;
+  }
+  .soe1-bg .accusers {
+    display: flex; gap: 6px; margin-top: 2px;
+  }
+  .soe1-bg .accuser-card {
+    flex: 1;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+  .soe1-bg .accuser-card .header {
+    display: flex; align-items: center; gap: 4px; margin-bottom: 3px;
+  }
+  .soe1-bg .accuser-card .idx {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #900000; color: #fff;
+    font-size: 7px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .soe1-bg .accuser-card .tag {
+    background: #efe7df; color: #900000;
+    font-size: 6px; font-weight: 700;
+    padding: 1px 5px; border-radius: 20px;
+  }
+  .soe1-bg .accuser-card .name {
+    font-size: 9px; font-weight: 700; color: #900000;
+  }
+  .soe1-bg .accuser-card .desc {
+    font-size: 7px; color: #666; line-height: 1.3;
+  }
+
+  /* --- SOE Investigation (Slide 5) --- */
+  .soe1-invest {
+    background: #fff;
+    padding: 0;
+  }
+  .soe1-invest .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .soe1-invest .sec-title {
+    font-size: 12px; font-weight: 800; color: #1f1f1f; margin-top: 2px;
+  }
+  .soe1-invest .cards-row {
+    display: flex; gap: 8px; margin-top: 4px;
+  }
+  .soe1-invest .inv-card {
+    flex: 1;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .soe1-invest .inv-card .header {
+    display: flex; align-items: center; gap: 5px; margin-bottom: 4px;
+  }
+  .soe1-invest .inv-card .idx {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #900000; color: #fff;
+    font-size: 8px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .soe1-invest .inv-card .tag {
+    background: #efe7df; color: #900000;
+    font-size: 6px; font-weight: 700;
+    padding: 1px 5px; border-radius: 20px;
+  }
+  .soe1-invest .inv-card .name {
+    font-size: 9px; font-weight: 700; color: #900000; margin-bottom: 2px;
+  }
+  .soe1-invest .inv-card .desc {
+    font-size: 7px; color: #666; line-height: 1.3;
+  }
+  .soe1-invest .inv-card .problem {
+    font-size: 6.5px; color: #999; margin-top: 3px;
+  }
+  .soe1-invest .summary-card {
+    background: rgba(144,0,0,0.06);
+    border-radius: 8px;
+    padding: 6px 10px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .soe1-invest .summary-card .conclusion {
+    font-size: 8px; font-weight: 700; color: #900000;
+  }
+  .soe1-invest .summary-card .detail {
+    font-size: 7px; color: #555; margin-top: 2px;
+  }
+
+  /* --- SOE Gadfly (Slide 9) --- */
+  .soe1-gadfly {
+    background: #fff;
+    padding: 0;
+  }
+  .soe1-gadfly .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .soe1-gadfly .sec-title {
+    font-size: 12px; font-weight: 800; color: #1f1f1f; margin-top: 2px;
+  }
+  .soe1-gadfly .evidence-row {
+    display: flex; gap: 6px; margin-top: 4px;
+  }
+  .soe1-gadfly .ev-card {
+    flex: 1;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+  .soe1-gadfly .ev-card .header {
+    display: flex; align-items: center; gap: 4px; margin-bottom: 3px;
+  }
+  .soe1-gadfly .ev-card .idx {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #900000; color: #fff;
+    font-size: 7px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .soe1-gadfly .ev-card .tag {
+    background: #efe7df; color: #900000;
+    font-size: 6px; font-weight: 700;
+    padding: 1px 5px; border-radius: 20px;
+  }
+  .soe1-gadfly .ev-card .name {
+    font-size: 8px; font-weight: 700; color: #1f1f1f;
+  }
+  .soe1-gadfly .ev-card .desc {
+    font-size: 7px; color: #666; line-height: 1.3;
+  }
+
+  /* ============================================================
+     PANEL 2: SOE BOTTOM (Slides 7, 12, 14, 18)
+     ============================================================ */
+
+  /* --- SOE Refutation (Slide 7) --- */
+  .soe2-refute {
+    background: #fff;
+    padding: 0;
+  }
+  .soe2-refute .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .soe2-refute .sec-title {
+    font-size: 12px; font-weight: 800; color: #1f1f1f; margin-top: 2px;
+  }
+  .soe2-refute .arg-step {
+    display: flex; gap: 6px; align-items: flex-start;
+  }
+  .soe2-refute .arg-num {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: #900000; color: #fff;
+    font-size: 7px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .soe2-refute .arg-text {
+    font-size: 7.5px; color: #333; line-height: 1.4;
+  }
+  .soe2-refute .conclusion-card {
+    background: rgba(144,0,0,0.06);
+    border-radius: 6px;
+    padding: 5px 8px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .soe2-refute .conclusion-card .big {
+    font-size: 9px; font-weight: 900; color: #900000;
+  }
+  .soe2-refute .conclusion-card .sub {
+    font-size: 6.5px; color: #999;
+  }
+
+  /* --- SOE Guilty Verdict (Slide 12) --- */
+  .soe2-guilty {
+    background: #fff;
+    padding: 0;
+  }
+  .soe2-guilty .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .soe2-guilty .sec-title {
+    font-size: 11px; font-weight: 800; color: #1f1f1f; margin-top: 2px;
+  }
+  .soe2-guilty .verdict-box {
+    background: #900000;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 2px;
+  }
+  .soe2-guilty .verdict-box .big {
+    font-size: 26px; font-weight: 900; letter-spacing: 6px;
+  }
+  .soe2-guilty .verdict-box .sub {
+    font-size: 7px; color: rgba(255,255,255,.7); margin-top: 4px;
+  }
+  .soe2-guilty .stats-row {
+    display: flex; gap: 6px;
+  }
+  .soe2-guilty .mini-stat {
+    flex: 1;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .soe2-guilty .mini-stat .num {
+    font-size: 14px; font-weight: 900; color: #900000;
+  }
+  .soe2-guilty .mini-stat .lbl {
+    font-size: 6.5px; color: #999;
+  }
+
+  /* --- SOE Core Value (Slide 14) --- */
+  .soe2-value {
+    background: #fff;
+    padding: 0;
+  }
+  .soe2-value .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .soe2-value .sec-title {
+    font-size: 11px; font-weight: 800; color: #1f1f1f;
+  }
+  .soe2-value .big-quote {
+    font-size: 16px; font-weight: 900; color: #900000;
+    text-align: center; line-height: 1.4;
+  }
+  .soe2-value .greek {
+    font-size: 7px; color: #999; text-align: center;
+  }
+  .soe2-value .cols {
+    display: flex; gap: 8px; width: 100%;
+  }
+  .soe2-value .val-card {
+    flex: 1;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .soe2-value .val-card .name {
+    font-size: 8px; font-weight: 700; color: #900000; margin-bottom: 2px;
+  }
+  .soe2-value .val-card .desc {
+    font-size: 7px; color: #666; line-height: 1.3;
+  }
+
+  /* --- SOE Final (Slide 18) --- */
+  .soe2-final {
+    background: #fff;
+    padding: 0;
+  }
+  .soe2-final .inner {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .soe2-final .sec-title {
+    font-size: 11px; font-weight: 800; color: #1f1f1f; margin-top: 2px;
+  }
+  .soe2-final .final-cards {
+    display: flex; gap: 6px; margin-top: 2px;
+  }
+  .soe2-final .f-card {
+    flex: 1;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .soe2-final .f-card .name {
+    font-size: 8px; font-weight: 700; color: #900000; margin-bottom: 2px;
+  }
+  .soe2-final .f-card .desc {
+    font-size: 7px; color: #666; line-height: 1.3;
+  }
+
+  /* ============================================================
+     PANEL 3: TED TOP (Slides 1, 2, 5, 8)
+     ============================================================ */
+
+  /* --- TED Cover (Slide 1) --- */
+  .ted3-cover {
+    background: radial-gradient(ellipse at 50% 40%, #2a2a2a 0%, #1a1a1a 50%, #0d0d0d 100%);
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #fff;
+  }
+  .ted3-cover .small-label {
+    font-size: 7px; color: rgba(255,255,255,.4);
+    letter-spacing: 4px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .ted3-cover .title {
+    font-size: 36px; font-weight: 900; letter-spacing: 6px;
+    z-index: 1;
+  }
+  .ted3-cover .red-line {
+    width: 50px; height: 3px;
+    background: #e62b1e;
+    margin: 8px 0;
+    border-radius: 2px;
+  }
+  .ted3-cover .sub {
+    font-size: 9px; color: rgba(255,255,255,.5);
+  }
+  .ted3-cover .note {
+    font-size: 7px; color: rgba(255,255,255,.3);
+    font-style: italic; margin-top: 6px;
+  }
+  .ted3-cover .red-bar-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 4px; background: #e62b1e;
+  }
+
+  /* --- TED Hook (Slide 2) --- */
+  .ted3-hook {
+    background: #1a1a1a;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px;
+    color: #fff;
+  }
+  .ted3-hook .big-line {
+    font-size: 20px; font-weight: 900; text-align: center;
+    line-height: 1.2; margin-bottom: 12px;
+  }
+  .ted3-hook .sub-line {
+    font-size: 10px; font-weight: 300; text-align: center;
+    color: rgba(255,255,255,.6); line-height: 1.5;
+  }
+  .ted3-hook .red-underline {
+    border-bottom: 2px solid #e62b1e;
+    padding-bottom: 1px;
+  }
+
+  /* --- TED Oracle (Slide 5) --- */
+  .ted3-oracle {
+    background: #c0392b;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px;
+    color: #fff;
+    position: relative;
+  }
+  .ted3-oracle .top-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: rgba(255,255,255,.2);
+  }
+  .ted3-oracle .setup {
+    font-size: 10px; font-weight: 300; text-align: center;
+    opacity: .85; margin-bottom: 4px;
+  }
+  .ted3-oracle .question {
+    font-size: 9px; font-weight: 300; text-align: center;
+    font-style: italic; opacity: .8; margin-bottom: 12px;
+  }
+  .ted3-oracle .answer {
+    font-size: 24px; font-weight: 900; text-align: center;
+    letter-spacing: 2px;
+  }
+  .ted3-oracle .divider-line {
+    width: 40px; height: 2px; background: rgba(255,255,255,.4);
+    margin: 10px 0;
+  }
+  .ted3-oracle .aftermath {
+    font-size: 9px; font-weight: 300; text-align: center;
+    opacity: .6; font-style: italic;
+  }
+
+  /* --- TED Paradox (Slide 8) --- */
+  .ted3-paradox {
+    background: radial-gradient(ellipse at 50% 45%, #333 0%, #1a1a1a 40%, #0a0a0a 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 18px 20px;
+    color: #fff;
+  }
+  .ted3-paradox .quote-mark {
+    color: #e62b1e;
+    font-size: 28px; font-weight: 900;
+    line-height: 0.6;
+  }
+  .ted3-paradox .big-quote {
+    font-size: 18px; font-weight: 900;
+    text-align: center; line-height: 1.25;
+    margin: 6px 0;
+  }
+  .ted3-paradox .explain {
+    font-size: 8px; font-weight: 300;
+    text-align: center; line-height: 1.5;
+    color: rgba(255,255,255,.6);
+    max-width: 300px; margin-top: 8px;
+  }
+  .ted3-paradox .red-underline {
+    border-bottom: 2px solid #e62b1e;
+    padding-bottom: 1px;
+  }
+
+  /* ============================================================
+     PANEL 4: TED BOTTOM (Slides 12, 15, 17, 21)
+     ============================================================ */
+
+  /* --- TED Gadfly (Slide 12) --- */
+  .ted4-gadfly {
+    background: #c0392b;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px;
+    color: #fff;
+  }
+  .ted4-gadfly .gadfly-svg {
+    width: 50px; height: 50px;
+    margin-bottom: 8px;
+  }
+  .ted4-gadfly .gadfly-svg svg {
+    width: 100%; height: 100%;
+    stroke: #fff; fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ted4-gadfly .setup {
+    font-size: 9px; font-weight: 300;
+    text-align: center; line-height: 1.5;
+    opacity: .85; margin-bottom: 6px;
+  }
+  .ted4-gadfly .main-line {
+    font-size: 16px; font-weight: 900;
+    text-align: center; letter-spacing: 1px;
+  }
+  .ted4-gadfly .sub-line {
+    font-size: 9px; font-weight: 300;
+    text-align: center; opacity: .7; margin-top: 6px;
+  }
+  .ted4-gadfly .bottom-line {
+    font-size: 10px; font-weight: 700;
+    text-align: center; margin-top: 4px;
+  }
+
+  /* --- TED Guilty (Slide 15) --- */
+  .ted4-guilty {
+    background: #c0392b;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .ted4-guilty .big-text {
+    font-size: 52px; font-weight: 900;
+    letter-spacing: 10px;
+  }
+  .ted4-guilty .sub {
+    font-size: 11px; font-weight: 300;
+    opacity: .7; margin-top: 8px;
+  }
+
+  /* --- TED THE Quote (Slide 17) --- */
+  .ted4-quote {
+    background: radial-gradient(ellipse at 50% 45%, #333 0%, #1a1a1a 40%, #0a0a0a 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 18px 20px;
+    color: #fff;
+  }
+  .ted4-quote .quote-mark {
+    color: #e62b1e;
+    font-size: 30px; font-weight: 900;
+    line-height: 0.5;
+  }
+  .ted4-quote .line1 {
+    font-size: 22px; font-weight: 900;
+    text-align: center; margin-top: 6px;
+  }
+  .ted4-quote .line2 {
+    font-size: 22px; font-weight: 900;
+    text-align: center; color: #e62b1e;
+    margin-top: 2px;
+  }
+  .ted4-quote .quote-mark-end {
+    color: #e62b1e;
+    font-size: 30px; font-weight: 900;
+    line-height: 0.5;
+    margin-top: 6px;
+  }
+  .ted4-quote .greek-text {
+    font-size: 6.5px; color: rgba(255,255,255,.25);
+    font-style: italic; margin-top: 10px;
+  }
+
+  /* --- TED Farewell (Slide 21) --- */
+  .ted4-farewell {
+    background: radial-gradient(ellipse at 50% 40%, #2a2a2a 0%, #1a1a1a 50%, #0d0d0d 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+    color: #fff;
+    position: relative;
+  }
+  .ted4-farewell .prelude {
+    font-size: 9px; font-weight: 300;
+    text-align: center; color: rgba(255,255,255,.6);
+    margin-bottom: 10px; line-height: 1.5;
+  }
+  .ted4-farewell .main-text {
+    font-size: 18px; font-weight: 900;
+    text-align: center; line-height: 1.3;
+  }
+  .ted4-farewell .red-underline {
+    border-bottom: 2px solid #e62b1e;
+    padding-bottom: 2px;
+  }
+  .ted4-farewell .divider-line {
+    width: 40px; height: 2px; background: #e62b1e;
+    margin: 12px 0;
+  }
+  .ted4-farewell .closing {
+    font-size: 10px; font-weight: 300;
+    text-align: center;
+    color: #e62b1e;
+    font-style: italic;
+  }
+  .ted4-farewell .red-bar-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 4px; background: #e62b1e;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ======================== DOWNLOAD BUTTONS ======================== -->
+<div class="btn-row">
+  <button onclick="downloadPanel('panel1','国企汇报风_上')">下载 Panel 1 - 国企汇报风 (上)</button>
+  <button onclick="downloadPanel('panel2','国企汇报风_下')">下载 Panel 2 - 国企汇报风 (下)</button>
+  <button onclick="downloadPanel('panel3','TED演讲风_上')">下载 Panel 3 - TED演讲风 (上)</button>
+  <button onclick="downloadPanel('panel4','TED演讲风_下')">下载 Panel 4 - TED演讲风 (下)</button>
+  <button onclick="downloadAll()">全部下载</button>
+</div>
+
+<!-- ================================================================
+     PANEL 1: 国企汇报风 (上) — Slides 1, 2, 5, 9
+     ================================================================ -->
+<div class="illustration" id="panel1">
+  <div class="bg"></div>
+  <div class="panel-title">国企汇报风 (上)</div>
+  <div class="grid">
+    <!-- Cell 1: Cover (Slide 1) -->
+    <div class="cell">
+      <div class="style-label">Slide 1 · 封面</div>
+      <div class="mini-slide soe1-cover">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">01 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">雅典人民法庭 · 公元前399年</div>
+          <div class="main-title">关于本人无罪的<br>申辩报告</div>
+          <div class="subtitle">汇报人：苏格拉底 &nbsp;|&nbsp; 陪审团：501名雅典公民</div>
+          <div class="agenda">
+            <div class="agenda-row">
+              <div class="agenda-idx">I</div>
+              <div class="agenda-text"><strong>辩护工作汇报</strong><br><span class="detail">案件背景、旧指控澄清、神谕调查、实地调查、仇恨成因</span></div>
+            </div>
+            <div class="agenda-row">
+              <div class="agenda-idx">II</div>
+              <div class="agenda-text"><strong>量刑意见</strong><br><span class="detail">量刑建议、核心价值主张</span></div>
+            </div>
+            <div class="agenda-row">
+              <div class="agenda-idx">III</div>
+              <div class="agenda-text"><strong>总结陈词</strong><br><span class="detail">致控方警告、死亡分析、最后请求</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cell 2: Background (Slide 2) -->
+    <div class="cell">
+      <div class="style-label">Slide 2 · 案件背景</div>
+      <div class="mini-slide soe1-bg">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">02 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">一、案件背景</div>
+          <div class="sec-title">案件基本情况概述</div>
+          <div class="soe-claim-box">本案控方三人代表三个利益群体，实质是对本人<span class="red">哲学工作的报复性诉讼</span></div>
+          <div class="stat-row">
+            <div class="stat-card"><div class="num">70</div><div class="unit">岁</div><div class="lbl">被告年龄</div></div>
+            <div class="stat-card"><div class="num">501</div><div class="unit">人</div><div class="lbl">陪审团规模</div></div>
+            <div class="stat-card"><div class="num">0</div><div class="unit">次</div><div class="lbl">此前涉诉记录</div></div>
+          </div>
+          <div class="accusers">
+            <div class="accuser-card">
+              <div class="header"><div class="idx">1</div><div class="tag">原告</div></div>
+              <div class="name">迈勒图斯</div>
+              <div class="desc">代表诗人群体</div>
+            </div>
+            <div class="accuser-card">
+              <div class="header"><div class="idx">2</div><div class="tag">支持者</div></div>
+              <div class="name">安尼图斯</div>
+              <div class="desc">代表工匠与政客</div>
+            </div>
+            <div class="accuser-card">
+              <div class="header"><div class="idx">3</div><div class="tag">支持者</div></div>
+              <div class="name">吕孔</div>
+              <div class="desc">代表演说家群体</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cell 3: Investigation (Slide 5) -->
+    <div class="cell">
+      <div class="style-label">Slide 5 · 实地调查结果</div>
+      <div class="mini-slide soe1-invest">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">05 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">四、实地调查结果</div>
+          <div class="sec-title">三类人群调查结果报告</div>
+          <div class="cards-row">
+            <div class="inv-card">
+              <div class="header"><div class="idx">01</div><div class="tag">调查对象</div></div>
+              <div class="name">政客群体</div>
+              <div class="desc">声誉最高者实际上最缺乏智慧，将政治声望误认为真正的知识</div>
+              <div class="problem">核心：声望 ≠ 智慧</div>
+            </div>
+            <div class="inv-card">
+              <div class="header"><div class="idx">02</div><div class="tag">调查对象</div></div>
+              <div class="name">诗人群体</div>
+              <div class="desc">创作出优秀作品，但无法解释自己的创作，靠灵感非知识</div>
+              <div class="problem">核心：才能 ≠ 全知</div>
+            </div>
+            <div class="inv-card">
+              <div class="header"><div class="idx">03</div><div class="tag">调查对象</div></div>
+              <div class="name">工匠群体</div>
+              <div class="desc">确实掌握技能，但因此自认为在一切大事上都有见识</div>
+              <div class="problem">核心：专长 ≠ 通识</div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="conclusion">调查总结论</div>
+            <div class="detail">三类人群均存在同一通病：<strong style="color:#900000;">在不懂的领域自以为懂</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cell 4: Gadfly (Slide 9) -->
+    <div class="cell">
+      <div class="style-label">Slide 9 · 牛虻职能</div>
+      <div class="mini-slide soe1-gadfly">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">09 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">七、社会功能定位</div>
+          <div class="sec-title">牛虻职能说明</div>
+          <div class="soe-claim-box">本人系神派驻雅典城邦的<span class="red">"牛虻"</span>——负责唤醒、监督与批评。雅典就像一匹因肥胖而行动迟缓的骏马，需要牛虻不断叮咬使其保持警醒。</div>
+          <div class="evidence-row">
+            <div class="ev-card">
+              <div class="header"><div class="idx">1</div><div class="tag">证据</div></div>
+              <div class="name">贫穷证据</div>
+              <div class="desc">长期极度贫困，图谋不轨者不会主动选择贫穷</div>
+            </div>
+            <div class="ev-card">
+              <div class="header"><div class="idx">2</div><div class="tag">证据</div></div>
+              <div class="name">全职投入</div>
+              <div class="desc">放弃一切私人事务，全部精力用于逐一走访市民</div>
+            </div>
+            <div class="ev-card">
+              <div class="header"><div class="idx">3</div><div class="tag">证据</div></div>
+              <div class="name">零报酬</div>
+              <div class="desc">从未收取费用，对所有人一视同仁</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PANEL 2: 国企汇报风 (下) — Slides 7, 12, 14, 18
+     ================================================================ -->
+<div class="illustration" id="panel2">
+  <div class="bg"></div>
+  <div class="panel-title">国企汇报风 (下)</div>
+  <div class="grid">
+    <!-- Cell 1: Refutation (Slide 7) -->
+    <div class="cell">
+      <div class="style-label">Slide 7 · 指控反驳</div>
+      <div class="mini-slide soe2-refute">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">07 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">六、指控反驳（一）</div>
+          <div class="sec-title">指控一：腐蚀青年</div>
+          <div class="soe-claim-box">本人以<span class="red">"驯马师反证法"</span>证明：如果只有本人一人在腐蚀青年，那本指控不合逻辑</div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+            <div class="arg-step"><div class="arg-num">1</div><div class="arg-text"><strong>提问迈勒图斯：</strong>谁能改善青年？答：所有雅典人。</div></div>
+            <div class="arg-step"><div class="arg-num">2</div><div class="arg-text"><strong>驯马师类比：</strong>只有少数专业驯马师能改善马匹。</div></div>
+            <div class="arg-step"><div class="arg-num">3</div><div class="arg-text"><strong>推论：</strong>所有人改善仅一人败坏，逻辑上极不可能。</div></div>
+            <div class="arg-step"><div class="arg-num">4</div><div class="arg-text"><strong>进一步：</strong>有意败坏朝夕相处者会反伤自身。</div></div>
+          </div>
+          <div class="conclusion-card">
+            <div class="big">结论：指控一不成立</div>
+            <div class="sub">控方无法说明如何腐蚀青年，亦无受害者证词</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cell 2: Guilty Verdict (Slide 12) -->
+    <div class="cell">
+      <div class="style-label">Slide 12 · 判决结果</div>
+      <div class="mini-slide soe2-guilty">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">12 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">判决结果</div>
+          <div class="sec-title">第一轮投票结果</div>
+          <div class="verdict-box">
+            <div class="big">有 罪</div>
+            <div class="sub">501名陪审员投票结果</div>
+          </div>
+          <div class="stats-row">
+            <div class="mini-stat"><div class="num">约280</div><div class="lbl">有罪票</div></div>
+            <div class="mini-stat"><div class="num">约221</div><div class="lbl">无罪票</div></div>
+            <div class="mini-stat"><div class="num">30票</div><div class="lbl">改变即可无罪</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cell 3: Core Value (Slide 14) -->
+    <div class="cell">
+      <div class="style-label">Slide 14 · 核心价值</div>
+      <div class="mini-slide soe2-value">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">14 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">十一、核心价值观</div>
+          <div class="sec-title">核心价值主张</div>
+          <div class="big-quote">"未经审视的人生<br>不值得过"</div>
+          <div class="greek">ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ</div>
+          <div class="cols">
+            <div class="val-card">
+              <div class="name">内涵说明</div>
+              <div class="desc">人之最高价值在于持续审视自己和他人，追问正义、善与美德</div>
+            </div>
+            <div class="val-card">
+              <div class="name">实践方式</div>
+              <div class="desc">每日在市场、街头通过提问帮助他人审视信念——精神助产术</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cell 4: Final Request (Slide 18) -->
+    <div class="cell">
+      <div class="style-label">Slide 18 · 总结陈词</div>
+      <div class="mini-slide soe2-final">
+        <div class="soe-top-rule"></div>
+        <div class="soe-slide-num">18 / 21</div>
+        <div class="inner">
+          <div class="soe-eyebrow">十四、总结陈词</div>
+          <div class="sec-title">最后请求与嘱托</div>
+          <div class="soe-claim-box" style="font-size:7.5px;">
+            当本人的儿子们长大成人后，如果他们追求财富胜于美德，请各位<span class="red">像本人审问你们那样审问他们</span>。如果他们自以为了不起其实并没有，请责备他们——<span class="red">因为他们不关心应该关心的事</span>。
+          </div>
+          <div class="final-cards">
+            <div class="f-card">
+              <div class="name">对陪审团</div>
+              <div class="desc">不论有罪无罪，本人都不怀恨意</div>
+            </div>
+            <div class="f-card">
+              <div class="name">对控方</div>
+              <div class="desc">你们伤害的不是本人，没有人能伤害好人</div>
+            </div>
+            <div class="f-card">
+              <div class="name">对后世</div>
+              <div class="desc">本人将此案交予神明和时间</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PANEL 3: TED演讲风 (上) — Slides 1, 2, 5, 8
+     ================================================================ -->
+<div class="illustration" id="panel3">
+  <div class="bg"></div>
+  <div class="panel-title">TED演讲风 (上)</div>
+  <div class="grid">
+    <!-- Cell 1: TED Cover (Slide 1) -->
+    <div class="cell">
+      <div class="style-label">Slide 1 · 封面</div>
+      <div class="mini-slide ted3-cover">
+        <div class="small-label">A FINAL TALK</div>
+        <div class="title">我的申辩</div>
+        <div class="red-line"></div>
+        <div class="sub">苏格拉底 &nbsp;|&nbsp; 雅典 · 公元前399年</div>
+        <div class="note">"一个70岁老人的最后演讲"</div>
+        <div class="red-bar-bottom"></div>
+      </div>
+    </div>
+
+    <!-- Cell 2: TED Hook (Slide 2) -->
+    <div class="cell">
+      <div class="style-label">Slide 2 · 开场钩子</div>
+      <div class="mini-slide ted3-hook">
+        <div class="big-line">今天，我第一次走进法庭。</div>
+        <div class="sub-line">我70岁了。从未打过官司。<br>但今天，<span class="red-underline">501个人要决定我的生死</span>。</div>
+      </div>
+    </div>
+
+    <!-- Cell 3: TED Oracle (Slide 5) -->
+    <div class="cell">
+      <div class="style-label">Slide 5 · 神谕</div>
+      <div class="mini-slide ted3-oracle">
+        <div class="top-bar"></div>
+        <div class="setup">有一天，我最好的朋友跑去问神：</div>
+        <div class="question">"有没有人比苏格拉底更聪明？"</div>
+        <div style="height:8px;"></div>
+        <div class="answer">神说：没有。</div>
+        <div class="divider-line"></div>
+        <div class="aftermath">这句话改变了我的一生。</div>
+      </div>
+    </div>
+
+    <!-- Cell 4: TED Paradox (Slide 8) -->
+    <div class="cell">
+      <div class="style-label">Slide 8 · 知无知悖论</div>
+      <div class="mini-slide ted3-paradox">
+        <div class="quote-mark">"</div>
+        <div class="big-quote">我唯一知道的，<br>就是我一无所知。</div>
+        <div class="quote-mark" style="margin-top:4px;">"</div>
+        <div class="explain">这就是为什么神说我最有智慧。不是因为我知道得多——而是因为<span class="red-underline">只有我知道自己不知道</span>。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PANEL 4: TED演讲风 (下) — Slides 12, 15, 17, 21
+     ================================================================ -->
+<div class="illustration" id="panel4">
+  <div class="bg"></div>
+  <div class="panel-title">TED演讲风 (下)</div>
+  <div class="grid">
+    <!-- Cell 1: TED Gadfly (Slide 12) -->
+    <div class="cell">
+      <div class="style-label">Slide 12 · 牛虻</div>
+      <div class="mini-slide ted4-gadfly">
+        <div class="gadfly-svg">
+          <svg viewBox="0 0 120 120">
+            <ellipse cx="60" cy="60" rx="20" ry="12" />
+            <ellipse cx="60" cy="55" rx="8" ry="6" />
+            <path d="M40 52 Q25 35 30 25" />
+            <path d="M80 52 Q95 35 90 25" />
+            <path d="M40 58 Q20 50 15 42" />
+            <path d="M80 58 Q100 50 105 42" />
+            <line x1="55" y1="49" x2="50" y2="40" />
+            <line x1="65" y1="49" x2="70" y2="40" />
+            <line x1="60" y1="72" x2="60" y2="85" />
+          </svg>
+        </div>
+        <div class="setup">雅典是一匹高贵的骏马。<br>体型庞大，行动迟缓。</div>
+        <div class="main-line">我是神派来叮它的牛虻。</div>
+        <div class="sub-line">你们可以拍死我。</div>
+        <div class="bottom-line">但之后——谁来叫醒你们？</div>
+      </div>
+    </div>
+
+    <!-- Cell 2: TED Guilty (Slide 15) -->
+    <div class="cell">
+      <div class="style-label">Slide 15 · 有罪判决</div>
+      <div class="mini-slide ted4-guilty">
+        <div class="big-text">有罪</div>
+        <div class="sub">30票之差。</div>
+      </div>
+    </div>
+
+    <!-- Cell 3: TED THE Quote (Slide 17) -->
+    <div class="cell">
+      <div class="style-label">Slide 17 · 核心金句</div>
+      <div class="mini-slide ted4-quote">
+        <div class="quote-mark">"</div>
+        <div class="line1">未经审视的人生</div>
+        <div class="line2">不值得过。</div>
+        <div class="quote-mark-end">"</div>
+        <div class="greek-text">ὁ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ</div>
+      </div>
+    </div>
+
+    <!-- Cell 4: TED Farewell (Slide 21) -->
+    <div class="cell">
+      <div class="style-label">Slide 21 · 告别</div>
+      <div class="mini-slide ted4-farewell">
+        <div class="prelude">好人无论生死都不会遭受真正的恶。</div>
+        <div class="main-text">
+          离别的时刻已经到来。<br>
+          <span class="red-underline">我去赴死，你们去生活。</span>
+        </div>
+        <div class="divider-line"></div>
+        <div class="closing">哪一个更好，只有神知道。</div>
+        <div class="red-bar-bottom"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SCRIPTS ======================== -->
+<script>
+function downloadPanel(id, name) {
+  const el = document.getElementById(id);
+  html2canvas(el, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: null,
+    width: 900,
+    height: 600
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = name + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+}
+
+function downloadAll() {
+  const panels = [
+    ['panel1', '国企汇报风_上'],
+    ['panel2', '国企汇报风_下'],
+    ['panel3', 'TED演讲风_上'],
+    ['panel4', 'TED演讲风_下']
+  ];
+  panels.forEach(([id, name], i) => {
+    setTimeout(() => downloadPanel(id, name), i * 600);
+  });
+}
+</script>
+
+</body>
+</html>

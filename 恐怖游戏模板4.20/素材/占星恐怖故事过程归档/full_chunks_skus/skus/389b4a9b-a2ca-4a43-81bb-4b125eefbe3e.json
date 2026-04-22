@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "389b4a9b-a2ca-4a43-81bb-4b125eefbe3e",
+    "name": "冥王星的心理原型：生存智慧与成熟机制",
+    "source_ref": {
+      "chunk_id": "chunk_0098",
+      "book_index": 0,
+      "snippet": "To be Plutonic is to be aware of temptation and to have a shrewd knowledge..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人类心理发展",
+      "冥王星能量",
+      "个人阴影"
+    ],
+    "prerequisites": [
+      "理解‘天真’与‘世故’的区别",
+      "深度心理学概念"
+    ],
+    "constraints": [
+      "不仅关注负面特质（如偏执），也关注正面的生存能力"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析涉及冥王星的个体心理特征或应对生存危机的态度) THEN (应用此心理机制)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **核心主题：天真 vs. 成熟**：\n   - 神话核心：Persephone的成长过程，即失去天真。\n   - 天真的定义：不仅是行为上的清白，更是对“罪”或阴暗面存在的无知。\n   - 冥王星原则：为了在现实世界生存，天真必须被牺牲。天真是一种令人质疑的美德。\n\n2. **Plutonic（冥王星式）特质**：\n   - 定义：具备诱惑意识和敏锐的知识，能够看透文明社会表象之下发生的事情。\n   - 世故/老练：掌握‘Streetwise’（街头智慧/生存智慧）的人。\n   - 力量对比：天真的人脆弱且无力；世故的人获得赋能，不易被利用或欺骗。\n\n3. **心理关联领域**：\n   - 深度心理学：旨在穿透表面。\n   - 神秘学科：研究表象之下的规律。\n   - 阴影：与个人和社会中埋藏在潜意识中的阴影面有关。\n\n4. **风险与极端**：\n   - 过度暴露于阴暗面会导致：\n     - 偏执：总是预期最坏的情况。\n     - 无情：不惜一切代价生存的冲动。\n   - 最佳状态（天赋）：精明，具备生存能力，能看清真相。",
+    "variables": [
+      {
+        "name": "Innocence_Status",
+        "type": "State",
+        "description": "天真状态，对阴暗面无知的心理状态"
+      },
+      {
+        "name": "Streetwise_Level",
+        "type": "Capability",
+        "description": "洞察表象、利用环境进行生存的能力"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Analysis",
+    "result_template": "评估个体在面对生存挑战时的心理韧性，识别是否已完成从‘天真’到‘世故’的转化"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "发展心理学",
+      "阴影工作"
+    ],
+    "importance": "high",
+    "core_concept": "Loss of Innocence"
+  },
+  "schema_explanation": "添加core_concept以强调冥王星在心理层面的核心功能是‘天真丧失’后的蜕变与觉醒。"
+}

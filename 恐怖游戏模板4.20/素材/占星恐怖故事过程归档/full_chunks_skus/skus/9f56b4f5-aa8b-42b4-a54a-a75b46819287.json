@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "9f56b4f5-aa8b-42b4-a54a-a75b46819287",
+    "name": "水瓶座符号与字形解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0169",
+      "book_index": 0,
+      "snippet": "The symbol for Aquarius is the water-bearer... The wavy-lined Aquarian glyph..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水瓶座占星解读",
+      "水瓶座象征分析"
+    ],
+    "prerequisites": [
+      "水瓶座基本属性认知"
+    ],
+    "constraints": [
+      "不适用于其他星座的符号解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要解读水瓶座符号或字形含义) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 符号主体识别：\n   - 水瓶座符号为「持水者」(water-bearer)\n   - 通常表现为一名男子，或在古代描绘为一名单膝跪地的女子\n   - 正从瓮或壶中倒出水\n\n2. 字形来源：\n   - 壶中流出的内容物变成两条波浪线\n   - 这两条波浪线构成了水瓶座字形\n\n3. 时间背景关联：\n   - 对应一年中的二月\n   - 罗马人将二月定为清洁房屋和附属建筑的月份\n   - 'februarius'字面意思是「净化之月」\n   - 因此持水者可解读为：洗去过去，为崭新、干净的开始做准备\n   - 这与水瓶座前瞻性、进步、改革的特质相吻合\n\n4. 字形多重象征意义：\n   - 海洋象征：生命起源之处\n   - 电波象征：水瓶座与电力和电子相关\n   - 电磁能和地球能量象征\n   - 普遍的知识源泉：应在全人类中流通（如万维网的Aquarian特质）\n\n5. 整体意象：前瞻性、进步性、改革性的星座形象",
+    "variables": [
+      {
+        "name": "字形元素",
+        "type": "symbol",
+        "description": "水瓶座的两条波浪线字形"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供水瓶座符号和字形的完整象征意义解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "符号学",
+      "水瓶座"
+    ],
+    "importance": "high",
+    "symbol_category": "glyph_interpretation"
+  },
+  "schema_explanation": "添加symbol_category字段以区分符号解读类知识"
+}

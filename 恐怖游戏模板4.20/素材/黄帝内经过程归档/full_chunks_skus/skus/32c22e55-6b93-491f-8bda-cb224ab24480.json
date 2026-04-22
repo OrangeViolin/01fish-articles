@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "uuid": "32c22e55-6b93-491f-8bda-cb224ab24480",
+    "name": "地理方位与治疗原则",
+    "source_ref": {
+      "chunk_id": "chunk_0028",
+      "book_index": 0,
+      "snippet": "西北之气散而寒之，东南之气收而温之，所谓同病异治也"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人体疾病",
+      "地理气候"
+    ],
+    "prerequisites": [
+      "辨别患者居住地理方位（西北或东南）"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (地处西北) THEN (散而寒之); IF (地处东南) THEN (收而温之)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 西北方（天不足西北）：\n   - 气候特点：左寒而右凉，地势高，气寒。阴精所奉（阴气上承）。\n   - 人群特征：腠理致密，人多长寿。\n   - 易患病症：胀（寒气收引）。\n   - 治疗原则：散而寒之（散外寒，清里热）。气寒气凉，治以寒凉，行水渍之（用热汤浸渍）。\n2. 东南方（地不满东南）：\n   - 气候特点：右热而左温，地势低，气热。阳精所降（阳气下降）。\n   - 人群特征：腠理开发，人多夭折。\n   - 易患病症：疮（湿热所致）。\n   - 治疗原则：收而温之（收敛外泄阳气，温其内寒）。气温气热，治以温热，强其内守（固守真阳）。\n3. 同病异治：虽患同一种病，因地理气候不同，治法相反（如胀病在西北用下法/散法，在东南可能需温法）。\n4. 假者反之：若有假热假寒，应用反治法。",
+    "variables": [
+      {
+        "name": "地理方位",
+        "type": "Enum",
+        "description": "西北、东南"
+      },
+      {
+        "name": "治法",
+        "type": "Method",
+        "description": "散而寒之、收而温之"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Treatment_Strategy",
+    "result_template": "根据地理环境制定具体的治疗原则和用药方向"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医治疗学",
+      "治则治法"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "总结了地理环境（地势高低、气候寒热）对人体寿夭和疾病治疗的影响，体现了因地制宜的思想。"
+}

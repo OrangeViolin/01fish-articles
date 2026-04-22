@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "uuid": "d823ee94-858a-4d9a-ad03-f0e221bf48f5",
+    "name": "占星全盘分析检查清单",
+    "source_ref": {
+      "chunk_id": "chunk_0129",
+      "book_index": 0,
+      "snippet": "Interpretation Checklist: The Whole Chart, Strongest Planets..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Natal Chart",
+      "Birth Chart"
+    ],
+    "prerequisites": [
+      "Accurate birth data (time, date, location)"
+    ],
+    "constraints": [
+      "Specific house systems (e.g., Placidus) may affect results like house rulership"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF beginning a comprehensive analysis of a natal chart THEN apply this checklist"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "执行以下结构化检查步骤以分析星盘：\n1. **全盘分析**:\n   - 检查元素侧重：是否存在火/风（积极）或水/土（消极）元素的显著侧重，以此判断外向或内向性格？\n   - 检查最强和最弱的元素。\n   - 检查模式：哪个模式（本位、固定、变动）最强或最弱？（例如：太阳、月亮和上升在本位星座）。\n   - 检查相位模式：是否存在T-Square、大十字、大三角、风筝等相位结构？（例如：若使用四轴，上升、中天与海王星之间存在大三角）。\n2. **最强的行星/星座/宫位**:\n   - 检查上升星：是否有行星合上升？\n   - 检查轴点合相：是否有行星合中天、下降点或天底？（例如：冥王星合天底）。\n   - 检查无相位行星及互容接纳。\n   - 检查尊贵力量：是否有行星因落入自身星座而增强？（例如：金星）。\n   - 检查宫位力量：是否有行星因落入自身宫位而增强？（例如：在Placidus系统中，月亮在第四宫，土星在第十一宫）。\n   - 检查其他尊贵或落陷：太阳在白羊座是否耀升？\n   - 检查主导星座：某些星座是否特别占主导地位？（例如：五颗行星落在金牛座和天秤座）。\n   - 检查拥挤宫位：哪些宫位包含最多的行星？（例如：第四、第十和第十一宫）。\n   - 检查四分圆侧重：前三个、中间三个、后三个星座或宫位是否存在侧重或不足？（例如：第三象限为空）。\n   - 检查中点：是否有行星在太阳/月亮中点，或若出生时间可靠，是否在上升/中天中点？（例如：火星和海王星在太阳/月亮中点）。\n3. **最强的相位**:\n   - 检查主导相位类型：是否存在某种主导相位（如大量三分相）或缺失类型（如四分相）？（例如：对分相和补八分相占主导，行星之间无四分相）。\n   - 列出最紧密的相位：使用所有相位类型。（例如：火星对分海王星仅6分，土星补八分冥王星仅10分）。\n   - 列出容许度小于2度的主要相位：包括合相、对分相、四分相、三分相、六分相。（例如：太阳对分木星；月亮三分火星；月亮六分海王星；水星合金星；若时间准确，冥王星六分上升）。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Structural Analysis",
+    "result_template": "A categorized list of chart features, dominant elements, and key aspect patterns."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星盘分析",
+      "本命占星"
+    ],
+    "importance": "high",
+    "complexity": "Multi-step"
+  },
+  "schema_explanation": "Added 'complexity' to indicate the multi-stage nature of this checklist procedure."
+}

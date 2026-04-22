@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "uuid": "39a9d848-479d-4231-99e9-6f62b6d0ef9d",
+    "name": "五脏阳气竭绝水肿的治疗法则",
+    "source_ref": {
+      "chunk_id": "chunk_0009",
+      "book_index": 0,
+      "snippet": "平治于权衡，去宛陈垄，微动四极，温衣，缪刺其处"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水肿病患者",
+      "五脏阳气竭绝者"
+    ],
+    "prerequisites": [
+      "津液充郭",
+      "魄独居",
+      "气耗于外",
+      "形不可与衣相保"
+    ],
+    "constraints": [
+      "非五脏阳气竭绝引起的水肿可能不完全适用"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (患者表现为五脏阳气竭绝、津液充斥皮肤、形体浮肿且衣服不合身) THEN 应用此治疗法则"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 治疗原则：采用“平治于权衡”的方法，即调和脏腑阴阳二脉，恢复平衡。\n2. 祛除病邪：实施“去宛陈垄”，即去除瘀血，消散积水。\n3. 活动护理：让病人轻微地活动四肢（“微动四极”），促进气血流通。\n4. 保暖措施：让病人穿着温暖的衣服，帮助阳气渐渐传布。\n5. 针刺疗法：使用“缪刺”方法（病在左取之右，病在右取之左），刺患处以恢复形体。\n6. 利尿发汗：运用“开鬼门”（发汗）和“洁净府”（利小便）的方法，使汗液畅达，小便通利。\n7. 药物调理：密切观察病人情况，适时地给药物服用。\n8. 预后判断：待五脏阳气输布、五脏郁积荡涤后，精气自然产生，形体强盛，骨肉相保，气机恢复正常。",
+    "variables": [
+      {
+        "name": "宛陈垄",
+        "type": "Pathology",
+        "description": "瘀血和积水"
+      },
+      {
+        "name": "缪刺",
+        "type": "Technique",
+        "description": "左病刺右、右病刺左的针刺方法"
+      },
+      {
+        "name": "鬼门",
+        "type": "Location",
+        "description": "毛孔，指发汗"
+      },
+      {
+        "name": "净府",
+        "type": "Location",
+        "description": "膀胱，指利小便"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "五脏阳气布散，精气自生，形体恢复强健"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "黄帝内经",
+      "水肿",
+      "针灸",
+      "治则治法"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "提取了针对特定类型水肿（阳气竭绝）的综合治疗方案，包含具体的治疗步骤（祛瘀、活动、保暖、缪刺、发汗、利尿）和预后判断。"
+}

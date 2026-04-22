@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>pdf2game - 视频封面</title>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #222;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        .dl-btn {
+            margin-bottom: 16px; padding: 10px 28px; border: none; border-radius: 8px;
+            background: #C44536; color: white; font-size: 14px; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+        }
+        .dl-btn:hover { background: #a33828; }
+
+        .cover {
+            width: 1080px; height: 1440px; overflow: hidden;
+            background: #111; position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .overlay {
+            position: absolute; inset: 0; z-index: 2;
+            background:
+                radial-gradient(ellipse at 50% 30%, rgba(196,69,54,0.12) 0%, transparent 60%),
+                linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .brand {
+            position: absolute; top: 40px; left: 55px;
+            display: flex; align-items: center; gap: 10px; z-index: 20;
+        }
+        .brand svg { width: 28px; height: 28px; }
+        .brand-text { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.4); letter-spacing: 1.5px; }
+
+        .content {
+            position: absolute; inset: 0; z-index: 10;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 0 80px 0 70px;
+        }
+
+        .tag {
+            display: inline-block; width: fit-content;
+            font-size: 15px; font-weight: 700; letter-spacing: 3px;
+            padding: 6px 16px; border-radius: 5px;
+            background: rgba(196,69,54,0.3); color: rgba(255,200,190,0.9);
+            margin-bottom: 28px;
+        }
+
+        .title {
+            font-size: 72px; font-weight: 900; color: #fff; line-height: 1.15;
+            max-width: 780px;
+        }
+        .title .mega {
+            font-size: 110px; display: block; font-weight: 900;
+            color: #ff5a43;
+            text-shadow: 0 0 40px rgba(196,69,54,0.4);
+            margin: 8px 0 4px;
+        }
+
+        .subtitle {
+            font-size: 24px; color: rgba(255,255,255,0.55);
+            margin-top: 20px; font-weight: 400;
+        }
+
+        .stats {
+            display: flex; align-items: baseline; gap: 8px;
+            margin-top: 36px;
+        }
+        .stat-num { font-size: 48px; font-weight: 900; color: #ff5a43; }
+        .stat-unit { font-size: 18px; color: rgba(255,255,255,0.4); }
+        .stat-sep { font-size: 24px; color: rgba(255,255,255,0.15); margin: 0 6px; }
+
+        .portrait {
+            position: absolute; right: 70px; bottom: 200px;
+            width: 180px; height: 180px; border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.04); z-index: 20;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; color: rgba(255,255,255,0.2);
+        }
+
+        .bottom-tags {
+            position: absolute; bottom: 50px; left: 55px;
+            display: flex; gap: 10px; flex-wrap: wrap; z-index: 20;
+        }
+        .btag {
+            padding: 6px 14px; border-radius: 4px;
+            background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35);
+            font-size: 13px; font-weight: 500;
+        }
+
+        /* magnifier decoration */
+        .magnifier-deco {
+            position: absolute; right: 60px; top: 100px;
+            z-index: 3; opacity: 0.06; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<button class="dl-btn" onclick="downloadCover()">下载封面 PNG (1080x1440)</button>
+
+<div class="cover" id="cover">
+    <div class="grid-bg"></div>
+    <div class="overlay"></div>
+
+    <!-- Magnifier decoration -->
+    <div class="magnifier-deco">
+        <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+            <circle cx="104" cy="104" r="72" stroke="rgba(255,255,255,0.5)" stroke-width="5" fill="none"/>
+            <circle cx="104" cy="104" r="66" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="none"/>
+            <line x1="156" y1="156" x2="235" y2="235" stroke="rgba(255,255,255,0.5)" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="88" cy="88" rx="26" ry="16" transform="rotate(-30 88 88)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- Brand -->
+    <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none"/></svg>
+        <span class="brand-text">01fish</span>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="tag">PDF2GAME</div>
+        <div class="title">
+            一本推理笔记
+            <span class="mega">变为AI无限</span>
+            推理游戏
+        </div>
+        <div class="subtitle">江户川乱步《诡计集成》完整拆解</div>
+        <div class="stats">
+            <span class="stat-num">821</span>
+            <span class="stat-unit">条诡计</span>
+            <span class="stat-sep">/</span>
+            <span class="stat-num">9</span>
+            <span class="stat-unit">大分类</span>
+            <span class="stat-sep">/</span>
+            <span class="stat-num">24</span>
+            <span class="stat-unit">张技能卡</span>
+        </div>
+    </div>
+
+    <!-- Portrait placeholder -->
+    <div class="portrait">人像区</div>
+
+    <!-- Bottom tags -->
+    <div class="bottom-tags">
+        <span class="btag">pdf2skills</span>
+        <span class="btag">Claude Code</span>
+        <span class="btag">Roguelike</span>
+        <span class="btag">AI Game</span>
+    </div>
+</div>
+
+<script>
+async function downloadCover() {
+    const el = document.getElementById('cover');
+    const btn = document.querySelector('.dl-btn');
+    btn.textContent = '渲染中...'; btn.disabled = true;
+    try {
+        const canvas = await html2canvas(el, {
+            scale: 2, useCORS: true, backgroundColor: '#111',
+            width: 1080, height: 1440, logging: false
+        });
+        canvas.toBlob(blob => {
+            saveAs(blob, 'pdf2game_视频封面_1080x1440.png');
+        }, 'image/png');
+    } finally {
+        btn.textContent = '下载封面 PNG (1080x1440)'; btn.disabled = false;
+    }
+}
+</script>
+
+</body>
+</html>

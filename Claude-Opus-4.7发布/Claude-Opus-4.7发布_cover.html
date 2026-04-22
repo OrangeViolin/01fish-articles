@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+  .cover { width: 900px; height: 383px; position: relative; overflow: hidden; border-radius: 8px; }
+
+  /* 背景层 - 使用原文 Hero 图 */
+  .bg-screenshot { position: absolute; inset: 0; background: url('https://www-cdn.anthropic.com/images/4zrzovbb/website/96ea2509a90e527642c822303e56296a07bcfce4-1920x1080.png') center/cover; opacity: 0.35; }
+  .bg-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,51,40,0.88), rgba(15,31,24,0.95)); }
+
+  /* 内容层 */
+  .content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; padding: 0 60px; }
+
+  /* 品牌角标 */
+  .brand { position: absolute; top: 20px; left: 24px; z-index: 3; display: flex; align-items: center; gap: 8px; }
+  .brand-text { color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+
+  /* 产品标签 */
+  .product-tag { border: 2px solid #C44536; color: #C44536; font-size: 16px; font-weight: 700; padding: 4px 16px; border-radius: 4px; margin-bottom: 16px; letter-spacing: 1px; }
+
+  /* 主标题 */
+  .main-title { color: #F2EDE3; font-size: 72px; font-weight: 900; text-align: center; line-height: 1.2; letter-spacing: 2px; }
+
+  /* 副标题 */
+  .subtitle { color: rgba(255,255,255,0.5); font-size: 22px; font-weight: 400; margin-top: 12px; text-align: center; }
+
+  /* 底部标签 */
+  .bottom-tags { position: absolute; bottom: 18px; right: 24px; z-index: 3; display: flex; gap: 8px; }
+  .btag { color: rgba(255,255,255,0.35); font-size: 11px; letter-spacing: 0.5px; }
+
+  /* 工具栏 */
+  .toolbar { display: flex; gap: 12px; margin-top: 30px; }
+  .toolbar button { padding: 10px 24px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-main { background: #1A3328; color: #F2EDE3; }
+  .btn-sub { background: #333; color: #ccc; }
+
+  /* 次图预览 */
+  .thumb-preview { margin-top: 30px; text-align: center; }
+  .thumb-preview .label { color: #666; font-size: 13px; margin-bottom: 8px; }
+  .thumb { width: 200px; height: 200px; border-radius: 8px; overflow: hidden; position: relative; margin: 0 auto; }
+  .thumb .bg-screenshot, .thumb .bg-overlay, .thumb .content { position: absolute; inset: 0; }
+  .thumb .bg-screenshot { background: url('https://www-cdn.anthropic.com/images/4zrzovbb/website/96ea2509a90e527642c822303e56296a07bcfce4-1920x1080.png') center/cover; opacity: 0.35; }
+  .thumb .bg-overlay { background: linear-gradient(135deg, rgba(26,51,40,0.88), rgba(15,31,24,0.95)); }
+  .thumb .content { display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; padding: 10px; }
+  .thumb .product-tag { font-size: 10px; padding: 2px 8px; border-width: 1.5px; margin-bottom: 6px; }
+  .thumb .main-title { font-size: 28px; }
+  .thumb .subtitle { font-size: 10px; margin-top: 4px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+<!-- 主头图 900x383 -->
+<div class="cover" id="cover-main">
+  <div class="bg-screenshot"></div>
+  <div class="bg-overlay"></div>
+  <div class="brand">
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="content">
+    <div class="product-tag">Anthropic</div>
+    <div class="main-title">Opus 4.7 发布</div>
+    <div class="subtitle">高难度编码任务的新标杆</div>
+  </div>
+  <div class="bottom-tags">
+    <span class="btag">Claude</span>
+    <span class="btag">·</span>
+    <span class="btag">软件工程</span>
+    <span class="btag">·</span>
+    <span class="btag">视觉能力</span>
+    <span class="btag">·</span>
+    <span class="btag">2026.04.16</span>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button class="btn-main" onclick="downloadCover('main')">下载头图 (900×383)</button>
+  <button class="btn-sub" onclick="downloadCover('thumb')">下载次图 (200×200)</button>
+</div>
+
+<!-- 次图 200x200 -->
+<div class="thumb-preview">
+  <div class="label">次图预览 200×200</div>
+  <div class="thumb" id="cover-thumb">
+    <div class="bg-screenshot"></div>
+    <div class="bg-overlay"></div>
+    <div class="content">
+      <div class="product-tag">Anthropic</div>
+      <div class="main-title">Opus 4.7</div>
+      <div class="subtitle">正式发布</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function downloadCover(type) {
+  const el = document.getElementById(type === 'main' ? 'cover-main' : 'cover-thumb');
+  const scale = type === 'main' ? 2 : 1;
+  html2canvas(el, { scale, useCORS: true, allowTaint: true }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = type === 'main' ? 'Claude-Opus-4.7-头图.png' : 'Claude-Opus-4.7-次图.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+}
+</script>
+
+</body>
+</html>

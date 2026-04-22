@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "375be86a-b0ee-4280-9248-a161e08e3a8b",
+    "name": "土星的天文特征与物理属性",
+    "source_ref": {
+      "chunk_id": "chunk_0160",
+      "book_index": 0,
+      "snippet": "土星是太阳系中第二大的行星..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "土星",
+      "天体"
+    ],
+    "prerequisites": [
+      "基础天文观测数据"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (分析土星的物理构成或轨道运动) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Fact_Set",
+    "execution_body": "1. 基本物理特征：\n   - 太阳系第二大行星，肉眼可见，古代已知的最外层行星。\n   - 拥有美丽的光环，由大小不一的冰块和岩石组成。\n   - 光环直径：约 185,000 英里（300,000 公里），但非常薄（约 0.6 英里 / 1 公里厚）。\n   - 直径：赤道直径约 74,900 英里（120,536 公里），两极比赤道小约 10%（呈扁球体）。\n   - 形状原因：快速自转（10-11 小时）和气态成分（氢和氦）。\n2. 轨道参数：\n   - 距太阳平均距离：约 8.86 亿英里（14.27 亿公里）。\n   - 恒星周期（绕日公转时间）：约 29.46 年。\n   - 平均运动速度：在每个星座停留约两年半；每月移动约 1 度，每年约 12 度。\n3. 特殊运动：\n   - 逆行运动：每年发生一次，持续约 5 个月。\n4. 卫星系统：\n   - 已知卫星超过 40 颗。大多数较小，部分较大（如 Titan，直径约 3200 英里 / 5150 公里），比水星或冥王星还大。\n   - 许多卫星围绕行星光环边缘运行，起到维持光环位置的作用，被称为 'shepherd moons'（牧羊人卫星）。",
+    "variables": [
+      {
+        "name": "Sidereal_period",
+        "type": "float",
+        "description": "恒星周期（公转时间）"
+      },
+      {
+        "name": "Retrograde_duration",
+        "type": "float",
+        "description": "每年逆行持续的月数"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供关于土星大小、轨道、光环及卫星的量化描述"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "占星学基础"
+    ],
+    "importance": "high",
+    "classification": "Physical_Data"
+  },
+  "schema_explanation": "添加了特定字段以区分天文数据与占星解读"
+}

@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "5a4c1045-ed20-4787-bae2-641f99f1749d",
+    "name": "心理投射机制及其在占星学中的双重表现",
+    "source_ref": {
+      "chunk_id": "chunk_0068",
+      "book_index": 0,
+      "snippet": "星盘中的一切既属于星盘拥有者，也代表生活中的其他人"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星师",
+      "心理咨询师",
+      "自我探索者"
+    ],
+    "prerequisites": [
+      "自我觉察能力"
+    ],
+    "constraints": [
+      "无意识状态下容易产生误判"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读星盘配置 或 评估人际关系动机) THEN (应用投射原理进行区分)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 心理投射定义：这是一个过程，个体将自己潜意识中的某种品质或特征归因（投射）到外部世界，以及该世界中的个人或群体身上。\n2. 常见表现形式：最普遍的投射形式是假设另一个人会拥有与自己完全相同的感受或行为方式。\n3. 职业风险：如果占星师不了解自己，就会面临将特征、动机和生活故事不恰当地归因于客户的风险，从而完全错过客户真实的现实。\n4. 星盘的内置投射特性：投射是星盘的一个内置功能，遵循以下双重规则：\n   - 归属原则：星盘中的所有内容都与星盘的“拥有者”本人有关。\n   - 代表原则：所有行星、星座和宫位同时也代表了该人生活中“所有其他的人”以及他们可能遇到的所有情境。\n5. 象征范围：这些外部代理包括但不限于：朋友、父母、子女、伴侣、宠物、工作、学校、教堂等。\n6. 解读应用：在解读时，必须意识到星盘中的特定配置既可以解读为命主自身的心理特质，也可以解读为外部人物或环境的表现。",
+    "variables": [
+      {
+        "name": "unconscious_content",
+        "type": "attributes",
+        "description": "个体潜意识中的品质或特征"
+      },
+      {
+        "name": "external_object",
+        "type": "entity",
+        "description": "被投射的外部对象（人、群体或情境）"
+      },
+      {
+        "name": "chart_symbolism",
+        "type": "symbols",
+        "description": "行星、星座、宫位等占星元素"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Insight",
+    "result_template": "识别出某种解读是反映了命主内在的心理投射，还是外在人物/情境的真实描述"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "心理投射",
+      "解读原则"
+    ],
+    "importance": "high",
+    "risk_factor": "Interpretation error without self-knowledge"
+  },
+  "schema_explanation": "添加 'risk_factor' 字段是因为文中强调如果不理解投射机制，占星师会面临“完全错过对方真实现实”的严重风险，这是该知识点的核心警示作用。"
+}

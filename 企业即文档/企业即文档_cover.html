@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>企业即文档 - Cover Image</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .tip {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .tip b { color: #ccc; }
+
+  /* === Cover Canvas === */
+  .cover {
+    width: 900px;
+    height: 383px; /* 2.35:1 ratio for WeChat */
+    background: #0F1F18;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* Subtle texture overlay */
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(26,51,40,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse at 80% 30%, rgba(26,51,40,0.3) 0%, transparent 60%);
+    z-index: 1;
+  }
+
+  /* Faint grid pattern */
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(242,237,227,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,237,227,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 1;
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 48px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Red accent marks - top left & bottom right */
+  .accent-tl, .accent-br {
+    position: absolute;
+    z-index: 3;
+  }
+  .accent-tl {
+    top: 24px; left: 28px;
+    width: 24px; height: 24px;
+    border-top: 2px solid #C44536;
+    border-left: 2px solid #C44536;
+  }
+  .accent-br {
+    bottom: 24px; right: 28px;
+    width: 24px; height: 24px;
+    border-bottom: 2px solid #C44536;
+    border-right: 2px solid #C44536;
+  }
+
+  /* Title */
+  .title {
+    font-size: 72px;
+    font-weight: 700;
+    color: #F2EDE3;
+    letter-spacing: 12px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  /* Red accent line */
+  .accent-line {
+    width: 64px;
+    height: 2px;
+    background: #C44536;
+    margin-bottom: 18px;
+  }
+
+  /* Subtitle */
+  .subtitle {
+    font-size: 18px;
+    color: #7A8C80;
+    letter-spacing: 4px;
+    font-weight: 400;
+  }
+
+  /* Bottom-right brand */
+  .brand {
+    position: absolute;
+    bottom: 32px;
+    right: 60px;
+    z-index: 3;
+    font-size: 13px;
+    color: rgba(122,140,128,0.5);
+    letter-spacing: 2px;
+  }
+
+  /* Floating doc icon cluster */
+  .doc-icons {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    opacity: 0.06;
+  }
+  .doc-icon {
+    width: 120px;
+    height: 150px;
+    border: 2px solid #F2EDE3;
+    border-radius: 4px;
+    position: absolute;
+  }
+  .doc-icon::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 16px; right: 16px;
+    height: 2px;
+    background: #F2EDE3;
+    box-shadow: 0 12px 0 #F2EDE3, 0 24px 0 #F2EDE3, 0 36px 0 #F2EDE3;
+  }
+  .doc-icon:nth-child(1) { top: -90px; right: 0; transform: rotate(-5deg); }
+  .doc-icon:nth-child(2) { top: -20px; right: 60px; transform: rotate(3deg); }
+  .doc-icon:nth-child(3) { top: 50px; right: 10px; transform: rotate(-8deg); }
+
+  /* Download button */
+  .download-btn {
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: #1A3328;
+    color: #F2EDE3;
+    border: 1px solid #7A8C80;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .download-btn:hover {
+    background: #C44536;
+    border-color: #C44536;
+  }
+</style>
+</head>
+<body>
+
+<p class="tip">右键封面图 → <b>另存为图片</b>，或点击下方按钮截图下载</p>
+
+<div class="cover" id="cover">
+  <div class="accent-tl"></div>
+  <div class="accent-br"></div>
+
+  <div class="doc-icons">
+    <div class="doc-icon"></div>
+    <div class="doc-icon"></div>
+    <div class="doc-icon"></div>
+  </div>
+
+  <div class="cover-content">
+    <div class="title">企业即文档</div>
+    <div class="accent-line"></div>
+    <div class="subtitle">龙虾时代的生存指南</div>
+  </div>
+
+  <div class="brand">01fish</div>
+</div>
+
+<button class="download-btn" onclick="downloadCover()">下载封面图 (PNG)</button>
+
+<script>
+async function downloadCover() {
+  const cover = document.getElementById('cover');
+  // Use html2canvas if available, otherwise fallback
+  if (typeof html2canvas !== 'undefined') {
+    const canvas = await html2canvas(cover, { scale: 2, useCORS: true });
+    const link = document.createElement('a');
+    link.download = '企业即文档_cover.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } else {
+    // Load html2canvas dynamically
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    script.onload = async () => {
+      const canvas = await html2canvas(cover, { scale: 2, useCORS: true });
+      const link = document.createElement('a');
+      link.download = '企业即文档_cover.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    };
+    document.head.appendChild(script);
+  }
+}
+</script>
+
+</body>
+</html>

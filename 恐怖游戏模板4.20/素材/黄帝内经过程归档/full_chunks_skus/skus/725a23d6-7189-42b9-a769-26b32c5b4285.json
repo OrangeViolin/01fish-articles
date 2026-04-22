@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "725a23d6-7189-42b9-a769-26b32c5b4285",
+    "name": "热病预后判断与治疗原则",
+    "source_ref": {
+      "chunk_id": "chunk_0016",
+      "book_index": 0,
+      "snippet": "其死皆以六七日之间...其未满三日者，可汗而已；其满三日者，可泄而已"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "热病患者",
+      "伤寒患者"
+    ],
+    "prerequisites": [
+      "已确诊为热病或伤寒"
+    ],
+    "constraints": [
+      "两感于寒者预后极差，常规治疗原则可能不适用"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (确诊热病) THEN (根据病日及症状判断预后并选择治法)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 预后判断（非两感于寒者）：\n   - 死亡期：多在六七日之间（两感于寒者必死）。\n   - 痊愈期：多在十日以上。\n   - 恢复过程：\n     * 七日巨阳病衰，头痛少愈。\n     * 八日阳明病衰，身热少愈。\n     * 九日少阳病衰，耳聋微闻。\n     * 十日太阴病衰，腹减如故，思饮食。\n     * 十一日少阴病衰，渴止不满，舌干已而嚏。\n     * 十二日厥阴病衰，囊纵，大气皆去，病日已。\n2. 治疗原则（根据病程时间）：\n   - 未满三日者：病邪在三阳经，可汗而已（发汗解表）。\n   - 满三日者：病邪入三阴经，可泄而已（泄下清热）。\n3. 特殊预后（阴阳交）：\n   - 死征：汗出辄复热，脉躁疾不为汗衰，狂言不能食。\n   - 机理：邪气胜，精无俾，三死（不能食、脉躁、狂言）不见一生。",
+    "variables": [
+      {
+        "name": "病程天数",
+        "type": "integer",
+        "description": "发病持续的时间"
+      },
+      {
+        "name": "症状状态",
+        "type": "string",
+        "description": "如是否汗出复热、脉象是否躁疾"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prognosis|Action",
+    "result_template": "预测生死转归，决定采用发汗法还是泄下法"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "预后",
+      "治则治法"
+    ],
+    "importance": "high",
+    "source_chapter": "热论篇第三十一、评热病论篇第三十三"
+  },
+  "schema_explanation": "整合了热病的死亡/痊愈时间节点、不同病程阶段的汗泄治疗原则，以及阴阳交等危重症候的判断标准。"
+}

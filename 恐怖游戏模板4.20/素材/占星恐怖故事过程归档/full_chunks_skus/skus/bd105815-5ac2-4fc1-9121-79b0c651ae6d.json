@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "bd105815-5ac2-4fc1-9121-79b0c651ae6d",
+    "name": "木星的保护、运气与丰盛原则",
+    "source_ref": {
+      "chunk_id": "chunk_0126",
+      "book_index": 0,
+      "snippet": "木星所在的宫位通常是我们感到幸运...我们的丰盛之角"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星落入宫位",
+      "木星相位"
+    ],
+    "prerequisites": [
+      "神话原型理解（宙斯的出生与丰盛之角）"
+    ],
+    "constraints": [
+      "若受土星强牵制，过度乐观的潜能会受限"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析木星所在的宫位或其影响领域 THEN 评估运气、保护及丰盛程度"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 神话原型基础：\n   - 宙斯出生时未被吞噬（被石头调包），受到仙女保护，拥有“好运”和“被保护”的童年。\n   - 宙斯将山羊角赋予了无限填充食物/饮料的能力（丰盛之角 Cornucopia）。\n2. 运气与保护机制：\n   - 木星所在的宫位通常是我们能“逍遥法外”或感到幸运的领域。\n   - 经常无需特殊努力，事情就会“掉进怀里”。\n   - 这是一种“在对的时间出现在对的地方”的行星，与机会紧密相关。\n3. 心理状态：\n   - 在木星所在之处，我们倾向于感到自信和乐观，确信事件会有好的结果。\n   - 即使事情出错，木星也会赋予进程一定的“浮力和弹性”。\n4. 丰盛与慷慨：\n   - 我们可能在某些领域拥有“超过所需”的东西，从而能够给予。\n   - 木星代表繁荣（正如土星代表贫穷），但丰盛是相对的概念。\n   - 在受木星影响的领域，个人可能非常慷慨、仁慈和慈善（尽管有时也会在他人面前作威作福）。",
+    "variables": [
+      {
+        "name": "abundance_level",
+        "type": "qualitative",
+        "description": "丰盛程度（相对于个人标准）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别生活中容易获得意外之财、受到保护或拥有资源过剩的领域"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "运势"
+    ],
+    "importance": "high",
+    "mythological_root": "Zeus_Protection"
+  },
+  "schema_explanation": "添加mythological_root链接至具体的宙斯神话以支持解释"
+}

@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "3189ca36-9fa6-4a15-81d7-6e67e7cdb87b",
+    "name": "月亮交点运动周期与平真交点差异",
+    "source_ref": {
+      "chunk_id": "chunk_0058",
+      "book_index": 0,
+      "snippet": "18.6年的逆行周期，真交点与平交点位置偏差近2度。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "平交点",
+      "真交点"
+    ],
+    "prerequisites": [
+      "计算交点位置的时间范围"
+    ],
+    "constraints": [
+      "不同占星流派可能偏好使用不同类型的交点"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (计算或解读月亮交点的位置及运动趋势) THEN (应用运动参数与平真差异逻辑)"
+  },
+  "core_logic": {
+    "logic_type": "Formula|Process",
+    "execution_body": "1. 计算主周期：交点沿黄道向后（向西/逆行）运动，完整周期为 18.6年。\n2. 计算运行速度与驻留时间：\n   - 在每个星座停留时间：约 18个月。\n   - 每日移动速度：3弧分 (3 minutes of arc)。\n   - 每月移动速度：1度40分。\n3. 区分平交点与真交点：\n   - **位置偏差**：由于重力的复杂相互作用，真交点的位置可能与平均/平交点偏离近 2度。\n   - **运动特征**：\n     - 平交点：总是处于逆行状态。\n     - 真交点：除了逆行外，也可以被观测到停滞或顺行。\n4. 选择争议：关于使用“平交点”还是“真交点”存在争议，平交点已被使用数个世纪，而真交点依赖现代技术绘制。",
+    "variables": [
+      {
+        "name": "Cycle_Duration",
+        "type": "Time",
+        "description": "完整周期时长 (18.6年)"
+      },
+      {
+        "name": "Daily_Motion",
+        "type": "Angle",
+        "description": "每日移动速度 (3分)"
+      },
+      {
+        "name": "Monthly_Motion",
+        "type": "Angle",
+        "description": "每月移动速度 (1度40分)"
+      },
+      {
+        "name": "Max_Deviation",
+        "type": "Angle",
+        "description": "真交点偏离平交点的最大幅度 (近2度)"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供交点的具体位置、运动方向（逆行/顺行/停滞）及类型（平/真）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文计算",
+      "交点动力学"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "增加了具体的运动速度数值和两种交点类型的运动状态差异（如真交点可顺行），这对于精确绘制星图至关重要。"
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "5b723cb8-8fb3-43d0-a4aa-0880299adb49",
+    "name": "水星与沟通风格",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury will have much to say about our style of communicating."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "沟通方式"
+    ],
+    "prerequisites": [
+      "水星位置及相位"
+    ],
+    "constraints": [
+      "需综合整个水星复合体分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析沟通风格) THEN 考察水星及其相位"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星描述的沟通风格维度：\n1. 声音特质：\n   - 低沉/高亢/大声/轻声细语\n2. 说话方式：\n   - 口吃/语速快/语速慢\n3. 语气态度：\n   - 愤怒/讽刺/礼貌/无聊/其他\n4. 书信习惯：\n   - 立即回信/不回信\n   - 写长信/短信\n   - 内容风格：事实性/华丽辞藻/情感丰富/机智幽默\n5. 电话使用：\n   - 喜爱/厌恶\n   - 整天打电话/躲在答录机后面\n6. 关键因素：水星的相位特别重要",
+    "variables": [
+      {
+        "name": "水星相位",
+        "type": "相位列表",
+        "description": "水星与其他行星形成的相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述个体的沟通风格特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "沟通分析"
+    ],
+    "importance": "high",
+    "source_section": "Communication - How we talk"
+  },
+  "schema_explanation": "沟通风格是水星的核心功能领域"
+}

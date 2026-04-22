@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>头图 - 给《史记》加上语法高亮</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  .toolbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.9); padding: 12px 20px; display: flex; gap: 12px; justify-content: center; z-index: 100; }
+  .toolbar button { padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+  .btn-primary { background: #C44536; color: #F2EDE3; }
+  .btn-secondary { background: rgba(255,255,255,0.15); color: #F2EDE3; }
+  .toolbar button:hover { opacity: 0.85; }
+
+  .cover { width: 900px; height: 383px; position: relative; overflow: hidden; border-radius: 8px; }
+
+  /* 底层：深墨背景 + 微妙纹理 */
+  .bg-base {
+    position: absolute; inset: 0;
+    background: #0D1F16;
+    background-image:
+      radial-gradient(ellipse at 20% 40%, rgba(26,51,40,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 60%, rgba(26,51,40,0.6) 0%, transparent 50%);
+  }
+
+  /* 古文文字层 —— 铺满，带实体高亮 */
+  .text-layer {
+    position: absolute; inset: 0; z-index: 1;
+    padding: 16px 20px;
+    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.12);
+    overflow: hidden;
+  }
+
+  /* 高亮的实体 —— 从背景文字中"亮起" */
+  .text-layer .p  { color: rgba(205,133,63,0.65); }    /* 人名 棕色 */
+  .text-layer .pl { color: rgba(218,165,32,0.6); }     /* 地名 金黄 */
+  .text-layer .o  { color: rgba(205,92,92,0.6); }      /* 官职 深红 */
+  .text-layer .t  { color: rgba(95,158,160,0.55); }    /* 时间 深蓝绿 */
+  .text-layer .d  { color: rgba(147,112,219,0.55); }   /* 朝代 紫 */
+  .text-layer .m  { color: rgba(186,85,211,0.5); }     /* 神话 */
+  .text-layer .tr { color: rgba(112,128,144,0.5); }    /* 部族 */
+
+  /* 中间遮罩：中心区域压暗，让标题突出 */
+  .center-mask {
+    position: absolute; inset: 0; z-index: 2;
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 50%, rgba(13,31,22,0.92) 0%, rgba(13,31,22,0.7) 40%, rgba(13,31,22,0.15) 100%);
+  }
+
+  /* 标题层 */
+  .title-layer {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .main-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 52px; font-weight: 900;
+    color: #F2EDE3;
+    letter-spacing: 5px;
+    text-shadow: 0 2px 40px rgba(0,0,0,0.6);
+  }
+  .main-title .token-mark {
+    color: #C44536;
+    font-size: 52px;
+    letter-spacing: 3px;
+  }
+  .subtitle {
+    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 6px;
+  }
+  .subtitle .hl {
+    color: rgba(196,69,54,0.9);
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  /* 实体图例条 —— 标题下方，像 IDE 的状态栏 */
+  .legend-bar {
+    margin-top: 22px;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 2px;
+  }
+
+  /* 品牌角标 */
+  .brand {
+    position: absolute; top: 18px; left: 22px;
+    display: flex; align-items: center; gap: 7px; z-index: 4;
+  }
+  .brand svg { width: 24px; height: 24px; }
+  .brand-text { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+
+  /* 底部数据条 */
+  .bottom-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
+    height: 32px;
+    background: rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: flex-end;
+    padding: 0 20px; gap: 6px;
+  }
+  .bottom-bar span {
+    font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.5px;
+    font-family: 'Menlo', 'Courier New', monospace;
+  }
+  .bottom-bar .val { color: rgba(196,69,54,0.7); font-weight: 700; }
+
+  /* 左侧行号装饰 */
+  .line-numbers {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 36px; z-index: 1;
+    background: rgba(0,0,0,0.2);
+    display: flex; flex-direction: column;
+    padding: 16px 0;
+    font-family: 'Menlo', monospace; font-size: 10px;
+    color: rgba(255,255,255,0.08);
+    text-align: right;
+    line-height: 2.2;
+    letter-spacing: 0;
+  }
+  .line-numbers span { padding-right: 8px; font-size: 10px; }
+
+  /* 右上角：cursor 闪烁效果（纯装饰） */
+  .cursor-deco {
+    position: absolute; top: 18px; right: 22px; z-index: 4;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .cursor-deco .file-tab {
+    font-size: 11px; color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.06);
+    padding: 3px 10px; border-radius: 3px 3px 0 0;
+    font-family: 'Menlo', monospace;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn-primary" onclick="downloadCover('main')">下载头图 (900×383)</button>
+    <button class="btn-secondary" onclick="downloadCover('secondary')">下载次图 (200×200)</button>
+  </div>
+
+  <div class="cover" id="cover-main">
+    <div class="bg-base"></div>
+
+    <!-- 左侧行号 -->
+    <div class="line-numbers">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+      <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+      <span>11</span><span>12</span><span>13</span>
+    </div>
+
+    <!-- 古文文字层 —— 真实的史记原文，实体用颜色亮起 -->
+    <div class="text-layer" style="padding-left: 44px;">
+      <span class="p">黄帝</span>者<span class="tr">少典</span>之子，姓<span class="p">公孙</span>，名曰<span class="p">轩辕</span>。生而神灵，弱而能言，幼而徇齐，长而敦敏，成而聪明。<span class="p">轩辕</span>之时，<span class="p">神农氏</span>世衰。诸侯相侵伐，暴虐百姓，而<span class="p">神农氏</span>弗能征。於是<span class="p">轩辕</span>乃习用干戈，以征不享，诸侯咸来宾从。而<span class="p">蚩尤</span>最为暴，莫能伐。<span class="p">炎帝</span>欲侵陵诸侯，诸侯咸归<span class="p">轩辕</span>。<span class="p">轩辕</span>乃修德振兵，治五气，蓺五种，抚万民，度四方，教<span class="m">熊罴貔貅貙虎</span>，以与<span class="p">炎帝</span>战于<span class="pl">阪泉</span>之野。三战，然后得其志。<span class="p">蚩尤</span>作乱，不用<span class="o">帝</span>命。於是<span class="p">黄帝</span>乃徵师诸侯，与<span class="p">蚩尤</span>战于<span class="pl">涿鹿</span>之野，遂禽杀<span class="p">蚩尤</span>。而诸侯咸尊<span class="p">轩辕</span>为<span class="o">天子</span>，代<span class="p">神农氏</span>，是为<span class="p">黄帝</span>。天下有不顺者，<span class="p">黄帝</span>从而征之，平者去之，披山通道，未尝宁居。东至于海，登<span class="pl">丸山</span>，及<span class="pl">岱宗</span>。西至于<span class="pl">空桐</span>，登<span class="pl">鸡头</span>。南至于<span class="pl">江</span>，登<span class="pl">熊</span><span class="pl">湘</span>。北逐<span class="tr">荤粥</span>，合符<span class="pl">釜山</span>，而邑于<span class="pl">涿鹿</span>之阿。迁徙往来无常处，以师兵为营卫。官名皆以<span class="m">云</span>命，为<span class="o">云师</span>。置左右<span class="o">大监</span>，监于万国。
+    </div>
+
+    <!-- 中心遮罩 -->
+    <div class="center-mask"></div>
+
+    <!-- 右上角文件标签 -->
+    <div class="cursor-deco">
+      <div class="file-tab">五帝本纪.shiji</div>
+    </div>
+
+    <!-- 品牌角标 -->
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span class="brand-text">01fish</span>
+    </div>
+
+    <!-- 主标题 -->
+    <div class="title-layer">
+      <div class="main-title">
+        给《史记》加上<span class="token-mark">语法高亮</span>
+      </div>
+      <div class="subtitle">一个人 + 一群AI 的 <span class="hl">55小时</span></div>
+      <!-- 图例条 -->
+      <div class="legend-bar">
+        <div class="legend-item"><div class="legend-dot" style="background:#CD853F;"></div><span style="color:rgba(205,133,63,0.7);">人名</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#DAA520;"></div><span style="color:rgba(218,165,32,0.65);">地名</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#CD5C5C;"></div><span style="color:rgba(205,92,92,0.65);">官职</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#5F9EA0;"></div><span style="color:rgba(95,158,160,0.6);">时间</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#9370DB;"></div><span style="color:rgba(147,112,219,0.6);">朝代</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#BA55D3;"></div><span style="color:rgba(186,85,211,0.55);">神话</span></div>
+      </div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <div class="bottom-bar">
+      <span><span class="val">130</span> 篇</span>
+      <span style="opacity:0.3;">│</span>
+      <span><span class="val">63万</span> 字</span>
+      <span style="opacity:0.3;">│</span>
+      <span><span class="val">12,527</span> 实体</span>
+      <span style="opacity:0.3;">│</span>
+      <span><span class="val">71,857</span> 次标注</span>
+      <span style="opacity:0.3;">│</span>
+      <span><span class="val">5.73亿</span> token</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover(type) {
+      const el = document.getElementById('cover-main');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+      if (type === 'main') {
+        canvas.toBlob(blob => saveAs(blob, '给史记装上语法高亮_头图.png'));
+      } else {
+        const size = Math.min(canvas.width, canvas.height);
+        const ox = (canvas.width - size) / 2;
+        const oy = (canvas.height - size) / 2;
+        const sq = document.createElement('canvas');
+        sq.width = 400; sq.height = 400;
+        const ctx = sq.getContext('2d');
+        ctx.drawImage(canvas, ox, oy, size, size, 0, 0, 400, 400);
+        sq.toBlob(blob => saveAs(blob, '给史记装上语法高亮_次图.png'));
+      }
+    }
+  </script>
+</body>
+</html>

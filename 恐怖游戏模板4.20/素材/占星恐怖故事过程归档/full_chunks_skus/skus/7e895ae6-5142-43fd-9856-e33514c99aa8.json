@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "7e895ae6-5142-43fd-9856-e33514c99aa8",
+    "name": "巨蟹座综合特征与象征体系",
+    "source_ref": {
+      "chunk_id": "chunk_0142",
+      "book_index": 0,
+      "snippet": "The emphasis for Cancer is on the home, the family and the past – the key principle being a need to feel safe..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "太阳星座",
+      "月亮星座",
+      "巨蟹座行星",
+      "巨蟹座上升",
+      "巨蟹座宫位头"
+    ],
+    "prerequisites": [
+      "星图中巨蟹座的元素分布",
+      "个人心理状态背景"
+    ],
+    "constraints": [
+      "需区分防御性行为与回避问题的不同"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析巨蟹座特质 OR 解读巨蟹座行星/宫位) THEN 应用此综合特征逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心原则与关注点：\n   - 重点领域：“home, the family and the past”（家庭、家族和过去）。\n   - 关键需求：需要“feel safe”（感到安全）和强烈的“urge to belong”（归属感）。\n   - 安全感来源：历史、古董、家族（提供“continuity”（连续性）和“emotional security”（情感安全感））。\n\n2. 行为模式与防御机制：\n   - 移动风格：非直接。像螃蟹一样：“oblique, sideways and manoeuvring”（斜向、侧向和迂回）。\n   - 技巧：擅长“going round the houses”（兜圈子）。\n   - 防御措施：“Going sideways or retreating into one’s shell”（侧向移动或退回壳内）。\n   - 抓握能力：像大钳子一样，“tenacious grip”（顽强的抓握力）。\n   - 心理动因：侧向移动可能是为了应对“shyness and timidity”（害羞和胆怯）。\n\n3. 心理与情感特征：\n   - 性格：防御、谨慎、狡猾、保守。\n   - 金钱观：善于理财、囤积、吝啬，倾向于“let go of nothing”（不放手任何东西）。\n   - 特质：想象力、敏感、同情心。\n   - 情绪反应：情绪化、易怒、对轻视敏感（真实的或想象的）。反应可能是“touchy, sulky or huffy”（易怒、愠怒或生气）。\n   - 幽默感：幽默是“Cancerian picture”（巨蟹座图景）的一部分，通常针对“out-group”（外部群体），以增强归属感。\n\n4. 母性与保护本能：\n   - 核心冲动：强烈的“mother, to nurture, to care for”（母亲、养育、照顾）的冲动。\n   - 保护范围：自己、氏族、国家（“patriotic”（爱国的））。\n   - 筑巢倾向：强烈的“nest-building propensity”（筑巢倾向）。家是“ultimate place of retreat and safety”（最终的避难和安全场所）。\n   - 行星位置：巨蟹座行星的位置显示个体在哪里创造“home-from-home”（像家一样的地方）。\n\n5. 记忆与依恋：\n   - 记忆类型：情感记忆（例如30年前的假期），而非事实。\n   - 依恋行为：难以“let go of the past or of family members”（放下过去或家庭成员），可能导致“possessiveness”（占有欲）和“smothering propensity”（令人窒息的倾向）。\n   - 核心需求：“need to be needed”（被需要）。\n\n6. 象征、健康与外部关联：\n   - 符号：螃蟹（保护性外壳，柔软身体）。字形像“69”或“breasts”（乳房）/“cradling arms”（摇篮臂）。\n   - 健康关联：长寿。与疾病“cancer”（癌症）有关联（因其“tenacious”（顽强的）抓握性质）。\n   - 更广阔世界：\n     * 国家：意大利、苏格兰（家族/氏族导向）。\n     * 动物：甲壳类（螃蟹）、乌龟、大象（记忆力强、家族纽带）。\n     * 植物：铁线莲（最粘附的植物之一）。\n   - 风格与颜色：\n     * 颜色：白色、银色、珍珠色、柔和的水色色调。\n     * 服装：宽松、飘逸、淡色。\n     * 家具：柔软、传统、古董、具有情感价值的小摆设。",
+    "variables": [
+      {
+        "name": "Cancer_Emphasis",
+        "type": "Degree",
+        "description": "星图中巨蟹座的强调程度（如行星数量、上升等）"
+      },
+      {
+        "name": "House_Position",
+        "type": "Number",
+        "description": "巨蟹座行星所在的宫位，指示筑巢领域"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "表现出强烈的家庭/过去导向、防御性行为（侧向移动/退守）、母性本能及情感记忆。风格偏好传统、柔软及银白色调。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "巨蟹座",
+      "心理特征",
+      "象征主义"
+    ],
+    "importance": "high",
+    "element_mode": "Water (Cardinal)"
+  },
+  "schema_explanation": "添加了element_mode字段以明确巨蟹座的水象基本特质，解释其情感深度及防御性反应的根源。"
+}

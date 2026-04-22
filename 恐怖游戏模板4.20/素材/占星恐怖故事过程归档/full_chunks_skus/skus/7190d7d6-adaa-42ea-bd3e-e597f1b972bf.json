@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "7190d7d6-adaa-42ea-bd3e-e597f1b972bf",
+    "name": "金星合中天的名声与情感解读",
+    "source_ref": {
+      "chunk_id": "chunk_0107",
+      "book_index": 0,
+      "snippet": "Firstly, Venus tightly conjunct the MC (and South Node): Henry is famous..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "行星合相",
+      "中天(MC)",
+      "金星"
+    ],
+    "prerequisites": [
+      "金星紧密合相中天(MC)",
+      "可能涉及南交点"
+    ],
+    "constraints": [
+      "仅适用于金星与中天形成紧密合相的情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (金星紧密合相中天MC) THEN (应用以下关于名声、情感及公众形象的分析逻辑)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **名声与爱情生活的关联**：金星合中天意味着主体因“与女性的风流韵事”而“出名”。\n2. **享乐主义表现**：主体普遍以“热爱享乐”而闻名。\n3. **艺术才华体现**：该配置与“创作和表演许多歌曲”有关，包括世俗和宗教歌曲（例如据称并非由他创作的《 Greensleeves 》）。\n4. **公众受欢迎程度**：这种合相“表明他在公众中很受欢迎”，在统治期间“大多受人爱戴”。\n5. **性格特质（金钱与和平）**：该配置暗示主体“爱钱”，且具有“对和平的渴望”，部分原因可能是“不想在战争中浪费钱”。\n6. **对比分析**：作为对比，其父亨利七世也是一位热爱和平的人，这种特质由金星合中天所暗示。",
+    "variables": [
+      {
+        "name": "Venus_Conjunct_MC",
+        "type": "Aspect",
+        "description": "金星与中天的合相"
+      },
+      {
+        "name": "South_Node",
+        "type": "Point",
+        "description": "南交点，此处与金星及中天合相"
+      },
+      {
+        "name": "Gemini",
+        "type": "Zodiac_Sign",
+        "description": "此处隐含的双子座特质（暗示多样性）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation_Profile",
+    "result_template": "生成关于个体的公众名声来源（如爱情、艺术）、受欢迎程度以及性格中关于金钱与和平倾向的解读。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星合相",
+      "中天解读",
+      "金星"
+    ],
+    "importance": "high",
+    "case_study": "Henry VIII"
+  },
+  "schema_explanation": "添加了'case_study'字段以明确该知识单元基于亨利八世的实际案例推导，确保解读的具体性和历史背景的关联。"
+}

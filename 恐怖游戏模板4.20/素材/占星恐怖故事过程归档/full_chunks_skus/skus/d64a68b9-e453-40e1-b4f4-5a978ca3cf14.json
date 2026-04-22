@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "d64a68b9-e453-40e1-b4f4-5a978ca3cf14",
+    "name": "第三宫的核心定义与象征体系",
+    "source_ref": {
+      "chunk_id": "chunk_0122",
+      "book_index": 0,
+      "snippet": "This house is traditionally associated with all manner of communication – speech and writing..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星图",
+      "第三宫",
+      "宫位解读"
+    ],
+    "prerequisites": [
+      "已确定宫位头"
+    ],
+    "constraints": [
+      "需区分父母（第四/十宫）与其他亲戚"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析出生星图中的第三宫) THEN (应用该宫位的基本含义与规则)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心理念：代表 \"getting from A to B\"（从A到B），涵盖物理和心理层面的移动。\n2. 沟通领域：\n   - 涵盖所有形式的交流：言语、写作、信息报道。\n   - 具体媒介：信件、电子邮件、电话、书籍、杂志。\n3. 旅行与交通：\n   - 类型：短途旅程 和交通。\n   - 特征：日常、通常短暂、非探险性质、日常往返。\n4. 人际关系与环境：\n   - 对象：除父母（由第四和第十宫掌管）外的血亲。重点是兄弟姐妹，还包括表亲、侄子侄女、邻居及周围环境的人。\n   - 描述规则：第三宫内的行星（若空则取宫主星）直接描述本人的兴趣（读什么书、聊什么天）以及兄弟姐妹的性格及关系。\n   - 补充：水星的星座、宫位及相位也描述这些事项。\n5. 教育与学习：\n   - 对应学校、初等教育。\n   - 功能：积累和传播信息，学习连接人、地、物（即现代术语中的 networking）。\n   - 成人期：涉及知识收集的所有方面，包括学习、处理信息和语言。",
+    "variables": [
+      {
+        "name": "Ruling Planet",
+        "type": "Planet",
+        "description": "第三宫的守护星，若宫内无行星则描述性格"
+      },
+      {
+        "name": "Mercury Position",
+        "type": "Placement",
+        "description": "水星的星座、宫位及相位，辅助描述沟通学习"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "该宫位描述个体的沟通方式、短途旅行模式、手足关系及早期教育环境"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位含义",
+      "基础原则"
+    ],
+    "importance": "high",
+    "house_number": 3
+  },
+  "schema_explanation": "添加house_number以明确宫位索引；域标签涵盖占星基础概念"
+}

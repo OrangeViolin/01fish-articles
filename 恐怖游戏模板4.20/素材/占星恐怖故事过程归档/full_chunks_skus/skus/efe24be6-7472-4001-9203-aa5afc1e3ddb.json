@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "efe24be6-7472-4001-9203-aa5afc1e3ddb",
+    "name": "黄道十二宫三模式分类法",
+    "source_ref": {
+      "chunk_id": "chunk_0075",
+      "book_index": 0,
+      "snippet": "黄道十二星座除了分为四元素外，还分为三组四星座的组合"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人星盘",
+      "黄道星座分析",
+      "T-square和Grand Cross配置"
+    ],
+    "prerequisites": [
+      "需要知道个人的出生星盘配置"
+    ],
+    "constraints": [
+      "不单独使用，需结合元素分析",
+      "若无显著失衡则作用不明显"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析个人星盘或解读星座配置) THEN 应用三模式分类规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 确认星座分类：将12个星座分为三种模式（Quadruplicities）：\n   - **本位**: 白羊座、巨蟹座、天秤座、摩羯座\n   - **固定**: 金牛座、狮子座、天蝎座、水瓶座\n   - **变动**: 双子座、处女座、射手座、双鱼座\n2. 分析模式重要性：\n   - 模式对于理解星盘至关重要，帮助理解个体如何处理冲突。\n   - 生活中充满冲突，因此模式揭示了个体如何应对生活本身。\n3. 评估平衡性：\n   - 大多数星盘在模式之间会有相当平衡，但有些会显示出显著的侧重或缺失。\n   - 这种显著侧重或缺失是理解整个星盘的关键。\n4. 统计关联（配置分析）：\n   - 估计40%的星盘至少有一个T-square配置。\n   - 5%的星盘会有Grand Cross配置。\n   - 理解特定T-square或Grand Cross运作的第一步，是仔细考虑该配置落入的模式。",
+    "variables": [
+      {
+        "name": "quadruplicity",
+        "type": "enum",
+        "description": "本位/固定/变动"
+      },
+      {
+        "name": "chart_balance",
+        "type": "assessment",
+        "description": "模式在星盘中的分布平衡情况"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Analysis",
+    "result_template": "识别出星盘的主导模式及潜在的配置（T-square/Grand Cross）影响"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "性格分析",
+      "星盘配置"
+    ],
+    "importance": "high",
+    "statistical_reference": "40% charts have T-square, 5% have Grand Cross"
+  },
+  "schema_explanation": "statistical_reference字段用于记录文中提到的特定配置出现概率，增强分析的科学性依据。"
+}

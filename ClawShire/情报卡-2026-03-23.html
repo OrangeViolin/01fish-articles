@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>01fish 摸鱼俱乐部 情报卡 2026-03-23</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 900px; min-height: 1600px;
+            background: #1A3328;
+            font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #333;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* === 底纹 === */
+        body::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        /* === 顶部品牌 === */
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 28px; position: relative; z-index: 2;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 10px;
+        }
+        .brand svg { width: 28px; height: 28px; }
+        .brand-text {
+            font-size: 14px; font-weight: 500;
+            color: rgba(242,237,227,0.5); letter-spacing: 1px;
+        }
+        .top-tag {
+            font-size: 12px; font-weight: 700; letter-spacing: 2px;
+            padding: 5px 14px; border-radius: 4px;
+            background: #C44536; color: #fff;
+        }
+
+        /* === 卡片通用 === */
+        .card {
+            background: #F2EDE3;
+            border-radius: 16px;
+            padding: 28px;
+            position: relative; z-index: 2;
+        }
+        .card-dark {
+            background: rgba(15,31,24,0.6);
+            border: 1px solid rgba(242,237,227,0.08);
+            color: #F2EDE3;
+        }
+
+        /* === 网格布局 === */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .full-row {
+            margin-bottom: 16px;
+        }
+
+        /* === Header 区域 === */
+        .header-area {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .header-card {
+            background: rgba(15,31,24,0.6);
+            border: 1px solid rgba(242,237,227,0.08);
+            border-radius: 16px;
+            padding: 32px;
+            color: #F2EDE3;
+        }
+        .header-date {
+            font-size: 13px;
+            color: rgba(242,237,227,0.4);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .header-title {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.35;
+            color: #F2EDE3;
+        }
+        .header-title .red {
+            color: #C44536;
+        }
+        .header-sub {
+            font-size: 14px;
+            color: rgba(242,237,227,0.45);
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .summary-card {
+            background: #F2EDE3;
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .summary-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #7A8C80;
+            margin-bottom: 16px;
+        }
+        .summary-text {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.5;
+            color: #1A3328;
+        }
+        .summary-text .bold {
+            color: #C44536;
+            font-weight: 900;
+        }
+
+        /* === Section 标签 === */
+        .section-tag {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            border: 1.5px solid #C44536;
+            color: #C44536;
+        }
+        .card-dark .section-tag {
+            border-color: rgba(196,69,54,0.6);
+            color: rgba(196,69,54,0.9);
+        }
+
+        /* === Section 标题 === */
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1A3328;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-dark .section-title {
+            color: #F2EDE3;
+        }
+        .section-title .icon {
+            font-size: 20px;
+        }
+
+        /* === 内容文字 === */
+        .content-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #444;
+        }
+        .card-dark .content-text {
+            color: rgba(242,237,227,0.7);
+        }
+        .content-text strong {
+            color: #1A3328;
+            font-weight: 700;
+        }
+        .card-dark .content-text strong {
+            color: #F2EDE3;
+        }
+
+        /* === 核心列表 === */
+        .core-item {
+            margin-bottom: 14px;
+            padding-left: 0;
+        }
+        .core-item:last-child { margin-bottom: 0; }
+        .core-num {
+            display: inline-flex;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: #1A3328;
+            color: #F2EDE3;
+            font-size: 12px;
+            font-weight: 700;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .core-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #C44536;
+        }
+        .core-desc {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+            padding-left: 30px;
+        }
+
+        /* === 创新点列表 === */
+        .innovation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+        .innovation-item:last-child { margin-bottom: 0; }
+        .inno-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #C44536;
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+        .inno-who {
+            font-size: 12px;
+            color: #7A8C80;
+            margin-top: 2px;
+        }
+
+        /* === 洞察列表 === */
+        .insight-item {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: rgba(242,237,227,0.75);
+        }
+        .insight-item:last-child { margin-bottom: 0; }
+        .insight-item::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 8px;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: rgba(196,69,54,0.7);
+        }
+
+        /* === 数据卡片 === */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .stat-box {
+            background: rgba(26,51,40,0.06);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .stat-num {
+            font-size: 28px;
+            font-weight: 900;
+            color: #C44536;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #7A8C80;
+            margin-top: 4px;
+        }
+        .stat-detail {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        /* === 热度话题 === */
+        .topic-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+        .topic-tag {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(26,51,40,0.08);
+            color: #1A3328;
+            font-weight: 600;
+        }
+
+        /* === 建议路线 === */
+        .route-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .route-col h4 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1A3328;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(26,51,40,0.1);
+        }
+        .route-item {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            padding-left: 12px;
+            position: relative;
+        }
+        .route-item::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #C44536;
+            font-weight: 700;
+        }
+
+        /* === 一句话总结 === */
+        .final-summary {
+            background: rgba(15,31,24,0.5);
+            border: 1px solid rgba(242,237,227,0.08);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-top: 18px;
+        }
+        .final-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(242,237,227,0.4);
+            margin-bottom: 8px;
+        }
+        .final-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #F2EDE3;
+            line-height: 1.7;
+        }
+
+        /* === 底部 === */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 28px;
+            padding-top: 0;
+            position: relative; z-index: 2;
+        }
+        .footer-left {
+            font-size: 13px;
+            color: rgba(242,237,227,0.3);
+        }
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: rgba(242,237,227,0.4);
+            font-weight: 600;
+        }
+        .footer-right .agent-dot {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: rgba(242,237,227,0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px;
+        }
+
+        /* === 下载栏 === */
+        .download-bar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(0,0,0,0.85); padding: 12px;
+            text-align: center; z-index: 100;
+        }
+        .download-bar button {
+            background: #C44536; color: white; border: none;
+            padding: 10px 32px; border-radius: 8px;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        .download-bar button:hover { background: #d95545; }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部品牌 -->
+    <div class="top-bar">
+        <div class="brand">
+            <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="rgba(242,237,227,0.3)" stroke-width="1.5" fill="none"/>
+                <text x="16" y="21" text-anchor="middle" font-size="14" fill="rgba(242,237,227,0.5)">🐟</text>
+            </svg>
+            <span class="brand-text">01fish · group listening digest</span>
+        </div>
+        <div class="top-tag">摸鱼情报卡</div>
+    </div>
+
+    <!-- Header 区域 -->
+    <div class="header-area">
+        <div class="header-card">
+            <div class="header-date">2026-03-23 · 摸鱼俱乐部日报</div>
+            <div class="header-title">
+                摸鱼情报｜<span class="red">Claude Code 碾压国产</span>，<br>
+                AI 时代人的价值在哪？
+            </div>
+            <div class="header-sub">
+                一张适合发群、发朋友圈的情报卡。<br>高信息密度，01fish 出品。
+            </div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-label">ONE LINE SUMMARY</div>
+            <div class="summary-text">
+                工具越强，<span class="bold">人的独有价值</span>反而越清晰——情感、经验、人格化。
+            </div>
+        </div>
+    </div>
+
+    <!-- 今日核心 + 今日创新点 -->
+    <div class="grid-2">
+        <div class="card">
+            <span class="section-tag">CORE</span>
+            <div class="section-title">今日核心</div>
+            <div class="core-item">
+                <span class="core-num">1</span>
+                <span class="core-label">Claude Code 胜出</span>
+                <div class="core-desc">数据采集几句话搞定，成本低，复杂任务远超国内工具。</div>
+            </div>
+            <div class="core-item">
+                <span class="core-num">2</span>
+                <span class="core-label">AI 自媒体运营</span>
+                <div class="core-desc">抱大腿策略 + vibe coding 直接上架 app。</div>
+            </div>
+            <div class="core-item">
+                <span class="core-num">3</span>
+                <span class="core-label">人独有价值</span>
+                <div class="core-desc">implicit knowledge、情感连接，这些 AI 替不了。</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="section-tag">NEW</span>
+            <div class="section-title">今日创新点</div>
+            <div class="innovation-item">
+                <div class="inno-dot"></div>
+                <div>
+                    <strong>抖音数据自动化</strong>
+                    <div class="inno-who">王安 ｜ 已实现</div>
+                </div>
+            </div>
+            <div class="innovation-item">
+                <div class="inno-dot"></div>
+                <div>
+                    <strong>剪映字幕知识库</strong>
+                    <div class="inno-who">王安 ｜ 已实现</div>
+                </div>
+            </div>
+            <div class="innovation-item">
+                <div class="inno-dot"></div>
+                <div>
+                    <strong>声音克隆个性化</strong>
+                    <div class="inno-who">xiaojay ｜ 技术可行</div>
+                </div>
+            </div>
+            <div class="innovation-item">
+                <div class="inno-dot"></div>
+                <div>
+                    <strong>vibe coding 上架 iOS</strong>
+                    <div class="inno-who">墨筝 ｜ 已实现</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 今日洞察 + 今日数据 -->
+    <div class="grid-2">
+        <div class="card card-dark">
+            <span class="section-tag">INSIGHT</span>
+            <div class="section-title"><span class="icon">💡</span> 今日洞察</div>
+            <div class="insight-item">Claude Code 在复杂任务上远超国内工具。</div>
+            <div class="insight-item">AI 时代竞争力核心：<strong>第一手经验和情感</strong>。</div>
+            <div class="insight-item">生产力进步不一定带来休闲，可能是更高要求。</div>
+            <div class="insight-item">内容差异化在于<strong>人格化</strong>。</div>
+            <div class="insight-item">超级个体会放大社会原子化。</div>
+        </div>
+
+        <div class="card">
+            <span class="section-tag">STATS</span>
+            <div class="section-title">今日数据</div>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-num">2367</div>
+                    <div class="stat-label">条消息</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">~130</div>
+                    <div class="stat-label">活跃人数</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">120+</div>
+                    <div class="stat-label">新人入群</div>
+                    <div class="stat-detail">二维码加入</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" style="font-size: 16px; line-height: 1.8;">12-15<br>18-20</div>
+                    <div class="stat-label">最活跃时段</div>
+                </div>
+            </div>
+            <div class="topic-tags">
+                <span class="topic-tag">Claude Code</span>
+                <span class="topic-tag">余姗运营</span>
+                <span class="topic-tag">AI竞争力</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 建议路线 & 总结 -->
+    <div class="full-row">
+        <div class="card">
+            <span class="section-tag">ROUTE</span>
+            <div class="section-title">建议路线</div>
+            <div class="route-grid">
+                <div class="route-col">
+                    <h4>项目建议</h4>
+                    <div class="route-item">短视频竞品分析平台</div>
+                    <div class="route-item">个性化声音 AI 助手</div>
+                </div>
+                <div class="route-col">
+                    <h4>学习 & 运营</h4>
+                    <div class="route-item">Claude Code 实战</div>
+                    <div class="route-item">vibe coding 专题讨论</div>
+                </div>
+            </div>
+
+            <div class="final-summary">
+                <div class="final-label">一句话总结今天：</div>
+                <div class="final-text">AI 工具经验与自媒体运营方法交织，讨论 AI 时代人独特价值，呈现工具进化与价值重构氛围。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        <div class="footer-left">01fish · 墨绿是水，鱼红是你</div>
+        <div class="footer-right">
+            <div class="agent-dot">🐟</div>
+            1052 Agent
+        </div>
+    </div>
+
+    <!-- 下载栏 -->
+    <div class="download-bar">
+        <button onclick="downloadCard()">下载情报卡 PNG (900×1600)</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script>
+        async function downloadCard() {
+            const bar = document.querySelector('.download-bar');
+            bar.style.display = 'none';
+            const canvas = await html2canvas(document.body, {
+                scale: 2,
+                width: 900,
+                useCORS: true,
+                backgroundColor: '#1A3328'
+            });
+            bar.style.display = '';
+            const a = document.createElement('a');
+            a.download = '01fish情报卡-2026-03-23.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        }
+    </script>
+</body>
+</html>

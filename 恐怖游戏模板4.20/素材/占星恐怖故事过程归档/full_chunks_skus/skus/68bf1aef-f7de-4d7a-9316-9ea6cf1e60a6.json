@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "68bf1aef-f7de-4d7a-9316-9ea6cf1e60a6",
+    "name": "水星与太阳的最大角距规则",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury is the nearest planet to the Sun and can never be more than 28 degrees away from it."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "太阳",
+      "星盘"
+    ],
+    "prerequisites": [
+      "出生星盘",
+      "水星位置",
+      "太阳位置"
+    ],
+    "constraints": [
+      "不适用于其他行星"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析星盘中的水星位置) THEN 应用此角距规则"
+  },
+  "core_logic": {
+    "logic_type": "Formula",
+    "execution_body": "1. 确定太阳在星盘中的黄道星座位置\n2. 水星与太阳的最大角距为28度\n3. 判断水星位置规则：\n   - 水星总是与太阳在同一星座\n   - 或在太阳所在星座的前一个星座\n   - 或在太阳所在星座的后一个星座\n4. 这意味着水星永远不会出现在距离太阳超过一个星座的位置\n5. 由于靠近太阳，水星在日落后不久或日出前不久无法被观测到",
+    "variables": [
+      {
+        "name": "太阳位置",
+        "type": "星座",
+        "description": "太阳所在的黄道星座"
+      },
+      {
+        "name": "水星位置",
+        "type": "星座",
+        "description": "水星所在的黄道星座"
+      },
+      {
+        "name": "角距",
+        "type": "度数",
+        "description": "两行星之间的角度距离，最大28度"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "确定水星在星盘中的可能位置范围，限制在太阳所在星座及其前后相邻星座"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "占星学",
+      "行星位置"
+    ],
+    "importance": "high",
+    "source_section": "Mercury - Astronomy"
+  },
+  "schema_explanation": "添加source_section字段以追踪知识来源的具体章节"
+}

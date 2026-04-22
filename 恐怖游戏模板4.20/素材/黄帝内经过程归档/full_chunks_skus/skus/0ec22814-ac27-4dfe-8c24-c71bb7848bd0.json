@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "0ec22814-ac27-4dfe-8c24-c71bb7848bd0",
+    "name": "脾与胃津液运行机制",
+    "source_ref": {
+      "chunk_id": "chunk_0013",
+      "book_index": 0,
+      "snippet": "脾与胃以膜相连，而能为之行其津液"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "足太阴经",
+      "足阳明经",
+      "五脏六腑",
+      "四肢筋骨肌肉"
+    ],
+    "prerequisites": [
+      "脾胃经脉相连（以膜相连）",
+      "水谷精气存在"
+    ],
+    "constraints": [
+      "若脾不能为胃行津液，则四肢不得禀水谷气"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (脾胃生理功能正常且经脉相通) THEN (执行津液与气机输布)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 确认解剖基础：脾与胃仅以膜相连，但经脉相通。\n2. 足太阴脾经（三阴）的输布路径：\n   - 路径特征：其脉贯胃、属脾、络嗌（挟咽喉）。\n   - 功能：将阳明之气运化并输送到手足三阴经。\n3. 足阳明胃经（表/五脏六腑之海）的输布路径：\n   - 地位：阳明为表，是五脏六腑的营养之海。\n   - 功能：将太阴之气运化并输送到手足三阳经。\n4. 脏腑受气机制：\n   - 五脏六腑各因其经而受气于阳明。\n   - 结论：脾能为胃输送津液。\n5. 异常情况（边缘案例）：\n   - 若四支（肢）不得禀受水谷之气。\n   - 后果：日以益衰。\n   - 病机：阴道不利。\n   - 最终结果：筋骨肌肉无气以生，故不用焉（痿弱不用）。",
+    "variables": [
+      {
+        "name": "足太阴",
+        "type": "Anatomy/Meridian",
+        "description": "即三阴，厥阴为一阴，少阴为二阴，太阴为三阴"
+      },
+      {
+        "name": "阳明",
+        "type": "Anatomy/Meridian",
+        "description": "五脏六腑之海，为表"
+      },
+      {
+        "name": "津液",
+        "type": "Substance",
+        "description": "由胃化生，由脾输布的水谷精气"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Physiological_State",
+    "result_template": "若机制正常：五脏六腑及四肢得养；若机制异常：四肢痿弱不用，筋骨肌肉无气以生"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "经络理论",
+      "脾胃论",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "tcm_concept": "太阴阳明表里关系"
+  },
+  "schema_explanation": "custom_attributes中添加了'tcm_concept'以标识该知识单元涉及的中医核心概念（太阴阳明表里关系），因为这是理解该机制的理论基础。"
+}

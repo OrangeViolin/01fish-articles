@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClawShire 使用指南｜配图</title>
+<style>
+  :root {
+    --dark: #1A3328;
+    --light: #F2EDE3;
+    --accent: #C44536;
+    --ink: #1A3328;
+    --muted-light: rgba(255,255,255,0.55);
+    --muted-dark: rgba(26,51,40,0.6);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0f1211;
+    color: #eee;
+    font-family: "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    backdrop-filter: blur(10px);
+    background: rgba(10,12,11,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .toolbar button {
+    background: #1e2a25;
+    color: #f2ede3;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .toolbar .hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-left: auto;
+  }
+
+  .wrap { width: 860px; margin: 24px auto 80px; }
+  .slide-block { margin: 26px 0 46px; }
+  .slide-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .slide {
+    width: 800px;
+    height: 420px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .slide.active { outline: 2px solid var(--accent); }
+  .bg-dark { position: absolute; inset: 0; background: radial-gradient(1000px 600px at 20% 0%, #244336 0%, #1A3328 55%, #162820 100%); }
+  .bg-light { position: absolute; inset: 0; background: linear-gradient(135deg, #F6F0E6 0%, #EFE7D8 100%); }
+  .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .brand svg { width: 26px; height: 26px; }
+  .brand.light { color: rgba(255,255,255,0.8); }
+  .brand.dark { color: rgba(26,51,40,0.85); }
+
+  .page-num {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .page-num.light { color: rgba(255,255,255,0.45); }
+  .page-num.dark { color: rgba(26,51,40,0.45); }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .tag-dark { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55); }
+  .tag-light { background: rgba(26,51,40,0.08); color: rgba(26,51,40,0.55); }
+
+  .title-dark { color: #F2EDE3; font-size: 28px; font-weight: 800; margin: 2px 0 12px; }
+  .title-light { color: #1A3328; font-size: 28px; font-weight: 800; margin: 2px 0 12px; }
+  .subtitle-dark { color: var(--muted-light); font-size: 14px; }
+  .subtitle-light { color: var(--muted-dark); font-size: 14px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+  }
+  .card.light {
+    background: rgba(26,51,40,0.06);
+    border: 1px solid rgba(26,51,40,0.12);
+  }
+  .metric { font-size: 26px; font-weight: 900; color: var(--accent); }
+  .metric small { font-size: 14px; color: rgba(255,255,255,0.65); font-weight: 700; }
+  .metric.dark small { color: rgba(26,51,40,0.6); }
+  .card-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  .card-label.dark { color: rgba(26,51,40,0.55); }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .flow-card {
+    min-width: 120px;
+    height: 70px;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(196,69,54,0.12);
+    border: 1.5px solid rgba(196,69,54,0.28);
+    color: #1A3328;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .flow-arrow { color: rgba(26,51,40,0.35); font-size: 22px; font-weight: 800; }
+
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    margin-top: 4px;
+  }
+  .list-item { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .list-item.light { color: rgba(26,51,40,0.65); }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(196,69,54,0.18); color: #F2EDE3; font-weight: 800;
+  }
+  .step-title { font-weight: 700; color: #F2EDE3; font-size: 14px; }
+  .step-desc { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  .tri-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tri-card {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid rgba(26,51,40,0.12);
+    background: rgba(26,51,40,0.06);
+    min-height: 150px;
+  }
+  .tri-card h4 { margin: 0 0 6px; color: #1A3328; font-size: 16px; }
+  .tri-card p { margin: 0; font-size: 12px; color: rgba(26,51,40,0.6); }
+
+  .report-list { margin-top: 6px; }
+  .report-item { font-size: 13px; color: rgba(26,51,40,0.7); margin-bottom: 8px; }
+  .report-item b { color: #1A3328; }
+
+  .note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: auto;
+  }
+  .note.light { color: rgba(26,51,40,0.45); }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadAll()">全部下载 (ZIP)</button>
+    <button onclick="downloadOne()">下载当前</button>
+    <div class="hint">点击任意配图可选中，再点“下载当前”</div>
+  </div>
+
+  <div class="wrap">
+    <!-- Slide 1 -->
+    <div class="slide-block">
+      <div class="slide-label">配图 1 · 放在「核心数据」之后</div>
+      <div class="slide" data-name="配图-1-核心数据">
+        <div class="bg-dark"></div>
+        <div class="content">
+          <div class="brand light">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+              <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+              <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+              <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+              <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+              <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+            </svg>
+            01FISH · DATA ENGINE
+          </div>
+          <div class="section-tag tag-dark">CORE METRICS</div>
+          <div class="title-dark">ClawShire 核心数据</div>
+          <div class="subtitle-dark">每天 2000–4000 份公告 → 秒级结构化</div>
+
+          <div class="grid-3" style="margin-top:12px;">
+            <div class="card">
+              <div class="metric">2k–4k</div>
+              <div class="card-label">日处理公告量</div>
+            </div>
+            <div class="card">
+              <div class="metric">100万+</div>
+              <div class="card-label">年处理公告量</div>
+            </div>
+            <div class="card">
+              <div class="metric">14 类</div>
+              <div class="card-label">结构化公告类型</div>
+            </div>
+            <div class="card">
+              <div class="metric">97.3%</div>
+              <div class="card-label">平均提取准确率</div>
+            </div>
+            <div class="card">
+              <div class="metric">1–3 分钟</div>
+              <div class="card-label">公告到结构化</div>
+            </div>
+            <div class="card">
+              <div class="metric">30+</div>
+              <div class="card-label">Agent 平台覆盖</div>
+            </div>
+          </div>
+
+          <div class="note">免费额度：100次/Key · API 秒级响应</div>
+          <div class="page-num light">1/6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide-block">
+      <div class="slide-label">配图 2 · 放在「AI结构化提取：PDF公告秒变JSON」之后</div>
+      <div class="slide" data-name="配图-2-结构化管线">
+        <div class="bg-light"></div>
+        <div class="content">
+          <div class="brand dark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+              <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+              <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+              <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+              <circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/>
+              <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+            </svg>
+            01FISH · PIPELINE
+          </div>
+          <div class="section-tag tag-light">PIPELINE</div>
+          <div class="title-light">PDF 公告 → JSON → 投研</div>
+          <div class="subtitle-light">三步抽取 + 一次调用，结构化即刻可用</div>
+
+          <div class="flow">
+            <div class="flow-card">自动下载<br><span style="font-size:11px;font-weight:600;color:rgba(26,51,40,0.6);">巨潮等数据源</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">文档解析<br><span style="font-size:11px;font-weight:600;color:rgba(26,51,40,0.6);">版式/表格识别</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">LLM 抽取<br><span style="font-size:11px;font-weight:600;color:rgba(26,51,40,0.6);">结构化字段</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">JSON 输出</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">API / Skill</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">投研报告</div>
+          </div>
+
+          <div class="note light">问题：人工读公告→小时级；答案：API 调用→秒级</div>
+          <div class="page-num dark">2/6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide-block">
+      <div class="slide-label">配图 3 · 放在「14类公告类型」之后</div>
+      <div class="slide" data-name="配图-3-公告类型准确率">
+        <div class="bg-dark"></div>
+        <div class="content">
+          <div class="brand light">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+              <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+              <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+              <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+              <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+              <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+            </svg>
+            01FISH · ACCURACY
+          </div>
+          <div class="section-tag tag-dark">ACCURACY</div>
+          <div class="title-dark">14 类公告，8 类 100%</div>
+          <div class="subtitle-dark">最低也在 95%+，可不传类型直接全量抽取</div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="card">
+              <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:6px;">100% 准确率</div>
+              <div class="list">
+                <div class="list-item">股票交易异常波动</div>
+                <div class="list-item">核心技术人员离职</div>
+                <div class="list-item">变更证券简称</div>
+                <div class="list-item">变更会计师事务所</div>
+                <div class="list-item">业务资格获批</div>
+                <div class="list-item">取消重大资产重组并复牌</div>
+                <div class="list-item">重大资产重组终止</div>
+                <div class="list-item">召开业绩说明会</div>
+              </div>
+            </div>
+            <div class="card">
+              <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:6px;">95%+ 代表类</div>
+              <div class="list">
+                <div class="list-item">人事变动 97.7%</div>
+                <div class="list-item">业绩预告 98.7%</div>
+                <div class="list-item">中标候选人公示 96.9%</div>
+                <div class="list-item">募集资金置换 95.3%</div>
+                <div class="list-item">应当披露交易提示 98%</div>
+                <div class="list-item">董事会决议（高稳定）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">提取字段覆盖：时间、人物、金额、原因、结论等</div>
+          <div class="page-num light">3/6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide-block">
+      <div class="slide-label">配图 4 · 放在「三种查询方式」之后</div>
+      <div class="slide" data-name="配图-4-查询方式">
+        <div class="bg-light"></div>
+        <div class="content">
+          <div class="brand dark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+              <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+              <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+              <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+              <circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/>
+              <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+            </svg>
+            01FISH · ACCESS
+          </div>
+          <div class="section-tag tag-light">ACCESS</div>
+          <div class="title-light">三种查询方式</div>
+          <div class="subtitle-light">不同人群，不同入口；数据一致</div>
+
+          <div class="tri-cards" style="margin-top:10px;">
+            <div class="tri-card">
+              <h4>curl</h4>
+              <p>适合：运维/脚本党</p>
+              <p>特点：复制即跑、零环境依赖</p>
+            </div>
+            <div class="tri-card">
+              <h4>Python</h4>
+              <p>适合：数据/量化团队</p>
+              <p>特点：标准库即可、易接入下游</p>
+            </div>
+            <div class="tri-card">
+              <h4>Agent Skill</h4>
+              <p>适合：不想写代码的人</p>
+              <p>特点：自然语言→投研报告</p>
+            </div>
+          </div>
+
+          <div class="note light">同一份数据，三种姿势</div>
+          <div class="page-num dark">4/6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide-block">
+      <div class="slide-label">配图 5 · 放在「怎么用」之后</div>
+      <div class="slide" data-name="配图-5-快速上手">
+        <div class="bg-dark"></div>
+        <div class="content">
+          <div class="brand light">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+              <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+              <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+              <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+              <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+              <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+            </svg>
+            01FISH · QUICK START
+          </div>
+          <div class="section-tag tag-dark">QUICK START</div>
+          <div class="title-dark">上手只要 1 分钟</div>
+          <div class="subtitle-dark">注册 → Key → 一句话开始投研</div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <div class="step-title">注册拿 Key</div>
+                <div class="step-desc">控制台激活，免费 100 次</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <div class="step-title">环境变量</div>
+                <div class="step-desc">一行 export 即可</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <div class="step-title">curl 快速体验</div>
+                <div class="step-desc">7 天公告直接查</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div>
+                <div class="step-title">Python 接入系统</div>
+                <div class="step-desc">标准库即可接入</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">5</div>
+              <div>
+                <div class="step-title">Agent Skill 投研</div>
+                <div class="step-desc">一句话生成报告</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">6</div>
+              <div>
+                <div class="step-title">推送到群</div>
+                <div class="step-desc">钉钉/飞书 1-3 分钟</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-num light">5/6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide-block">
+      <div class="slide-label">配图 6 · 放在「一句话查出的投研报告长什么样」之后</div>
+      <div class="slide" data-name="配图-6-投研报告">
+        <div class="bg-light"></div>
+        <div class="content">
+          <div class="brand dark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+              <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+              <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+              <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+              <circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/>
+              <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+            </svg>
+            01FISH · REPORT
+          </div>
+          <div class="section-tag tag-light">REPORT</div>
+          <div class="title-light">一句话 = 投研报告</div>
+          <div class="subtitle-light">Claude 自动调用 API 并完成分析输出</div>
+
+          <div class="report-list">
+            <div class="report-item"><b>总体特征表</b>：22 只异动股票，分涨跌/连续异动</div>
+            <div class="report-item"><b>两波行情分析</b>：周期股 → 科技/新能源扩散</div>
+            <div class="report-item"><b>板块信号解读</b>：能源/化工联动、信号强度评级</div>
+            <div class="report-item"><b>重点标的</b>：高弹性与事件驱动标的清单</div>
+            <div class="report-item"><b>操作建议</b>：跟踪 / 谨慎 / 规避三档</div>
+          </div>
+
+          <div class="note light">从“帮我查一下”到“完整投研报告”，不写代码</div>
+          <div class="page-num dark">6/6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let activeIndex = 0;
+
+    function setActive(i) {
+      activeIndex = i;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    }
+    slides.forEach((s, i) => {
+      s.addEventListener('click', () => setActive(i));
+    });
+    setActive(0);
+
+    async function renderSlide(slide) {
+      return html2canvas(slide, { scale: 2, backgroundColor: null });
+    }
+
+    async function downloadOne() {
+      const slide = slides[activeIndex];
+      const canvas = await renderSlide(slide);
+      const name = slide.getAttribute('data-name') || `配图-${activeIndex + 1}`;
+      canvas.toBlob((blob) => saveAs(blob, `${name}.png`));
+    }
+
+    async function downloadAll() {
+      const zip = new JSZip();
+      for (let i = 0; i < slides.length; i++) {
+        const slide = slides[i];
+        const canvas = await renderSlide(slide);
+        const name = slide.getAttribute('data-name') || `配图-${i + 1}`;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve));
+        zip.file(`${name}.png`, blob);
+      }
+      const content = await zip.generateAsync({ type: 'blob' });
+      saveAs(content, 'ClawShire-配图.zip');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "5d9aa713-c12b-45c9-b62b-a6204a723da4",
+    "name": "海王星在双鱼座过境解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Last transit: 1847/8 to 1861/2. Next transit: 2011/12 to 2025/26. Spiritualism was 'born' during the last transit..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "灵性发展分析",
+      "艺术创作研究"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "双鱼座象征意义理解（灵性、直觉、艺术、同情、消融）"
+    ],
+    "constraints": [
+      "海王星在双鱼座为入庙位置",
+      "对世俗和金融事务可能不利"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境双鱼座（约14年周期） THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 海王星在双鱼座为入庙位置（ domicile/入庙）\n   - 灵性主义诞生于上次过境并迅速传播\n\n2. 灵性与超自然：\n   - 通灵现象的理想过境期\n   - 对灵性事务理解的普遍增长\n   - 对微妙能量和振动类型疗愈（如顺势疗法）的更大认识\n   - 对社会不幸者的更大同情心\n\n3. 艺术领域：\n   - 对世俗和金融事务可能较困难\n   - 舞蹈、音乐、水彩画和所有自由流动艺术形式的绝佳时期\n   - 艺术家的理想过境期\n   - 骗子的理想过境期（'ideal too for the con-artist'）\n\n4. 时间周期：\n   - 上次过境：1847/8至1861/2\n   - 下次过境：2011/12至2025/26",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：灵性、艺术、同情、消融"
+      },
+      {
+        "name": "dignity",
+        "type": "string",
+        "description": "入庙位置"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供该过境期间的灵性觉醒、艺术繁荣、同情心增强的综合解读，注意入庙位置的强化效应"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "灵性",
+      "艺术"
+    ],
+    "importance": "high",
+    "last_transit": "1847/8-1861/2",
+    "next_transit": "2011/12-2025/26",
+    "element": "Water",
+    "dignity": "domicile"
+  },
+  "schema_explanation": "记录海王星在双鱼座入庙位置的特殊强化效应"
+}

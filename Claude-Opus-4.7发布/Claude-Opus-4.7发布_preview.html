@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Opus 4.7 正式发布 - 预览</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    display: flex; justify-content: center; padding: 20px 0;
+  }
+  .article {
+    max-width: 580px; width: 100%;
+    background: #fff;
+    padding: 24px 20px 40px;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #333;
+  }
+  /* 标题 */
+  .article h1 {
+    font-size: 22px; font-weight: 800; color: #1A3328;
+    line-height: 1.5; margin-bottom: 16px;
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #1A3328;
+  }
+  .article h2 {
+    font-size: 17px; font-weight: 700; color: #1A3328;
+    margin: 28px 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid #C44536;
+    line-height: 1.5;
+  }
+  .article h3 {
+    font-size: 15px; font-weight: 700; color: #1A3328;
+    margin: 20px 0 8px;
+    line-height: 1.5;
+  }
+  /* 段落 */
+  .article p {
+    margin-bottom: 14px;
+    line-height: 2;
+    color: #333;
+    letter-spacing: 0.5px;
+  }
+  /* 图片 */
+  .article img {
+    max-width: 100%;
+    border-radius: 6px;
+    margin: 12px 0;
+    display: block;
+  }
+  .img-caption {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin: -6px 0 16px;
+  }
+  /* 引用块 - 用户反馈 */
+  .article blockquote {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: #F2EDE3;
+    border-left: 3px solid #1A3328;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.8;
+  }
+  .article blockquote + blockquote {
+    margin-top: 8px;
+  }
+  .quote-author {
+    font-size: 12px;
+    color: #7A8C80;
+    margin-top: 4px;
+  }
+  /* 列表 */
+  .article ul, .article ol {
+    margin: 8px 0 14px 20px;
+    line-height: 2;
+  }
+  .article li {
+    margin-bottom: 4px;
+  }
+  /* 代码 */
+  .article code {
+    background: #F2EDE3;
+    color: #C44536;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+  /* 强调 */
+  .article strong {
+    color: #1A3328;
+    font-weight: 700;
+  }
+  /* 分割线 */
+  .article hr {
+    border: none;
+    border-top: 1px solid #D4DDD7;
+    margin: 24px 0;
+  }
+  /* 底部署名 */
+  .footer-credit {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid #D4DDD7;
+    font-size: 13px;
+    color: #7A8C80;
+    line-height: 2;
+  }
+  .footer-credit a {
+    color: #1A3328;
+    text-decoration: none;
+    border-bottom: 1px solid #D4DDD7;
+  }
+  /* Hero Banner */
+  .hero-banner {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .hero-banner img {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  /* 信息卡片 */
+  .info-card {
+    background: #1A3328;
+    color: #F2EDE3;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 2;
+  }
+  .info-card strong {
+    color: #F2EDE3;
+  }
+  .info-card code {
+    background: rgba(255,255,255,0.15);
+    color: #F2EDE3;
+  }
+  /* 安全高亮 */
+  .safety-highlight {
+    background: linear-gradient(135deg, #1A3328, #2a4a3a);
+    color: #F2EDE3;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .safety-highlight strong {
+    color: #F2EDE3;
+  }
+  /* 基准测试区块 */
+  .benchmark-section {
+    margin: 16px 0;
+  }
+  .benchmark-section h3 {
+    font-size: 14px;
+    color: #7A8C80;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .benchmark-section img {
+    border: 1px solid #eee;
+    border-radius: 8px;
+  }
+  /* 新功能卡片 */
+  .feature-card {
+    background: #F2EDE3;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 8px 0;
+    font-size: 14px;
+  }
+  .feature-card .feature-name {
+    font-weight: 700;
+    color: #1A3328;
+  }
+  .feature-card .feature-desc {
+    color: #555;
+    margin-top: 4px;
+  }
+  /* 标签 */
+  .tag {
+    display: inline-block;
+    background: #1A3328;
+    color: #F2EDE3;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin: 2px 4px 2px 0;
+  }
+  .tag-red {
+    background: #C44536;
+  }
+</style>
+</head>
+<body>
+<div class="article">
+
+<!-- Hero -->
+<div class="hero-banner">
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/96ea2509a90e527642c822303e56296a07bcfce4-1920x1080.png" alt="Claude Opus 4.7">
+</div>
+
+<h1>Claude Opus 4.7 正式发布</h1>
+
+<p>Claude Opus 4.7 现已全面上线。</p>
+
+<p>它在高级软件工程领域——尤其是高难度任务上——相比 Opus 4.6 有了<strong>显著提升</strong>。你可以放心地把棘手的编码工作交给它。这个模型能处理复杂的、长时间运行的任务，严格遵循指令，并在汇报结果前主动验证自己的输出。</p>
+
+<p>视觉能力大幅增强，支持更高分辨率图像。在界面、幻灯片和文档生成等专业任务上，产出质量更高。虽然综合能力不及 Claude Mythos Preview，但在多个基准测试中都有提升。</p>
+
+<!-- 安全 -->
+<h2>安全与网络安全</h2>
+
+<div class="safety-highlight">
+继 Project Glasswing 发布 AI 与网络安全风险相关公告后，Opus 4.7 是 Anthropic 首次在较低能力模型上部署新型网络安全防护措施——为更广泛的 Mythos 发布做铺垫。<br><br>
+该模型内置了对高风险网络安全请求的<strong>自动检测与拦截机制</strong>。安全研究人员可通过「网络安全验证计划」（Cyber Verification Program）获取合法用途的访问权限。
+</div>
+
+<!-- 定价 -->
+<h2>可用性与定价</h2>
+
+<div class="info-card">
+  <strong>全线产品可用</strong>：Claude 全系列产品<br>
+  <strong>API 渠道</strong>：Claude API、Amazon Bedrock、Google Cloud Vertex AI、Microsoft Foundry<br>
+  <strong>模型标识符</strong>：<code>claude-opus-4-7</code><br>
+  <strong>定价</strong>：输入 $5 / 百万 token，输出 $25 / 百万 token（与 Opus 4.6 一致）
+</div>
+
+<!-- 用户反馈 -->
+<h2>早期用户反馈</h2>
+
+<p>27 家机构的测试反馈，涵盖多个行业。</p>
+
+<h3>性能提升</h3>
+
+<blockquote>
+"在我们的 93 项编码基准测试中，Claude Opus 4.7 比 Opus 4.6 的解决率<strong>提升了 13%</strong>。"
+<div class="quote-author">——Capo，Mario Rodriguez，首席产品官</div>
+</blockquote>
+
+<blockquote>
+"比 Opus 4.6 多解决了 <strong>3 倍</strong>的生产任务。"
+<div class="quote-author">——Rakuten，Yusuke Kaji，AI 业务总经理</div>
+</blockquote>
+
+<blockquote>
+"在我们的视觉精度基准测试中达到了 <strong>98.5%</strong>。"
+<div class="quote-author">——XBOW，Oege de Moor，CEO</div>
+</blockquote>
+
+<blockquote>
+"通过了此前所有 Claude 模型都无法完成的终端和并发场景任务。"
+<div class="quote-author">——Qodo，Itamar Friedman，联合创始人兼 CEO</div>
+</blockquote>
+
+<h3>能力亮点</h3>
+
+<blockquote>
+"Claude Opus 4.7 是一个非常出色的编码模型，尤其在<strong>自主性和更具创造性的推理</strong>方面。"
+<div class="quote-author">——Cursor，Michael Truell，联合创始人兼 CEO</div>
+</blockquote>
+
+<blockquote>
+"多模态理解有重大提升……从化学结构式的识别开始。"
+<div class="quote-author">——Solve Intelligence，Sanj Ahilan，首席研究官</div>
+</blockquote>
+
+<blockquote>
+"文档推理能力显著增强，错误率比 Opus 4.6 <strong>减少了 21%</strong>。"
+<div class="quote-author">——Databricks，Hanlin Tang，神经网络 CTO</div>
+</blockquote>
+
+<blockquote>
+"在 BigLaw Bench 上的实质准确率达到 <strong>90.9%</strong>。"
+<div class="quote-author">——Harvey，Niko Grupen，应用研究负责人</div>
+</blockquote>
+
+<blockquote>
+"对于 Hex 来说，Claude Opus 4.7 是我们评估过的<strong>最强模型</strong>……低 effort 的 Opus 4.7 大致相当于中 effort 的 Opus 4.6。"
+<div class="quote-author">——Hex，Caitlin Colgrove，联合创始人兼 CTO</div>
+</blockquote>
+
+<h3>可靠性与效率</h3>
+
+<blockquote>
+"对于复杂的多步骤工作流，Claude Opus 4.7 明显更强：比 Opus 4.6 <strong>提升了 14%</strong>。"
+<div class="quote-author">——Notion，Sarah Sachs，AI 负责人</div>
+</blockquote>
+
+<blockquote>
+"我们在核心编排 Agent 的工具调用和规划准确率上看到了<strong>两位数的提升</strong>。"
+<div class="quote-author">——Hebbia，Adithya Ramanathan，应用研究负责人</div>
+</blockquote>
+
+<blockquote>
+"Claude Opus 4.7 在三个生产差异化指标上表现出色：循环阻抗、一致性。"
+<div class="quote-author">——Genspark，Kay Zhu，联合创始人兼 CTO</div>
+</blockquote>
+
+<blockquote>
+"对 Replit 来说，升级到 Claude Opus 4.7 是一个轻松的决定……在日志分析等任务上更高效、更精准。"
+<div class="quote-author">——Replit，Michele Catasta，总裁</div>
+</blockquote>
+
+<blockquote>
+"Claude Opus 4.7 在多步骤工作中展现了我们见过的<strong>最强效率基线</strong>。"
+<div class="quote-author">——Bridgewater Associates，Michal Mucha，首席 AI 工程师</div>
+</blockquote>
+
+<blockquote>
+"对 Vercel 来说是扎实的升级，没有任何退步……比 Opus 4.6 更正确、更完整。"
+<div class="quote-author">——Vercel，Joe Haddad，杰出软件工程师</div>
+</blockquote>
+
+<blockquote>
+"在 CodeRabbit 的代码审查工作中，Claude Opus 4.7 是我们测过<strong>最锋利的模型</strong>。"
+<div class="quote-author">——CodeRabbit，David Loker，AI 副总裁</div>
+</blockquote>
+
+<blockquote>
+"Claude Opus 4.7 对 Warp 来说是有意义的提升……搞定了一个 Opus 4.6 无法解决的棘手并发 bug。"
+<div class="quote-author">——Warp，Zach Lloyd，创始人兼 CEO</div>
+</blockquote>
+
+<blockquote>
+"Claude Opus 4.7 是<strong>全球最强的仪表盘和数据密集型界面构建模型</strong>。"
+<div class="quote-author">——Retool，Aj Orbach，联合创始人兼 CEO</div>
+</blockquote>
+
+<blockquote>
+"Claude Opus 4.7 感觉是智力上的真正飞跃……自 Sonnet 3.7 以来我们见过的<strong>最干净的进步</strong>。"
+<div class="quote-author">——Hugging Face，Ben Lafferty，高级工程师</div>
+</blockquote>
+
+<blockquote>
+"Claude Opus 4.7 自主从零构建了一个完整的 <strong>Rust 文本转语音引擎</strong>。"
+<div class="quote-author">——Astrowood，Sean Ward，CEO 兼联合创始人</div>
+</blockquote>
+
+<blockquote>
+"对 Bolt 的长时间应用构建工作来说，Claude Opus 4.7 明显优于 Opus 4.6。"
+<div class="quote-author">——Bolt，Eric Simons，CEO 兼创始人</div>
+</blockquote>
+
+<!-- 基准测试 -->
+<h2>基准测试</h2>
+
+<p>Opus 4.7 在多个领域的基准测试中均有提升。</p>
+
+<div class="benchmark-section">
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/d434d15757c6abac1122af483617741776d5a114-2600x2638.png" alt="基准测试总览">
+  <div class="img-caption">基准测试综合对比</div>
+</div>
+
+<div class="benchmark-section">
+  <h3>办公任务</h3>
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/9299f8b86c69359c31d15dbece4545e628bddc34-1920x1080.png" alt="办公任务基准">
+</div>
+
+<div class="benchmark-section">
+  <h3>视觉能力</h3>
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/e97dffe5ee2a8764d5f122578f2ad8cde957070e-1920x1080.png" alt="视觉能力基准">
+</div>
+
+<div class="benchmark-section">
+  <h3>文档推理</h3>
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/d94e5f5a3eabe4261f0102528f44200c6b92f4e1-1920x1080.png" alt="文档推理基准">
+</div>
+
+<div class="benchmark-section">
+  <h3>长上下文推理</h3>
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/186551e6352bcfb4f9880b46ab41a9a381c15c4a-1920x1080.png" alt="长上下文推理基准">
+</div>
+
+<div class="benchmark-section">
+  <h3>生物学</h3>
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/925c2e9b8c5b01825b167dd188286e266f3ef2c8-1920x1080.png" alt="生物学基准">
+</div>
+
+<div class="benchmark-section">
+  <h3>长期连贯性</h3>
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/d6b081334e5c673cf0ab1f6e014c55bb46d17db9-1920x1080.png" alt="长期连贯性基准">
+</div>
+
+<div class="benchmark-section">
+  <h3>编程</h3>
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/34fc5568d8026abba82f18fccfb436f0419d7e40-1920x1080.png" alt="编程基准">
+</div>
+
+<!-- 技术规格 -->
+<h2>技术规格</h2>
+
+<h3>视觉能力</h3>
+<ul>
+  <li>支持长边最高 <strong>2,576 像素</strong>的图像（约 375 万像素）</li>
+  <li>比此前的 Claude 模型提升超过 <strong>3 倍</strong></li>
+  <li>支持精细的计算机操控 Agent 和数据提取任务</li>
+</ul>
+
+<h3>分词器更新</h3>
+<ul>
+  <li>新的分词器改进了文本处理</li>
+  <li>同样的输入大约映射到 <strong>1.0-1.35 倍</strong>的 token（取决于内容）</li>
+  <li>需要在 token 用量规划中考虑这一变化</li>
+</ul>
+
+<h3>Effort 等级</h3>
+<p>新增 <code>xhigh</code>（"特高"）effort 等级，介于 <code>high</code> 和 <code>max</code> 之间，提供更精细的推理-延迟权衡控制。Claude Code 的默认 effort 已提升至 <code>xhigh</code>。</p>
+
+<h3>新功能</h3>
+
+<div class="feature-card">
+  <div class="feature-name">任务预算（Task Budgets）<span class="tag tag-red">公测</span></div>
+  <div class="feature-desc">开发者可指导长时间运行中的 token 消耗</div>
+</div>
+
+<div class="feature-card">
+  <div class="feature-name">Ultrareview 命令</div>
+  <div class="feature-desc">Claude Code 中的 <code>/ultrareview</code> 斜杠命令，生成专门的审查会话以识别 bug 和设计问题</div>
+</div>
+
+<div class="feature-card">
+  <div class="feature-name">Auto Mode 扩展</div>
+  <div class="feature-desc">现已向 Max 计划用户开放，支持自主决策，减少打断</div>
+</div>
+
+<!-- 安全评估 -->
+<h2>安全与对齐评估</h2>
+
+<p>Opus 4.7 展现出与 Opus 4.6 相似的安全特性，欺骗行为、谄媚倾向和滥用配合率均较低。在诚实度和抵御 prompt 注入攻击方面有所提升。</p>
+
+<div class="benchmark-section">
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/3a5b5c3eedb539fe20bc8dd1ecfc952c447000b8-1920x1080.png" alt="安全评估">
+  <div class="img-caption">安全与对齐评估对比</div>
+</div>
+
+<p><strong>对齐结论</strong>："总体上对齐良好、值得信赖，但行为尚未完全理想。"</p>
+
+<p>根据评估，Mythos Preview 仍然是对齐程度最高的模型。</p>
+
+<!-- 迁移 -->
+<h2>迁移指南</h2>
+
+<ul>
+  <li>从 Opus 4.6 <strong>直接升级</strong></li>
+  <li>指令遵循行为的变化可能需要重新调整 prompt</li>
+  <li>在内部编码评估中观察到 token 用量的优化</li>
+  <li>详细的升级建议请参阅迁移指南</li>
+</ul>
+
+<div class="benchmark-section">
+  <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/ff97ab0f2a5f3a243da02398f97dec1ac99b526a-3840x2160.png" alt="Token 使用效率">
+  <div class="img-caption">内部 Agent 编码评估中的 Token 使用效率</div>
+</div>
+
+<!-- Claude Code 更新 -->
+<h2>Claude Code 更新</h2>
+
+<div class="feature-card">
+  <div class="feature-name">Ultrareview 功能</div>
+  <div class="feature-desc">Pro/Max 用户每人 3 次免费审查</div>
+</div>
+
+<div class="feature-card">
+  <div class="feature-name">Auto Mode</div>
+  <div class="feature-desc">扩展到更多用户</div>
+</div>
+
+<div class="feature-card">
+  <div class="feature-name">默认 effort 提升</div>
+  <div class="feature-desc">升至 xhigh</div>
+</div>
+
+<hr>
+
+<!-- 署名 -->
+<div class="footer-credit">
+  <strong>调研 & 翻译</strong>：AI（Claude）<br>
+  <strong>主导 & 审校</strong>：01fish<br>
+  <strong>原文</strong>：<a href="https://www.anthropic.com/news/claude-opus-4-7" target="_blank">Anthropic 官方博客</a>
+</div>
+
+</div>
+</body>
+</html>

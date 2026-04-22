@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "8f2840c2-8dc1-4805-8b71-2c50b9bc870d",
+    "name": "天秤座生理与美学关联",
+    "source_ref": {
+      "chunk_id": "chunk_0157",
+      "book_index": 0,
+      "snippet": "The loins are the area traditionally associated with Libra, and therefore the sign embraces the kidneys..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "天秤座个体",
+      "天秤座上升"
+    ],
+    "prerequisites": [
+      "星图中天秤座被强调"
+    ],
+    "constraints": "无"
+  },
+  "trigger": {
+    "condition_logic": "IF (分析天秤座相关的身体或美学特征) THEN 应用此关联规则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 身体部位关联：\n   - 传统区域：腰部。\n   - 包含器官：肾脏、肾上腺以及背部的下部或腰椎部分。\n2. 中医关联：\n   - 肾脏与恐惧情绪有关，这是天秤座在不得不处理对抗时的常见感觉。\n3. 美学与风格偏好：\n   - 核心原则：和谐是天秤座品味的关键。\n   - 风格类型：经典风格的服装、装饰和音乐——这些风格不会过时，因此不需要经常更换。\n   - 环境需求：即使不是艺术家，通常也需要一个美观的环境；如果是音乐家，倾向于旋律和和谐。\n4. 文化象征：\n   - 希腊关联：希腊被认为是西方文明的摇篮，是文明的天秤座类型的热门目的地。\n   - 装饰线索：当发现一个家里摆满了古典希腊神和女神的半身像时，几乎可以保证主人的星图中天秤座被强调。\n5. 动物王国关联：\n   - 类型：装饰性动物。\n   - 传统：有传统认为天秤座掌管小爬行动物（如蜥蜴），但这既未被证实也未被否认。\n6. 职业适用性：\n   - 擅长处理外表和第一印象，因此非常适合任何接待或前台工作（特别是天秤座是上升星座时）。\n   - 美容行业的许多不同分支也归功于该星座。",
+    "variables": [
+      {
+        "name": "body_part",
+        "type": "String",
+        "description": "特定身体部位"
+      },
+      {
+        "name": "aesthetic_object",
+        "type": "String",
+        "description": "审美对象（如装饰、音乐）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Attribute_Association",
+    "result_template": "列出天秤座掌管的身体部位、易发疾病及审美偏好"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "医疗占星",
+      "美学"
+    ],
+    "importance": "medium",
+    "cultural_references": [
+      "Greece",
+      "Classic Styles"
+    ]
+  },
+  "schema_explanation": "添加了cultural_references字段，因为文本特别提到了希腊和经典风格作为天秤座审美的重要指标。"
+}

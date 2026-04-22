@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "5bbcd849-7dda-4198-9b27-a920e47b1157",
+    "name": "摩羯座核心属性与象征意义",
+    "source_ref": {
+      "chunk_id": "chunk_0168",
+      "book_index": 0,
+      "snippet": "Element: Earth, Mode: Cardinal, Ruler: Saturn"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "摩羯座",
+      "占星学符号解读",
+      "本命盘分析"
+    ],
+    "prerequisites": [
+      "基础占星学知识",
+      "黄道十二宫概念"
+    ],
+    "constraints": [
+      "不适用于其他星座的解读",
+      "需结合具体星盘综合分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析摩羯座本质特征 OR 解读摩羯座符号含义) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 基本属性确认：\n   - 元素：土象\n   - 模式：开创型\n   - 守护星：土星\n\n2. 符号与字形解读：\n   - 词源：Capricornus源自拉丁语'horned goat'（有角的山羊）\n   - 字形含义：可视为动物面部和角的图示\n\n3. 天文学意义：\n   - 在北纬地区，每年太阳进入摩羯座时标志着太阳在正午时分位于最南端（冬至点）\n   - 此点之后，太阳开始稳步攀升——如同稳健的山羊——在天空中越升越高\n\n4. 古代象征：\n   - 更古老的符号是神话中的海山羊，一种拥有山羊头和鱼尾的生物\n   - 字形中可能同时呈现山羊和鱼尾的意象\n\n5. 神话与灵性含义：\n   - 所谓的'太阳南门'被认为是亡灵通过的地方\n   - 鱼尾可能暗示消解与转化\n\n6. 核心特质对比：\n   - 摩羯座通过注入更清醒、负责任的生存方式来平衡射手座的热情、不负责任、乐观和普遍的活力\n   - 射手座以厌恶限制和热爱各种过度行为著称\n   - 摩羯座更以节制闻名",
+    "variables": [
+      {
+        "name": "元素",
+        "type": "String",
+        "description": "摩羯座所属元素类别"
+      },
+      {
+        "name": "模式",
+        "type": "String",
+        "description": "摩羯座的运作模式"
+      },
+      {
+        "name": "守护星",
+        "type": "String",
+        "description": "摩羯座的守护行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供摩羯座的基础属性定义和象征意义解读，用于星盘分析和性格特征理解"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座基础",
+      "符号学"
+    ],
+    "importance": "high",
+    "知识类型": "基础定义"
+  },
+  "schema_explanation": "添加知识类型字段以区分不同类型的占星知识单元"
+}

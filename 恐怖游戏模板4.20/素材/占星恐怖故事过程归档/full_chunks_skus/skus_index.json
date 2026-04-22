@@ -1,0 +1,2375 @@
+{
+  "metadata": {
+    "total_skus": 338,
+    "source_chunks_dir": "to_skills/fc7725d2-4503-4553-a294-7007e6511bb7/full_chunks",
+    "output_language": "Chinese"
+  },
+  "skus": [
+    {
+      "uuid": "6a6d080c-0e57-498a-8e94-ff13f3245d4f",
+      "name": "宫位守护星关系解读法则",
+      "source_chunk": "chunk_0016",
+      "logic_type": "Process",
+      "file": "skus/6a6d080c-0e57-498a-8e94-ff13f3245d4f.json"
+    },
+    {
+      "uuid": "13761f6d-f58f-419a-bbe4-88e8235ffd14",
+      "name": "天王星发现历史与天文物理特征",
+      "source_chunk": "chunk_0029",
+      "logic_type": "概念定义与事实描述",
+      "file": "skus/13761f6d-f58f-419a-bbe4-88e8235ffd14.json"
+    },
+    {
+      "uuid": "32cd1315-44b1-4bd9-84f4-65728c5da44e",
+      "name": "双鱼座行星的能量表现规则",
+      "source_chunk": "chunk_0010",
+      "logic_type": "Heuristic",
+      "file": "skus/32cd1315-44b1-4bd9-84f4-65728c5da44e.json"
+    },
+    {
+      "uuid": "95863229-ebad-4ff8-9c6c-f05f14ad1eef",
+      "name": "双鱼座宫位头的生活领域解读",
+      "source_chunk": "chunk_0010",
+      "logic_type": "Decision_Tree",
+      "file": "skus/95863229-ebad-4ff8-9c6c-f05f14ad1eef.json"
+    },
+    {
+      "uuid": "b0bee6e0-26d9-472c-b19b-d59693f875c1",
+      "name": "天王星占星学解读框架",
+      "source_chunk": "chunk_0030",
+      "logic_type": "Heuristic",
+      "file": "skus/b0bee6e0-26d9-472c-b19b-d59693f875c1.json"
+    },
+    {
+      "uuid": "20b5a7f3-efe7-49b4-b8f2-af28c51f6cef",
+      "name": "凯龙的核心原型与神话基础",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Heuristic",
+      "file": "skus/20b5a7f3-efe7-49b4-b8f2-af28c51f6cef.json"
+    },
+    {
+      "uuid": "9b61cfa3-0791-4b15-a641-2e2ef50fc9bc",
+      "name": "凯龙的世俗议题：残疾、死亡与医疗",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Decision_Tree",
+      "file": "skus/9b61cfa3-0791-4b15-a641-2e2ef50fc9bc.json"
+    },
+    {
+      "uuid": "b4209800-e471-42ef-81fc-1f815c5304c8",
+      "name": "凯龙回归周期的机制与意义",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Process",
+      "file": "skus/b4209800-e471-42ef-81fc-1f815c5304c8.json"
+    },
+    {
+      "uuid": "34acb9c7-ade7-4522-be7a-ab6878aeba1b",
+      "name": "凯龙的解读指南及其他半人马星体",
+      "source_chunk": "chunk_0018",
+      "logic_type": "Heuristic",
+      "file": "skus/34acb9c7-ade7-4522-be7a-ab6878aeba1b.json"
+    },
+    {
+      "uuid": "dc709207-fadb-4040-b565-a3da32660e06",
+      "name": "天王星核心原型：反叛与反建制原则",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Heuristic",
+      "file": "skus/dc709207-fadb-4040-b565-a3da32660e06.json"
+    },
+    {
+      "uuid": "6c4ee3ed-57be-4a3b-8f0d-8bf53942b607",
+      "name": "天王星心理主题：拒绝、疏离与蔑视",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6c4ee3ed-57be-4a3b-8f0d-8bf53942b607.json"
+    },
+    {
+      "uuid": "0844abb0-c495-4a0c-a7f3-f3dac13716dd",
+      "name": "天王星显化领域：物理特征、语言模式与象征关联",
+      "source_chunk": "chunk_0031",
+      "logic_type": "Decision_Tree",
+      "file": "skus/0844abb0-c495-4a0c-a7f3-f3dac13716dd.json"
+    },
+    {
+      "uuid": "19953741-f1c4-45ed-83e9-5893e977f645",
+      "name": "天王星的征象体系与解释原则",
+      "source_chunk": "chunk_0032",
+      "logic_type": "Heuristic",
+      "file": "skus/19953741-f1c4-45ed-83e9-5893e977f645.json"
+    },
+    {
+      "uuid": "51ebb21c-10a9-4e44-a256-5ea6cfd6e928",
+      "name": "谷神星的定义与象征意义",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Heuristic|Interpretation_Framework",
+      "file": "skus/51ebb21c-10a9-4e44-a256-5ea6cfd6e928.json"
+    },
+    {
+      "uuid": "b7c5d566-18cd-4f03-9c35-8f43880fe8b2",
+      "name": "小行星解读方法论与容限度规则",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Process|Interpretation_Technique",
+      "file": "skus/b7c5d566-18cd-4f03-9c35-8f43880fe8b2.json"
+    },
+    {
+      "uuid": "259a658f-6680-41f9-a181-bfdfeb655c47",
+      "name": "星盘解读的核心原则：中立性与情境化",
+      "source_chunk": "chunk_0019",
+      "logic_type": "Heuristic|Ethical_Guideline",
+      "file": "skus/259a658f-6680-41f9-a181-bfdfeb655c47.json"
+    },
+    {
+      "uuid": "5771a58f-4080-4492-b0d4-d9130f0d85e9",
+      "name": "张力相位模式解读 (T形三角与大十字)",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Decision_Tree & Heuristic",
+      "file": "skus/5771a58f-4080-4492-b0d4-d9130f0d85e9.json"
+    },
+    {
+      "uuid": "aa258259-ca34-4e4a-9938-0109a5c6aff3",
+      "name": "大三角相位解读",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Heuristic",
+      "file": "skus/aa258259-ca34-4e4a-9938-0109a5c6aff3.json"
+    },
+    {
+      "uuid": "296bdaff-209a-4336-b127-f82b11470457",
+      "name": "特殊与复合相位模式解读",
+      "source_chunk": "chunk_0025",
+      "logic_type": "Process & Heuristic",
+      "file": "skus/296bdaff-209a-4336-b127-f82b11470457.json"
+    },
+    {
+      "uuid": "a8ab2252-904f-4794-8f20-41e4dba6fb56",
+      "name": "黄道十二星座的对极原理",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Conceptual_Framework",
+      "file": "skus/a8ab2252-904f-4794-8f20-41e4dba6fb56.json"
+    },
+    {
+      "uuid": "22393789-9bef-4ba0-a2ff-50b5b4a8045b",
+      "name": "黄道对极分析：第一组（白羊/天秤、金牛/天蝎、双子/射手）",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Decision_Tree",
+      "file": "skus/22393789-9bef-4ba0-a2ff-50b5b4a8045b.json"
+    },
+    {
+      "uuid": "8e8adc93-76a9-4fd4-af1b-af174fc59aa0",
+      "name": "黄道对极分析：第二组（巨蟹/摩羯、狮子/水瓶、处女/双鱼）",
+      "source_chunk": "chunk_0033",
+      "logic_type": "Decision_Tree",
+      "file": "skus/8e8adc93-76a9-4fd4-af1b-af174fc59aa0.json"
+    },
+    {
+      "uuid": "4701bb4c-ec8c-4380-93d8-5f512101f21d",
+      "name": "星座与行星的层级关系及处女座特例",
+      "source_chunk": "chunk_0034",
+      "logic_type": "Conceptual_Framework",
+      "file": "skus/4701bb4c-ec8c-4380-93d8-5f512101f21d.json"
+    },
+    {
+      "uuid": "ae734b85-0f90-40e8-90ea-0633aa1c7db0",
+      "name": "太阳：天文数据、神话原型与心理核心",
+      "source_chunk": "chunk_0034",
+      "logic_type": "Symbolic_Interpretation",
+      "file": "skus/ae734b85-0f90-40e8-90ea-0633aa1c7db0.json"
+    },
+    {
+      "uuid": "e15c13ac-fd9e-4b75-accb-daa391cf89ec",
+      "name": "太阳解读指南",
+      "source_chunk": "chunk_0036",
+      "logic_type": "Heuristic",
+      "file": "skus/e15c13ac-fd9e-4b75-accb-daa391cf89ec.json"
+    },
+    {
+      "uuid": "9da2ac22-2154-4cb7-a407-7e1c94d7170c",
+      "name": "占星学实践的核心目标与基础语言",
+      "source_chunk": "chunk_0040",
+      "logic_type": "Heuristic",
+      "file": "skus/9da2ac22-2154-4cb7-a407-7e1c94d7170c.json"
+    },
+    {
+      "uuid": "391f719c-2496-4081-94bf-3adcaae33237",
+      "name": "心理咨询导向的占星咨询流程",
+      "source_chunk": "chunk_0039",
+      "logic_type": "Process",
+      "file": "skus/391f719c-2496-4081-94bf-3adcaae33237.json"
+    },
+    {
+      "uuid": "27651636-d5d1-44bb-b07b-4792657e0705",
+      "name": "占星学中的命运与自由意志",
+      "source_chunk": "chunk_0042",
+      "logic_type": "Heuristic",
+      "file": "skus/27651636-d5d1-44bb-b07b-4792657e0705.json"
+    },
+    {
+      "uuid": "ba99f0a3-ca61-496a-a51d-45e781e40af9",
+      "name": "宏观宇宙与微观宇宙原理",
+      "source_chunk": "chunk_0042",
+      "logic_type": "Heuristic",
+      "file": "skus/ba99f0a3-ca61-496a-a51d-45e781e40af9.json"
+    },
+    {
+      "uuid": "2a1f6572-6681-419b-9e1d-70cd7be4d15b",
+      "name": "太阳的心理核心与生命力机制",
+      "source_chunk": "chunk_0035",
+      "logic_type": "Heuristic",
+      "file": "skus/2a1f6572-6681-419b-9e1d-70cd7be4d15b.json"
+    },
+    {
+      "uuid": "a1fdc0b2-82db-48ae-8695-55bbd18cd284",
+      "name": "太阳的英雄之旅与人生目标",
+      "source_chunk": "chunk_0035",
+      "logic_type": "Process",
+      "file": "skus/a1fdc0b2-82db-48ae-8695-55bbd18cd284.json"
+    },
+    {
+      "uuid": "6c18660c-dfd9-4169-bc2c-aa2ee1d2a46b",
+      "name": "太阳的原型象征：父亲、男性与物质关联",
+      "source_chunk": "chunk_0035",
+      "logic_type": "Mapping",
+      "file": "skus/6c18660c-dfd9-4169-bc2c-aa2ee1d2a46b.json"
+    },
+    {
+      "uuid": "b05aaa9b-4b1f-421b-b8bc-e42b0a3e956d",
+      "name": "阴阳原理及其占星学分类",
+      "source_chunk": "chunk_0038",
+      "logic_type": "Decision_Tree|Heuristic",
+      "file": "skus/b05aaa9b-4b1f-421b-b8bc-e42b0a3e956d.json"
+    },
+    {
+      "uuid": "3334a35d-db2b-4a37-a9e4-aede7a30fd38",
+      "name": "占星学对应关系的建立与验证方法论",
+      "source_chunk": "chunk_0038",
+      "logic_type": "Heuristic|Process",
+      "file": "skus/3334a35d-db2b-4a37-a9e4-aede7a30fd38.json"
+    },
+    {
+      "uuid": "cff82607-163e-464c-9721-2280c93e7286",
+      "name": "海王星的核心心理功能：精炼、姑息与扭曲现实",
+      "source_chunk": "chunk_0047",
+      "logic_type": "Heuristic",
+      "file": "skus/cff82607-163e-464c-9721-2280c93e7286.json"
+    },
+    {
+      "uuid": "7fb2b801-8515-49f0-81a4-b459668984ed",
+      "name": "海王星的深层情感体验：渴望、赎罪与听天由命",
+      "source_chunk": "chunk_0047",
+      "logic_type": "Decision_Tree",
+      "file": "skus/7fb2b801-8515-49f0-81a4-b459668984ed.json"
+    },
+    {
+      "uuid": "6795c851-205a-40ef-8e3c-f932e79a8b9c",
+      "name": "海王星的解读规则与物理/疾病对应",
+      "source_chunk": "chunk_0047",
+      "logic_type": "Process",
+      "file": "skus/6795c851-205a-40ef-8e3c-f932e79a8b9c.json"
+    },
+    {
+      "uuid": "b2ab7c64-fa84-4d11-9d4a-2fa83ca77278",
+      "name": "海王星的天文特征与轨道规律",
+      "source_chunk": "chunk_0045",
+      "logic_type": "Process|Data_Reference",
+      "file": "skus/b2ab7c64-fa84-4d11-9d4a-2fa83ca77278.json"
+    },
+    {
+      "uuid": "b7a7f21a-7ca8-44af-bfef-e292fd0051c3",
+      "name": "海王星的神话原型与占星象征",
+      "source_chunk": "chunk_0045",
+      "logic_type": "Heuristic|Interpretative_Framework",
+      "file": "skus/b7a7f21a-7ca8-44af-bfef-e292fd0051c3.json"
+    },
+    {
+      "uuid": "b55aae58-f9a9-4637-9116-8baeffdbd8ae",
+      "name": "赫尔墨斯宇宙结构与状态原理",
+      "source_chunk": "chunk_0043",
+      "logic_type": "Heuristic",
+      "file": "skus/b55aae58-f9a9-4637-9116-8baeffdbd8ae.json"
+    },
+    {
+      "uuid": "59518235-c998-4715-8313-a19ce6a6c3e0",
+      "name": "赫尔墨斯宇宙动态与因果原理",
+      "source_chunk": "chunk_0043",
+      "logic_type": "Process",
+      "file": "skus/59518235-c998-4715-8313-a19ce6a6c3e0.json"
+    },
+    {
+      "uuid": "38302161-7938-4834-9759-aee9390e18b4",
+      "name": "海王星的边界侵蚀与同理心机制",
+      "source_chunk": "chunk_0046",
+      "logic_type": "Process",
+      "file": "skus/38302161-7938-4834-9759-aee9390e18b4.json"
+    },
+    {
+      "uuid": "4cedcb2b-e203-46d2-9138-d756e2250b7e",
+      "name": "海王星的超越、逃避及社会艺术表现",
+      "source_chunk": "chunk_0046",
+      "logic_type": "Decision_Tree|Process",
+      "file": "skus/4cedcb2b-e203-46d2-9138-d756e2250b7e.json"
+    },
+    {
+      "uuid": "318dff7d-f6eb-4c20-91e1-3700783681fc",
+      "name": "金星-冥王星相位心理与行为特征",
+      "source_chunk": "chunk_0050",
+      "logic_type": "Heuristic",
+      "file": "skus/318dff7d-f6eb-4c20-91e1-3700783681fc.json"
+    },
+    {
+      "uuid": "b489268d-f66b-47f6-9afb-ea0a5fc8992b",
+      "name": "火星-天王星相位行为与意外模式",
+      "source_chunk": "chunk_0050",
+      "logic_type": "Heuristic",
+      "file": "skus/b489268d-f66b-47f6-9afb-ea0a5fc8992b.json"
+    },
+    {
+      "uuid": "642a56a6-8168-4845-99b9-98b15305541b",
+      "name": "木星-土星20年周期与总统死亡规律",
+      "source_chunk": "chunk_0050",
+      "logic_type": "Formula/Heuristic",
+      "file": "skus/642a56a6-8168-4845-99b9-98b15305541b.json"
+    },
+    {
+      "uuid": "dd102c0b-74a5-4924-9d13-c4a76aaee56f",
+      "name": "土星-冥王星33年周期与社会生存模式",
+      "source_chunk": "chunk_0050",
+      "logic_type": "Heuristic",
+      "file": "skus/dd102c0b-74a5-4924-9d13-c4a76aaee56f.json"
+    },
+    {
+      "uuid": "12af4af2-d25f-4ad7-897f-21dc0422133a",
+      "name": "外行星周期解读规则",
+      "source_chunk": "chunk_0051",
+      "logic_type": "Decision_Tree",
+      "file": "skus/12af4af2-d25f-4ad7-897f-21dc0422133a.json"
+    },
+    {
+      "uuid": "32af4567-8fdb-4587-b3e6-34f92e643102",
+      "name": "角度相位解读方法",
+      "source_chunk": "chunk_0051",
+      "logic_type": "Process",
+      "file": "skus/32af4567-8fdb-4587-b3e6-34f92e643102.json"
+    },
+    {
+      "uuid": "b18d4f5b-316e-4e70-82a9-ac378246d665",
+      "name": "太阳位置判断出生时间段",
+      "source_chunk": "chunk_0053",
+      "logic_type": "Decision_Tree",
+      "file": "skus/b18d4f5b-316e-4e70-82a9-ac378246d665.json"
+    },
+    {
+      "uuid": "7894e3ca-0a48-4251-8f3a-57b6f2c806a8",
+      "name": "空宫解读方法",
+      "source_chunk": "chunk_0053",
+      "logic_type": "Process",
+      "file": "skus/7894e3ca-0a48-4251-8f3a-57b6f2c806a8.json"
+    },
+    {
+      "uuid": "8eeadd63-72fa-4e05-a4eb-a0cbc6440b89",
+      "name": "月亮的占星象征意义与特征解释体系",
+      "source_chunk": "chunk_0055",
+      "logic_type": "Classification_Lookup",
+      "file": "skus/8eeadd63-72fa-4e05-a4eb-a0cbc6440b89.json"
+    },
+    {
+      "uuid": "393907f3-25d2-4969-bbf1-b1ff09a95221",
+      "name": "目录章节序号标记",
+      "source_chunk": "chunk_0044",
+      "logic_type": "Process",
+      "file": "skus/393907f3-25d2-4969-bbf1-b1ff09a95221.json"
+    },
+    {
+      "uuid": "2ee8550b-f138-4737-9b72-f417aadf035b",
+      "name": "凯龙星占星解读原则",
+      "source_chunk": "chunk_0059",
+      "logic_type": "Heuristic",
+      "file": "skus/2ee8550b-f138-4737-9b72-f417aadf035b.json"
+    },
+    {
+      "uuid": "c91540c3-f9f2-4213-8320-52b696557802",
+      "name": "天王星在火象星座（白羊、狮子、射手）的行运解读",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Heuristic",
+      "file": "skus/c91540c3-f9f2-4213-8320-52b696557802.json"
+    },
+    {
+      "uuid": "0186bb07-662d-4713-94d6-88d265b2e99b",
+      "name": "天王星在土象星座（金牛、处女、摩羯）的行运解读",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Heuristic",
+      "file": "skus/0186bb07-662d-4713-94d6-88d265b2e99b.json"
+    },
+    {
+      "uuid": "0c05ba7a-3386-4753-8370-ac661412f54c",
+      "name": "天王星在风象星座（双子、天秤、水瓶）的行运解读",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Heuristic",
+      "file": "skus/0c05ba7a-3386-4753-8370-ac661412f54c.json"
+    },
+    {
+      "uuid": "66c91ec4-464e-4bb4-bd49-608ee80a45df",
+      "name": "天王星在水象星座（巨蟹、天蝎、双鱼）的行运解读",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Heuristic",
+      "file": "skus/66c91ec4-464e-4bb4-bd49-608ee80a45df.json"
+    },
+    {
+      "uuid": "fa50d6b5-f492-4427-bc09-fe2470e8da3c",
+      "name": "天王星行运的一般原则",
+      "source_chunk": "chunk_0012",
+      "logic_type": "Heuristic",
+      "file": "skus/fa50d6b5-f492-4427-bc09-fe2470e8da3c.json"
+    },
+    {
+      "uuid": "f8954340-67b5-431e-89df-7486efe323fd",
+      "name": "半人马小行星的轨道特征与运行规律",
+      "source_chunk": "chunk_0060",
+      "logic_type": "Heuristic",
+      "file": "skus/f8954340-67b5-431e-89df-7486efe323fd.json"
+    },
+    {
+      "uuid": "cea84571-b198-4f53-909a-78f65c9ca973",
+      "name": "双鱼座月亮的行为与心理特征",
+      "source_chunk": "chunk_0057",
+      "logic_type": "Heuristic",
+      "file": "skus/cea84571-b198-4f53-909a-78f65c9ca973.json"
+    },
+    {
+      "uuid": "534d082f-ae29-4cfb-a7e2-f10a6d8bc67a",
+      "name": "双鱼座月亮的技能、压力反应与成长环境",
+      "source_chunk": "chunk_0057",
+      "logic_type": "Heuristic",
+      "file": "skus/534d082f-ae29-4cfb-a7e2-f10a6d8bc67a.json"
+    },
+    {
+      "uuid": "ba27b3cb-13ad-4f4e-b932-87eab81d7fae",
+      "name": "空亡月亮的定义与判定规则",
+      "source_chunk": "chunk_0057",
+      "logic_type": "Decision_Tree",
+      "file": "skus/ba27b3cb-13ad-4f4e-b932-87eab81d7fae.json"
+    },
+    {
+      "uuid": "8b35acf0-baf0-41b5-be3e-2e1b84aaa3b3",
+      "name": "空亡月亮在不同占星语境下的解读规则",
+      "source_chunk": "chunk_0057",
+      "logic_type": "Heuristic",
+      "file": "skus/8b35acf0-baf0-41b5-be3e-2e1b84aaa3b3.json"
+    },
+    {
+      "uuid": "e88c6fcd-82c0-4274-8869-9f05bb12166d",
+      "name": "月亮交点天文定义与交食判定规则",
+      "source_chunk": "chunk_0058",
+      "logic_type": "Formula|Heuristic",
+      "file": "skus/e88c6fcd-82c0-4274-8869-9f05bb12166d.json"
+    },
+    {
+      "uuid": "3189ca36-9fa6-4a15-81d7-6e67e7cdb87b",
+      "name": "月亮交点运动周期与平真交点差异",
+      "source_chunk": "chunk_0058",
+      "logic_type": "Formula|Process",
+      "file": "skus/3189ca36-9fa6-4a15-81d7-6e67e7cdb87b.json"
+    },
+    {
+      "uuid": "36fc6898-0eaf-4060-9a76-aa480e3ce9a7",
+      "name": "月亮交点的占星解读原则与图表呈现",
+      "source_chunk": "chunk_0058",
+      "logic_type": "Heuristic|Decision_Tree",
+      "file": "skus/36fc6898-0eaf-4060-9a76-aa480e3ce9a7.json"
+    },
+    {
+      "uuid": "628937ed-a6d7-4ae3-8771-6e1cfae6b10f",
+      "name": "凯龙星的象征意义与多重解读",
+      "source_chunk": "chunk_0061",
+      "logic_type": "Heuristic",
+      "file": "skus/628937ed-a6d7-4ae3-8771-6e1cfae6b10f.json"
+    },
+    {
+      "uuid": "e521b3dc-9a65-4c6b-af43-a5d1469a9330",
+      "name": "月亮的多重原型解读：母亲、内在婴儿与行为模式",
+      "source_chunk": "chunk_0063",
+      "logic_type": "Heuristic",
+      "file": "skus/e521b3dc-9a65-4c6b-af43-a5d1469a9330.json"
+    },
+    {
+      "uuid": "0607d745-69f6-4a17-a7f0-d8520218b405",
+      "name": "海王星在狮子座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/0607d745-69f6-4a17-a7f0-d8520218b405.json"
+    },
+    {
+      "uuid": "1f54d18f-50a1-4441-809d-5cd0cb8bb95a",
+      "name": "海王星在处女座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/1f54d18f-50a1-4441-809d-5cd0cb8bb95a.json"
+    },
+    {
+      "uuid": "0d5207ba-2ea4-4956-9a37-9c54b4164365",
+      "name": "海王星在天秤座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/0d5207ba-2ea4-4956-9a37-9c54b4164365.json"
+    },
+    {
+      "uuid": "a795ff68-5ae9-4e90-a555-bc4a71a116fb",
+      "name": "海王星在天蝎座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/a795ff68-5ae9-4e90-a555-bc4a71a116fb.json"
+    },
+    {
+      "uuid": "8dd42e23-8a71-47a3-b48d-d0931a932aa4",
+      "name": "海王星在射手座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/8dd42e23-8a71-47a3-b48d-d0931a932aa4.json"
+    },
+    {
+      "uuid": "7e5452ac-3660-4433-b501-558e3ac2b47b",
+      "name": "海王星在摩羯座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/7e5452ac-3660-4433-b501-558e3ac2b47b.json"
+    },
+    {
+      "uuid": "921d77b5-c0ac-470b-ae9c-dfd76e8af956",
+      "name": "海王星在水瓶座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/921d77b5-c0ac-470b-ae9c-dfd76e8af956.json"
+    },
+    {
+      "uuid": "5d9aa713-c12b-45c9-b62b-a6204a723da4",
+      "name": "海王星在双鱼座过境解读规则",
+      "source_chunk": "chunk_0048",
+      "logic_type": "Decision_Tree",
+      "file": "skus/5d9aa713-c12b-45c9-b62b-a6204a723da4.json"
+    },
+    {
+      "uuid": "af5bf999-7de4-4913-b9ca-5e08391b0893",
+      "name": "月亮原型的心理分析与解读规则",
+      "source_chunk": "chunk_0064",
+      "logic_type": "概念框架与启发式规则",
+      "file": "skus/af5bf999-7de4-4913-b9ca-5e08391b0893.json"
+    },
+    {
+      "uuid": "8ede3fce-5271-4e08-b947-8cfe19ff191d",
+      "name": "星盘解盘系统化流程与'三脚凳'法则",
+      "source_chunk": "chunk_0066",
+      "logic_type": "Process",
+      "file": "skus/8ede3fce-5271-4e08-b947-8cfe19ff191d.json"
+    },
+    {
+      "uuid": "efe75d72-37f8-4554-8151-95c55fde29fb",
+      "name": "核心主题识别与星体强弱判断准则",
+      "source_chunk": "chunk_0066",
+      "logic_type": "Decision_Tree|Heuristic",
+      "file": "skus/efe75d72-37f8-4554-8151-95c55fde29fb.json"
+    },
+    {
+      "uuid": "b5f17978-6a3c-4687-8b2c-3e8312d2747d",
+      "name": "月亮的内在时间与心理象征",
+      "source_chunk": "chunk_0065",
+      "logic_type": "Heuristic",
+      "file": "skus/b5f17978-6a3c-4687-8b2c-3e8312d2747d.json"
+    },
+    {
+      "uuid": "a562f7ab-6ad1-4d3e-8632-861f9f3913cc",
+      "name": "月亮的事件启动原则",
+      "source_chunk": "chunk_0065",
+      "logic_type": "Process",
+      "file": "skus/a562f7ab-6ad1-4d3e-8632-861f9f3913cc.json"
+    },
+    {
+      "uuid": "47fc2b17-3793-4bdb-810f-df45754c08c1",
+      "name": "月亮的外部关系与环境象征",
+      "source_chunk": "chunk_0065",
+      "logic_type": "Heuristic",
+      "file": "skus/47fc2b17-3793-4bdb-810f-df45754c08c1.json"
+    },
+    {
+      "uuid": "2c741989-aebe-4d11-8ac4-96e504f5bfee",
+      "name": "行星相位解读通用指南",
+      "source_chunk": "chunk_0070",
+      "logic_type": "Heuristic",
+      "file": "skus/2c741989-aebe-4d11-8ac4-96e504f5bfee.json"
+    },
+    {
+      "uuid": "c0881b6a-3eb2-4af6-bf88-d55bd44eb22b",
+      "name": "太阳与行星的组合特征解读",
+      "source_chunk": "chunk_0070",
+      "logic_type": "Decision_Tree",
+      "file": "skus/c0881b6a-3eb2-4af6-bf88-d55bd44eb22b.json"
+    },
+    {
+      "uuid": "68bf1aef-f7de-4d7a-9316-9ea6cf1e60a6",
+      "name": "水星与太阳的最大角距规则",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Formula",
+      "file": "skus/68bf1aef-f7de-4d7a-9316-9ea6cf1e60a6.json"
+    },
+    {
+      "uuid": "d2f19ee6-7ff8-4653-be9b-474362d13017",
+      "name": "水星物理与轨道参数",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Formula",
+      "file": "skus/d2f19ee6-7ff8-4653-be9b-474362d13017.json"
+    },
+    {
+      "uuid": "009fb859-dc5d-49be-8590-f8f2b51663c7",
+      "name": "赫尔墨斯神话与水星特质对应",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/009fb859-dc5d-49be-8590-f8f2b51663c7.json"
+    },
+    {
+      "uuid": "23d118c6-1171-4648-bf48-5a6cca2a13fe",
+      "name": "水星复合体定义",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Process",
+      "file": "skus/23d118c6-1171-4648-bf48-5a6cca2a13fe.json"
+    },
+    {
+      "uuid": "a5de6797-d13e-4d21-8194-25ef6c65453a",
+      "name": "水星与思维内容",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Decision_Tree",
+      "file": "skus/a5de6797-d13e-4d21-8194-25ef6c65453a.json"
+    },
+    {
+      "uuid": "5b723cb8-8fb3-43d0-a4aa-0880299adb49",
+      "name": "水星与沟通风格",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/5b723cb8-8fb3-43d0-a4aa-0880299adb49.json"
+    },
+    {
+      "uuid": "d239c573-fb34-4abf-8abe-c53fc6e57202",
+      "name": "水星作为心理交换台",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Process",
+      "file": "skus/d239c573-fb34-4abf-8abe-c53fc6e57202.json"
+    },
+    {
+      "uuid": "9f35ce02-fb30-4b4f-814a-aebb02de5917",
+      "name": "水星在关系中的作用",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/9f35ce02-fb30-4b4f-814a-aebb02de5917.json"
+    },
+    {
+      "uuid": "0a79043f-3119-4746-901f-fe2784597ef8",
+      "name": "水星与语言意识发展",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Process",
+      "file": "skus/0a79043f-3119-4746-901f-fe2784597ef8.json"
+    },
+    {
+      "uuid": "f94b0f3c-30f2-4641-8ca4-a49f1f4b47e8",
+      "name": "水星与思维功能",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/f94b0f3c-30f2-4641-8ca4-a49f1f4b47e8.json"
+    },
+    {
+      "uuid": "b628f3f7-1826-49da-b7b5-14d24c242afe",
+      "name": "水星与早期教育",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Decision_Tree",
+      "file": "skus/b628f3f7-1826-49da-b7b5-14d24c242afe.json"
+    },
+    {
+      "uuid": "9ede5a12-a8ff-455e-bf4e-5793ed8830d9",
+      "name": "水星与兄弟姐妹",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/9ede5a12-a8ff-455e-bf4e-5793ed8830d9.json"
+    },
+    {
+      "uuid": "d63a62c5-4b45-4145-aacd-1e7145dfda63",
+      "name": "水星与谈判交易",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/d63a62c5-4b45-4145-aacd-1e7145dfda63.json"
+    },
+    {
+      "uuid": "ab266e64-d56b-4a79-9988-d9245c7b80fd",
+      "name": "水星与交通短途旅行",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/ab266e64-d56b-4a79-9988-d9245c7b80fd.json"
+    },
+    {
+      "uuid": "35b0ec42-4918-4e6b-980e-444bfb828c42",
+      "name": "赫尔墨斯作为旅行者保护神",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/35b0ec42-4918-4e6b-980e-444bfb828c42.json"
+    },
+    {
+      "uuid": "c1ce29e6-7c10-4b23-9188-edbd68561fbf",
+      "name": "水星与偷窃说谎",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/c1ce29e6-7c10-4b23-9188-edbd68561fbf.json"
+    },
+    {
+      "uuid": "471d0bca-fccd-4680-8ad6-d0494f1fd73e",
+      "name": "水星逆行解读规则",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Decision_Tree",
+      "file": "skus/471d0bca-fccd-4680-8ad6-d0494f1fd73e.json"
+    },
+    {
+      "uuid": "ea4ad89e-4488-4a45-9329-7a793eb0a065",
+      "name": "水星与青春特质",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/ea4ad89e-4488-4a45-9329-7a793eb0a065.json"
+    },
+    {
+      "uuid": "5dd02967-2cb3-4531-8f47-87cf66603965",
+      "name": "水星与城市生活",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/5dd02967-2cb3-4531-8f47-87cf66603965.json"
+    },
+    {
+      "uuid": "5b9cbd5e-dc94-4731-bfc1-16ee66e0d963",
+      "name": "水星与21世纪社会",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/5b9cbd5e-dc94-4731-bfc1-16ee66e0d963.json"
+    },
+    {
+      "uuid": "3d94a3c2-e96a-4220-9219-7aa7af45c16e",
+      "name": "汞金属与健康影响",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Process",
+      "file": "skus/3d94a3c2-e96a-4220-9219-7aa7af45c16e.json"
+    },
+    {
+      "uuid": "f98b6356-815b-47e6-b082-6260e4e48ad7",
+      "name": "水星与身体部位",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/f98b6356-815b-47e6-b082-6260e4e48ad7.json"
+    },
+    {
+      "uuid": "fc359de5-f184-4f4d-937b-4a8a1c2f108a",
+      "name": "水星在世俗占星中的应用",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/fc359de5-f184-4f4d-937b-4a8a1c2f108a.json"
+    },
+    {
+      "uuid": "394bf148-03d3-43b7-8a75-ae7fa7fdfbab",
+      "name": "水星在白羊座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/394bf148-03d3-43b7-8a75-ae7fa7fdfbab.json"
+    },
+    {
+      "uuid": "9e28d708-7548-4376-aa8b-9371dd31ecb7",
+      "name": "水星在金牛座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/9e28d708-7548-4376-aa8b-9371dd31ecb7.json"
+    },
+    {
+      "uuid": "ec4c1162-d156-408e-8d30-a2c673ebd2b0",
+      "name": "水星在双子座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/ec4c1162-d156-408e-8d30-a2c673ebd2b0.json"
+    },
+    {
+      "uuid": "4fff71c0-5940-4c58-bbaf-1732c72f5218",
+      "name": "水星在巨蟹座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/4fff71c0-5940-4c58-bbaf-1732c72f5218.json"
+    },
+    {
+      "uuid": "cb175ff4-5fc3-4107-a703-332d16da3442",
+      "name": "水星在狮子座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/cb175ff4-5fc3-4107-a703-332d16da3442.json"
+    },
+    {
+      "uuid": "31d626d5-0bbe-4e0f-a332-b7d1efac46e3",
+      "name": "水星在处女座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/31d626d5-0bbe-4e0f-a332-b7d1efac46e3.json"
+    },
+    {
+      "uuid": "503a56e1-faad-4547-8ec6-cb8bfca1224a",
+      "name": "水星在天秤座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/503a56e1-faad-4547-8ec6-cb8bfca1224a.json"
+    },
+    {
+      "uuid": "fdc15e1f-8294-458e-9059-2f710394fc7f",
+      "name": "水星在天蝎座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/fdc15e1f-8294-458e-9059-2f710394fc7f.json"
+    },
+    {
+      "uuid": "fe76fb8e-446b-48ff-bd81-d1695a7924ed",
+      "name": "水星在射手座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/fe76fb8e-446b-48ff-bd81-d1695a7924ed.json"
+    },
+    {
+      "uuid": "1d3c3eb0-81b6-49da-9266-6c03929a44ee",
+      "name": "水星在摩羯座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/1d3c3eb0-81b6-49da-9266-6c03929a44ee.json"
+    },
+    {
+      "uuid": "ab44a838-3014-4f54-9c62-e94d58744386",
+      "name": "水星在水瓶座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/ab44a838-3014-4f54-9c62-e94d58744386.json"
+    },
+    {
+      "uuid": "b604f798-4882-4387-8a73-3aee24ec6d28",
+      "name": "水星在双鱼座解读",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/b604f798-4882-4387-8a73-3aee24ec6d28.json"
+    },
+    {
+      "uuid": "db4665be-5b82-4f20-b15a-82bbb69b504c",
+      "name": "金星天文学参数",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Formula",
+      "file": "skus/db4665be-5b82-4f20-b15a-82bbb69b504c.json"
+    },
+    {
+      "uuid": "363452c1-0090-412e-8497-00217d9fe951",
+      "name": "阿芙洛狄忒神话与金星特质",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/363452c1-0090-412e-8497-00217d9fe951.json"
+    },
+    {
+      "uuid": "109b5bee-865e-4ce5-9e53-c0da7f2b3266",
+      "name": "金星与享受快乐幸福",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/109b5bee-865e-4ce5-9e53-c0da7f2b3266.json"
+    },
+    {
+      "uuid": "aae95737-ed76-4de1-8963-6aa71a579802",
+      "name": "金星与女性原则",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Decision_Tree",
+      "file": "skus/aae95737-ed76-4de1-8963-6aa71a579802.json"
+    },
+    {
+      "uuid": "a40a6503-4001-4c29-86c1-294c1e34dbf9",
+      "name": "金星与给予原则",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/a40a6503-4001-4c29-86c1-294c1e34dbf9.json"
+    },
+    {
+      "uuid": "5df23e39-d035-48ed-bc23-b7352cbf1874",
+      "name": "金星与情感表达方式",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Decision_Tree",
+      "file": "skus/5df23e39-d035-48ed-bc23-b7352cbf1874.json"
+    },
+    {
+      "uuid": "f1ef5d98-37ac-42a5-a191-ef9c626f0354",
+      "name": "金星与爱情亲密关系",
+      "source_chunk": "chunk_0023",
+      "logic_type": "Heuristic",
+      "file": "skus/f1ef5d98-37ac-42a5-a191-ef9c626f0354.json"
+    },
+    {
+      "uuid": "1844e5c1-9887-4860-a0c1-91f6e41f2a60",
+      "name": "月亮的天文学特征与运动规律",
+      "source_chunk": "chunk_0062",
+      "logic_type": "Process|Heuristic",
+      "file": "skus/1844e5c1-9887-4860-a0c1-91f6e41f2a60.json"
+    },
+    {
+      "uuid": "a8b4ba5e-7f90-4d97-bd5f-19ffeff590a0",
+      "name": "月亮的神话原型分类与节日算法",
+      "source_chunk": "chunk_0062",
+      "logic_type": "Decision_Tree|Formula",
+      "file": "skus/a8b4ba5e-7f90-4d97-bd5f-19ffeff590a0.json"
+    },
+    {
+      "uuid": "4f563758-8945-44c8-a8c1-d3d9f71a1358",
+      "name": "占星师咨询前准备程序",
+      "source_chunk": "chunk_0068",
+      "logic_type": "Process",
+      "file": "skus/4f563758-8945-44c8-a8c1-d3d9f71a1358.json"
+    },
+    {
+      "uuid": "5a4c1045-ed20-4787-bae2-641f99f1749d",
+      "name": "心理投射机制及其在占星学中的双重表现",
+      "source_chunk": "chunk_0068",
+      "logic_type": "Heuristic",
+      "file": "skus/5a4c1045-ed20-4787-bae2-641f99f1749d.json"
+    },
+    {
+      "uuid": "86e7a07c-73ff-425f-a11d-df12b0b7520f",
+      "name": "行星相位心理特征与行为模式解读",
+      "source_chunk": "chunk_0071",
+      "logic_type": "Decision_Tree",
+      "file": "skus/86e7a07c-73ff-425f-a11d-df12b0b7520f.json"
+    },
+    {
+      "uuid": "639019ab-2584-4cc7-8f04-ddb0f51c9732",
+      "name": "水星相位的心理与行为特征解读",
+      "source_chunk": "chunk_0072",
+      "logic_type": "Decision_Tree",
+      "file": "skus/639019ab-2584-4cc7-8f04-ddb0f51c9732.json"
+    },
+    {
+      "uuid": "6bd96b7e-1da0-400a-8582-554741df7987",
+      "name": "金星相位的情感与社会特征解读",
+      "source_chunk": "chunk_0072",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6bd96b7e-1da0-400a-8582-554741df7987.json"
+    },
+    {
+      "uuid": "87c2772a-0a1e-42b2-8c1f-6dfaed3061e0",
+      "name": "特征分类描述规则",
+      "source_chunk": "chunk_0076",
+      "logic_type": "Classification",
+      "file": "skus/87c2772a-0a1e-42b2-8c1f-6dfaed3061e0.json"
+    },
+    {
+      "uuid": "e8f0d3e3-229b-4e40-95f1-cb6e3b1444a1",
+      "name": "金星-天王星相位模式",
+      "source_chunk": "chunk_0073",
+      "logic_type": "Heuristic",
+      "file": "skus/e8f0d3e3-229b-4e40-95f1-cb6e3b1444a1.json"
+    },
+    {
+      "uuid": "676e9f91-9b62-4a79-972a-960d70eb9289",
+      "name": "金星-海王星相位模式",
+      "source_chunk": "chunk_0073",
+      "logic_type": "Heuristic",
+      "file": "skus/676e9f91-9b62-4a79-972a-960d70eb9289.json"
+    },
+    {
+      "uuid": "e19da0ee-77f1-49cc-a9e2-228baa7f0f6b",
+      "name": "占星图表综合分析流程",
+      "source_chunk": "chunk_0067",
+      "logic_type": "Process",
+      "file": "skus/e19da0ee-77f1-49cc-a9e2-228baa7f0f6b.json"
+    },
+    {
+      "uuid": "efe24be6-7472-4001-9203-aa5afc1e3ddb",
+      "name": "黄道十二宫三模式分类法",
+      "source_chunk": "chunk_0075",
+      "logic_type": "Decision_Tree",
+      "file": "skus/efe24be6-7472-4001-9203-aa5afc1e3ddb.json"
+    },
+    {
+      "uuid": "5445cf8d-995f-4ef3-84a2-289ad219e7ea",
+      "name": "本位模式的心理机制与健康对应",
+      "source_chunk": "chunk_0075",
+      "logic_type": "Heuristic",
+      "file": "skus/5445cf8d-995f-4ef3-84a2-289ad219e7ea.json"
+    },
+    {
+      "uuid": "0db8181a-d2d5-458b-8fd8-1780d0687d46",
+      "name": "固定模式的心理机制与健康对应",
+      "source_chunk": "chunk_0075",
+      "logic_type": "Heuristic",
+      "file": "skus/0db8181a-d2d5-458b-8fd8-1780d0687d46.json"
+    },
+    {
+      "uuid": "06f7305b-6059-4bd9-8f4c-67828eaee125",
+      "name": "变动模式的心理机制与健康对应",
+      "source_chunk": "chunk_0075",
+      "logic_type": "Heuristic",
+      "file": "skus/06f7305b-6059-4bd9-8f4c-67828eaee125.json"
+    },
+    {
+      "uuid": "4b4c6326-34f3-4995-bedc-a3ac52143889",
+      "name": "客户导向的占星咨询原则",
+      "source_chunk": "chunk_0069",
+      "logic_type": "Process",
+      "file": "skus/4b4c6326-34f3-4995-bedc-a3ac52143889.json"
+    },
+    {
+      "uuid": "8fd3fafe-a961-48f1-85b8-cbc7765b037f",
+      "name": "占星督导的作用与价值",
+      "source_chunk": "chunk_0069",
+      "logic_type": "Heuristic",
+      "file": "skus/8fd3fafe-a961-48f1-85b8-cbc7765b037f.json"
+    },
+    {
+      "uuid": "518331b7-5f2a-42e9-bc53-52542e1c1229",
+      "name": "月亮位于白羊座的人格与行为特征",
+      "source_chunk": "chunk_0077",
+      "logic_type": "Heuristic",
+      "file": "skus/518331b7-5f2a-42e9-bc53-52542e1c1229.json"
+    },
+    {
+      "uuid": "ddf27ae4-2889-462f-adb4-c18ac18baf0e",
+      "name": "月亮位于金牛座的人格与行为特征",
+      "source_chunk": "chunk_0077",
+      "logic_type": "Heuristic",
+      "file": "skus/ddf27ae4-2889-462f-adb4-c18ac18baf0e.json"
+    },
+    {
+      "uuid": "78333711-32fa-4965-a433-059ed6abcdc4",
+      "name": "月亮双子座性格特征与行为模式",
+      "source_chunk": "chunk_0078",
+      "logic_type": "Decision_Tree",
+      "file": "skus/78333711-32fa-4965-a433-059ed6abcdc4.json"
+    },
+    {
+      "uuid": "9b9da1d3-2aba-4897-ad3a-7e77769b0909",
+      "name": "月亮巨蟹座性格特征与行为模式",
+      "source_chunk": "chunk_0078",
+      "logic_type": "Decision_Tree",
+      "file": "skus/9b9da1d3-2aba-4897-ad3a-7e77769b0909.json"
+    },
+    {
+      "uuid": "bc4a6e83-d02c-420b-8b2b-cc21f1329763",
+      "name": "月亮在狮子座的人格特征与行为分析",
+      "source_chunk": "chunk_0079",
+      "logic_type": "Heuristic",
+      "file": "skus/bc4a6e83-d02c-420b-8b2b-cc21f1329763.json"
+    },
+    {
+      "uuid": "40f7975c-ef7d-4e46-870b-def7144c95e3",
+      "name": "月亮在处女座的人格特征与行为分析",
+      "source_chunk": "chunk_0079",
+      "logic_type": "Heuristic",
+      "file": "skus/40f7975c-ef7d-4e46-870b-def7144c95e3.json"
+    },
+    {
+      "uuid": "959f3fb6-7120-4207-b71b-c1d8014efad9",
+      "name": "月亮在天秤座的心理与行为特征",
+      "source_chunk": "chunk_0080",
+      "logic_type": "Heuristic",
+      "file": "skus/959f3fb6-7120-4207-b71b-c1d8014efad9.json"
+    },
+    {
+      "uuid": "9eb4ae27-c4e4-45cb-bfa2-b7bad4d69a5c",
+      "name": "月亮在天蝎座的心理与行为特征",
+      "source_chunk": "chunk_0080",
+      "logic_type": "Heuristic",
+      "file": "skus/9eb4ae27-c4e4-45cb-bfa2-b7bad4d69a5c.json"
+    },
+    {
+      "uuid": "6190506c-fade-4c60-9236-ab2275c243bb",
+      "name": "冥王星掌管领域与象征意义",
+      "source_chunk": "chunk_0083",
+      "logic_type": "Heuristic",
+      "file": "skus/6190506c-fade-4c60-9236-ab2275c243bb.json"
+    },
+    {
+      "uuid": "d0ed94ad-b9c9-453d-86a9-9bc3954898fa",
+      "name": "冥王星过运巨蟹座、狮子座与处女座的历史特征",
+      "source_chunk": "chunk_0083",
+      "logic_type": "Decision_Tree",
+      "file": "skus/d0ed94ad-b9c9-453d-86a9-9bc3954898fa.json"
+    },
+    {
+      "uuid": "7ce956a7-53d5-4624-ae3a-7dcd0a62d73d",
+      "name": "冥王星过运天秤座与天蝎座的历史特征",
+      "source_chunk": "chunk_0083",
+      "logic_type": "Decision_Tree",
+      "file": "skus/7ce956a7-53d5-4624-ae3a-7dcd0a62d73d.json"
+    },
+    {
+      "uuid": "75a44bb1-6994-4903-92ee-279110c79692",
+      "name": "冥王星过运射手座的历史特征",
+      "source_chunk": "chunk_0083",
+      "logic_type": "Heuristic",
+      "file": "skus/75a44bb1-6994-4903-92ee-279110c79692.json"
+    },
+    {
+      "uuid": "9df2c670-c67a-44ef-865a-680be8a720c9",
+      "name": "射手座月亮：性格与行为心理特征",
+      "source_chunk": "chunk_0081",
+      "logic_type": "Decision_Tree",
+      "file": "skus/9df2c670-c67a-44ef-865a-680be8a720c9.json"
+    },
+    {
+      "uuid": "3f6a496f-eec5-40fa-820d-2ac54c30973d",
+      "name": "射手座月亮：原生家庭与居住环境",
+      "source_chunk": "chunk_0081",
+      "logic_type": "Heuristic",
+      "file": "skus/3f6a496f-eec5-40fa-820d-2ac54c30973d.json"
+    },
+    {
+      "uuid": "1f46c254-78a2-43d5-9a14-58fd7b716ec5",
+      "name": "摩羯座月亮：性格、压力与生活背景",
+      "source_chunk": "chunk_0081",
+      "logic_type": "Process",
+      "file": "skus/1f46c254-78a2-43d5-9a14-58fd7b716ec5.json"
+    },
+    {
+      "uuid": "a6adbf4a-e40c-415e-bd0b-9e17e5fcc5e1",
+      "name": "水瓶座月亮：社会行为与独立性特征",
+      "source_chunk": "chunk_0081",
+      "logic_type": "Process",
+      "file": "skus/a6adbf4a-e40c-415e-bd0b-9e17e5fcc5e1.json"
+    },
+    {
+      "uuid": "73b5bf1a-4e96-4c27-b96b-04fd7ee39892",
+      "name": "冥王星在摩羯座的影响特征",
+      "source_chunk": "chunk_0084",
+      "logic_type": "Heuristic",
+      "file": "skus/73b5bf1a-4e96-4c27-b96b-04fd7ee39892.json"
+    },
+    {
+      "uuid": "6bf084d2-f796-406b-a50b-8570830e236c",
+      "name": "行星尊贵体系判定规则",
+      "source_chunk": "chunk_0084",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6bf084d2-f796-406b-a50b-8570830e236c.json"
+    },
+    {
+      "uuid": "040e101c-51fb-4db2-812d-b1cab6628d5d",
+      "name": "第六宫核心主题与定义",
+      "source_chunk": "chunk_0089",
+      "logic_type": "Heuristic",
+      "file": "skus/040e101c-51fb-4db2-812d-b1cab6628d5d.json"
+    },
+    {
+      "uuid": "d6f177fc-6de3-4c82-8c12-f722bb609c2d",
+      "name": "个人行星在第六宫的配置",
+      "source_chunk": "chunk_0089",
+      "logic_type": "Decision_Tree",
+      "file": "skus/d6f177fc-6de3-4c82-8c12-f722bb609c2d.json"
+    },
+    {
+      "uuid": "e9d0a73a-a624-4a1e-8d55-d81e7257e007",
+      "name": "社会行星在第六宫的配置",
+      "source_chunk": "chunk_0089",
+      "logic_type": "Decision_Tree",
+      "file": "skus/e9d0a73a-a624-4a1e-8d55-d81e7257e007.json"
+    },
+    {
+      "uuid": "69715513-83c4-45d4-8e7e-0d1aa731dc2b",
+      "name": "外行星在第六宫的配置",
+      "source_chunk": "chunk_0089",
+      "logic_type": "Decision_Tree",
+      "file": "skus/69715513-83c4-45d4-8e7e-0d1aa731dc2b.json"
+    },
+    {
+      "uuid": "972aa395-03ad-4972-a420-4b8209c8bc92",
+      "name": "第五宫的核心定义与象征意义",
+      "source_chunk": "chunk_0088",
+      "logic_type": "Heuristic",
+      "file": "skus/972aa395-03ad-4972-a420-4b8209c8bc92.json"
+    },
+    {
+      "uuid": "39668370-252b-4bab-89b2-cfbceb333250",
+      "name": "个人行星在第五宫的含义",
+      "source_chunk": "chunk_0088",
+      "logic_type": "Decision_Tree",
+      "file": "skus/39668370-252b-4bab-89b2-cfbceb333250.json"
+    },
+    {
+      "uuid": "be7f4597-ff89-4ede-bcba-647e4f50ed3c",
+      "name": "外行星在第五宫的含义",
+      "source_chunk": "chunk_0088",
+      "logic_type": "Decision_Tree",
+      "file": "skus/be7f4597-ff89-4ede-bcba-647e4f50ed3c.json"
+    },
+    {
+      "uuid": "6ef374cc-c356-4136-b5fa-90e409714821",
+      "name": "占星四元素的感知与处理模式",
+      "source_chunk": "chunk_0090",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6ef374cc-c356-4136-b5fa-90e409714821.json"
+    },
+    {
+      "uuid": "eec59827-5bdb-49c3-948a-6c6cb92945e6",
+      "name": "星座互容",
+      "source_chunk": "chunk_0085",
+      "logic_type": "Heuristic",
+      "file": "skus/eec59827-5bdb-49c3-948a-6c6cb92945e6.json"
+    },
+    {
+      "uuid": "0cf68628-47fc-43ec-adc8-d9557e6e3565",
+      "name": "冥王星的占星象征意义体系",
+      "source_chunk": "chunk_0101",
+      "logic_type": "Heuristic",
+      "file": "skus/0cf68628-47fc-43ec-adc8-d9557e6e3565.json"
+    },
+    {
+      "uuid": "7e64b9d4-5960-4b12-afcf-73728fc315dc",
+      "name": "冥王星的天文参数与轨道运行规律",
+      "source_chunk": "chunk_0098",
+      "logic_type": "Process",
+      "file": "skus/7e64b9d4-5960-4b12-afcf-73728fc315dc.json"
+    },
+    {
+      "uuid": "156778e0-ed65-4ef2-935d-5e0fab2e3dc8",
+      "name": "冥王星的神话原型与季节循环象征",
+      "source_chunk": "chunk_0098",
+      "logic_type": "Decision_Tree",
+      "file": "skus/156778e0-ed65-4ef2-935d-5e0fab2e3dc8.json"
+    },
+    {
+      "uuid": "389b4a9b-a2ca-4a43-81bb-4b125eefbe3e",
+      "name": "冥王星的心理原型：生存智慧与成熟机制",
+      "source_chunk": "chunk_0098",
+      "logic_type": "Heuristic",
+      "file": "skus/389b4a9b-a2ca-4a43-81bb-4b125eefbe3e.json"
+    },
+    {
+      "uuid": "f6fc88be-2672-4b90-ab7a-5d9c816e97b9",
+      "name": "冥王星的社会学意义：集体阴影与世代趋势",
+      "source_chunk": "chunk_0098",
+      "logic_type": "Process",
+      "file": "skus/f6fc88be-2672-4b90-ab7a-5d9c816e97b9.json"
+    },
+    {
+      "uuid": "7e8ffb7c-ae20-4025-b4fd-7837f292ace5",
+      "name": "火元素特征与心理解读",
+      "source_chunk": "chunk_0091",
+      "logic_type": "Heuristic",
+      "file": "skus/7e8ffb7c-ae20-4025-b4fd-7837f292ace5.json"
+    },
+    {
+      "uuid": "46199d34-e172-4181-8a7d-aadd27779c1e",
+      "name": "土元素特征与物质解读",
+      "source_chunk": "chunk_0091",
+      "logic_type": "Heuristic",
+      "file": "skus/46199d34-e172-4181-8a7d-aadd27779c1e.json"
+    },
+    {
+      "uuid": "54161d1c-1f8a-4343-a2c2-a9d9fe57843e",
+      "name": "风元素特征与社交互动解读",
+      "source_chunk": "chunk_0091",
+      "logic_type": "Heuristic",
+      "file": "skus/54161d1c-1f8a-4343-a2c2-a9d9fe57843e.json"
+    },
+    {
+      "uuid": "844a9913-53db-4027-95e7-c366b19be222",
+      "name": "水元素特征与情感解读",
+      "source_chunk": "chunk_0091",
+      "logic_type": "Heuristic",
+      "file": "skus/844a9913-53db-4027-95e7-c366b19be222.json"
+    },
+    {
+      "uuid": "a2f21403-bf98-4fd5-88a2-3fb878af5a71",
+      "name": "元素组合缺失与补偿机制",
+      "source_chunk": "chunk_0091",
+      "logic_type": "Decision_Tree|Process",
+      "file": "skus/a2f21403-bf98-4fd5-88a2-3fb878af5a71.json"
+    },
+    {
+      "uuid": "b1396c98-be93-4bb8-b033-f0d06948c826",
+      "name": "冥王星的核心机制：自然法则、生存与净化",
+      "source_chunk": "chunk_0099",
+      "logic_type": "Process",
+      "file": "skus/b1396c98-be93-4bb8-b033-f0d06948c826.json"
+    },
+    {
+      "uuid": "593e0d09-a91e-4a7b-98cd-aba7656cfe19",
+      "name": "星盘元素优势评估与缺失解读",
+      "source_chunk": "chunk_0092",
+      "logic_type": "Process",
+      "file": "skus/593e0d09-a91e-4a7b-98cd-aba7656cfe19.json"
+    },
+    {
+      "uuid": "9746e8cb-a425-4dd9-966f-832b092c0536",
+      "name": "冥王星在第二宫的配置含义",
+      "source_chunk": "chunk_0105",
+      "logic_type": "Heuristic",
+      "file": "skus/9746e8cb-a425-4dd9-966f-832b092c0536.json"
+    },
+    {
+      "uuid": "f49fdc1b-0129-44be-b461-784550227a30",
+      "name": "第二宫的定义与象征意义解析",
+      "source_chunk": "chunk_0103",
+      "logic_type": "Heuristic",
+      "file": "skus/f49fdc1b-0129-44be-b461-784550227a30.json"
+    },
+    {
+      "uuid": "e4fc630a-5397-4abf-b3f9-c4d1d2f99fe5",
+      "name": "个人行星在第二宫的心理与财务特征",
+      "source_chunk": "chunk_0104",
+      "logic_type": "Decision_Tree",
+      "file": "skus/e4fc630a-5397-4abf-b3f9-c4d1d2f99fe5.json"
+    },
+    {
+      "uuid": "0670603e-d300-4905-9028-5cd216bbaf29",
+      "name": "社会与外行星在第二宫的价值观与际遇",
+      "source_chunk": "chunk_0104",
+      "logic_type": "Decision_Tree",
+      "file": "skus/0670603e-d300-4905-9028-5cd216bbaf29.json"
+    },
+    {
+      "uuid": "ff871465-7aa0-4bb3-a150-d44609787df0",
+      "name": "缺乏土象元素的解读与干预",
+      "source_chunk": "chunk_0093",
+      "logic_type": "Heuristic",
+      "file": "skus/ff871465-7aa0-4bb3-a150-d44609787df0.json"
+    },
+    {
+      "uuid": "4a2f666f-47b4-41f7-b641-2cb4f842da34",
+      "name": "缺乏风象元素的解读与干预",
+      "source_chunk": "chunk_0093",
+      "logic_type": "Heuristic",
+      "file": "skus/4a2f666f-47b4-41f7-b641-2cb4f842da34.json"
+    },
+    {
+      "uuid": "db675317-2984-442b-9add-10220efab266",
+      "name": "缺乏水象元素的解读与干预",
+      "source_chunk": "chunk_0093",
+      "logic_type": "Heuristic",
+      "file": "skus/db675317-2984-442b-9add-10220efab266.json"
+    },
+    {
+      "uuid": "8f0724d2-18a5-4e56-9fa0-8b3d81f1e99f",
+      "name": "T型格局的心理与行为特征解读",
+      "source_chunk": "chunk_0107",
+      "logic_type": "Heuristic",
+      "file": "skus/8f0724d2-18a5-4e56-9fa0-8b3d81f1e99f.json"
+    },
+    {
+      "uuid": "7190d7d6-adaa-42ea-bd3e-e597f1b972bf",
+      "name": "金星合中天的名声与情感解读",
+      "source_chunk": "chunk_0107",
+      "logic_type": "Heuristic",
+      "file": "skus/7190d7d6-adaa-42ea-bd3e-e597f1b972bf.json"
+    },
+    {
+      "uuid": "26cceedb-94c0-44cf-81b7-22b8eedbb8f3",
+      "name": "土星在双鱼座的占星解读",
+      "source_chunk": "chunk_0112",
+      "logic_type": "Heuristic",
+      "file": "skus/26cceedb-94c0-44cf-81b7-22b8eedbb8f3.json"
+    },
+    {
+      "uuid": "469939fc-bf49-4e8a-9c11-e4fe29f01363",
+      "name": "紧密相位格局的权重与统计",
+      "source_chunk": "chunk_0106",
+      "logic_type": "Heuristic",
+      "file": "skus/469939fc-bf49-4e8a-9c11-e4fe29f01363.json"
+    },
+    {
+      "uuid": "152fc2ad-27dd-4a3e-9bf8-86e77a3502ba",
+      "name": "T-Square 的重复能量分析法",
+      "source_chunk": "chunk_0106",
+      "logic_type": "Process",
+      "file": "skus/152fc2ad-27dd-4a3e-9bf8-86e77a3502ba.json"
+    },
+    {
+      "uuid": "88a41d0f-bb24-4b8c-b9c4-dd74970d7717",
+      "name": "火星-木星-海王星 T-Square 的具体表现",
+      "source_chunk": "chunk_0106",
+      "logic_type": "Decision_Tree",
+      "file": "skus/88a41d0f-bb24-4b8c-b9c4-dd74970d7717.json"
+    },
+    {
+      "uuid": "96abd971-9cf9-4740-86c4-780bc7bdcd1b",
+      "name": "水星-土星-冥王星 T-Square 的具体表现",
+      "source_chunk": "chunk_0106",
+      "logic_type": "Decision_Tree",
+      "file": "skus/96abd971-9cf9-4740-86c4-780bc7bdcd1b.json"
+    },
+    {
+      "uuid": "9998416c-4ea3-4542-b76b-bc59b8b4add1",
+      "name": "上升点复合体构成规则",
+      "source_chunk": "chunk_0102",
+      "logic_type": "Process",
+      "file": "skus/9998416c-4ea3-4542-b76b-bc59b8b4add1.json"
+    },
+    {
+      "uuid": "520f0e05-453c-4cc7-a75f-f1c820950cdd",
+      "name": "第一宫核心功能解读框架",
+      "source_chunk": "chunk_0102",
+      "logic_type": "Heuristic",
+      "file": "skus/520f0e05-453c-4cc7-a75f-f1c820950cdd.json"
+    },
+    {
+      "uuid": "732301ce-8b2d-4d84-821f-d2e04deab5c3",
+      "name": "太阳-月亮-上升点区分框架",
+      "source_chunk": "chunk_0102",
+      "logic_type": "Decision_Tree",
+      "file": "skus/732301ce-8b2d-4d84-821f-d2e04deab5c3.json"
+    },
+    {
+      "uuid": "f7939e42-0c12-4866-aae7-b69f4c4d10aa",
+      "name": "内行星落入第一宫解读规则",
+      "source_chunk": "chunk_0102",
+      "logic_type": "Decision_Tree",
+      "file": "skus/f7939e42-0c12-4866-aae7-b69f4c4d10aa.json"
+    },
+    {
+      "uuid": "99219df4-992e-4f49-81bb-fbc9828ea12c",
+      "name": "社会行星落入第一宫解读规则",
+      "source_chunk": "chunk_0102",
+      "logic_type": "Decision_Tree",
+      "file": "skus/99219df4-992e-4f49-81bb-fbc9828ea12c.json"
+    },
+    {
+      "uuid": "578fe92e-6699-4b4f-bcab-64fe3b7c2ab8",
+      "name": "外行星落入第一宫解读规则",
+      "source_chunk": "chunk_0102",
+      "logic_type": "Decision_Tree",
+      "file": "skus/578fe92e-6699-4b4f-bcab-64fe3b7c2ab8.json"
+    },
+    {
+      "uuid": "6cf6230c-37b7-4096-967b-51cd6ec18873",
+      "name": "星盘相位缺失与特殊行星相位模式解读规则",
+      "source_chunk": "chunk_0116",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6cf6230c-37b7-4096-967b-51cd6ec18873.json"
+    },
+    {
+      "uuid": "f361c21a-2b96-46af-89bb-2c034a80bb9c",
+      "name": "冥王星的核心原型原则——禁忌、压制与曝光机制",
+      "source_chunk": "chunk_0100",
+      "logic_type": "Conceptual Framework",
+      "file": "skus/f361c21a-2b96-46af-89bb-2c034a80bb9c.json"
+    },
+    {
+      "uuid": "ab17d99f-70e8-499a-9220-a66a9ef900aa",
+      "name": "冥王星在本命盘中的解读规则",
+      "source_chunk": "chunk_0100",
+      "logic_type": "Decision_Tree",
+      "file": "skus/ab17d99f-70e8-499a-9220-a66a9ef900aa.json"
+    },
+    {
+      "uuid": "89378c53-e589-4c52-9c9b-e1bb82d9f215",
+      "name": "冥王星的集体与代际显现机制",
+      "source_chunk": "chunk_0100",
+      "logic_type": "Process",
+      "file": "skus/89378c53-e589-4c52-9c9b-e1bb82d9f215.json"
+    },
+    {
+      "uuid": "a42f9afe-d628-448f-9d09-ad40ad58d3bc",
+      "name": "历史人物星盘的综合解读与外行星取舍策略",
+      "source_chunk": "chunk_0108",
+      "logic_type": "Process|Decision_Tree",
+      "file": "skus/a42f9afe-d628-448f-9d09-ad40ad58d3bc.json"
+    },
+    {
+      "uuid": "462f66ea-f5fb-4f1b-a9ce-a91f74758724",
+      "name": "六分相（Sextile）的定义与解读规则",
+      "source_chunk": "chunk_0114",
+      "logic_type": "Process",
+      "file": "skus/462f66ea-f5fb-4f1b-a9ce-a91f74758724.json"
+    },
+    {
+      "uuid": "8e1f9828-8857-4c15-b3c9-4705415581d3",
+      "name": "梅花相（Quincunx）的定义与解读方法",
+      "source_chunk": "chunk_0114",
+      "logic_type": "Decision_Tree",
+      "file": "skus/8e1f9828-8857-4c15-b3c9-4705415581d3.json"
+    },
+    {
+      "uuid": "18948023-775d-45a7-a217-e3923f12084d",
+      "name": "木星在基本宫（白羊、巨蟹、天秤、摩羯）的特征解析",
+      "source_chunk": "chunk_0110",
+      "logic_type": "Decision_Tree",
+      "file": "skus/18948023-775d-45a7-a217-e3923f12084d.json"
+    },
+    {
+      "uuid": "03a43dbe-7f06-4f21-8e22-0171ca2457df",
+      "name": "木星在固定宫（金牛、狮子、天蝎、水瓶）的特征解析",
+      "source_chunk": "chunk_0110",
+      "logic_type": "Decision_Tree",
+      "file": "skus/03a43dbe-7f06-4f21-8e22-0171ca2457df.json"
+    },
+    {
+      "uuid": "28bad692-2182-4604-a068-58a8a6dd29b5",
+      "name": "木星在变动宫（双子、处女、射手、双鱼）的特征解析",
+      "source_chunk": "chunk_0110",
+      "logic_type": "Decision_Tree",
+      "file": "skus/28bad692-2182-4604-a068-58a8a6dd29b5.json"
+    },
+    {
+      "uuid": "6c945e42-5354-4cff-8a3d-e30e130b8676",
+      "name": "黄道星座与行星的修饰作用关系",
+      "source_chunk": "chunk_0117",
+      "logic_type": "Heuristic",
+      "file": "skus/6c945e42-5354-4cff-8a3d-e30e130b8676.json"
+    },
+    {
+      "uuid": "60578d03-71d4-442a-8e85-d5dde8bf1b12",
+      "name": "黄道十二宫的三扇区分组解读法",
+      "source_chunk": "chunk_0117",
+      "logic_type": "Decision_Tree",
+      "file": "skus/60578d03-71d4-442a-8e85-d5dde8bf1b12.json"
+    },
+    {
+      "uuid": "dee3fff3-8cc4-412f-9fe0-79ffb1d2cf79",
+      "name": "健康影响与身体部位的判定规则",
+      "source_chunk": "chunk_0117",
+      "logic_type": "Process",
+      "file": "skus/dee3fff3-8cc4-412f-9fe0-79ffb1d2cf79.json"
+    },
+    {
+      "uuid": "ec085846-d48a-4881-8ad8-e0cd359dd7be",
+      "name": "白羊座原型的综合特征与表现",
+      "source_chunk": "chunk_0117",
+      "logic_type": "Heuristic/Profile",
+      "file": "skus/ec085846-d48a-4881-8ad8-e0cd359dd7be.json"
+    },
+    {
+      "uuid": "0e121f56-b5fc-43eb-87aa-ca0b3d6e2e0b",
+      "name": "五分相系列定义与解读规则",
+      "source_chunk": "chunk_0115",
+      "logic_type": "Heuristic",
+      "file": "skus/0e121f56-b5fc-43eb-87aa-ca0b3d6e2e0b.json"
+    },
+    {
+      "uuid": "583e1058-20dd-4738-8f57-cf5c199af841",
+      "name": "七分相系列定义与解读规则",
+      "source_chunk": "chunk_0115",
+      "logic_type": "Heuristic",
+      "file": "skus/583e1058-20dd-4738-8f57-cf5c199af841.json"
+    },
+    {
+      "uuid": "1015f157-7690-4ee0-a921-a8fad128f8ee",
+      "name": "失谐相位判定与解读规则",
+      "source_chunk": "chunk_0115",
+      "logic_type": "Decision_Tree",
+      "file": "skus/1015f157-7690-4ee0-a921-a8fad128f8ee.json"
+    },
+    {
+      "uuid": "9764fa6e-60ee-46e7-bf9d-a50c78870951",
+      "name": "入相位与出相位判定与应用规则",
+      "source_chunk": "chunk_0115",
+      "logic_type": "Decision_Tree",
+      "file": "skus/9764fa6e-60ee-46e7-bf9d-a50c78870951.json"
+    },
+    {
+      "uuid": "288effe9-24ae-44e9-8817-a971975994bb",
+      "name": "相位定义与五大分类体系",
+      "source_chunk": "chunk_0113",
+      "logic_type": "Decision_Tree",
+      "file": "skus/288effe9-24ae-44e9-8817-a971975994bb.json"
+    },
+    {
+      "uuid": "4c1dfd0a-220e-4903-a3d3-78d23152d2a4",
+      "name": "容许度概念与应用规则",
+      "source_chunk": "chunk_0113",
+      "logic_type": "Heuristic",
+      "file": "skus/4c1dfd0a-220e-4903-a3d3-78d23152d2a4.json"
+    },
+    {
+      "uuid": "6809da62-f5b1-42b2-bfb6-8adac71c9a74",
+      "name": "相位解读优先级框架",
+      "source_chunk": "chunk_0113",
+      "logic_type": "Decision_Tree",
+      "file": "skus/6809da62-f5b1-42b2-bfb6-8adac71c9a74.json"
+    },
+    {
+      "uuid": "5548650d-13db-4c06-a0a9-a70ae6ac9ce7",
+      "name": "主要相位详细规格与解读",
+      "source_chunk": "chunk_0113",
+      "logic_type": "Process",
+      "file": "skus/5548650d-13db-4c06-a0a9-a70ae6ac9ce7.json"
+    },
+    {
+      "uuid": "d64a68b9-e453-40e1-b4f4-5a978ca3cf14",
+      "name": "第三宫的核心定义与象征体系",
+      "source_chunk": "chunk_0122",
+      "logic_type": "Heuristic",
+      "file": "skus/d64a68b9-e453-40e1-b4f4-5a978ca3cf14.json"
+    },
+    {
+      "uuid": "b2d8ca6a-9f5d-41a6-bb9c-0902635ec437",
+      "name": "个人行星在第三宫的解读规则",
+      "source_chunk": "chunk_0122",
+      "logic_type": "Decision_Tree",
+      "file": "skus/b2d8ca6a-9f5d-41a6-bb9c-0902635ec437.json"
+    },
+    {
+      "uuid": "932916f4-d92b-46ef-8d79-28365b0c7f72",
+      "name": "非个人行星在第三宫的解读规则",
+      "source_chunk": "chunk_0122",
+      "logic_type": "Decision_Tree",
+      "file": "skus/932916f4-d92b-46ef-8d79-28365b0c7f72.json"
+    },
+    {
+      "uuid": "39ebb17e-ec13-4b65-9cad-f923a6facabd",
+      "name": "天王星落入第四宫的解读模式",
+      "source_chunk": "chunk_0125",
+      "logic_type": "Heuristic",
+      "file": "skus/39ebb17e-ec13-4b65-9cad-f923a6facabd.json"
+    },
+    {
+      "uuid": "7cd7650a-b1dc-4019-80cd-b35d948aa382",
+      "name": "海王星落入第四宫的解读模式",
+      "source_chunk": "chunk_0125",
+      "logic_type": "Heuristic",
+      "file": "skus/7cd7650a-b1dc-4019-80cd-b35d948aa382.json"
+    },
+    {
+      "uuid": "f0e6f2f2-74e9-444d-8b60-b4f0789edcf1",
+      "name": "冥王星落入第四宫的解读模式",
+      "source_chunk": "chunk_0125",
+      "logic_type": "Heuristic",
+      "file": "skus/f0e6f2f2-74e9-444d-8b60-b4f0789edcf1.json"
+    },
+    {
+      "uuid": "5c8c7a62-0408-49ea-80f3-ee756eb0a91a",
+      "name": "冥王星位于第三宫的配置解读",
+      "source_chunk": "chunk_0123",
+      "logic_type": "Heuristic",
+      "file": "skus/5c8c7a62-0408-49ea-80f3-ee756eb0a91a.json"
+    },
+    {
+      "uuid": "3f38b19d-07da-49e6-8a9a-98afcaf71afc",
+      "name": "第四宫与天底(IC)的综合解读规则",
+      "source_chunk": "chunk_0123",
+      "logic_type": "Conceptual_Analysis",
+      "file": "skus/3f38b19d-07da-49e6-8a9a-98afcaf71afc.json"
+    },
+    {
+      "uuid": "211ad514-0944-4b5a-add0-932f5685daaa",
+      "name": "木星的负面表现与社会高位关联",
+      "source_chunk": "chunk_0127",
+      "logic_type": "Decision_Tree",
+      "file": "skus/211ad514-0944-4b5a-add0-932f5685daaa.json"
+    },
+    {
+      "uuid": "db03d8d5-01c1-4abe-b370-8765951e92b7",
+      "name": "木星天文特征与轨道周期",
+      "source_chunk": "chunk_0126",
+      "logic_type": "Formula|Data_Reference",
+      "file": "skus/db03d8d5-01c1-4abe-b370-8765951e92b7.json"
+    },
+    {
+      "uuid": "afdc3e81-d62b-4971-890d-cd2912c935b7",
+      "name": "木星的扩张与膨胀机制",
+      "source_chunk": "chunk_0126",
+      "logic_type": "Heuristic",
+      "file": "skus/afdc3e81-d62b-4971-890d-cd2912c935b7.json"
+    },
+    {
+      "uuid": "bd105815-5ac2-4fc1-9121-79b0c651ae6d",
+      "name": "木星的保护、运气与丰盛原则",
+      "source_chunk": "chunk_0126",
+      "logic_type": "Heuristic",
+      "file": "skus/bd105815-5ac2-4fc1-9121-79b0c651ae6d.json"
+    },
+    {
+      "uuid": "1eb5a1dd-600c-4063-a19c-aa943a686566",
+      "name": "木星的探索冲动与自由需求",
+      "source_chunk": "chunk_0126",
+      "logic_type": "Decision_Tree",
+      "file": "skus/1eb5a1dd-600c-4063-a19c-aa943a686566.json"
+    },
+    {
+      "uuid": "5d2ae8c7-2e45-4b19-8c39-699494ab847d",
+      "name": "木星的信仰、智慧与社会道德",
+      "source_chunk": "chunk_0126",
+      "logic_type": "Concept_Definition",
+      "file": "skus/5d2ae8c7-2e45-4b19-8c39-699494ab847d.json"
+    },
+    {
+      "uuid": "bf742e2f-a347-4da7-9621-8bfc8b203c17",
+      "name": "木星的阴暗面与负面失调",
+      "source_chunk": "chunk_0126",
+      "logic_type": "Heuristic|Risk_Assessment",
+      "file": "skus/bf742e2f-a347-4da7-9621-8bfc8b203c17.json"
+    },
+    {
+      "uuid": "2b4fff88-b24b-47ae-a26c-4155ea9ba345",
+      "name": "太阳落入第四宫",
+      "source_chunk": "chunk_0124",
+      "logic_type": "Heuristic",
+      "file": "skus/2b4fff88-b24b-47ae-a26c-4155ea9ba345.json"
+    },
+    {
+      "uuid": "95cdddbb-6ee7-4001-ba78-5c6eefcb156b",
+      "name": "月亮落入第四宫",
+      "source_chunk": "chunk_0124",
+      "logic_type": "Heuristic",
+      "file": "skus/95cdddbb-6ee7-4001-ba78-5c6eefcb156b.json"
+    },
+    {
+      "uuid": "05490e03-0c06-435f-a51f-2de1b7c59509",
+      "name": "水星落入第四宫",
+      "source_chunk": "chunk_0124",
+      "logic_type": "Heuristic",
+      "file": "skus/05490e03-0c06-435f-a51f-2de1b7c59509.json"
+    },
+    {
+      "uuid": "c38fe087-cc8b-4682-8be6-feb94602fc10",
+      "name": "金星落入第四宫",
+      "source_chunk": "chunk_0124",
+      "logic_type": "Heuristic",
+      "file": "skus/c38fe087-cc8b-4682-8be6-feb94602fc10.json"
+    },
+    {
+      "uuid": "bc6631cf-601b-4810-bf23-d6d33adc3827",
+      "name": "火星落入第四宫",
+      "source_chunk": "chunk_0124",
+      "logic_type": "Heuristic",
+      "file": "skus/bc6631cf-601b-4810-bf23-d6d33adc3827.json"
+    },
+    {
+      "uuid": "5b21b9eb-1cca-4ffd-bdea-52ce55f01a20",
+      "name": "木星落入第四宫",
+      "source_chunk": "chunk_0124",
+      "logic_type": "Heuristic",
+      "file": "skus/5b21b9eb-1cca-4ffd-bdea-52ce55f01a20.json"
+    },
+    {
+      "uuid": "6d642d76-3abf-4a8b-a351-16d4638e3da7",
+      "name": "土星落入第四宫",
+      "source_chunk": "chunk_0124",
+      "logic_type": "Heuristic",
+      "file": "skus/6d642d76-3abf-4a8b-a351-16d4638e3da7.json"
+    },
+    {
+      "uuid": "d823ee94-858a-4d9a-ad03-f0e221bf48f5",
+      "name": "占星全盘分析检查清单",
+      "source_chunk": "chunk_0129",
+      "logic_type": "Process",
+      "file": "skus/d823ee94-858a-4d9a-ad03-f0e221bf48f5.json"
+    },
+    {
+      "uuid": "e993da5e-3286-4879-b106-e85fe687da75",
+      "name": "巨蟹座上升、月亮-天王星合相及冥王星在天底的解读规则",
+      "source_chunk": "chunk_0129",
+      "logic_type": "Heuristic",
+      "file": "skus/e993da5e-3286-4879-b106-e85fe687da75.json"
+    },
+    {
+      "uuid": "d941a30c-4352-4608-85bf-990a2fb30264",
+      "name": "星盘中位点的定义、多重性与激活规则",
+      "source_chunk": "chunk_0131",
+      "logic_type": "Heuristic",
+      "file": "skus/d941a30c-4352-4608-85bf-990a2fb30264.json"
+    },
+    {
+      "uuid": "b419552f-7378-499e-8ae8-7ef46db5e746",
+      "name": "星盘中位点的绝对经度计算步骤",
+      "source_chunk": "chunk_0131",
+      "logic_type": "Formula|Process",
+      "file": "skus/b419552f-7378-499e-8ae8-7ef46db5e746.json"
+    },
+    {
+      "uuid": "89e70f90-437f-41d7-9a20-311fb38da82b",
+      "name": "日月中点与火星海王星组合解读",
+      "source_chunk": "chunk_0132",
+      "logic_type": "Process",
+      "file": "skus/89e70f90-437f-41d7-9a20-311fb38da82b.json"
+    },
+    {
+      "uuid": "28058c5d-8857-4610-b84a-6ae394318b70",
+      "name": "金牛座特质与关联体系",
+      "source_chunk": "chunk_0134",
+      "logic_type": "Heuristic",
+      "file": "skus/28058c5d-8857-4610-b84a-6ae394318b70.json"
+    },
+    {
+      "uuid": "a5afe209-4cd0-452e-a6b5-8d4f6b774a38",
+      "name": "木星占星综合解读指南",
+      "source_chunk": "chunk_0128",
+      "logic_type": "Process",
+      "file": "skus/a5afe209-4cd0-452e-a6b5-8d4f6b774a38.json"
+    },
+    {
+      "uuid": "8019e388-fd03-4dc2-801b-46f94b767d0e",
+      "name": "双子座星座特征与解读指南",
+      "source_chunk": "chunk_0136",
+      "logic_type": "Heuristic",
+      "file": "skus/8019e388-fd03-4dc2-801b-46f94b767d0e.json"
+    },
+    {
+      "uuid": "a538256b-37de-4312-b65b-55d5fb31b7d1",
+      "name": "白羊座行星与宫位解读规则",
+      "source_chunk": "chunk_0133",
+      "logic_type": "Heuristic",
+      "file": "skus/a538256b-37de-4312-b65b-55d5fb31b7d1.json"
+    },
+    {
+      "uuid": "762f5064-9abc-4771-a34d-b8a4659df696",
+      "name": "金牛座特征与职业倾向分析",
+      "source_chunk": "chunk_0133",
+      "logic_type": "Heuristic",
+      "file": "skus/762f5064-9abc-4771-a34d-b8a4659df696.json"
+    },
+    {
+      "uuid": "1ed6fc51-bc34-458e-b1f2-7d88cb9ba40d",
+      "name": "太阳-木星对分相与土星-冥王星八分之三相的心理动力与成就解读",
+      "source_chunk": "chunk_0130",
+      "logic_type": "Interpretive_Framework",
+      "file": "skus/1ed6fc51-bc34-458e-b1f2-7d88cb9ba40d.json"
+    },
+    {
+      "uuid": "cac506e9-a301-4cc4-abca-3fd0235955e4",
+      "name": "第十一宫配置对团体动力、竞争模式及社交心理的解读",
+      "source_chunk": "chunk_0130",
+      "logic_type": "Decision_Tree",
+      "file": "skus/cac506e9-a301-4cc4-abca-3fd0235955e4.json"
+    },
+    {
+      "uuid": "11db2216-6b97-449d-aa35-4849e0d4c798",
+      "name": "土星在水瓶座的特质与影响",
+      "source_chunk": "chunk_0148",
+      "logic_type": "Heuristic",
+      "file": "skus/11db2216-6b97-449d-aa35-4849e0d4c798.json"
+    },
+    {
+      "uuid": "1a42d677-bed6-4fb3-a08f-2b8d73f3db61",
+      "name": "金牛座位于宫头的行为特征",
+      "source_chunk": "chunk_0135",
+      "logic_type": "Heuristic",
+      "file": "skus/1a42d677-bed6-4fb3-a08f-2b8d73f3db61.json"
+    },
+    {
+      "uuid": "7d24b73b-f3f7-4b76-900e-44325bec2c92",
+      "name": "双子座的基本特征与解读规则",
+      "source_chunk": "chunk_0135",
+      "logic_type": "Heuristic",
+      "file": "skus/7d24b73b-f3f7-4b76-900e-44325bec2c92.json"
+    },
+    {
+      "uuid": "e45c472b-ec65-42b0-81b7-3bf83ba0a148",
+      "name": "狮子座象征体系与特征分析",
+      "source_chunk": "chunk_0144",
+      "logic_type": "Heuristic",
+      "file": "skus/e45c472b-ec65-42b0-81b7-3bf83ba0a148.json"
+    },
+    {
+      "uuid": "f84b3c55-0556-4f77-b5d2-cb3eab7e65fc",
+      "name": "第七宫核心定义与适用范围",
+      "source_chunk": "chunk_0137",
+      "logic_type": "Decision_Tree",
+      "file": "skus/f84b3c55-0556-4f77-b5d2-cb3eab7e65fc.json"
+    },
+    {
+      "uuid": "aeb6f745-e422-4d5d-b80b-f51425e7e567",
+      "name": "第七宫投射与镜像机制",
+      "source_chunk": "chunk_0137",
+      "logic_type": "Process",
+      "file": "skus/aeb6f745-e422-4d5d-b80b-f51425e7e567.json"
+    },
+    {
+      "uuid": "4a91b82c-8ca5-49ff-960a-44a4251fe671",
+      "name": "第七宫传统关联与扩展领域",
+      "source_chunk": "chunk_0137",
+      "logic_type": "Decision_Tree",
+      "file": "skus/4a91b82c-8ca5-49ff-960a-44a4251fe671.json"
+    },
+    {
+      "uuid": "03eabe9b-b267-492f-abdd-585cddbbb489",
+      "name": "第七宫行星落点解读规则",
+      "source_chunk": "chunk_0137",
+      "logic_type": "Decision_Tree",
+      "file": "skus/03eabe9b-b267-492f-abdd-585cddbbb489.json"
+    },
+    {
+      "uuid": "2dd97bd2-7cbf-414a-9d1a-06fb3eeeed90",
+      "name": "双子座行星与宫位解读规则",
+      "source_chunk": "chunk_0142",
+      "logic_type": "Heuristic",
+      "file": "skus/2dd97bd2-7cbf-414a-9d1a-06fb3eeeed90.json"
+    },
+    {
+      "uuid": "7e895ae6-5142-43fd-9856-e33514c99aa8",
+      "name": "巨蟹座综合特征与象征体系",
+      "source_chunk": "chunk_0142",
+      "logic_type": "Heuristic",
+      "file": "skus/7e895ae6-5142-43fd-9856-e33514c99aa8.json"
+    },
+    {
+      "uuid": "1013be5f-0aa1-4f0a-8ffd-d859e4b60523",
+      "name": "巨蟹座的生理管辖与心理投射规则",
+      "source_chunk": "chunk_0143",
+      "logic_type": "Decision_Tree",
+      "file": "skus/1013be5f-0aa1-4f0a-8ffd-d859e4b60523.json"
+    },
+    {
+      "uuid": "de093e47-b748-43ba-b1e3-1c041d805d37",
+      "name": "狮子座的人格特质、领导力与表现欲分析",
+      "source_chunk": "chunk_0143",
+      "logic_type": "Heuristic",
+      "file": "skus/de093e47-b748-43ba-b1e3-1c041d805d37.json"
+    },
+    {
+      "uuid": "d3663f91-0ea6-4742-97c3-5defd351a6ba",
+      "name": "冥王星在第8宫的心理与行为影响",
+      "source_chunk": "chunk_0139",
+      "logic_type": "Heuristic",
+      "file": "skus/d3663f91-0ea6-4742-97c3-5defd351a6ba.json"
+    },
+    {
+      "uuid": "07c97241-a7e9-4fe5-b69f-0f48bb3319de",
+      "name": "第9宫的定义、范围与核心主题",
+      "source_chunk": "chunk_0139",
+      "logic_type": "Concept_Definition",
+      "file": "skus/07c97241-a7e9-4fe5-b69f-0f48bb3319de.json"
+    },
+    {
+      "uuid": "a72c3ebb-2585-46e7-a061-2165753a3ef9",
+      "name": "行星落入第9宫的具体解读规则",
+      "source_chunk": "chunk_0139",
+      "logic_type": "Decision_Tree",
+      "file": "skus/a72c3ebb-2585-46e7-a061-2165753a3ef9.json"
+    },
+    {
+      "uuid": "487421e4-e939-4f21-942a-fcb4a1c24682",
+      "name": "土星星座位置解读规则",
+      "source_chunk": "chunk_0147",
+      "logic_type": "Decision_Tree",
+      "file": "skus/487421e4-e939-4f21-942a-fcb4a1c24682.json"
+    },
+    {
+      "uuid": "5171e4a0-e107-4618-96b2-2e7c98264ede",
+      "name": "冥王星在第九宫的解读规则",
+      "source_chunk": "chunk_0140",
+      "logic_type": "Decision_Tree",
+      "file": "skus/5171e4a0-e107-4618-96b2-2e7c98264ede.json"
+    },
+    {
+      "uuid": "b570b59b-d0a1-4925-ab15-d3dac7881f6d",
+      "name": "第十宫与中天(MC)的核心原则",
+      "source_chunk": "chunk_0140",
+      "logic_type": "Heuristic",
+      "file": "skus/b570b59b-d0a1-4925-ab15-d3dac7881f6d.json"
+    },
+    {
+      "uuid": "a9c7126c-1ce2-4550-88ba-7552ee20a9ec",
+      "name": "个人行星在第十宫的解读规则",
+      "source_chunk": "chunk_0140",
+      "logic_type": "Decision_Tree",
+      "file": "skus/a9c7126c-1ce2-4550-88ba-7552ee20a9ec.json"
+    },
+    {
+      "uuid": "5d5055ab-d0a1-4543-9be4-0cc4ee0dcafe",
+      "name": "社会与外行星在第十宫的解读规则",
+      "source_chunk": "chunk_0140",
+      "logic_type": "Decision_Tree",
+      "file": "skus/5d5055ab-d0a1-4543-9be4-0cc4ee0dcafe.json"
+    },
+    {
+      "uuid": "47311603-1f88-46e3-b186-524dbd962132",
+      "name": "占星学中工作、写作与犯罪主题的指示因子",
+      "source_chunk": "chunk_0149",
+      "logic_type": "Heuristic",
+      "file": "skus/47311603-1f88-46e3-b186-524dbd962132.json"
+    },
+    {
+      "uuid": "366dc4fd-a43f-459b-83f9-7771027a4d62",
+      "name": "通过全盘配置确定特定题材（如侦探小说）写作职业的分析逻辑",
+      "source_chunk": "chunk_0149",
+      "logic_type": "Process",
+      "file": "skus/366dc4fd-a43f-459b-83f9-7771027a4d62.json"
+    },
+    {
+      "uuid": "62acb78d-3c50-4235-ac7f-6afcbe8eacad",
+      "name": "星盘中父母象征因子的判定规则",
+      "source_chunk": "chunk_0151",
+      "logic_type": "Heuristic",
+      "file": "skus/62acb78d-3c50-4235-ac7f-6afcbe8eacad.json"
+    },
+    {
+      "uuid": "1c966f85-008b-4c6d-aa80-0075f71b285a",
+      "name": "基于相位与位置的亲子特质及人生事件解读",
+      "source_chunk": "chunk_0151",
+      "logic_type": "Decision_Tree",
+      "file": "skus/1c966f85-008b-4c6d-aa80-0075f71b285a.json"
+    },
+    {
+      "uuid": "e086696c-0bb1-490b-b6a7-a0870fc2b841",
+      "name": "土星星座心理模式与核心课题解读规则",
+      "source_chunk": "chunk_0146",
+      "logic_type": "Decision_Tree",
+      "file": "skus/e086696c-0bb1-490b-b6a7-a0870fc2b841.json"
+    },
+    {
+      "uuid": "501a21dc-8133-4424-8592-bca0956c6ef7",
+      "name": "土星星座职业倾向与工作模式解读规则",
+      "source_chunk": "chunk_0146",
+      "logic_type": "Decision_Tree",
+      "file": "skus/501a21dc-8133-4424-8592-bca0956c6ef7.json"
+    },
+    {
+      "uuid": "5a667551-4609-4532-9945-9fe8d0b750dc",
+      "name": "土星星座家庭关系与父亲形象解读规则",
+      "source_chunk": "chunk_0146",
+      "logic_type": "Decision_Tree",
+      "file": "skus/5a667551-4609-4532-9945-9fe8d0b750dc.json"
+    },
+    {
+      "uuid": "475d5066-1358-4d14-9ebf-c5a31ac280aa",
+      "name": "天王星落入第八宫的征象",
+      "source_chunk": "chunk_0155",
+      "logic_type": "Heuristic",
+      "file": "skus/475d5066-1358-4d14-9ebf-c5a31ac280aa.json"
+    },
+    {
+      "uuid": "7484dd2f-3295-4044-8a6e-5133056c1dde",
+      "name": "海王星落入第八宫的征象",
+      "source_chunk": "chunk_0155",
+      "logic_type": "Heuristic",
+      "file": "skus/7484dd2f-3295-4044-8a6e-5133056c1dde.json"
+    },
+    {
+      "uuid": "bc500a7f-dfa3-48d8-a43d-82a9dac49c6f",
+      "name": "冥王星落入第七宫的心理与行为模式",
+      "source_chunk": "chunk_0153",
+      "logic_type": "Heuristic",
+      "file": "skus/bc500a7f-dfa3-48d8-a43d-82a9dac49c6f.json"
+    },
+    {
+      "uuid": "9bdf5198-63f6-4466-aaec-c39d0e986fb8",
+      "name": "第八宫的宫位定义与多维度解读",
+      "source_chunk": "chunk_0153",
+      "logic_type": "Decision_Tree",
+      "file": "skus/9bdf5198-63f6-4466-aaec-c39d0e986fb8.json"
+    },
+    {
+      "uuid": "fe64c094-c420-45b0-bd21-f2071bb3be15",
+      "name": "狮子座原型与解读",
+      "source_chunk": "chunk_0156",
+      "logic_type": "Heuristic",
+      "file": "skus/fe64c094-c420-45b0-bd21-f2071bb3be15.json"
+    },
+    {
+      "uuid": "5acfb239-0045-4240-a550-47ae826c7466",
+      "name": "处女座原型与特征",
+      "source_chunk": "chunk_0156",
+      "logic_type": "Heuristic",
+      "file": "skus/5acfb239-0045-4240-a550-47ae826c7466.json"
+    },
+    {
+      "uuid": "7080a196-f0aa-440f-90c8-007dc784c5e5",
+      "name": "第八宫的核心含义与象征领域",
+      "source_chunk": "chunk_0154",
+      "logic_type": "Concept_Definition",
+      "file": "skus/7080a196-f0aa-440f-90c8-007dc784c5e5.json"
+    },
+    {
+      "uuid": "42c6cacf-6753-4602-8074-3d3a2fec98e2",
+      "name": "行星落入第八宫的具体解读规则",
+      "source_chunk": "chunk_0154",
+      "logic_type": "Decision_Tree",
+      "file": "skus/42c6cacf-6753-4602-8074-3d3a2fec98e2.json"
+    },
+    {
+      "uuid": "9216eaeb-3ce0-42b7-b793-b021548aee94",
+      "name": "阿加莎·克里斯蒂星盘配置解析",
+      "source_chunk": "chunk_0150",
+      "logic_type": "Heuristic",
+      "file": "skus/9216eaeb-3ce0-42b7-b793-b021548aee94.json"
+    },
+    {
+      "uuid": "ba6f83de-2270-481f-a0b1-d3e10c33bbe1",
+      "name": "天秤座配置解读规则",
+      "source_chunk": "chunk_0158",
+      "logic_type": "Decision_Tree",
+      "file": "skus/ba6f83de-2270-481f-a0b1-d3e10c33bbe1.json"
+    },
+    {
+      "uuid": "d486d4c9-63fa-42ed-bcb8-9b83f9dc6094",
+      "name": "天蝎座特征与象征体系",
+      "source_chunk": "chunk_0158",
+      "logic_type": "Heuristic",
+      "file": "skus/d486d4c9-63fa-42ed-bcb8-9b83f9dc6094.json"
+    },
+    {
+      "uuid": "d34f1f48-99a8-49a8-944a-1faf8bda701d",
+      "name": "处女座生理与心理特征",
+      "source_chunk": "chunk_0157",
+      "logic_type": "Heuristic",
+      "file": "skus/d34f1f48-99a8-49a8-944a-1faf8bda701d.json"
+    },
+    {
+      "uuid": "c3da899e-238a-4100-8898-f732e8e7b560",
+      "name": "天秤座核心性格与行为模式",
+      "source_chunk": "chunk_0157",
+      "logic_type": "Decision_Tree",
+      "file": "skus/c3da899e-238a-4100-8898-f732e8e7b560.json"
+    },
+    {
+      "uuid": "8f2840c2-8dc1-4805-8b71-2c50b9bc870d",
+      "name": "天秤座生理与美学关联",
+      "source_chunk": "chunk_0157",
+      "logic_type": "Heuristic",
+      "file": "skus/8f2840c2-8dc1-4805-8b71-2c50b9bc870d.json"
+    },
+    {
+      "uuid": "caec0abb-a5d1-4933-8cf5-88caea975ddc",
+      "name": "天蝎座的生理支配与星盘解读规则",
+      "source_chunk": "chunk_0159",
+      "logic_type": "Decision_Tree",
+      "file": "skus/caec0abb-a5d1-4933-8cf5-88caea975ddc.json"
+    },
+    {
+      "uuid": "6cc592ac-56f5-4b8f-8619-a7ef474fc160",
+      "name": "射手座的核心性格与心理特征机制",
+      "source_chunk": "chunk_0159",
+      "logic_type": "Heuristic",
+      "file": "skus/6cc592ac-56f5-4b8f-8619-a7ef474fc160.json"
+    },
+    {
+      "uuid": "352623a8-10c5-4423-9cb1-26fd0a5ddbf7",
+      "name": "射手座的生活表现、生理象征与行为偏好",
+      "source_chunk": "chunk_0159",
+      "logic_type": "Process",
+      "file": "skus/352623a8-10c5-4423-9cb1-26fd0a5ddbf7.json"
+    },
+    {
+      "uuid": "375be86a-b0ee-4280-9248-a161e08e3a8b",
+      "name": "土星的天文特征与物理属性",
+      "source_chunk": "chunk_0160",
+      "logic_type": "Fact_Set",
+      "file": "skus/375be86a-b0ee-4280-9248-a161e08e3a8b.json"
+    },
+    {
+      "uuid": "7ed1a0f4-90d7-4568-adcd-623f736d01b3",
+      "name": "土星的心理原型与阴影法则",
+      "source_chunk": "chunk_0160",
+      "logic_type": "Heuristic",
+      "file": "skus/7ed1a0f4-90d7-4568-adcd-623f736d01b3.json"
+    },
+    {
+      "uuid": "d521705d-f448-4c8b-b942-beec98e9875f",
+      "name": "土星在边界、权威与规则中的作用",
+      "source_chunk": "chunk_0160",
+      "logic_type": "Process_Model",
+      "file": "skus/d521705d-f448-4c8b-b942-beec98e9875f.json"
+    },
+    {
+      "uuid": "0eade466-4d6f-4c33-95d0-0df339552616",
+      "name": "土星的时间法则、收获与成熟机制",
+      "source_chunk": "chunk_0160",
+      "logic_type": "Process_Model",
+      "file": "skus/0eade466-4d6f-4c33-95d0-0df339552616.json"
+    },
+    {
+      "uuid": "b1001a07-be02-4e1e-b5a5-145266ac015b",
+      "name": "冥王星落入第十二宫的心理特征与行为模式",
+      "source_chunk": "chunk_0166",
+      "logic_type": "Heuristic",
+      "file": "skus/b1001a07-be02-4e1e-b5a5-145266ac015b.json"
+    },
+    {
+      "uuid": "39250d98-efb0-480b-bcbe-3524f62d2fd8",
+      "name": "土星在双子座",
+      "source_chunk": "chunk_0163",
+      "logic_type": "Heuristic",
+      "file": "skus/39250d98-efb0-480b-bcbe-3524f62d2fd8.json"
+    },
+    {
+      "uuid": "eb99d4d6-ff6b-428a-af16-4ebcd4a5ea9a",
+      "name": "土星在巨蟹座",
+      "source_chunk": "chunk_0163",
+      "logic_type": "Heuristic",
+      "file": "skus/eb99d4d6-ff6b-428a-af16-4ebcd4a5ea9a.json"
+    },
+    {
+      "uuid": "8578dd9e-81e2-490a-8f5c-b6b8819751e4",
+      "name": "射手座行星特质解读规则",
+      "source_chunk": "chunk_0167",
+      "logic_type": "Decision_Tree",
+      "file": "skus/8578dd9e-81e2-490a-8f5c-b6b8819751e4.json"
+    },
+    {
+      "uuid": "2be7e721-1369-4d08-9337-478d4af17889",
+      "name": "射手座宫头解读规则",
+      "source_chunk": "chunk_0167",
+      "logic_type": "Process",
+      "file": "skus/2be7e721-1369-4d08-9337-478d4af17889.json"
+    },
+    {
+      "uuid": "f04e4e1c-91ba-46b2-8704-6f9d5350a705",
+      "name": "土星在白羊座的冲突与勇气课题",
+      "source_chunk": "chunk_0162",
+      "logic_type": "Heuristic",
+      "file": "skus/f04e4e1c-91ba-46b2-8704-6f9d5350a705.json"
+    },
+    {
+      "uuid": "18cf6f1b-5e3a-4602-b042-bfa116d8d540",
+      "name": "土星在金牛座的资源与价值课题",
+      "source_chunk": "chunk_0162",
+      "logic_type": "Heuristic",
+      "file": "skus/18cf6f1b-5e3a-4602-b042-bfa116d8d540.json"
+    },
+    {
+      "uuid": "7e3be485-ae66-423e-b6e9-c729378cc3d9",
+      "name": "阿加莎·克里斯蒂本命盘配置的生活事件解读规则",
+      "source_chunk": "chunk_0152",
+      "logic_type": "Decision_Tree",
+      "file": "skus/7e3be485-ae66-423e-b6e9-c729378cc3d9.json"
+    },
+    {
+      "uuid": "307e070b-d5b2-4424-84b1-3898047be445",
+      "name": "冥王星在第十宫的解读规则",
+      "source_chunk": "chunk_0164",
+      "logic_type": "Decision_Tree",
+      "file": "skus/307e070b-d5b2-4424-84b1-3898047be445.json"
+    },
+    {
+      "uuid": "c72ed142-f3bd-4b9f-9cd6-a63de58e578d",
+      "name": "第十一宫核心主题与功能",
+      "source_chunk": "chunk_0164",
+      "logic_type": "Heuristic",
+      "file": "skus/c72ed142-f3bd-4b9f-9cd6-a63de58e578d.json"
+    },
+    {
+      "uuid": "f8c45519-db57-46ca-b526-34cbec0774c3",
+      "name": "第十一宫行星落点解读规则",
+      "source_chunk": "chunk_0164",
+      "logic_type": "Decision_Tree",
+      "file": "skus/f8c45519-db57-46ca-b526-34cbec0774c3.json"
+    },
+    {
+      "uuid": "98b6014d-efd7-4c81-ba06-8e35938a1565",
+      "name": "土星与身体健康、衰老及身体部位的关联规则",
+      "source_chunk": "chunk_0161",
+      "logic_type": "Heuristic|Decision_Tree",
+      "file": "skus/98b6014d-efd7-4c81-ba06-8e35938a1565.json"
+    },
+    {
+      "uuid": "790a78f1-8aa5-4edf-960d-8ebf3db97018",
+      "name": "土星的金属象征（铅）及其在星座中的解读原则",
+      "source_chunk": "chunk_0161",
+      "logic_type": "Heuristic|Process",
+      "file": "skus/790a78f1-8aa5-4edf-960d-8ebf3db97018.json"
+    },
+    {
+      "uuid": "96ea93c7-b910-491f-b8b4-27c77afcda5b",
+      "name": "第十二宫的核心象征与行星能量解读规则",
+      "source_chunk": "chunk_0172",
+      "logic_type": "Decision_Tree",
+      "file": "skus/96ea93c7-b910-491f-b8b4-27c77afcda5b.json"
+    },
+    {
+      "uuid": "d17c1635-8419-4197-8b22-dbe89ce4e332",
+      "name": "冥王星落入第十一宫的解读规则",
+      "source_chunk": "chunk_0171",
+      "logic_type": "Heuristic",
+      "file": "skus/d17c1635-8419-4197-8b22-dbe89ce4e332.json"
+    },
+    {
+      "uuid": "90eef1c2-25ec-4e60-b7fb-885ca76e7823",
+      "name": "第十二宫核心解读原则",
+      "source_chunk": "chunk_0171",
+      "logic_type": "Decision_Tree",
+      "file": "skus/90eef1c2-25ec-4e60-b7fb-885ca76e7823.json"
+    },
+    {
+      "uuid": "5bbcd849-7dda-4198-9b27-a920e47b1157",
+      "name": "摩羯座核心属性与象征意义",
+      "source_chunk": "chunk_0168",
+      "logic_type": "Process",
+      "file": "skus/5bbcd849-7dda-4198-9b27-a920e47b1157.json"
+    },
+    {
+      "uuid": "946c0fdd-0b32-4a12-899c-ffee9a0ed151",
+      "name": "摩羯座性格特征与行为模式",
+      "source_chunk": "chunk_0168",
+      "logic_type": "Decision_Tree",
+      "file": "skus/946c0fdd-0b32-4a12-899c-ffee9a0ed151.json"
+    },
+    {
+      "uuid": "ee67bf77-deb4-40a3-94c7-ab8e03a81d4f",
+      "name": "摩羯座对应关系与应用规则",
+      "source_chunk": "chunk_0168",
+      "logic_type": "Decision_Tree",
+      "file": "skus/ee67bf77-deb4-40a3-94c7-ab8e03a81d4f.json"
+    },
+    {
+      "uuid": "020d957f-daa4-4757-a084-492a089a1888",
+      "name": "双鱼座基础占星学定义",
+      "source_chunk": "chunk_0170",
+      "logic_type": "Process",
+      "file": "skus/020d957f-daa4-4757-a084-492a089a1888.json"
+    },
+    {
+      "uuid": "0f44ae24-6224-43f7-9aec-dca4acb705ad",
+      "name": "双鱼座心理特质与精神发展模式",
+      "source_chunk": "chunk_0170",
+      "logic_type": "Decision_Tree",
+      "file": "skus/0f44ae24-6224-43f7-9aec-dca4acb705ad.json"
+    },
+    {
+      "uuid": "9f932c29-fa1c-4c92-8e52-bbda7bae4e03",
+      "name": "双鱼座行为模式与外在表现",
+      "source_chunk": "chunk_0170",
+      "logic_type": "Decision_Tree",
+      "file": "skus/9f932c29-fa1c-4c92-8e52-bbda7bae4e03.json"
+    },
+    {
+      "uuid": "9f56b4f5-aa8b-42b4-a54a-a75b46819287",
+      "name": "水瓶座符号与字形解读规则",
+      "source_chunk": "chunk_0169",
+      "logic_type": "Heuristic",
+      "file": "skus/9f56b4f5-aa8b-42b4-a54a-a75b46819287.json"
+    },
+    {
+      "uuid": "33b63e40-8795-44fb-9c71-520e20e64509",
+      "name": "水瓶座核心性格特质与价值观判定",
+      "source_chunk": "chunk_0169",
+      "logic_type": "Decision_Tree",
+      "file": "skus/33b63e40-8795-44fb-9c71-520e20e64509.json"
+    },
+    {
+      "uuid": "696dbd25-0244-4e6d-8a0f-34f061054b4a",
+      "name": "水瓶座社交动态与关系模式",
+      "source_chunk": "chunk_0169",
+      "logic_type": "Process",
+      "file": "skus/696dbd25-0244-4e6d-8a0f-34f061054b4a.json"
+    },
+    {
+      "uuid": "3a5f7894-f8e4-41a4-a409-663041ab48a1",
+      "name": "水瓶座身体部位与风格关联",
+      "source_chunk": "chunk_0169",
+      "logic_type": "Heuristic",
+      "file": "skus/3a5f7894-f8e4-41a4-a409-663041ab48a1.json"
+    },
+    {
+      "uuid": "f6ceacb2-9f2c-4f9a-b142-dc35fde4bd83",
+      "name": "水瓶座行星与宫位解读规则",
+      "source_chunk": "chunk_0169",
+      "logic_type": "Heuristic",
+      "file": "skus/f6ceacb2-9f2c-4f9a-b142-dc35fde4bd83.json"
+    },
+    {
+      "uuid": "dc61d0ea-d1be-43fe-8cf9-c85aa280fab4",
+      "name": "太阳落入第十二宫的解读",
+      "source_chunk": "chunk_0173",
+      "logic_type": "Decision_Tree",
+      "file": "skus/dc61d0ea-d1be-43fe-8cf9-c85aa280fab4.json"
+    },
+    {
+      "uuid": "c4c43e8f-5bce-4325-b369-953bb3c4062d",
+      "name": "月亮落入第十二宫的解读",
+      "source_chunk": "chunk_0173",
+      "logic_type": "Heuristic",
+      "file": "skus/c4c43e8f-5bce-4325-b369-953bb3c4062d.json"
+    },
+    {
+      "uuid": "c58801c8-957e-42d7-ad6b-2de33cf119e9",
+      "name": "土星落入第十二宫的心理机制与行为模式",
+      "source_chunk": "chunk_0174",
+      "logic_type": "Heuristic",
+      "file": "skus/c58801c8-957e-42d7-ad6b-2de33cf119e9.json"
+    },
+    {
+      "uuid": "6cb86e62-a2a2-4374-be68-f1fcf8a00826",
+      "name": "木星落入第十二宫的守护天使与危机机制",
+      "source_chunk": "chunk_0174",
+      "logic_type": "Heuristic",
+      "file": "skus/6cb86e62-a2a2-4374-be68-f1fcf8a00826.json"
+    }
+  ]
+}

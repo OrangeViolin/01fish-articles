@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "56498bd3-cd72-4139-bef5-07383ddb6e17",
+    "name": "尸厥急救刺法",
+    "source_ref": {
+      "chunk_id": "chunk_0024",
+      "book_index": 0,
+      "snippet": "五络俱竭，令人身脉皆动，而形无知也...刺其足大指内侧...饮以美酒一杯。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "尸厥患者",
+      "猝死昏迷",
+      "五络竭绝"
+    ],
+    "prerequisites": [
+      "确诊为尸厥（身脉动形无知）",
+      "辨别五络病变"
+    ],
+    "constraints": [
+      "需按顺序操作",
+      "包含非针刺疗法作为备选"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (五络俱竭导致身脉动形无知) THEN 执行尸厥急救方案"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 病机：邪客于手足少阴、太阴、足阳明之络（此五络皆会于耳中，上络左角），五络俱竭。\n   - 症状：身脉皆动，形无知，状若尸。\n\n2. 针刺操作顺序：\n   - 第一步：刺足大指内侧爪甲上，去端如韭叶（隐白穴）。\n   - 第二步：刺足心（涌泉穴）。\n   - 第三步：刺足次指爪甲上各一痏（厉兑穴）。\n   - 第四步：刺手大指内侧，去端如韭叶（少商穴）。\n   - 第五步：刺手心主、少阴锐骨之端各一痏（神门穴）。\n   - 预期：立已。\n\n3. 备选/增强疗法：\n   - 若针刺不已：以竹管吹其两耳。\n   - 若仍不已：剃下左角之发一寸，燔治（烧治），研末。\n   - 服法：饮以美酒一杯。若不能饮者，灌之。\n   - 预期：立已。",
+    "variables": [
+      {
+        "name": "五络",
+        "type": "Anatomy",
+        "description": "手少阴、足少阴、手太阴、足太阴、足阳明之络"
+      },
+      {
+        "name": "关键穴位",
+        "type": "Point",
+        "description": "隐白、涌泉、厉兑、少商、神门"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Emergency_Procedure",
+    "result_template": "通过特定穴位序列刺激及药物（酒）灌服，恢复患者神志。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "急救",
+      "针灸",
+      "厥证"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "提取了针对尸厥这一危急重症的完整急救流程，包含具体的穴位顺序和辅助疗法。"
+}

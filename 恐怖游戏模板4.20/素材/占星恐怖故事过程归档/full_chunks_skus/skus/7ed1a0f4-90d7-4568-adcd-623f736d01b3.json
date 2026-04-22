@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "7ed1a0f4-90d7-4568-adcd-623f736d01b3",
+    "name": "土星的心理原型与阴影法则",
+    "source_ref": {
+      "chunk_id": "chunk_0160",
+      "book_index": 0,
+      "snippet": "土星赋予其接触到的星体一种冰冷、沉重、缓慢..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "心理分析"
+    ],
+    "prerequisites": [
+      "理解占星相位与宫位"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (解读土星在心理层面的影响或内在声音) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心特质：\n   - 赋予冰冷、沉重、缓慢、迟钝、干燥、不动的特质。\n   - 原则包括：收缩、控制、抑制、定义和限制。\n2. 土星情结：\n   - 代表良心，相当于弗洛伊德学说中的 '超我'。\n   - 表现为内在严厉的声音，总是告诉我们要做得更好、更努力（使用 'ought' 和 'should' 的词汇）。\n   - 描述缺乏自信的领域，频繁道歉通常是土星的声音。\n3. 抑制与发展：\n   - 否认、延迟、限制、约束，甚至有时削弱其接触事物的 development。\n   - 原因：恐惧、身体虚弱或现实世界的限制限制了发展。\n   - 目的：测试我们正在做的事情的有效性或我们所认为的需求的现实性。\n4. 现实原则：\n   - 关注世俗现实（底线），即冷酷、严酷的生活事实。\n   - 认识到时间、资源和生命是有限的，不应浪费。\n   - 积极：使人审慎；消极：过于认同会导致视野狭窄。\n5. 阴影：\n   - 表现为笨拙、不优雅、受阻碍的感觉（尤其是在早期生活中）。\n   - 对应荣格的 '阴影' 概念：试图隐藏甚至对自己隐瞒的无意识部分。\n   - 有时可能描述为星盘中的过度补偿领域。",
+    "variables": [
+      {
+        "name": "Shadow",
+        "type": "concept",
+        "description": "被压抑的无意识自我部分"
+      },
+      {
+        "name": "Super_ego",
+        "type": "concept",
+        "description": "内在道德权威和良心"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别个体的内在批判声音、恐惧来源及现实感知模式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "性格分析"
+    ],
+    "importance": "high",
+    "related_concept": "Reality Principle"
+  },
+  "schema_explanation": "添加了心理学相关概念标签以细化心理层面的解读"
+}

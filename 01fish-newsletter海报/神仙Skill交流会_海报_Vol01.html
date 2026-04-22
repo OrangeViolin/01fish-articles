@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01fish 神仙 Skill 交流会 Vol.01</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800;900&family=Noto+Serif+SC:wght@700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#888;display:flex;flex-direction:column;align-items:center}
+  .download-bar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:center;gap:12px;padding:10px;background:rgba(15,31,24,.92);backdrop-filter:blur(12px)}
+  .download-bar button{padding:7px 18px;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#F2EDE3;font-size:13px;font-weight:700;cursor:pointer}
+  .download-bar button.primary{background:#C44536;border-color:#C44536}
+  .page{width:750px;max-width:100%;padding:52px 0 40px}
+
+  .poster{width:750px;position:relative;background:#F7F1E3;border-radius:22px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.14)}
+  .bg-num{position:absolute;top:-30px;right:-20px;font-size:320px;font-weight:900;color:rgba(196,69,54,0.07);font-family:Georgia,serif;line-height:1;z-index:0;letter-spacing:-15px;pointer-events:none}
+  .frame{position:relative;z-index:1;margin:14px;padding:32px 36px 28px;border:1.2px solid rgba(180,170,150,.35);border-radius:16px}
+
+  /* 顶部红色横幅 */
+  .top-banner{background:#C44536;border-radius:14px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;position:relative;overflow:hidden}
+  .top-banner::after{content:'SKILL';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:80px;font-weight:900;color:rgba(255,255,255,.08);font-family:'Courier New',monospace;letter-spacing:8px}
+  .tb-left{}
+  .tb-date{font-size:13px;color:rgba(255,255,255,.7);font-weight:600;letter-spacing:.5px}
+  .tb-cats{font-size:10px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-top:3px}
+  .tb-right{display:flex;align-items:center;gap:14px}
+  .tb-vol{font-size:56px;font-weight:900;color:white;font-family:Georgia,serif;line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,.1)}
+  .tb-pills{display:flex;flex-direction:column;gap:5px}
+  .tb-pill{padding:5px 14px;border-radius:8px;background:rgba(255,255,255,.18);text-align:center;backdrop-filter:blur(4px)}
+  .tb-pill-l{font-size:9px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:1px}
+  .tb-pill-v{font-size:13px;color:white;font-weight:800;margin-top:1px}
+
+  /* 大标题 */
+  .title-zone{margin-bottom:8px;position:relative}
+  .arrow-deco{position:absolute;right:40px;top:20px;font-size:48px;color:#C44536;opacity:.15;transform:rotate(-15deg)}
+  .title-main{font-size:62px;font-weight:900;color:#2a2218;line-height:1.05;font-family:'Noto Serif SC',serif}
+  .title-main em{font-style:normal;color:#C44536}
+  .sticker{display:inline-block;margin-top:12px;padding:10px 22px;border-radius:8px;background:#2a2218;color:#F7F1E3;font-size:16px;font-weight:900;letter-spacing:.5px;font-family:'Courier New',monospace;transform:rotate(-2deg);box-shadow:3px 3px 0 rgba(196,69,54,.3)}
+
+  /* 征集区（替代嘉宾列表） */
+  .recruit-section{margin:24px 0 18px}
+  .sec-label{font-size:13px;color:#C44536;font-weight:700;margin-bottom:14px}
+
+  .recruit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .r-card{padding:18px 20px;border-radius:14px;border:1.5px solid #d0c9ba;text-align:center;position:relative}
+  .r-card:nth-child(1){border-left:4px solid #C44536}
+  .r-card:nth-child(2){border-left:4px solid #e8b84d}
+  .r-card:nth-child(3){border-left:4px solid #7b5fad}
+  .r-card:nth-child(4){border-left:4px solid #3a9e8f}
+  .r-emoji{font-size:28px;margin-bottom:6px}
+  .r-title{font-size:15px;font-weight:800;color:#2a2218}
+  .r-hint{font-size:11px;color:#a89e8e;margin-top:4px}
+
+  /* 大号邀请卡 */
+  .invite-card{
+    padding:24px;border-radius:16px;
+    border:2.5px dashed #C44536;background:rgba(196,69,54,.04);
+    text-align:center;margin-bottom:18px;
+  }
+  .invite-title{font-size:24px;font-weight:900;color:#C44536;margin-bottom:6px}
+  .invite-sub{font-size:14px;color:#6b5e50;line-height:1.6}
+  .invite-sub strong{color:#C44536}
+  .invite-platforms{margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .plat-tag{padding:4px 14px;border-radius:20px;font-size:12px;font-weight:800}
+  .pt-1{background:rgba(196,69,54,.12);color:#C44536}
+  .pt-2{background:rgba(123,95,173,.12);color:#7b5fad}
+  .pt-3{background:rgba(58,158,143,.12);color:#2d8a7a}
+  .pt-4{background:rgba(200,160,54,.14);color:#9a7a20}
+
+  /* Open Call */
+  .oc{position:relative;overflow:hidden;padding:18px 24px;border-radius:14px;background:linear-gradient(135deg,#C44536,#d85a4a);margin-bottom:18px;box-shadow:0 6px 20px rgba(196,69,54,.25)}
+  .oc::before{content:'\1F525';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:48px;opacity:.2}
+  .oc-row{display:flex;align-items:center;gap:12px}
+  .oc-badge{padding:4px 12px;border-radius:5px;background:rgba(255,255,255,.22);color:white;font-size:11px;font-weight:900;letter-spacing:2.5px;flex-shrink:0;font-family:'Courier New',monospace}
+  .oc-text{font-size:20px;font-weight:900;color:white}
+  .oc-sub{font-size:12px;color:rgba(255,255,255,.7);margin-left:auto}
+
+  /* 要求 */
+  .req{display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;background:rgba(196,69,54,.05);border:1.5px solid rgba(196,69,54,.15);margin-bottom:18px;font-size:13px;color:#6b5e50}
+  .req strong{color:#C44536;font-weight:800}
+
+  .sep{border:none;border-top:1.5px dashed #d5cebf;margin:0 0 18px}
+
+  /* 底部 */
+  .bottom{display:flex;align-items:center;gap:24px}
+  .qr-box{width:120px;height:120px;padding:6px;flex-shrink:0;border-radius:14px;border:2px solid #d0c9ba;background:white;box-shadow:4px 4px 0 rgba(196,69,54,.08)}
+  .qr-box img{width:100%;height:100%;display:block}
+  .bot-label{font-size:12px;color:#C44536;font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+  .bot-cta{font-size:22px;font-weight:900;color:#2a2218;line-height:1.3}
+  .bot-cta em{font-style:normal;color:#C44536}
+  .bot-hint{font-size:11px;color:#a89e8e;margin-top:6px;line-height:1.5}
+
+  /* 彩条 */
+  .cbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:22px;gap:3px}
+  .cbar div{border-radius:4px}
+  .c1{flex:2.5;background:#C44536}.c2{flex:1.8;background:#e8b84d}.c3{flex:1;background:#b8a9e8}.c4{flex:1.3;background:#1A3328}.c5{flex:1;background:#3a9e8f}.c6{flex:.7;background:#FF6B8A}
+
+  /* 品牌 */
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .foot-left{display:flex;align-items:center;gap:7px}
+  .foot-icon{width:24px;height:24px;background:#1A3328;border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .foot-name{font-size:11px;font-weight:800;color:#1A3328;letter-spacing:1px}
+  .foot-sig{font-size:11px;color:#a89e8e}
+</style>
+</head>
+<body>
+<div class="download-bar">
+  <button class="primary" onclick="downloadAsPng()">下载 PNG</button>
+  <button onclick="copyLink()">复制报名链接</button>
+</div>
+<div class="page">
+<div class="poster" id="poster">
+  <div class="bg-num">01</div>
+  <div class="frame">
+
+    <div class="top-banner">
+      <div class="tb-left">
+        <div class="tb-date">2026.04.20 周日</div>
+        <div class="tb-cats">SKILL &nbsp;/&nbsp; DEMO &nbsp;/&nbsp; SHARE</div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-vol">01</div>
+        <div class="tb-pills">
+          <div class="tb-pill"><div class="tb-pill-l">形式</div><div class="tb-pill-v">线上腾讯会议</div></div>
+          <div class="tb-pill"><div class="tb-pill-l">时间</div><div class="tb-pill-v">14:00 开始</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-zone">
+      <div class="arrow-deco">↗</div>
+      <div class="title-main">神仙<br><em>Skill</em> 交流会</div>
+      <span class="sticker">Talk is Cheap, Show Me Your Skill →</span>
+    </div>
+
+    <div class="recruit-section">
+      <div class="sec-label">我们在找这样的你</div>
+      <div class="recruit-grid">
+        <div class="r-card"><div class="r-emoji">🔧</div><div class="r-title">自研了一个 Skill</div><div class="r-hint">效率翻倍的秘密武器</div></div>
+        <div class="r-card"><div class="r-emoji">🧩</div><div class="r-title">玩透了某个 Skill</div><div class="r-hint">别人不知道的高阶用法</div></div>
+        <div class="r-card"><div class="r-emoji">💡</div><div class="r-title">有独到的方法论</div><div class="r-hint">AI 协作的底层思考</div></div>
+        <div class="r-card"><div class="r-emoji">🚀</div><div class="r-title">搞出了真实成果</div><div class="r-hint">用 Skill 解决了真问题</div></div>
+      </div>
+    </div>
+
+    <div class="invite-card">
+      <div class="invite-title">🎤 你来当主角！</div>
+      <div class="invite-sub">
+        带上你的<strong>压箱底绝活</strong>，10 分钟现场演示<br>
+        不限平台，只要够硬核
+      </div>
+      <div class="invite-platforms">
+        <span class="plat-tag pt-1">Claude Code</span>
+        <span class="plat-tag pt-2">GPTs</span>
+        <span class="plat-tag pt-3">Cursor</span>
+        <span class="plat-tag pt-4">Coze</span>
+        <span class="plat-tag pt-1">...</span>
+      </div>
+    </div>
+
+    <div class="oc">
+      <div class="oc-row">
+        <span class="oc-badge">OPEN CALL</span>
+        <span class="oc-text">🔥 嘉宾征集中</span>
+        <span class="oc-sub">报名即自荐，审核后确认</span>
+      </div>
+    </div>
+
+    <div class="req">⚡ 参与要求：必须有<strong>至少一个自研或熟练使用的 Skill</strong> 能现场分享</div>
+
+    <hr class="sep">
+
+    <div class="bottom">
+      <div class="qr-box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEICAIAAAAslP2oAAAFBUlEQVR4nO3dsY1cNxRAUa+hLlSBc/dfgXJX4DrGsYHLgAAJktpzQkOa+Rb2ggDfkv/r8/n8Afzfn6cfAG4kDAjCgCAMCMKAIAwIwoAgDAjCgCAMCMKAIAwIwoAgDAjCgPBj9i/8/PuvHc+x3L+//sn/Pnr+VX9+ldef8zaz/w5WDAjCgCAMCMKAIAwIwoAgDAjTc4yR3fvlI6v20VfNAVbNH3bbPfd4/efBigFBGBCEAUEYEIQBQRgQhAFh2RxjZNW+8qn99dn9/t3nJV45pzFy28/DiBUDgjAgCAOCMCAIA4IwIAgDwvY5xm1OnX84NTc49b2vs2JAEAYEYUAQBgRhQBAGBGFA+HZzjFX7+rvnIbPnPUZeP79xihUDgjAgCAOCMCAIA4IwIAgDwvY5xiv736fuOxp97+55wnc7lzLLigFBGBCEAUEYEIQBQRgQhAFh2Rzj1L74rN3nE1bNH277/Fmv/DyMWDEgCAOCMCAIA4IwIAgDgjAgTM8xXvl9+lmz++6r5hu3WTUPeZ0VA4IwIAgDgjAgCAOCMCAIA8L0HGP3/v3uOcAr9zLd9v87sup8yKmfqxErBgRhQBAGBGFAEAYEYUAQBoTn75VatV++6nt37+vP/vnd92XNPs/IbfdiWTEgCAOCMCAIA4IwIAgDgjAgLJtjnHq/9Sv3NY3cdl7ltnMgu+chI1YMCMKAIAwIwoAgDAjCgCAMCF+fz2fJB922/z1r93757nnFqfuXVjl1P9WIFQOCMCAIA4IwIAgDgjAgCAPCsjnGyG3nK267h2rWqn36VV65p2uWFQOCMCAIA4IwIAgDgjAgCAPCsnulZv2u84FV92Wtsvu9GafmUd7zDQcIA4IwIAgDgjAgCAOCMCBsn2Pc9j7s3XODU+c9Tr23e/f7uU/NSawYEIQBQRgQhAFBGBCEAUEYEKbnGK+/R+K2z3nlPRi3/TvMfu8sKwYEYUAQBgRhQBAGBGFAEAaE6TnGK+cZTt2btPv+qFP3Nb1y/9UqVgwIwoAgDAjCgCAMCMKAIAwIy97zfdv5h1VuOz9w6j3op85jjOyet1gxIAgDgjAgCAOCMCAIA4IwIEzPMW77vflTvtt7P2bdNv+ZZcWAIAwIwoAgDAjCgCAMCMKAsOw8xqzd90HNfu8qp86HzDp1/uG2ecWIFQOCMCAIA4IwIAgDgjAgCAPC9nulbnsvxCvP8/r9VLs5jwEHCAOCMCAIA4IwIAgDgjAgHDuPccrr50BeeX/FyCvvUbFiQBAGBGFAEAYEYUAQBgRhQPgx+xde+T3+Vfvut92btHvOMOu25/Geb9hIGBCEAUEYEIQBQRgQhAFheo4xcts++m3fe9t7M07NeWY/59T5GSsGBGFAEAYEYUAQBgRhQBAGhGVzjJHb3mtx6p6ikVX77rvPjeyeF932c2LFgCAMCMKAIAwIwoAgDAjCgLB9jnGbVb/fv+rzZ+0+1/HKnGc3KwYEYUAQBgRhQBAGBGFAEAaEbzfHOGXVfvype5ZmP3/3vGjEvVKwkTAgCAOCMCAIA4IwIAgDwvY5xqn3Zozc9jyr7J5v3HbOZPfzWDEgCAOCMCAIA4IwIAgDgjAgLJtjnLr/Z9aq+5FumxusOhdxG/dKwUWEAUEYEIQBQRgQhAFBGBC+Pp/P6WeA61gxIAgDgjAgCAOCMCAIA4IwIAgDgjAgCAOCMCAIA4IwIAgDgjAg/AdOaDM3MX1AVQAAAABJRU5ErkJggg==" alt="扫码报名"></div>
+      <div>
+        <div class="bot-label">报名 / 自荐</div>
+        <div class="bot-cta">扫码报名 & 加入<br><em>神仙 Skill</em> 交流群</div>
+        <div class="bot-hint">审核通过后发会议邀请 · 未通过者收到 Newsletter</div>
+      </div>
+    </div>
+
+    <div class="cbar"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div><div class="c5"></div><div class="c6"></div></div>
+    <div class="foot">
+      <div class="foot-left">
+        <div class="foot-icon"><svg viewBox="0 0 32 32" fill="none" width="14" height="14"><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r=".7" fill="#F2EDE3"/></svg></div>
+        <span class="foot-name">01FISH</span>
+      </div>
+      <span class="foot-sig">01fish，陪你听故事</span>
+    </div>
+  </div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+function downloadAsPng(){var b=event.target;b.textContent='生成中...';b.disabled=true;html2canvas(document.getElementById('poster'),{scale:2,backgroundColor:null,useCORS:true,logging:false,windowWidth:750}).then(function(c){var a=document.createElement('a');a.download='01fish-神仙Skill交流会Vol01.png';a.href=c.toDataURL('image/png');a.click();b.textContent='下载 PNG';b.disabled=false}).catch(function(){alert('导出失败');b.textContent='下载 PNG';b.disabled=false})}
+function copyLink(){var b=event.target;navigator.clipboard.writeText('http://192.168.41.15:8080/event/78d4cc6b').then(function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1500)})}
+</script>
+</body>
+</html>

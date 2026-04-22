@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "uuid": "32af4567-8fdb-4587-b3e6-34f92e643102",
+    "name": "角度相位解读方法",
+    "source_ref": {
+      "chunk_id": "chunk_0051",
+      "book_index": 0,
+      "snippet": "Aspects, especially conjunctions and hard aspects, involving the four angles are very important"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "上升点",
+      "下降点",
+      "中天",
+      "下中天"
+    ],
+    "prerequisites": [
+      "准确的出生时间",
+      "行星位置数据",
+      "角度位置数据"
+    ],
+    "constraints": [
+      "出生时间必须准确才能确定角度相位确实存在",
+      "角度移动速度快，时间误差会导致相位判断错误"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星盘中存在行星与角度形成相位) THEN 应用此解读方法"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. **确认相位存在**：\n   - 由于角度移动速度快，必须确保出生时间准确\n   - 验证角度位置后才能确认相位确实存在\n\n2. **识别相位类型的重要性**：\n   - 合相和硬相位特别重要\n   - 需要特别关注这些相位类型\n\n3. **解读步骤**：\n   a) 上升点合相解读：\n      - 参考相关行星在第一宫的位置\n      - 扩展第一宫相关信息进行解读\n   \n   b) 下降点合相解读：\n      - 参考相关行星在第七宫的位置\n      - 扩展第七宫相关信息进行解读\n   \n   c) 中天合相解读：\n      - 参考相关行星在第十宫的位置\n      - 扩展第十宫相关信息进行解读\n   \n   d) 下中天（IC）合相解读：\n      - 参考相关行星在第四宫的位置\n      - 扩展第四宫相关信息进行解读\n\n4. **扩展解读原则**：\n   - 读者应能够自行推导这些解读\n   - 无需专门的'食谱式'指导章节\n   - 可参考《Aspects in Astrology》一书获取更多信息",
+    "variables": [
+      {
+        "name": "角度类型",
+        "type": "Enum",
+        "description": "上升点/下降点/中天/下中天"
+      },
+      {
+        "name": "相位类型",
+        "type": "Enum",
+        "description": "合相/硬相位/其他相位"
+      },
+      {
+        "name": "出生时间",
+        "type": "DateTime",
+        "description": "准确的出生时间用于计算角度位置"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据角度类型和行星位置，结合对应宫位信息输出解读结果"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "角度",
+      "相位解读",
+      "宫位"
+    ],
+    "importance": "medium",
+    "参考书目": "Aspects in Astrology"
+  },
+  "schema_explanation": "添加参考书目字段记录文中提到的延伸阅读资源"
+}

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "03f57b39-6d2e-4ad0-9b43-99d4d660246f",
+    "name": "针刺泻实法（大泻）",
+    "source_ref": {
+      "chunk_id": "chunk_0024",
+      "book_index": 0,
+      "snippet": "泻实者气盛乃内针，针与气俱内，以开其门...是谓大泻。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "实证患者",
+      "气盛邪满者"
+    ],
+    "prerequisites": [
+      "确定患者为实证",
+      "选定经隧穴位"
+    ],
+    "constraints": [
+      "不适用于虚证",
+      "需精准把握气盛时机"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (确诊为实证且邪气盛) THEN 执行大泻操作"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 进针时机：等待邪气盛时，方可进针（气盛乃内针）。\n2. 进针手法：针与气一起进入体内（针与气俱内），目的是开启邪气外泄的门户。\n3. 出针手法：\n   - 拔针时，使气和针一同出来（针与气俱出）。\n   - 确保人的精气不受伤，邪气随之消退。\n4. 关键操作：\n   - 针孔（外门）不能闭塞，以便让邪气全部出尽。\n   - 摇大针孔，通利邪气外出的道路（摇大其道，如利其路）。\n5. 结束动作：拔针时一定要急出其针（必切而出），使邪气退去（大气乃屈）。\n\n此法称为“大泻”。",
+    "variables": [
+      {
+        "name": "气盛状态",
+        "type": "Condition",
+        "description": "邪气充盈的时刻"
+      },
+      {
+        "name": "针孔状态",
+        "type": "State",
+        "description": "保持开放，摇大通道"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "邪气通过开放的针孔排出，实现泻实效果。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸",
+      "治则治法"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "详细描述了泻实的具体步骤，强调了进针出针与呼吸/气机的配合以及摇大针孔的关键动作。"
+}

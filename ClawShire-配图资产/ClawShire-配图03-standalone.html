@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#111;display:flex;flex-direction:column;align-items:center;padding:70px 20px 80px;font-family:'Noto Sans SC',-apple-system,sans-serif}
+  .toolbar{position:fixed;top:0;left:0;right:0;background:#222;padding:12px 20px;display:flex;gap:12px;z-index:100;justify-content:center}
+  .toolbar button{padding:8px 20px;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;background:#1A3328;color:#F2EDE3}
+  .sl{color:#888;font-size:13px;margin:30px 0 8px;width:800px;text-align:left;font-family:sans-serif}
+  .s{width:800px;position:relative;overflow:hidden;border-radius:8px;margin-bottom:10px}
+  /* 暗底 */
+  .bd{position:absolute;inset:0;background:linear-gradient(135deg,#0F1F18,#1A3328,#0F1F18)}
+  /* 浅底 */
+  .bl{position:absolute;inset:0;background:#F2EDE3}
+  .bt{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(26,51,40,.2) 2px,rgba(26,51,40,.2) 3px)}
+  /* 品牌角标 */
+  .br{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:5px;z-index:3}
+  .br svg{width:20px;height:20px}
+  .br span{font-size:10px;font-weight:600;letter-spacing:1px}
+  .br.l span{color:rgba(242,237,227,.35)} .br.d span{color:rgba(26,51,40,.3)}
+  .pn{position:absolute;bottom:14px;right:16px;font-size:11px;z-index:3}
+  .pn.l{color:rgba(242,237,227,.2)} .pn.d{color:rgba(26,51,40,.2)}
+  .c{position:relative;z-index:2;padding:50px 40px 40px}
+  .st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:4px;margin-bottom:16px}
+  .st.od{background:rgba(196,69,54,.12);color:rgba(196,69,54,.7)}
+  .st.ol{background:rgba(26,51,40,.08);color:rgba(26,51,40,.5)}
+  .td{color:#F2EDE3;font-weight:900;margin-bottom:16px}
+  .tl{color:#1A3328;font-weight:900;margin-bottom:16px}
+  .gl{width:40px;height:3px;border-radius:2px;margin-bottom:20px}
+  .gl.gd{background:#C44536} .gl.gl2{background:#1A3328}
+
+body{background:#111;margin:0;padding:0;display:flex;justify-content:center} .sl,.toolbar{display:none!important} .s{margin:0!important;border-radius:0!important}</style></head><body><div class="s" style="height:400px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewbox="0 0 32 32"><circle cx="13" cy="16" fill="none" r="10" stroke="rgba(242,237,227,.4)" stroke-width="2.2"></circle><ellipse cx="14" cy="17" fill="#C44536" rx="3.5" ry="2"></ellipse><polygon fill="#C44536" points="10,17 7.5,14.5 7.5,19.5"></polygon></svg><span>01fish</span></div>
+<div class="pn l">3/8</div>
+<div class="c">
+<div class="st od">QUALITY &amp; SPEED</div>
+<div class="td" style="font-size:20px">目标：10 秒内 · 90%+ 准确度 · 从上站到分析完成</div>
+<div class="gl gd"></div>
+<div style="display:flex;align-items:center;gap:6px;justify-content:center">
+<div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.08);width:112px">
+<div style="font-size:28px;margin-bottom:6px">📄</div>
+<div style="font-size:12px;font-weight:700;color:rgba(242,237,227,.7)">上网站</div>
+<div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">公告 / PDF<br/>新文档进入</div>
+</div>
+<div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+<div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(196,69,54,.1);border:1px solid rgba(196,69,54,.2);width:112px">
+<div style="font-size:28px;margin-bottom:6px">⚡</div>
+<div style="font-size:12px;font-weight:700;color:#C44536">抓取解析</div>
+<div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">快拿原文<br/>稳拆版式</div>
+</div>
+<div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+<div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15);width:112px">
+<div style="font-size:28px;margin-bottom:6px">🧠</div>
+<div style="font-size:12px;font-weight:700;color:#22c55e">结构化提取</div>
+<div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">字段落盘<br/>可继续追问</div>
+</div>
+<div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+<div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);width:112px">
+<div style="font-size:28px;margin-bottom:6px">🛡️</div>
+<div style="font-size:12px;font-weight:700;color:#3b82f6">自动质控</div>
+<div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">快不靠人盯<br/>准不靠手修</div>
+</div>
+<div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+<div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.15);width:112px">
+<div style="font-size:28px;margin-bottom:6px">🦞</div>
+<div style="font-size:12px;font-weight:700;color:#f59e0b">Agent 分析</div>
+<div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">直接喂龙虾<br/>继续干活</div>
+</div>
+</div>
+<div style="display:flex;gap:22px;justify-content:center;margin-top:18px">
+<div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#C44536">10s</div><div style="font-size:10px;color:rgba(242,237,227,.35)">目标完整链路</div></div>
+<div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#22c55e">90%+</div><div style="font-size:10px;color:rgba(242,237,227,.35)">目标准确度</div></div>
+<div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#3b82f6">自动</div><div style="font-size:10px;color:rgba(242,237,227,.35)">质控前置</div></div>
+<div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#f59e0b">批量</div><div style="font-size:10px;color:rgba(242,237,227,.35)">不是单次 demo</div></div>
+</div>
+</div></div></body></html>

@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "471d0bca-fccd-4680-8ad6-d0494f1fd73e",
+    "name": "水星逆行解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury spends a period of roughly three weeks in this apparent state of backward motion once every four months or so."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星逆行",
+      "星盘解读"
+    ],
+    "prerequisites": [
+      "理解逆行现象"
+    ],
+    "constraints": [
+      "传统解读需谨慎应用"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星处于逆行状态) THEN 应用逆行解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "水星逆行的完整解读：\n1. 逆行机制：\n   - 太阳看起来比另一颗行星移动得更快\n   - 从地球视角看，该行星似乎在向后移动\n   - 水星大约每四个月进入这种明显的逆行状态约三周\n2. 传统解读：\n   - 自古以来，占星师对水星逆行有不同程度的担忧\n   - 与沟通更容易出错的时间相关\n   - 信件、邮件或其他信息可能无法到达\n   - 安排的计划可能被打乱或出错，通常是因为交叉线路\n   - 在此期间开始的事业可能需要重做\n   - 与误解、交通问题和各种混乱相关\n3. 作者观点（更细致的解读）：\n   - 传统解读有一定有效性\n   - 但可能不应太认真，除非有其他星盘因素支持\n   - 支持因素：水星的许多硬相位、空亡月亮\n4. 实践观察：\n   - 许多例子显示水星逆行时事情完全按计划进行\n   - 偏离预定路径不一定被视为负面\n5. 水星逆行的积极用途：\n   - 补写旧信件的理想时间\n   - 回顾过去说过、想过、写过或未能写的内容\n   - 双重检查和重做的好时机\n6. 选择性建议：\n   - 在选择开始事业（如商业）的星盘时，最好避免水星逆行\n   - 在预测工作中，水星通过推进改变方向的年份通常被认为是重要的\n   - 但作者不相信出生星盘中的水星逆行有太大意义",
+    "variables": [
+      {
+        "name": "逆行时长",
+        "type": "时间",
+        "description": "约三周"
+      },
+      {
+        "name": "逆行频率",
+        "type": "频率",
+        "description": "约每四个月一次"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供水星逆行期间的细致解读和行动建议"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "逆行分析"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Retrograde"
+  },
+  "schema_explanation": "水星逆行是占星学中重要的周期性现象"
+}

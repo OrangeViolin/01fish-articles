@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>头图F｜双人物卷轴</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #181818;
+    padding: 72px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; gap: 12px; padding: 14px 22px;
+    background: rgba(8,8,8,.9);
+  }
+  button { border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .main-btn { background: #c44536; color: #fff; }
+  .sub-btn { background: #4d4d4d; color: #fff; }
+  .hint { margin-left: auto; color: rgba(255,255,255,.5); font-size: 13px; display: flex; align-items: center; }
+
+  .cover {
+    width: 900px; height: 383px; position: relative; overflow: hidden; border-radius: 10px;
+    background: linear-gradient(180deg, #f8f3e7 0%, #f1e7d4 100%);
+    box-shadow: 0 20px 46px rgba(0,0,0,.34);
+  }
+  .paper, .mist, .frame { position: absolute; inset: 0; }
+  .paper {
+    background:
+      radial-gradient(circle at 18% 18%, rgba(128,116,96,.12), transparent 0 13%),
+      radial-gradient(circle at 82% 16%, rgba(128,116,96,.08), transparent 0 10%),
+      radial-gradient(circle at 74% 84%, rgba(116,108,90,.06), transparent 0 12%);
+  }
+  .mist {
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(255,255,255,.42), transparent 0 22%),
+      radial-gradient(ellipse at 80% 72%, rgba(255,255,255,.34), transparent 0 20%),
+      radial-gradient(ellipse at 52% 24%, rgba(255,255,255,.58), transparent 0 36%);
+    filter: blur(6px);
+  }
+  .frame { inset: 12px; border: 1px solid rgba(72,68,60,.14); border-radius: 8px; }
+  .scroll {
+    position: absolute; left: 72px; top: 44px; width: 756px; height: 294px;
+    background: linear-gradient(180deg, rgba(252,247,238,.76), rgba(245,237,223,.66));
+    box-shadow: inset 0 0 0 1px rgba(78,70,58,.08);
+  }
+  .scroll::before, .scroll::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 20px;
+    background: linear-gradient(180deg, rgba(126,103,68,.4), rgba(92,74,45,.22), rgba(126,103,68,.4));
+  }
+  .scroll::before { left: -20px; }
+  .scroll::after { right: -20px; }
+  .divider {
+    position: absolute; left: 50%; top: 22px; bottom: 22px; width: 1px; background: rgba(92,84,74,.14);
+  }
+  .portrait {
+    position: absolute; top: 30px; width: 188px; height: 188px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.24), rgba(84,80,72,.16));
+    border: 1px solid rgba(88,80,68,.12);
+  }
+  .portrait.left { left: 60px; }
+  .portrait.right { right: 60px; }
+  .portrait::before {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 108px; height: 132px; background: rgba(72,68,60,.24);
+    clip-path: polygon(50% 0, 72% 10%, 82% 28%, 78% 56%, 64% 86%, 50% 100%, 36% 86%, 22% 56%, 18% 28%, 28% 10%);
+    border-radius: 46% 46% 54% 54%;
+  }
+  .portrait.left::after, .portrait.right::after {
+    content: ""; position: absolute; left: 50%; top: 120px; transform: translateX(-50%);
+    width: 126px; height: 66px; background: rgba(72,68,60,.18);
+    clip-path: polygon(12% 100%, 20% 34%, 50% 0, 80% 34%, 88% 100%);
+  }
+  .role {
+    position: absolute; width: 188px; text-align: center; font-size: 20px; color: #2f2a24; font-weight: 700;
+  }
+  .role.left { left: 60px; top: 228px; }
+  .role.right { right: 60px; top: 228px; }
+  .role-sub {
+    margin-top: 8px; font-size: 12px; letter-spacing: 4px; color: rgba(80,74,66,.46); font-weight: 400;
+  }
+  .title-wrap {
+    position: absolute; left: 274px; right: 274px; top: 76px; text-align: center;
+  }
+  .kicker {
+    font-size: 12px; letter-spacing: 6px; color: rgba(80,74,66,.46); margin-bottom: 16px;
+  }
+  .title {
+    font-size: 26px; line-height: 1.9; color: #2f2a24; font-weight: 700;
+  }
+  .red-line { width: 40px; height: 3px; background: #c44536; margin: 12px auto 14px; border-radius: 3px; }
+  .desc {
+    font-size: 14px; line-height: 1.95; color: rgba(64,60,52,.72);
+  }
+  .brand {
+    position: absolute; left: 22px; top: 18px; display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: rgba(70,74,65,.38); letter-spacing: 1px;
+  }
+  .brand-mark { width: 22px; height: 22px; border: 1.4px solid rgba(70,74,65,.28); border-radius: 50%; position: relative; }
+  .brand-mark::before {
+    content: ""; position: absolute; left: 5px; top: 8px; width: 9px; height: 5px; background: #c44536; border-radius: 50% 55% 55% 50%;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; left: 2px; top: 8px; border-top: 2px solid transparent; border-bottom: 2px solid transparent; border-right: 4px solid #c44536;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="main-btn" onclick="downloadCover('main')">下载头图 900×383</button>
+    <button class="sub-btn" onclick="downloadCover('square')">下载次图 200×200</button>
+    <div class="hint">古风版F · 韩愈 / 武则天双卷轴，更强调两个人物</div>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="paper"></div>
+    <div class="mist"></div>
+    <div class="frame"></div>
+    <div class="scroll">
+      <div class="divider"></div>
+      <div class="portrait left"></div>
+      <div class="portrait right"></div>
+      <div class="role left">韩愈<div class="role-sub">直言 / 师道 / 落笔</div></div>
+      <div class="role right">武则天<div class="role-sub">权力 / 选择 / 无字碑</div></div>
+      <div class="title-wrap">
+        <div class="kicker">人物传记 × 互动剧本 × 命运分支</div>
+        <div class="title">任意传记变游戏，我用AI玩儿了<br>韩愈和武则天人生剧本，有点上头</div>
+        <div class="red-line"></div>
+        <div class="desc">一个负责把你推到那封信前，另一个负责把你推到那块碑前。<br>最上头的不是剧情，而是你真的得替他们做选择。</div>
+      </div>
+    </div>
+    <div class="brand"><div class="brand-mark"></div><span>01fish · dual character</span></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover(type) {
+      const el = document.getElementById('cover');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+      if (type === 'square') {
+        const size = 400;
+        const sx = (canvas.width - size) / 2;
+        const sy = (canvas.height - size) / 2;
+        const c2 = document.createElement('canvas');
+        c2.width = size; c2.height = size;
+        c2.getContext('2d').drawImage(canvas, sx, sy, size, size, 0, 0, size, size);
+        c2.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版F_次图.png'), 'image/png');
+      } else {
+        canvas.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版F_头图.png'), 'image/png');
+      }
+    }
+  </script>
+</body>
+</html>

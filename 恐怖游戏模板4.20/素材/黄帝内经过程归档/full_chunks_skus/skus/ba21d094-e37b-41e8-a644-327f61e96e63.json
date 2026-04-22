@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "ba21d094-e37b-41e8-a644-327f61e96e63",
+    "name": "阳明厥逆预后生死判定",
+    "source_ref": {
+      "chunk_id": "chunk_0015",
+      "book_index": 0,
+      "snippet": "厥逆连脏则死，连经则生"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "阳明厥逆患者",
+      "出现喘促症状的患者"
+    ],
+    "prerequisites": [
+      "确诊为阳明经厥逆",
+      "患者出现喘促（喘）和心中烦闷（惋）症状"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (患者出现阳明厥逆 AND 表现为喘促惋) THEN 应用此生死判定规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 确认患者处于阳明厥逆状态，伴随喘促和心中烦闷。\n2. 判断厥逆病邪侵入的深度：\n   - **死症**：若厥逆之气连及内脏（连脏），且伴有喘促，判定为预后不良（死）。\n   - **生症**：若厥逆之气仅连及经脉（连经），即便伴有喘促，判定为预后良好（生）。",
+    "variables": [
+      {
+        "name": "厥逆深度",
+        "type": "Enum",
+        "description": "病邪侵袭的层次，分为'脏'（内脏）或'经'（经脉）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prognosis",
+    "result_template": "根据厥逆连脏或连经，判定患者预后为死或生"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医",
+      "黄帝内经",
+      "阳明病",
+      "预后"
+    ],
+    "importance": "high",
+    "source_chapter": "阳明脉解篇第三十"
+  },
+  "schema_explanation": "增加'source_chapter'字段以定位经典出处"
+}

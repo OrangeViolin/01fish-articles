@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "27651636-d5d1-44bb-b07b-4792657e0705",
+    "name": "占星学中的命运与自由意志",
+    "source_ref": {
+      "chunk_id": "chunk_0042",
+      "book_index": 0,
+      "snippet": "The natal chart is basically a map of potential... choices are circumscribed by the perimeters."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "个人",
+      "企业",
+      "国家",
+      "任何有开端的事件"
+    ],
+    "prerequisites": [
+      "理解占星学基本哲学",
+      "承认占星学的有效性"
+    ],
+    "constraints": [
+      "不适用于决定论的观点",
+      "不能用于忽略外部宏观环境的影响"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要解读本命盘的潜力 OR 讨论命运与选择的关系) THEN (应用此哲学模型)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **核心原则**：占星学的真实性并不意味着生活是注定不变的。答案在于“是与否”的通用框架中。\n2. **责任归属**：必须对生活、成功和失败承担全部责任，并在很大程度上对周围发生的事情负责。\n3. **本命盘的定义**：本命盘基本上是一张“潜力图”。就像“花园种子包装上的图片”，它展示了我们*可能*成为的样子，而不是注定的样子。\n4. **地图隐喻（命运与选择的界限）**：\n   - 想象一个人出生时拿着卡拉哈里沙漠的地图，另一个人拿着伯明翰的地图。\n   - **命运（边界）**：卡拉哈里或伯明翰就是各自的命运。这是既定的环境边界。\n   - **潜力与选择**：伯明翰的地图上有运河和商店；卡拉哈里的地图上有国家公园、放牧或狩猎的选择。\n   - **自由意志的作用**：仅仅因为地图上有这些特征，并不意味着你一定会访问它们，或者会有意识地去做。我们至少拥有某种程度的自由意志，但我们的选择受到特定地图“周长”的限制。这些周长就是我们的命运。\n5. **宏观命运的影响**：\n   - 个人和星盘不存在于真空中。个人命运在很大程度上被更大的命运（如国家的命运）所掩盖。\n   - 国家的命运又次于大陆或行星本身的命运。\n6. **适用范围扩展**：政府、企业、事件——任何有开端的事物都有星盘，并受其成立时特定行星周期的束缚。",
+    "variables": [
+      {
+        "name": "natal_chart",
+        "type": "Concept",
+        "description": "特定时刻的星图，被视为潜力地图"
+      },
+      {
+        "name": "fate",
+        "type": "Concept",
+        "description": "地图的周长或边界，界定了选择的范围"
+      },
+      {
+        "name": "free_will",
+        "type": "Concept",
+        "description": "在地图边界内做出有意识选择的能力"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Perspective",
+    "result_template": "将事件解读为既有既定边界（命运），又有主观选择空间（自由意志）的混合体"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星哲学",
+      "本命占星",
+      "命运学"
+    ],
+    "importance": "high",
+    "metaphor_used": "地图与种子包装图片"
+  },
+  "schema_explanation": "Added 'metaphor_used' because the source relies heavily on specific metaphors to explain the abstract concept."
+}

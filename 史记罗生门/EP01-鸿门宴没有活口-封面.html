@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>播客封面 - 史记罗生门 EP01</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.92);
+    padding: 12px 20px;
+    display: flex; gap: 12px; justify-content: center;
+    z-index: 100;
+  }
+  .toolbar button {
+    padding: 8px 24px; border-radius: 6px; border: none;
+    background: #c74a34; color: white; font-size: 14px;
+    cursor: pointer; font-weight: 600;
+  }
+  .toolbar button:hover { background: #a83828; }
+
+  .cover {
+    width: 600px;
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 宣纸底背景 */
+  .bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #f5ecda 0%, #eedfc3 60%, #e8d8b8 100%);
+  }
+  .bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(24,50,39,0.015) 3px,
+      rgba(24,50,39,0.015) 4px
+    );
+    opacity: 0.6;
+  }
+
+  /* 品牌角标 */
+  .brand {
+    position: absolute; top: 24px; left: 24px; z-index: 3;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .brand svg { width: 22px; height: 22px; }
+  .brand span {
+    font-size: 11px; font-weight: 700;
+    color: rgba(24,50,39,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* 期号标签 */
+  .ep-tag {
+    position: absolute; top: 24px; right: 24px; z-index: 3;
+    font-size: 15px; font-weight: 800;
+    color: rgba(24,50,39,0.3);
+    letter-spacing: 2px;
+  }
+  .ep-tag .num { color: #c74a34; }
+
+  /* 中心视觉区 — 竹简 + 放大镜 */
+  .visual-center {
+    position: absolute;
+    top: 42%; left: 50%;
+    transform: translate(-50%, -60%);
+    z-index: 1;
+  }
+
+  /* 竹简条纹 */
+  .bamboo-slips {
+    display: flex; gap: 4px; opacity: 0.12;
+    transform: rotate(-4deg);
+  }
+  .bamboo-slips .slip {
+    width: 12px; height: 160px;
+    background: linear-gradient(180deg, #183227 0%, #2c5a4f 50%, #183227 100%);
+    border-radius: 2px;
+  }
+
+  /* 放大镜 */
+  .magnifier {
+    position: absolute;
+    top: 30px; right: -40px;
+    opacity: 0.1;
+  }
+  .magnifier svg { width: 120px; height: 120px; }
+
+  /* AI 连线节点 */
+  .ai-nodes {
+    position: absolute;
+    top: 80px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    opacity: 0.08;
+  }
+
+  /* 三个证人节点 */
+  .node-group {
+    position: absolute;
+    top: 18%; left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex; gap: 48px;
+    align-items: center;
+  }
+  .node {
+    width: 52px; height: 52px;
+    border: 2px dashed rgba(24,50,39,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    color: rgba(24,50,39,0.45);
+    font-family: KaiTi, STKaiti, "Songti SC", serif;
+    position: relative;
+  }
+  .node::after {
+    content: '';
+    position: absolute;
+    bottom: -24px; left: 50%;
+    transform: translateX(-50%);
+    width: 1px; height: 20px;
+    border-left: 1px dashed rgba(83,184,176,0.3);
+  }
+  .node-center {
+    width: 60px; height: 60px;
+    border: 2px solid rgba(83,184,176,0.25);
+    font-size: 13px;
+    color: #2c5a4f;
+  }
+  .node-center::after {
+    border-left-color: rgba(83,184,176,0.4);
+    height: 28px;
+  }
+
+  /* 连接线 */
+  .conn-lines {
+    position: absolute;
+    top: 28%; left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 260px; height: 40px;
+  }
+  .conn-lines svg { width: 100%; height: 100%; }
+
+  /* 核心汇聚点 — AI标签 */
+  .ai-badge {
+    position: absolute;
+    top: 42%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    padding: 4px 14px;
+    background: rgba(83,184,176,0.12);
+    border: 1px solid rgba(83,184,176,0.25);
+    border-radius: 12px;
+    font-size: 10px; font-weight: 700;
+    color: #2c5a4f;
+    letter-spacing: 2px;
+  }
+
+  /* 装饰菱形 */
+  .spark {
+    position: absolute;
+    z-index: 1;
+    color: #d9a34b;
+    font-size: 12px;
+    opacity: 0.25;
+  }
+  .spark-1 { top: 14%; left: 12%; transform: rotate(15deg); }
+  .spark-2 { top: 55%; right: 10%; transform: rotate(-20deg); font-size: 8px; }
+  .spark-3 { bottom: 32%; left: 8%; transform: rotate(30deg); font-size: 10px; }
+
+  /* 文字区域 */
+  .content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0 36px 60px;
+    z-index: 4;
+    display: flex; flex-direction: column;
+  }
+  .main-title {
+    font-family: KaiTi, STKaiti, "Songti SC", serif;
+    font-size: 40px; font-weight: 900;
+    color: #183227;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .main-title .red { color: #c74a34; }
+  .subtitle {
+    font-size: 16px; font-weight: 400;
+    color: rgba(24,50,39,0.5);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .divider {
+    width: 36px; height: 2px;
+    background: rgba(199,74,52,0.35);
+    margin-bottom: 10px;
+  }
+  .series-name {
+    font-size: 12px; font-weight: 600;
+    color: rgba(24,50,39,0.3);
+    letter-spacing: 3px;
+  }
+
+  /* 底部标签 */
+  .tags {
+    position: absolute; bottom: 20px; right: 24px; z-index: 5;
+    display: flex; gap: 6px;
+  }
+  .tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 3px;
+    background: rgba(24,50,39,0.06);
+    color: rgba(24,50,39,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* 底部栏目标识 */
+  .bottom-id {
+    position: absolute; bottom: 20px; left: 24px; z-index: 5;
+    font-size: 10px;
+    color: rgba(24,50,39,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* 朱印 */
+  .seal {
+    position: absolute; bottom: 70px; right: 28px; z-index: 3;
+    width: 44px; height: 44px;
+    border: 2px solid rgba(199,74,52,0.14);
+    background: rgba(199,74,52,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-family: KaiTi, STKaiti, "Songti SC", serif;
+    font-size: 16px; font-weight: 900;
+    color: rgba(199,74,52,0.35);
+    transform: rotate(3deg);
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadCover()">下载封面 (3000×3000)</button>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="bg"></div>
+
+    <!-- 品牌角标 -->
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(24,50,39,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(24,50,39,0.25)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#c74a34"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#c74a34"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#f5ecda"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(24,50,39,0.4)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(24,50,39,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(24,50,39,0.4)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>01fish</span>
+    </div>
+
+    <!-- 期号 -->
+    <div class="ep-tag">EP<span class="num">01</span></div>
+
+    <!-- 三个证人节点 -->
+    <div class="node-group">
+      <div class="node">樊哙</div>
+      <div class="node node-center">司马迁</div>
+      <div class="node">张良</div>
+    </div>
+
+    <!-- 连接线 SVG -->
+    <svg style="position:absolute;top:22%;left:50%;transform:translateX(-50%);z-index:1;width:300px;height:90px;opacity:0.2;">
+      <line x1="60" y1="10" x2="150" y2="70" stroke="#53b8b0" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="150" y1="10" x2="150" y2="70" stroke="#53b8b0" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="240" y1="10" x2="150" y2="70" stroke="#53b8b0" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- 项伯隐藏线 -->
+      <text x="150" y="86" text-anchor="middle" font-size="9" fill="#53b8b0" font-family="KaiTi, serif" opacity="0.8">项伯</text>
+      <line x1="150" y1="75" x2="150" y2="70" stroke="#53b8b0" stroke-width="1" opacity="0.5"/>
+    </svg>
+
+    <!-- AI 标签 -->
+    <div class="ai-badge">AI 史源追踪</div>
+
+    <!-- 竹简装饰 -->
+    <div style="position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) rotate(-3deg);z-index:0;display:flex;gap:3px;opacity:0.06;">
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+      <div style="width:8px;height:120px;background:linear-gradient(180deg,#183227,#2c5a4f,#183227);border-radius:1px;"></div>
+    </div>
+
+    <!-- 装饰菱形 -->
+    <div class="spark spark-1">◆</div>
+    <div class="spark spark-2">◆</div>
+    <div class="spark spark-3">◆</div>
+
+    <!-- 文字内容 -->
+    <div class="content">
+      <div class="main-title">鸿门宴没有活口<br>司马迁凭什么写了<span class="red">三千</span>字</div>
+      <div class="subtitle">三条传承链，三个告密者，拼成两千年的故事</div>
+      <div class="divider"></div>
+      <div class="series-name">史记罗生门 · AI侦探的史源追踪</div>
+    </div>
+
+    <!-- 朱印 -->
+    <div class="seal">史</div>
+
+    <!-- 底部 -->
+    <div class="bottom-id">史记罗生门 · AI侦探的史源追踪</div>
+    <div class="tags">
+      <span class="tag">史记</span>
+      <span class="tag">鸿门宴</span>
+      <span class="tag">AI推理</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover() {
+      const el = document.getElementById('cover');
+      const canvas = await html2canvas(el, { scale: 5, useCORS: true, backgroundColor: null });
+      canvas.toBlob(blob => saveAs(blob, '史记罗生门EP01-鸿门宴没有活口-封面.png'), 'image/png');
+    }
+  </script>
+</body>
+</html>

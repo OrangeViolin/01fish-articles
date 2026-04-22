@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "fe64c094-c420-45b0-bd21-f2071bb3be15",
+    "name": "狮子座原型与解读",
+    "source_ref": {
+      "chunk_id": "chunk_0156",
+      "book_index": 0,
+      "snippet": "With the possible exception of Saturn, planets expressed through Leo usually want to be noticed..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "太阳星座为Leo的个体",
+      "星盘中落入Leo的行星",
+      "Leo起头的宫位"
+    ],
+    "prerequisites": [
+      "已建立星盘",
+      "确认行星落入星座或宫位起头"
+    ],
+    "constraints": [
+      "Saturn在Leo时可能不适用完全的表达规则"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星位于Leo OR 宫位起头于Leo) THEN 应用此原型特征分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 分析落入Leo内的行星（土星除外）：\n   - 核心动机：渴望被注意和欣赏。\n   - 表达风格：戏剧性、展示和自信。\n   - 具体行星行为示例：\n     * 水星在Leo：个体对自己的观点非常确定，从不怀疑。\n     * 金星或火星在Leo：\n       - 选择伴侣标准：选择可以炫耀的人，或至少感到骄傲的人。\n       - 行为模式：付出大量努力，以便让伴侣也能引以为豪。\n\n2. 分析Leo起头的宫位（Leo on a House Cusp）：\n   - 核心感觉：这是个体感到最被照亮或最有活力的生活领域。\n   - 行为表现：该领域是个体可能在精神和行动上慷慨的地方。\n   - 潜在问题：与该宫位的活动可能存在关于骄傲的问题。\n   - 关联分析：该宫位的活动与太阳所在的宫位和星座紧密相连，因此这是一个总是值得调查的宫位。",
+    "variables": [
+      {
+        "name": "Planet_in_Leo",
+        "type": "Planet",
+        "description": "落入狮子座的行星"
+      },
+      {
+        "name": "House_Cusp_Leo",
+        "type": "House",
+        "description": "狮子座起头的宫位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "判断个体在该领域（或该行星代表的功能）表现为：渴望关注、自信展示、戏剧化表达，并需考察与太阳星座的关联。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "狮子座原型"
+    ],
+    "importance": "high",
+    "zodiac_element": "Fire"
+  },
+  "schema_explanation": "添加了zodiac_element字段以标识元素属性，辅助占星分析中的四要素平衡判断。"
+}

@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "35b0ec42-4918-4e6b-980e-444bfb828c42",
+    "name": "赫尔墨斯作为旅行者保护神",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Hermes' third job was to maintain the rights of travellers. His role was largely a protective one."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "赫尔墨斯",
+      "旅行者",
+      "十字路口"
+    ],
+    "prerequisites": [
+      "理解神话象征"
+    ],
+    "constraints": [
+      "象征性解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析人生十字路口的应对能力) THEN 参考水星特质"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "赫尔墨斯作为旅行者保护神的意义：\n1. 第三项工作：维护旅行者的权利\n2. 保护性角色：\n   - 在道路分岔处放置石堆（希腊语herma意为石堆）\n   - 在十字路口标记边界点和地标\n3. 人生十字路口的象征：\n   - 需要调用以下水星特质：\n     - 超然\n     - 横向思维\n     - 足智多谋\n4. 赫尔墨斯Psychopompos：\n   - 引导亡灵到冥界\n   - 有时与天界的赫尔墨斯区分\n5. 金翼凉鞋：\n   - 宙斯赠送\n   - 赫尔墨斯是最快的神\n   - 没人能比他更快到达某地\n   - 理想情况下，我们的大脑也以这种瞬时速度工作\n6. 现代对应：\n   - 运动鞋和其他类似的软鞋是赫尔墨斯凉鞋的现代对应物\n   - 水星人偏好这些，因为：\n     - 允许快速进入和快速撤离\n     - 不会发出太多噪音\n   - 水星总是偏好匿名，因为安静和匿名可以逃避责任",
+    "variables": [
+      {
+        "name": "十字路口应对能力",
+        "type": "能力",
+        "description": "面对人生抉择时的应对能力"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "理解水星在人生转折点的指导作用"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "神话学",
+      "占星学"
+    ],
+    "importance": "medium",
+    "source_section": "Hermes, Travel and Trainers"
+  },
+  "schema_explanation": "旅行者保护神是水星的重要神话角色"
+}

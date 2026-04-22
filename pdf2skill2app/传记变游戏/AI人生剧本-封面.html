@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>AI人生剧本 - 封面</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 1080px; height: 1440px; overflow: hidden;
+            background: #111;
+            font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .overlay {
+            position: absolute; inset: 0; z-index: 2;
+            background:
+                radial-gradient(ellipse at 50% 30%, rgba(196,69,54,0.12) 0%, transparent 60%),
+                linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .brand {
+            position: absolute; top: 40px; left: 55px;
+            display: flex; align-items: center; gap: 10px; z-index: 20;
+        }
+        .brand svg { width: 28px; height: 28px; }
+        .brand-text {
+            font-size: 15px; font-weight: 600;
+            color: rgba(255,255,255,0.4); letter-spacing: 1.5px;
+        }
+
+        .content {
+            position: absolute; inset: 0; z-index: 10;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 0 0 0 70px;
+        }
+
+        .tag {
+            display: inline-block; width: fit-content;
+            font-size: 15px; font-weight: 700; letter-spacing: 3px;
+            padding: 6px 16px; border-radius: 5px;
+            background: rgba(196,69,54,0.3); color: rgba(255,200,190,0.9);
+            margin-bottom: 28px;
+        }
+
+        .title {
+            font-size: 72px; font-weight: 900; color: #fff; line-height: 1.15;
+            max-width: 780px;
+        }
+        .title .red { color: #ff5a43; }
+        .title .mega {
+            font-size: 110px; display: block; font-weight: 900;
+            color: #ff5a43;
+            text-shadow: 0 0 40px rgba(196,69,54,0.4);
+            margin: 8px 0 4px;
+        }
+
+        .subtitle {
+            font-size: 24px; color: rgba(255,255,255,0.55);
+            margin-top: 20px; font-weight: 400;
+        }
+
+        .stats {
+            display: flex; gap: 28px; margin-top: 28px; align-items: baseline;
+        }
+        .stat-num {
+            font-size: 48px; font-weight: 900; color: #ff5a43;
+            text-shadow: 0 0 20px rgba(196,69,54,0.4);
+        }
+        .stat-unit {
+            font-size: 18px; color: rgba(255,255,255,0.5);
+            font-weight: 500; margin-left: 4px;
+        }
+        .stat-sep {
+            color: rgba(255,255,255,0.2); font-size: 28px;
+        }
+
+        .portrait {
+            position: absolute; bottom: 100px; right: 80px; z-index: 20;
+            width: 180px; height: 180px; border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.15); overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            background: #1a1a1a;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .portrait .placeholder { font-size: 64px; }
+
+        .bottom-tags {
+            position: absolute; bottom: 40px; left: 55px;
+            display: flex; gap: 10px; z-index: 20;
+        }
+        .btag {
+            font-size: 13px; color: rgba(255,255,255,0.3);
+            padding: 5px 12px;
+            background: rgba(255,255,255,0.06); border-radius: 4px;
+        }
+
+        .download-bar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(0,0,0,0.85); padding: 12px;
+            text-align: center; z-index: 100;
+        }
+        .download-bar button {
+            background: #C44536; color: white; border: none;
+            padding: 10px 32px; border-radius: 8px;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        .download-bar button:hover { background: #d95545; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="overlay"></div>
+
+    <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
+            <text x="16" y="21" text-anchor="middle" font-size="16" fill="rgba(255,255,255,0.5)">🐟</text>
+        </svg>
+        <span class="brand-text">01fish</span>
+    </div>
+
+    <div class="content">
+        <div class="tag">AI BIOGRAPHY × GAME</div>
+        <div class="title">
+            传记变
+            <span class="mega">人生剧本</span>
+        </div>
+        <div class="subtitle">PDF 进去，一个历史人物，活了过来</div>
+        <div class="stats">
+            <span class="stat-num">20</span><span class="stat-unit">分钟沉浸体验</span>
+            <span class="stat-sep">/</span>
+            <span class="stat-num">4</span><span class="stat-unit">位历史人物</span>
+        </div>
+    </div>
+
+    <div class="portrait">
+        <div class="placeholder">🐟</div>
+    </div>
+
+    <div class="bottom-tags">
+        <span class="btag">pdf2app</span>
+        <span class="btag">AI 互动游戏</span>
+        <span class="btag">历史传记</span>
+        <span class="btag">沉浸式体验</span>
+    </div>
+
+    <div class="download-bar">
+        <button onclick="downloadCover()">下载封面 PNG (1080×1440)</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script>
+        async function downloadCover() {
+            const bar = document.querySelector('.download-bar');
+            bar.style.display = 'none';
+            const canvas = await html2canvas(document.body, { scale: 2, width: 1080, height: 1440 });
+            bar.style.display = '';
+            const a = document.createElement('a');
+            a.download = 'AI人生剧本-封面.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "20b5a7f3-efe7-49b4-b8f2-af28c51f6cef",
+    "name": "凯龙的核心原型与神话基础",
+    "source_ref": {
+      "chunk_id": "chunk_0018",
+      "book_index": 0,
+      "snippet": "Chiron seems to act as an emissary, agent or escapee of Pluto..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Chiron",
+      "Pluto",
+      "Uranus"
+    ],
+    "prerequisites": [
+      "Basic understanding of astrological mythology",
+      "Knowledge of outer planets"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF interpreting Chiron's nature or psychological symbolism THEN apply this knowledge"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 冥王星的连接：凯龙充当冥王星的使者、代理人或逃亡者，可以解释为冥王星的一个“更小、更易消化的版本”。冥王星是柯伊伯带中最大的天体，也是过去唯一的‘轨道穿越’行星。\n2. 神话起源（凯隆）：\n   - 父母：克洛诺斯（土星）和海中仙女菲莉拉。\n   - 出生：因父母受孕时均为马形，凯隆以半人马（半马半人）形态诞生。\n   - 遗弃与救援：母亲菲莉拉看到他后惊恐万分，祈祷变形以逃避成为“怪物之母”的命运。凯隆被遗弃，后被牧羊人救起并带给太阳神阿波罗抚养。\n3. 象征意义解析：\n   - 母亲菲莉拉的反应代表了制造痛苦的主要心理状态：无法接受事物的本来面目，而是以拒绝和消极的方式反应。\n   - 被带到阿波罗身边反映了天文学上的轨道特征（半人马星体向太阳移动的内向轨道），象征将痛苦和强迫带入富有同情觉知的“光芒”中。阿波罗是治疗、音乐、预言之神。\n4. 疗伤者的创伤：赫拉克勒斯意外刺伤了凯隆（他是半神，不会死，但因伤口有毒无法自愈）。这代表了“我们可以为他人做但无法为自己做”的事物。\n5. 流放主题：凯龙与“流放”主题相关。在星盘中，它让人感到与众不同、不被理解、处于生活之外。这类似于天王星的微弱版本（天王星代表反叛/革命，而凯龙更多是“坐在牛群之外”）。",
+    "variables": [
+      {
+        "name": "Chiron",
+        "type": "Celestial Body",
+        "description": "The Centaur object symbolizing the Wounded Healer"
+      },
+      {
+        "name": "Pluto",
+        "type": "Celestial Body",
+        "description": "Outer planet associated with power and transformation"
+      },
+      {
+        "name": "Apollo",
+        "type": "Mythological Figure",
+        "description": "Sun god representing healing and light"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "Understand Chiron as a bridge to outer planet energy (Pluto) and a symbol of the Wounded Healer archetype involving rejection, rescue, and the need for compassionate awareness."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "原型占星",
+      "神话学",
+      "心理占星"
+    ],
+    "importance": "high",
+    "mythological_source": "Greek Mythology"
+  },
+  "schema_explanation": "Added mythological_source field to ground the symbolic interpretation in specific textual references."
+}

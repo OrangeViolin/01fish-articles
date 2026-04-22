@@ -1,0 +1,8 @@
+---
+id: chunk_0105
+title: Part Two: Aspect Patterns (Part 3) (Part 1) (Part 4)
+---
+
+Pluto in the Second House
+
+The house placement of Pluto can often describe where we project the devil, and when found in the Second House the individual can project the devil on to money. Some with this placement will be fiercely anti-materialistic and many will be extremely skilled at managing on a shoestring. Money is associated with power in those with Pluto here and often with their very survival; in other words, it is the means to grant life or death. It is a good placement for welfare rights work, ensuring that others have at least a minimum income and can therefore survive. For most with this placement, there will be a need to periodically have a purge, to throw everything out and start all over again. Pluto in the Second can denote a compulsion to spend (unconsciously throwing their resources away) or a compulsion to save. Bankruptcy can be a manifestation of this placement. Most will have a major transformation (in either direction) at least once in their life regarding their attitude to resources. One man who had been a rich businessman threw it all up to live a more simple life – he became a baker and swapped his Rolls-Royce for a bicycle. The personal assets can include a ruthless, terrier-like determination. Work may involve life and death (e.g. in hospitals or an undertaker’s), refuse, gardening, mining, and power and control (e.g. the corporate world).

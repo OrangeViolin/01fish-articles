@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "dee3fff3-8cc4-412f-9fe0-79ffb1d2cf79",
+    "name": "健康影响与身体部位的判定规则",
+    "source_ref": {
+      "chunk_id": "chunk_0117",
+      "book_index": 0,
+      "snippet": "Health comments... apply not only to your Sun sign but also to... Sixth House cusp..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "医疗占星",
+      "身体弱点分析"
+    ],
+    "prerequisites": [
+      "确认出生星盘",
+      "了解宫位系统"
+    ],
+    "constraints": [
+      "必须考量全盘而非单一指标",
+      "结论通常较为模糊"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (进行健康相关解读或寻找身体弱点) THEN (应用特定的星座位置与土星位置)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 注意事项：由于所有12个星座都出现在每个星盘中，因此不要过分严肃地对待健康评论。必须考量全盘并对每个因素进行适当加权。\n2. 适用范围扩展：基于星座的健康评论不仅适用于太阳星座，还适用于：\n   - 第六宫宫头所在的星座。\n   - 上升星座。\n3. 弱点判定规则：土星所在的星座位置通常指示身体的虚弱部位或易患病的区域。\n4. 验证原则：任何单一的健康指征都需要结合全盘分析来评估其重要性（或缺乏重要性）。",
+    "variables": [
+      {
+        "name": "Sun_Sign",
+        "type": "Sign",
+        "description": "太阳所在的星座"
+      },
+      {
+        "name": "6th_House_Cusp",
+        "type": "Sign",
+        "description": "第六宫宫头星座"
+      },
+      {
+        "name": "Ascending_Sign",
+        "type": "Sign",
+        "description": "上升星座"
+      },
+      {
+        "name": "Saturn_Position",
+        "type": "Sign",
+        "description": "土星所在的星座位置"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Alert/Indicator",
+    "result_template": "确定潜在的身体关注区域及虚弱部位"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "医疗占星",
+      "土星相位"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "增加了土星位置作为特定弱点指标，并明确了第六宫和上升星座在健康判定中的权重"
+}

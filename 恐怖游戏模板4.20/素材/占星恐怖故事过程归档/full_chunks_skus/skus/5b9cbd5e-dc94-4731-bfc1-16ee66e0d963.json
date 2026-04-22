@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "5b9cbd5e-dc94-4731-bfc1-16ee66e0d963",
+    "name": "水星与21世纪社会",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Today's society is distinctly Mercurial."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "社会分析",
+      "水星"
+    ],
+    "prerequisites": [
+      "理解现代社会的特征"
+    ],
+    "constraints": [
+      "宏观社会分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析现代社会的占星特征) THEN 识别水星特质"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星与21世纪社会的关联：\n1. 现代社会的水星特征：\n   - 人们越来越多地生活在城市\n   - 青年、交通和教育问题日益增加\n   - 手机的出现——几乎是最水星的发明\n2. 人类无聊的问题：\n   - 导致越来越快的'声音片段'文化\n   - 反过来，这可能创造更多的无聊\n3. 慢生活的对比：\n   - 就像吃东西，慢慢咀嚼能获得更大的风味\n   - 生活也是如此\n4. 现代人的冲动：\n   - 保持年轻似乎是现代男女的潜在冲动\n5. 顺势疗法解读：\n   - 社会处于其发展的梅毒（破坏性）阶段\n   - 古代治疗梅毒的药物由金属汞制成",
+    "variables": [
+      {
+        "name": "社会特征",
+        "type": "特征集合",
+        "description": "现代社会的占星特征"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "理解现代社会的占星特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "社会分析"
+    ],
+    "importance": "medium",
+    "source_section": "Mercury in the 21st Century"
+  },
+  "schema_explanation": "社会层面的占星分析"
+}

@@ -1,0 +1,794 @@
+[
+  {
+    "id": "chunk_0010",
+    "file": "chunks/chunk_0010.md",
+    "title": "Contents (Part 4)",
+    "tokens": 557
+  },
+  {
+    "id": "chunk_0012",
+    "file": "chunks/chunk_0012.md",
+    "title": "The Outer Planets (Part 2)",
+    "tokens": 6385
+  },
+  {
+    "id": "chunk_0016",
+    "file": "chunks/chunk_0016.md",
+    "title": "The Importance of House Rulership (Part 1)",
+    "tokens": 2164
+  },
+  {
+    "id": "chunk_0018",
+    "file": "chunks/chunk_0018.md",
+    "title": "The Importance of House Rulership (Part 3)",
+    "tokens": 7259
+  },
+  {
+    "id": "chunk_0019",
+    "file": "chunks/chunk_0019.md",
+    "title": "The Importance of House Rulership (Part 4)",
+    "tokens": 4034
+  },
+  {
+    "id": "chunk_0023",
+    "file": "chunks/chunk_0023.md",
+    "title": "More on the Signs: the Six Pairs (Part 3)",
+    "tokens": 67562
+  },
+  {
+    "id": "chunk_0025",
+    "file": "chunks/chunk_0025.md",
+    "title": "Part Two: Aspect Patterns (Part 1)",
+    "tokens": 5888
+  },
+  {
+    "id": "chunk_0029",
+    "file": "chunks/chunk_0029.md",
+    "title": "The Outer Planets (Part 1) (Part 1)",
+    "tokens": 1842
+  },
+  {
+    "id": "chunk_0030",
+    "file": "chunks/chunk_0030.md",
+    "title": "The Outer Planets (Part 1) (Part 2)",
+    "tokens": 2758
+  },
+  {
+    "id": "chunk_0031",
+    "file": "chunks/chunk_0031.md",
+    "title": "The Outer Planets (Part 1) (Part 3)",
+    "tokens": 4883
+  },
+  {
+    "id": "chunk_0032",
+    "file": "chunks/chunk_0032.md",
+    "title": "The Outer Planets (Part 1) (Part 4)",
+    "tokens": 1141
+  },
+  {
+    "id": "chunk_0033",
+    "file": "chunks/chunk_0033.md",
+    "title": "More on the Signs: the Six Pairs (Part 1) (Part 1)",
+    "tokens": 5228
+  },
+  {
+    "id": "chunk_0034",
+    "file": "chunks/chunk_0034.md",
+    "title": "More on the Signs: the Six Pairs (Part 1) (Part 2)",
+    "tokens": 4402
+  },
+  {
+    "id": "chunk_0035",
+    "file": "chunks/chunk_0035.md",
+    "title": "More on the Signs: the Six Pairs (Part 1) (Part 3)",
+    "tokens": 4967
+  },
+  {
+    "id": "chunk_0036",
+    "file": "chunks/chunk_0036.md",
+    "title": "More on the Signs: the Six Pairs (Part 1) (Part 4)",
+    "tokens": 1845
+  },
+  {
+    "id": "chunk_0038",
+    "file": "chunks/chunk_0038.md",
+    "title": "Contents (Part 1) (Part 2)",
+    "tokens": 3614
+  },
+  {
+    "id": "chunk_0039",
+    "file": "chunks/chunk_0039.md",
+    "title": "Contents (Part 1) (Part 3)",
+    "tokens": 2916
+  },
+  {
+    "id": "chunk_0040",
+    "file": "chunks/chunk_0040.md",
+    "title": "Contents (Part 1) (Part 4)",
+    "tokens": 204
+  },
+  {
+    "id": "chunk_0041",
+    "file": "chunks/chunk_0041.md",
+    "title": "Contents (Part 1) (Part 1) (Part 1)",
+    "tokens": 779
+  },
+  {
+    "id": "chunk_0042",
+    "file": "chunks/chunk_0042.md",
+    "title": "Contents (Part 1) (Part 1) (Part 2)",
+    "tokens": 4374
+  },
+  {
+    "id": "chunk_0043",
+    "file": "chunks/chunk_0043.md",
+    "title": "Contents (Part 1) (Part 1) (Part 3)",
+    "tokens": 3208
+  },
+  {
+    "id": "chunk_0044",
+    "file": "chunks/chunk_0044.md",
+    "title": "Contents (Part 1) (Part 1) (Part 4)",
+    "tokens": 2
+  },
+  {
+    "id": "chunk_0045",
+    "file": "chunks/chunk_0045.md",
+    "title": "The Outer Planets (Part 3) (Part 1)",
+    "tokens": 3614
+  },
+  {
+    "id": "chunk_0046",
+    "file": "chunks/chunk_0046.md",
+    "title": "The Outer Planets (Part 3) (Part 2)",
+    "tokens": 4129
+  },
+  {
+    "id": "chunk_0047",
+    "file": "chunks/chunk_0047.md",
+    "title": "The Outer Planets (Part 3) (Part 3)",
+    "tokens": 5277
+  },
+  {
+    "id": "chunk_0048",
+    "file": "chunks/chunk_0048.md",
+    "title": "The Outer Planets (Part 3) (Part 4)",
+    "tokens": 6796
+  },
+  {
+    "id": "chunk_0050",
+    "file": "chunks/chunk_0050.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 2)",
+    "tokens": 7256
+  },
+  {
+    "id": "chunk_0051",
+    "file": "chunks/chunk_0051.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 3)",
+    "tokens": 1766
+  },
+  {
+    "id": "chunk_0052",
+    "file": "chunks/chunk_0052.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 4)",
+    "tokens": 2977
+  },
+  {
+    "id": "chunk_0053",
+    "file": "chunks/chunk_0053.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 5)",
+    "tokens": 3622
+  },
+  {
+    "id": "chunk_0055",
+    "file": "chunks/chunk_0055.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 2)",
+    "tokens": 2526
+  },
+  {
+    "id": "chunk_0057",
+    "file": "chunks/chunk_0057.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 4)",
+    "tokens": 6008
+  },
+  {
+    "id": "chunk_0058",
+    "file": "chunks/chunk_0058.md",
+    "title": "The Importance of House Rulership (Part 2) (Part 1)",
+    "tokens": 4603
+  },
+  {
+    "id": "chunk_0059",
+    "file": "chunks/chunk_0059.md",
+    "title": "The Importance of House Rulership (Part 2) (Part 2)",
+    "tokens": 1913
+  },
+  {
+    "id": "chunk_0060",
+    "file": "chunks/chunk_0060.md",
+    "title": "The Importance of House Rulership (Part 2) (Part 3)",
+    "tokens": 682
+  },
+  {
+    "id": "chunk_0061",
+    "file": "chunks/chunk_0061.md",
+    "title": "The Importance of House Rulership (Part 2) (Part 4)",
+    "tokens": 829
+  },
+  {
+    "id": "chunk_0062",
+    "file": "chunks/chunk_0062.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 1)",
+    "tokens": 2736
+  },
+  {
+    "id": "chunk_0063",
+    "file": "chunks/chunk_0063.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 2)",
+    "tokens": 1929
+  },
+  {
+    "id": "chunk_0064",
+    "file": "chunks/chunk_0064.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 3)",
+    "tokens": 1610
+  },
+  {
+    "id": "chunk_0065",
+    "file": "chunks/chunk_0065.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 4)",
+    "tokens": 1992
+  },
+  {
+    "id": "chunk_0066",
+    "file": "chunks/chunk_0066.md",
+    "title": "The Importance of House Rulership (Part 5) (Part 1)",
+    "tokens": 3579
+  },
+  {
+    "id": "chunk_0067",
+    "file": "chunks/chunk_0067.md",
+    "title": "The Importance of House Rulership (Part 5) (Part 2)",
+    "tokens": 1639
+  },
+  {
+    "id": "chunk_0068",
+    "file": "chunks/chunk_0068.md",
+    "title": "The Importance of House Rulership (Part 5) (Part 3)",
+    "tokens": 2257
+  },
+  {
+    "id": "chunk_0069",
+    "file": "chunks/chunk_0069.md",
+    "title": "The Importance of House Rulership (Part 5) (Part 4)",
+    "tokens": 1479
+  },
+  {
+    "id": "chunk_0070",
+    "file": "chunks/chunk_0070.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 1) (Part 1)",
+    "tokens": 3684
+  },
+  {
+    "id": "chunk_0071",
+    "file": "chunks/chunk_0071.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 1) (Part 2)",
+    "tokens": 3991
+  },
+  {
+    "id": "chunk_0072",
+    "file": "chunks/chunk_0072.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 1) (Part 3)",
+    "tokens": 4620
+  },
+  {
+    "id": "chunk_0073",
+    "file": "chunks/chunk_0073.md",
+    "title": "Part Two: Aspect Patterns (Part 2) (Part 1) (Part 4)",
+    "tokens": 1265
+  },
+  {
+    "id": "chunk_0075",
+    "file": "chunks/chunk_0075.md",
+    "title": "Contents (Part 2) (Part 2)",
+    "tokens": 5544
+  },
+  {
+    "id": "chunk_0076",
+    "file": "chunks/chunk_0076.md",
+    "title": "Contents (Part 2) (Part 3)",
+    "tokens": 16
+  },
+  {
+    "id": "chunk_0077",
+    "file": "chunks/chunk_0077.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 1)",
+    "tokens": 4123
+  },
+  {
+    "id": "chunk_0078",
+    "file": "chunks/chunk_0078.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 2)",
+    "tokens": 4407
+  },
+  {
+    "id": "chunk_0079",
+    "file": "chunks/chunk_0079.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 3)",
+    "tokens": 4069
+  },
+  {
+    "id": "chunk_0080",
+    "file": "chunks/chunk_0080.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 4)",
+    "tokens": 4144
+  },
+  {
+    "id": "chunk_0081",
+    "file": "chunks/chunk_0081.md",
+    "title": "More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 5)",
+    "tokens": 6784
+  },
+  {
+    "id": "chunk_0083",
+    "file": "chunks/chunk_0083.md",
+    "title": "The Outer Planets (Part 4) (Part 2)",
+    "tokens": 4873
+  },
+  {
+    "id": "chunk_0084",
+    "file": "chunks/chunk_0084.md",
+    "title": "The Outer Planets (Part 4) (Part 3)",
+    "tokens": 3577
+  },
+  {
+    "id": "chunk_0085",
+    "file": "chunks/chunk_0085.md",
+    "title": "The Outer Planets (Part 4) (Part 4)",
+    "tokens": 2323
+  },
+  {
+    "id": "chunk_0088",
+    "file": "chunks/chunk_0088.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 3)",
+    "tokens": 5728
+  },
+  {
+    "id": "chunk_0089",
+    "file": "chunks/chunk_0089.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 4)",
+    "tokens": 6847
+  },
+  {
+    "id": "chunk_0090",
+    "file": "chunks/chunk_0090.md",
+    "title": "Contents (Part 2) (Part 1) (Part 1)",
+    "tokens": 955
+  },
+  {
+    "id": "chunk_0091",
+    "file": "chunks/chunk_0091.md",
+    "title": "Contents (Part 2) (Part 1) (Part 2)",
+    "tokens": 7522
+  },
+  {
+    "id": "chunk_0092",
+    "file": "chunks/chunk_0092.md",
+    "title": "Contents (Part 2) (Part 1) (Part 3)",
+    "tokens": 1424
+  },
+  {
+    "id": "chunk_0093",
+    "file": "chunks/chunk_0093.md",
+    "title": "Contents (Part 2) (Part 1) (Part 4)",
+    "tokens": 2259
+  },
+  {
+    "id": "chunk_0097",
+    "file": "chunks/chunk_0097.md",
+    "title": "and an Illustration of T-Squares (Part 4)",
+    "tokens": 25181
+  },
+  {
+    "id": "chunk_0098",
+    "file": "chunks/chunk_0098.md",
+    "title": "The Outer Planets (Part 4) (Part 1) (Part 1)",
+    "tokens": 5571
+  },
+  {
+    "id": "chunk_0099",
+    "file": "chunks/chunk_0099.md",
+    "title": "The Outer Planets (Part 4) (Part 1) (Part 2)",
+    "tokens": 1545
+  },
+  {
+    "id": "chunk_0100",
+    "file": "chunks/chunk_0100.md",
+    "title": "The Outer Planets (Part 4) (Part 1) (Part 3)",
+    "tokens": 5818
+  },
+  {
+    "id": "chunk_0101",
+    "file": "chunks/chunk_0101.md",
+    "title": "The Outer Planets (Part 4) (Part 1) (Part 4)",
+    "tokens": 1137
+  },
+  {
+    "id": "chunk_0102",
+    "file": "chunks/chunk_0102.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 1) (Part 1)",
+    "tokens": 7852
+  },
+  {
+    "id": "chunk_0103",
+    "file": "chunks/chunk_0103.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 1) (Part 2)",
+    "tokens": 954
+  },
+  {
+    "id": "chunk_0104",
+    "file": "chunks/chunk_0104.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 1) (Part 3)",
+    "tokens": 3842
+  },
+  {
+    "id": "chunk_0105",
+    "file": "chunks/chunk_0105.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 1) (Part 4)",
+    "tokens": 694
+  },
+  {
+    "id": "chunk_0106",
+    "file": "chunks/chunk_0106.md",
+    "title": "and an Illustration of T-Squares (Part 1) (Part 1)",
+    "tokens": 4647
+  },
+  {
+    "id": "chunk_0107",
+    "file": "chunks/chunk_0107.md",
+    "title": "and an Illustration of T-Squares (Part 1) (Part 2)",
+    "tokens": 1006
+  },
+  {
+    "id": "chunk_0108",
+    "file": "chunks/chunk_0108.md",
+    "title": "and an Illustration of T-Squares (Part 1) (Part 3)",
+    "tokens": 2452
+  },
+  {
+    "id": "chunk_0110",
+    "file": "chunks/chunk_0110.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 2)",
+    "tokens": 5564
+  },
+  {
+    "id": "chunk_0112",
+    "file": "chunks/chunk_0112.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 4)",
+    "tokens": 1034
+  },
+  {
+    "id": "chunk_0113",
+    "file": "chunks/chunk_0113.md",
+    "title": "The Outer Planets (Part 5) (Part 1)",
+    "tokens": 7157
+  },
+  {
+    "id": "chunk_0114",
+    "file": "chunks/chunk_0114.md",
+    "title": "The Outer Planets (Part 5) (Part 2)",
+    "tokens": 2322
+  },
+  {
+    "id": "chunk_0115",
+    "file": "chunks/chunk_0115.md",
+    "title": "The Outer Planets (Part 5) (Part 3)",
+    "tokens": 1947
+  },
+  {
+    "id": "chunk_0116",
+    "file": "chunks/chunk_0116.md",
+    "title": "The Outer Planets (Part 5) (Part 4)",
+    "tokens": 1889
+  },
+  {
+    "id": "chunk_0117",
+    "file": "chunks/chunk_0117.md",
+    "title": "Contents (Part 3) (Part 1)",
+    "tokens": 7004
+  },
+  {
+    "id": "chunk_0122",
+    "file": "chunks/chunk_0122.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 2) (Part 1)",
+    "tokens": 5457
+  },
+  {
+    "id": "chunk_0123",
+    "file": "chunks/chunk_0123.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 2) (Part 2)",
+    "tokens": 2591
+  },
+  {
+    "id": "chunk_0124",
+    "file": "chunks/chunk_0124.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 2) (Part 3)",
+    "tokens": 2684
+  },
+  {
+    "id": "chunk_0125",
+    "file": "chunks/chunk_0125.md",
+    "title": "Part Two: Aspect Patterns (Part 3) (Part 2) (Part 4)",
+    "tokens": 1414
+  },
+  {
+    "id": "chunk_0126",
+    "file": "chunks/chunk_0126.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 1) (Part 1)",
+    "tokens": 7516
+  },
+  {
+    "id": "chunk_0127",
+    "file": "chunks/chunk_0127.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 1) (Part 2)",
+    "tokens": 1294
+  },
+  {
+    "id": "chunk_0128",
+    "file": "chunks/chunk_0128.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 1) (Part 3)",
+    "tokens": 1916
+  },
+  {
+    "id": "chunk_0129",
+    "file": "chunks/chunk_0129.md",
+    "title": "and an Illustration of T-Squares (Part 2) (Part 1)",
+    "tokens": 4258
+  },
+  {
+    "id": "chunk_0130",
+    "file": "chunks/chunk_0130.md",
+    "title": "and an Illustration of T-Squares (Part 2) (Part 2)",
+    "tokens": 3958
+  },
+  {
+    "id": "chunk_0131",
+    "file": "chunks/chunk_0131.md",
+    "title": "and an Illustration of T-Squares (Part 2) (Part 3)",
+    "tokens": 1934
+  },
+  {
+    "id": "chunk_0132",
+    "file": "chunks/chunk_0132.md",
+    "title": "and an Illustration of T-Squares (Part 2) (Part 4)",
+    "tokens": 1875
+  },
+  {
+    "id": "chunk_0133",
+    "file": "chunks/chunk_0133.md",
+    "title": "Contents (Part 3) (Part 2) (Part 1)",
+    "tokens": 3490
+  },
+  {
+    "id": "chunk_0134",
+    "file": "chunks/chunk_0134.md",
+    "title": "Contents (Part 3) (Part 2) (Part 2)",
+    "tokens": 1591
+  },
+  {
+    "id": "chunk_0135",
+    "file": "chunks/chunk_0135.md",
+    "title": "Contents (Part 3) (Part 2) (Part 3)",
+    "tokens": 2616
+  },
+  {
+    "id": "chunk_0136",
+    "file": "chunks/chunk_0136.md",
+    "title": "Contents (Part 3) (Part 2) (Part 4)",
+    "tokens": 1546
+  },
+  {
+    "id": "chunk_0137",
+    "file": "chunks/chunk_0137.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 1)",
+    "tokens": 6306
+  },
+  {
+    "id": "chunk_0139",
+    "file": "chunks/chunk_0139.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 3)",
+    "tokens": 5989
+  },
+  {
+    "id": "chunk_0140",
+    "file": "chunks/chunk_0140.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 4)",
+    "tokens": 7395
+  },
+  {
+    "id": "chunk_0142",
+    "file": "chunks/chunk_0142.md",
+    "title": "Contents (Part 3) (Part 3) (Part 1)",
+    "tokens": 4493
+  },
+  {
+    "id": "chunk_0143",
+    "file": "chunks/chunk_0143.md",
+    "title": "Contents (Part 3) (Part 3) (Part 2)",
+    "tokens": 4120
+  },
+  {
+    "id": "chunk_0144",
+    "file": "chunks/chunk_0144.md",
+    "title": "Contents (Part 3) (Part 3) (Part 3)",
+    "tokens": 721
+  },
+  {
+    "id": "chunk_0146",
+    "file": "chunks/chunk_0146.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 2)",
+    "tokens": 5481
+  },
+  {
+    "id": "chunk_0147",
+    "file": "chunks/chunk_0147.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 3)",
+    "tokens": 2022
+  },
+  {
+    "id": "chunk_0148",
+    "file": "chunks/chunk_0148.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 4)",
+    "tokens": 313
+  },
+  {
+    "id": "chunk_0149",
+    "file": "chunks/chunk_0149.md",
+    "title": "and an Illustration of T-Squares (Part 3) (Part 1)",
+    "tokens": 3158
+  },
+  {
+    "id": "chunk_0150",
+    "file": "chunks/chunk_0150.md",
+    "title": "and an Illustration of T-Squares (Part 3) (Part 2)",
+    "tokens": 1650
+  },
+  {
+    "id": "chunk_0151",
+    "file": "chunks/chunk_0151.md",
+    "title": "and an Illustration of T-Squares (Part 3) (Part 3)",
+    "tokens": 4174
+  },
+  {
+    "id": "chunk_0152",
+    "file": "chunks/chunk_0152.md",
+    "title": "and an Illustration of T-Squares (Part 3) (Part 4)",
+    "tokens": 1652
+  },
+  {
+    "id": "chunk_0153",
+    "file": "chunks/chunk_0153.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 2) (Part 1)",
+    "tokens": 3132
+  },
+  {
+    "id": "chunk_0154",
+    "file": "chunks/chunk_0154.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 2) (Part 2)",
+    "tokens": 4137
+  },
+  {
+    "id": "chunk_0155",
+    "file": "chunks/chunk_0155.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 2) (Part 3)",
+    "tokens": 1028
+  },
+  {
+    "id": "chunk_0156",
+    "file": "chunks/chunk_0156.md",
+    "title": "Contents (Part 3) (Part 4) (Part 1)",
+    "tokens": 4271
+  },
+  {
+    "id": "chunk_0157",
+    "file": "chunks/chunk_0157.md",
+    "title": "Contents (Part 3) (Part 4) (Part 2)",
+    "tokens": 5207
+  },
+  {
+    "id": "chunk_0158",
+    "file": "chunks/chunk_0158.md",
+    "title": "Contents (Part 3) (Part 4) (Part 3)",
+    "tokens": 4406
+  },
+  {
+    "id": "chunk_0159",
+    "file": "chunks/chunk_0159.md",
+    "title": "Contents (Part 3) (Part 4) (Part 4)",
+    "tokens": 5045
+  },
+  {
+    "id": "chunk_0160",
+    "file": "chunks/chunk_0160.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 1)",
+    "tokens": 7275
+  },
+  {
+    "id": "chunk_0161",
+    "file": "chunks/chunk_0161.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 2)",
+    "tokens": 1709
+  },
+  {
+    "id": "chunk_0162",
+    "file": "chunks/chunk_0162.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 3)",
+    "tokens": 2002
+  },
+  {
+    "id": "chunk_0163",
+    "file": "chunks/chunk_0163.md",
+    "title": "More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 4)",
+    "tokens": 2087
+  },
+  {
+    "id": "chunk_0164",
+    "file": "chunks/chunk_0164.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 5) (Part 1)",
+    "tokens": 5991
+  },
+  {
+    "id": "chunk_0166",
+    "file": "chunks/chunk_0166.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 5) (Part 3)",
+    "tokens": 488
+  },
+  {
+    "id": "chunk_0167",
+    "file": "chunks/chunk_0167.md",
+    "title": "Contents (Part 3) (Part 5) (Part 1)",
+    "tokens": 525
+  },
+  {
+    "id": "chunk_0168",
+    "file": "chunks/chunk_0168.md",
+    "title": "Contents (Part 3) (Part 5) (Part 2)",
+    "tokens": 4561
+  },
+  {
+    "id": "chunk_0169",
+    "file": "chunks/chunk_0169.md",
+    "title": "Contents (Part 3) (Part 5) (Part 3)",
+    "tokens": 5370
+  },
+  {
+    "id": "chunk_0170",
+    "file": "chunks/chunk_0170.md",
+    "title": "Contents (Part 3) (Part 5) (Part 4)",
+    "tokens": 4942
+  },
+  {
+    "id": "chunk_0171",
+    "file": "chunks/chunk_0171.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 1)",
+    "tokens": 2095
+  },
+  {
+    "id": "chunk_0172",
+    "file": "chunks/chunk_0172.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 2)",
+    "tokens": 1693
+  },
+  {
+    "id": "chunk_0173",
+    "file": "chunks/chunk_0173.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 3)",
+    "tokens": 1044
+  },
+  {
+    "id": "chunk_0174",
+    "file": "chunks/chunk_0174.md",
+    "title": "Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 4)",
+    "tokens": 3401
+  }
+]

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风格B：黑板粉笔风</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* 黑板深墨绿 */
+            background: #0F1F18;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(26,51,40,0.4) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 50%, rgba(26,51,40,0.3) 0%, transparent 70%),
+                /* 粉笔灰尘纹理 */
+                url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+            overflow-x: auto;
+            overflow-y: hidden;
+            height: 100vh;
+            cursor: grab;
+            user-select: none;
+        }
+        body:active { cursor: grabbing; }
+
+        .canvas {
+            display: flex;
+            align-items: center;
+            gap: 70px;
+            padding: 40px 100px;
+            height: 100vh;
+            width: max-content;
+        }
+
+        /* 粉笔文字通用效果 */
+        .chalk {
+            color: #F2EDE3;
+            text-shadow:
+                0 0 8px rgba(242,237,227,0.15),
+                1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .chalk-red {
+            color: #C44536;
+            text-shadow:
+                0 0 12px rgba(196,69,54,0.2),
+                1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .chalk-dim {
+            color: #7A8C80;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* 粉笔线 */
+        .chalk-line {
+            height: 2px;
+            background: repeating-linear-gradient(90deg, rgba(242,237,227,0.3) 0px, rgba(242,237,227,0.3) 4px, transparent 4px, transparent 8px);
+            margin: 16px 0;
+        }
+
+        .chalk-line-red {
+            height: 3px;
+            background: repeating-linear-gradient(90deg, rgba(196,69,54,0.5) 0px, rgba(196,69,54,0.5) 5px, transparent 5px, transparent 9px);
+            margin: 8px 0;
+        }
+
+        /* 卡片 = 黑板上的一块区域 */
+        .card {
+            flex-shrink: 0;
+            padding: 48px;
+            position: relative;
+        }
+
+        /* 粉笔边框 */
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px dashed rgba(242,237,227,0.12);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        /* ===== 标题 ===== */
+        .card-title {
+            width: 560px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-title .logo {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-title h1 {
+            font-size: 52px;
+            line-height: 1.3;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .card-title .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+        }
+
+        /* 粉笔涂鸦：标题周围散落的小图案 */
+        .chalk-doodle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.12;
+        }
+
+        /* ===== 数据 ===== */
+        .card-impact {
+            width: 400px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .big-chalk-num {
+            font-family: 'Caveat', cursive;
+            font-size: 130px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .big-chalk-label {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .chalk-detail {
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        /* ===== 痛点 ===== */
+        .card-pain {
+            width: 500px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-pain h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 32px;
+        }
+
+        .pain-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .pain-x-chalk {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+            margin-top: -2px;
+        }
+
+        .pain-txt {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .pain-key {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-left: 3px solid #C44536;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .pain-key p {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.6;
+        }
+
+        /* ===== 三步 ===== */
+        .card-steps {
+            width: 520px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-steps h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 36px;
+        }
+
+        .chalk-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .chalk-step-num {
+            font-family: 'Caveat', cursive;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1;
+            min-width: 40px;
+        }
+
+        .chalk-step-body h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .chalk-step-body p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ===== 架构 ===== */
+        .card-arch {
+            width: 560px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-arch h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 32px;
+        }
+
+        .arch-chalk-box {
+            padding: 18px 22px;
+            border: 1.5px solid rgba(242,237,227,0.2);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .arch-chalk-box h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .arch-chalk-box p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .arch-chalk-box .chalk-tag {
+            position: absolute;
+            top: -11px;
+            right: 12px;
+            font-family: 'Caveat', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 1px 12px;
+            background: #0F1F18;
+        }
+
+        .arch-chalk-arrow {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            padding: 2px 0;
+        }
+
+        /* ===== 成本 ===== */
+        .card-cost {
+            width: 440px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-cost h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 32px;
+        }
+
+        .cost-chalk-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 14px 0;
+        }
+
+        .cost-chalk-label { font-size: 17px; }
+        .cost-chalk-val {
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .cost-chalk-note {
+            margin-top: 24px;
+            padding: 16px;
+            border: 1px dashed rgba(242,237,227,0.15);
+            border-radius: 4px;
+            font-size: 15px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* ===== 金句 ===== */
+        .card-quote {
+            width: 520px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 56px;
+        }
+
+        .quote-chalk-mark {
+            font-family: 'Caveat', cursive;
+            font-size: 80px;
+            line-height: 0.5;
+            margin-bottom: 24px;
+        }
+
+        .quote-chalk-text {
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .quote-chalk-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            line-height: 1.8;
+        }
+
+        /* ===== 闭环 ===== */
+        .card-loop {
+            width: 600px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-loop h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 36px;
+        }
+
+        .loop-chalk-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .loop-chalk-node {
+            padding: 12px 20px;
+            border: 2px solid rgba(242,237,227,0.25);
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .loop-chalk-node.active {
+            border-color: #C44536;
+            background: rgba(196,69,54,0.15);
+        }
+
+        .loop-chalk-arr {
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
+        }
+
+        .loop-chalk-insight {
+            margin-top: 24px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* ===== 收尾 ===== */
+        .card-end {
+            width: 400px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .end-chalk-fish {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .end-chalk-name {
+            font-family: 'Caveat', cursive;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .end-chalk-tag {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .end-chalk-cta {
+            display: inline-block;
+            padding: 12px 32px;
+            border: 2px solid #C44536;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* 手绘箭头连接 */
+        .arrow-chalk {
+            flex-shrink: 0;
+            margin: 0 -16px;
+            opacity: 0.2;
+        }
+
+        /* 摄像头 */
+        .webcam-wrap {
+            position: fixed; bottom: 32px; right: 32px;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(242,237,227,0.3);
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            z-index: 200; background: #0F1F18;
+        }
+        .webcam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .webcam-wrap.hidden { display: none; }
+
+        .rec-controls {
+            position: fixed; top: 20px; left: 24px;
+            display: flex; gap: 8px; z-index: 200;
+        }
+        .rec-btn {
+            background: rgba(242,237,227,0.1); color: #F2EDE3; border: 1px solid rgba(242,237,227,0.2);
+            padding: 8px 16px; border-radius: 20px; font-size: 13px; cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+        .rec-btn:hover { background: rgba(242,237,227,0.2); }
+        .rec-btn.active { background: rgba(196,69,54,0.6); border-color: #C44536; }
+
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: #C44536; z-index: 100; transition: width 0.1s; }
+        .page-indicator {
+            position: fixed; top: 20px; right: 32px;
+            font-family: 'Caveat', cursive; font-size: 22px; color: #7A8C80; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="page-indicator" id="pageIndicator">1 / 9</div>
+
+    <div class="webcam-wrap" id="webcamWrap"><video id="webcamVideo" autoplay playsinline muted></video></div>
+    <div class="rec-controls">
+        <button class="rec-btn" id="toggleCam">📷 摄像头</button>
+        <button class="rec-btn" id="toggleSize">大/小</button>
+    </div>
+
+    <div class="canvas" id="canvas">
+
+        <!-- 1. 标题 -->
+        <div class="card card-title">
+            <div class="chalk-doodle" style="top:30px;right:40px;transform:rotate(15deg);">
+                <svg width="50" height="45" viewBox="0 0 50 45"><path d="M25,8 L25,42 M4,6 C4,6 14,4 25,8 C36,4 46,6 46,6 L46,40 C46,40 36,38 25,42 C14,38 4,40 4,40 Z" fill="none" stroke="#F2EDE3" stroke-width="1.5"/></svg>
+            </div>
+            <div class="chalk-doodle" style="bottom:40px;left:40px;transform:rotate(-10deg);">
+                <svg width="36" height="36" viewBox="0 0 40 40"><path d="M20,2 L24,14 L38,14 L27,22 L31,36 L20,28 L9,36 L13,22 L2,14 L16,14 Z" fill="none" stroke="#C44536" stroke-width="1.5"/></svg>
+            </div>
+            <div class="logo chalk-dim" style="font-family:'Caveat',cursive;font-size:24px;margin-bottom:24px;">01fish · #001</div>
+            <h1 class="chalk" style="font-size:52px;line-height:1.3;font-weight:900;margin-bottom:20px;">春节七天<br>我造了一座<br><span class="chalk-red">AI 印书厂</span></h1>
+            <div class="chalk-line-red" style="width:60%;margin:0 auto 16px;"></div>
+            <div class="chalk-dim" style="font-family:'Caveat',cursive;font-size:24px;">120 本书 · 20 亿 Token · 一个春节</div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 2. 数据 -->
+        <div class="card card-impact">
+            <div class="big-chalk-num chalk-red">120</div>
+            <div class="big-chalk-label chalk">本书</div>
+            <div class="chalk-line" style="width:50%;margin:12px auto;"></div>
+            <div class="chalk-detail chalk-dim">7 天 · 全自动 · 每本 10–16 万字</div>
+            <div style="margin:24px 0 8px;font-family:'Caveat',cursive;font-size:28px;" class="chalk-dim">↓</div>
+            <div class="big-chalk-num chalk-red" style="font-size:72px;">20亿</div>
+            <div class="chalk" style="font-size:20px;font-weight:700;margin-top:4px;">Token</div>
+            <div class="chalk-dim" style="font-family:'Caveat',cursive;font-size:20px;margin-top:12px;">≈ 一整套《二十四史》</div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 3. 痛点 -->
+        <div class="card card-pain">
+            <h2 class="chalk">为什么要造这个？</h2>
+            <div class="pain-row">
+                <span class="pain-x-chalk chalk-red">✗</span>
+                <span class="pain-txt chalk">想学时序分析，教材一半讲布尔代数</span>
+            </div>
+            <div class="pain-row">
+                <span class="pain-x-chalk chalk-red">✗</span>
+                <span class="pain-txt chalk">想学大模型，书要么太浅要么太旧</span>
+            </div>
+            <div class="pain-row">
+                <span class="pain-x-chalk chalk-red">✗</span>
+                <span class="pain-txt chalk">垂直硬核教程，要么过时要么没人写</span>
+            </div>
+            <div class="pain-key">
+                <p class="chalk">不是书不够多<br>是 <span class="chalk-red">「恰好适合我」</span> 的不够</p>
+            </div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 4. 三步 -->
+        <div class="card card-steps">
+            <h2 class="chalk">怎么用？三步 ☕</h2>
+            <div class="chalk-step">
+                <span class="chalk-step-num chalk-red">1.</span>
+                <div class="chalk-step-body">
+                    <h3 class="chalk">跟龙虾说一句话</h3>
+                    <p class="chalk-dim">"帮我写一本 Verilog 相关的书"</p>
+                </div>
+            </div>
+            <div class="chalk-step">
+                <span class="chalk-step-num chalk-red">2.</span>
+                <div class="chalk-step-body">
+                    <h3 class="chalk">去泡杯咖啡</h3>
+                    <p class="chalk-dim">自动拆大纲 → 逐章生成 → 排版导出</p>
+                </div>
+            </div>
+            <div class="chalk-step">
+                <span class="chalk-step-num chalk-red">3.</span>
+                <div class="chalk-step-body">
+                    <h3 class="chalk">回来拿 PDF</h3>
+                    <p class="chalk-dim">12 章 · 6 万字 · 公式代码全齐</p>
+                </div>
+            </div>
+            <div class="chalk-line" style="width:60%;margin:20px auto 12px;"></div>
+            <div class="chalk-dim" style="text-align:center;font-size:16px;">一杯咖啡的时间 = 一本书</div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 5. 架构 -->
+        <div class="card card-arch">
+            <h2 class="chalk">怎么做到的？</h2>
+            <div class="arch-chalk-box">
+                <span class="chalk-tag chalk-red">最关键</span>
+                <h3 class="chalk">① 大纲生成</h3>
+                <p class="chalk-dim">输入主题 → AI 拆解章节。Prompt 塞满约束，大纲决定书的质量。</p>
+            </div>
+            <div class="arch-chalk-arrow chalk-dim">↓</div>
+            <div class="arch-chalk-box">
+                <h3 class="chalk">② 逐章流式生成</h3>
+                <p class="chalk-dim">带摘要写，不会忘。断点续写，断了自动接。</p>
+            </div>
+            <div class="arch-chalk-arrow chalk-dim">↓</div>
+            <div class="arch-chalk-box">
+                <h3 class="chalk">③ 渲染 & 导出</h3>
+                <p class="chalk-dim">Markdown → LaTeX + Mermaid + 代码高亮 → PDF</p>
+            </div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 6. 成本 -->
+        <div class="card card-cost">
+            <h2 class="chalk">算一笔账</h2>
+            <div class="cost-chalk-row"><span class="cost-chalk-label chalk">总消耗</span><span class="cost-chalk-val chalk-red">20 亿 Token</span></div>
+            <div class="chalk-line"></div>
+            <div class="cost-chalk-row"><span class="cost-chalk-label chalk-dim">GLM-5 写书</span><span class="cost-chalk-val chalk">10 亿</span></div>
+            <div class="chalk-line"></div>
+            <div class="cost-chalk-row"><span class="cost-chalk-label chalk-dim">Claude+GPT 造系统</span><span class="cost-chalk-val chalk">~7 亿</span></div>
+            <div class="chalk-line"></div>
+            <div class="cost-chalk-row"><span class="cost-chalk-label chalk-dim">总输出</span><span class="cost-chalk-val chalk-red">1500 万字</span></div>
+            <div class="cost-chalk-note chalk-dim">大部分花在「造印书厂」<br>不是「印书」</div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 7. 金句 -->
+        <div class="card card-quote">
+            <div class="quote-chalk-mark chalk-red">"</div>
+            <div class="quote-chalk-text chalk">书只是产品<br><span class="chalk-red">流水线才是资产</span></div>
+            <div class="chalk-line" style="width:40%;margin:16px auto;"></div>
+            <div class="quote-chalk-sub chalk-dim">福特不是手工造了一辆车<br>而是先造了一条流水线<br>再让流水线去造车</div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 8. 闭环 -->
+        <div class="card card-loop">
+            <h2 class="chalk">闭环搓通了</h2>
+            <div class="loop-chalk-row">
+                <div class="loop-chalk-node chalk">💡 念头</div>
+                <span class="loop-chalk-arr chalk-dim">→</span>
+                <div class="loop-chalk-node active chalk">Auto Writer</div>
+                <span class="loop-chalk-arr chalk-dim">→</span>
+                <div class="loop-chalk-node chalk">📖 书</div>
+            </div>
+            <div class="loop-chalk-row">
+                <div class="loop-chalk-node chalk">📖 书</div>
+                <span class="loop-chalk-arr chalk-dim">→</span>
+                <div class="loop-chalk-node active chalk">pdf2skills</div>
+                <span class="loop-chalk-arr chalk-dim">→</span>
+                <div class="loop-chalk-node chalk">🤖 AI 技能</div>
+            </div>
+            <div class="loop-chalk-row">
+                <div class="loop-chalk-node chalk">🤖 技能</div>
+                <span class="loop-chalk-arr chalk-dim">→</span>
+                <div class="loop-chalk-node active chalk">📱 手机</div>
+                <span class="loop-chalk-arr chalk-dim">→</span>
+                <div class="loop-chalk-node chalk">🎯 随时用</div>
+            </div>
+            <div class="loop-chalk-insight chalk-dim">念头 → 书 → 知识助手，一条龙</div>
+        </div>
+
+        <div class="arrow-chalk"><svg width="60" height="20"><path d="M2,10 C15,8 30,12 48,10 M40,4 L50,10 L40,16" fill="none" stroke="#F2EDE3" stroke-width="2" stroke-linecap="round"/></svg></div>
+
+        <!-- 9. 收尾 -->
+        <div class="card card-end">
+            <div class="end-chalk-fish">🐟</div>
+            <div class="end-chalk-name chalk">01fish</div>
+            <div class="end-chalk-tag chalk-dim">造东西的人<br>记录造东西的故事</div>
+            <div class="end-chalk-cta chalk-red">关注 01fish</div>
+        </div>
+
+    </div>
+
+    <script>
+        const body = document.body;
+        let isDown = false, startX, scrollLeft;
+        body.addEventListener('mousedown', e => { isDown = true; startX = e.pageX; scrollLeft = window.scrollX; });
+        body.addEventListener('mouseup', () => isDown = false);
+        body.addEventListener('mouseleave', () => isDown = false);
+        body.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); window.scrollTo(scrollLeft - (e.pageX - startX) * 1.5, 0); });
+
+        const cards = document.querySelectorAll('.card');
+        const progressBar = document.getElementById('progressBar');
+        const pageIndicator = document.getElementById('pageIndicator');
+        function updateProgress() {
+            const max = document.documentElement.scrollWidth - window.innerWidth;
+            progressBar.style.width = (max > 0 ? window.scrollX / max * 100 : 0) + '%';
+            const center = window.scrollX + window.innerWidth / 2;
+            let cur = 1;
+            cards.forEach((c, i) => { if (center >= window.scrollX + c.getBoundingClientRect().left) cur = i + 1; });
+            pageIndicator.textContent = cur + ' / ' + cards.length;
+        }
+        window.addEventListener('scroll', updateProgress);
+        updateProgress();
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') window.scrollBy({ left: 600, behavior: 'smooth' });
+            if (e.key === 'ArrowLeft') window.scrollBy({ left: -600, behavior: 'smooth' });
+        });
+
+        const webcamWrap = document.getElementById('webcamWrap');
+        const webcamVideo = document.getElementById('webcamVideo');
+        const toggleCam = document.getElementById('toggleCam');
+        const toggleSize = document.getElementById('toggleSize');
+        let camOn = false, camBig = false;
+        async function startCam() {
+            try { webcamVideo.srcObject = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); camOn = true; toggleCam.classList.add('active'); webcamWrap.classList.remove('hidden'); }
+            catch(e) { webcamWrap.classList.add('hidden'); }
+        }
+        function stopCam() { if (webcamVideo.srcObject) webcamVideo.srcObject.getTracks().forEach(t => t.stop()); camOn = false; toggleCam.classList.remove('active'); webcamWrap.classList.add('hidden'); }
+        toggleCam.addEventListener('click', () => camOn ? stopCam() : startCam());
+        toggleSize.addEventListener('click', () => { camBig = !camBig; webcamWrap.style.width = camBig ? '280px' : '180px'; webcamWrap.style.height = camBig ? '280px' : '180px'; });
+        startCam();
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "uuid": "a795ff68-5ae9-4e90-a555-bc4a71a116fb",
+    "name": "海王星过境天蝎座与摩羯座解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Merged from two snippets: 'Most recent transit: 1955/7 to 1970. Both the planet and the sign love mystery...' and 'Most recent transit: 1984 to 1998. This pro-Establishment transit can be associated with an idealization of age...'"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "社会运动分析",
+      "文化变革研究",
+      "政治变革分析",
+      "传统价值研究"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "天蝎座象征意义理解（神秘、转化、性、死亡、权力）",
+      "摩羯座象征意义理解（权威、传统、制度、父亲形象）"
+    ],
+    "constraints": [
+      "需区分真实阴谋与想象",
+      "冥王星共同影响需考虑",
+      "天王星1988年起也在摩羯座，1993年两星合相",
+      "制度解体与理想化并存"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境天蝎座（约14年周期） OR 海王星过境摩羯座（约14年周期） THEN 应用此解读规则，并根据具体星座选择对应分支"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 海王星在天蝎座：行星和星座都热爱神秘；神秘学和神秘主题的绝佳时期。\n   - 海王星在摩羯座：亲建制过境；年龄、父亲形象和传统的理想化。\n\n2. 社会现象预测：\n   - 天蝎座过境：性丑闻、间谍故事和阴谋论盛行；间谍电影盛行，尤其是间谍与性结合（如詹姆斯·邦德）。\n     * 英国1960年代：首相Harold Wilson被指控为KGB特工，大量真实和想象的MI5阴谋。\n     * 美国：肯尼迪、马丁·路德·金暗杀，玛丽莲·梦露之死引发大量猜测和阴谋论。\n     * 年轻人指责政府在越南战争问题上隐瞒真相。\n   - 摩羯座过境：制度解体与理想化并存。\n     * 共产主义的终结（以柏林墙倒塌为象征）。\n     * 老式权威和威权政权的瓦解。\n     * 许多此前看似不变、如直布罗陀岩石般稳固的组织、公司和规则动摇。\n\n3. 性与药物/酒精：\n   - 天蝎座过境：药物与性结合；避孕药推出（1960年美国，1961年英国）；社会对性更加开放；'性、药物和摇滚乐'运动。\n   - 摩羯座过境：政府可能寻求控制药物或酒精使用；上次过境期间出现'Just Say No'运动。\n\n4. 法律与政治变革：\n   - 天蝎座过境：英国废除死刑；放宽同性恋相关法规。\n   - 摩羯座过境：政治领导体现传统价值。\n     * 里根（共和党人，69岁上任）在白宫度过大部分时期。\n     * 英国几乎整个过境期间由保守党政府执政。\n\n5. 科技与安全：\n   - 天蝎座过境：核能发展；古巴导弹危机开启核战争可能性；核潜艇的创建。\n\n6. 文化与社会运动：\n   - 天蝎座过境：黑人文化与民权。\n     * 天蝎座由冥王星守护，行星落入天蝎座有利于黑人文化。\n     * 美国民权运动：Rosa Parks拒绝在公交车上给白人让座。\n     * 英国：Harold Wilson抵制南非和罗得西亚白人少数领袖的要求。\n   - 摩羯座过境：传统价值回归。\n     * 人们开始理想化和渴望坚实、传统、经得起时间考验的事物。\n     * 占星学开始拥抱传统理念，某种程度上脱离心理学方向。\n     * 人们开始重视老建筑，表达对现代建筑的不满。\n\n7. 电影与艺术主题：\n   - 摩羯座过境：反映已提及主题：《因父之名》《金色池塘》；某些电影理想化严酷现实：《辛德勒的名单》《悲惨世界》《拯救大兵瑞恩》。",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：天蝎座-神秘、性、转化、权力；摩羯座-传统、权威、制度"
+      },
+      {
+        "name": "rulership",
+        "type": "string",
+        "description": "冥王星守护天蝎座"
+      },
+      {
+        "name": "uranus_conjunction",
+        "type": "string",
+        "description": "天王星合相时间：1993年（摩羯座过境期间）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据过境星座提供综合解读：天蝎座过境期间关注神秘学兴起、性革命、阴谋论、民权运动；摩羯座过境期间关注传统回归、制度解体、权威理想化，注意解体与怀旧并存。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "性革命",
+      "民权运动",
+      "传统价值",
+      "社会变革"
+    ],
+    "importance": "high",
+    "recent_transit_scorpio": "1955/7-1970",
+    "recent_transit_capricorn": "1984-1998",
+    "element_scorpio": "Water",
+    "element_capricorn": "Earth",
+    "uranus_presence": "1988-1998",
+    "conjunction_year": "1993"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs。合并了两个不同星座（水象天蝎座与土象摩羯座）过境的核心逻辑，保留了各自的主题、社会现象、文化影响及重要天文配置（如冥王星守护、天王星合相）。"
+}

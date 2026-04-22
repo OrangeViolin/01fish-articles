@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章配图 - Claude Code 安装教程</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    gap: 12px;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(15,31,24,0.95); backdrop-filter: blur(10px);
+    padding: 12px 24px; display: flex; gap: 12px; justify-content: center;
+    border-bottom: 1px solid rgba(242,237,227,0.1);
+  }
+  .toolbar button {
+    padding: 8px 20px; border-radius: 6px; border: 1.5px solid rgba(242,237,227,0.2);
+    background: rgba(242,237,227,0.08); color: #F2EDE3; font-size: 13px;
+    cursor: pointer; font-weight: 600; transition: all 0.2s;
+  }
+  .toolbar button:hover { background: rgba(242,237,227,0.15); border-color: #C44536; }
+
+  .slide-label {
+    color: rgba(255,255,255,0.35); font-size: 12px; font-weight: 600;
+    padding: 8px 0 4px; letter-spacing: 0.5px; width: 800px; text-align: left;
+  }
+  .slide {
+    width: 800px; position: relative; overflow: hidden; border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+  .bg-dark { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, #1e3d2e 0%, #1A3328 50%, #0F1F18 100%); }
+  .bg-light { position: absolute; inset: 0; background: #F2EDE3; }
+  .texture-dark { position: absolute; inset: 0; z-index: 1; background: repeating-conic-gradient(rgba(242,237,227,0.012) 0% 25%, transparent 0% 50%) 0 0 / 40px 40px; }
+  .texture-light { position: absolute; inset: 0; z-index: 1; background: repeating-conic-gradient(rgba(26,51,40,0.02) 0% 25%, transparent 0% 50%) 0 0 / 40px 40px; }
+  .content { position: relative; z-index: 2; padding: 48px 52px; }
+
+  /* 品牌角标 - 暗底 */
+  .brand-light {
+    position: absolute; top: 18px; left: 22px; display: flex; align-items: center; gap: 6px; z-index: 3;
+  }
+  .brand-light svg { width: 22px; height: 22px; }
+  .brand-light span { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+  /* 品牌角标 - 浅底 */
+  .brand-dark {
+    position: absolute; top: 18px; left: 22px; display: flex; align-items: center; gap: 6px; z-index: 3;
+  }
+  .brand-dark svg { width: 22px; height: 22px; }
+  .brand-dark span { font-size: 11px; font-weight: 700; color: rgba(26,51,40,0.35); letter-spacing: 1px; }
+
+  /* 页码 */
+  .page-num { position: absolute; bottom: 16px; right: 22px; font-size: 11px; font-weight: 600; z-index: 3; }
+  .page-num.light { color: rgba(255,255,255,0.2); }
+  .page-num.dark { color: rgba(26,51,40,0.2); }
+
+  /* Section tag */
+  .section-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    padding: 4px 12px; border-radius: 4px; margin-bottom: 16px;
+  }
+  .section-tag.on-dark { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+  .section-tag.on-light { background: rgba(26,51,40,0.08); color: rgba(26,51,40,0.45); }
+
+  .title-dark { color: #F2EDE3; font-weight: 800; margin-bottom: 20px; }
+  .title-light { color: #1A3328; font-weight: 800; margin-bottom: 20px; }
+
+  /* 流程卡片行 */
+  .flow-row { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: nowrap; }
+  .flow-card {
+    width: 120px; height: 90px; border-radius: 10px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .flow-card.red-border { background: rgba(196,69,54,0.12); border: 1.5px solid rgba(196,69,54,0.3); }
+  .flow-card.white-border { background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.12); }
+  .flow-card.green-border { background: rgba(26,51,40,0.08); border: 1.5px solid rgba(26,51,40,0.15); }
+  .flow-card .fc-icon { font-size: 24px; margin-bottom: 4px; }
+  .flow-card .fc-title { font-size: 13px; font-weight: 800; }
+  .flow-card .fc-desc { font-size: 10px; margin-top: 3px; }
+  .flow-arrow { font-size: 20px; padding: 0 6px; flex-shrink: 0; }
+  .flow-arrow.light { color: rgba(255,255,255,0.2); }
+  .flow-arrow.dark { color: rgba(26,51,40,0.2); }
+
+  /* 对比表 */
+  .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .compare-table th {
+    padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; border-bottom: 2px solid;
+  }
+  .compare-table td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid; }
+
+  /* 信息行 */
+  .info-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .info-dot { width: 6px; height: 6px; border-radius: 50%; background: #C44536; flex-shrink: 0; margin-top: 6px; }
+  .info-dot-green { width: 6px; height: 6px; border-radius: 50%; background: #1A3328; flex-shrink: 0; margin-top: 6px; }
+
+  /* 网格卡片 */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-card {
+    border-radius: 10px; padding: 16px; display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+  .grid-card .gc-icon { font-size: 28px; margin-bottom: 8px; }
+  .grid-card .gc-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .grid-card .gc-desc { font-size: 11px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadAll()">全部下载 (ZIP)</button>
+    <button onclick="downloadOne(0)">下载配图1</button>
+    <button onclick="downloadOne(1)">下载配图2</button>
+    <button onclick="downloadOne(2)">下载配图3</button>
+  </div>
+
+  <!-- ========== 配图1：安装全流程（暗底） ========== -->
+  <div class="slide-label">配图 1 · 放在「第 0 节 API 选择」和「第 1 节 安装 Node.js」之间</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-dark"></div>
+    <div class="texture-dark"></div>
+
+    <div class="brand-light">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num light">1/3</div>
+
+    <div class="content">
+      <div class="section-tag on-dark">INSTALLATION PIPELINE</div>
+      <div class="title-dark" style="font-size:22px;">安装全流程一览</div>
+      <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:28px;">只需 5 步，从零到能用</div>
+
+      <div class="flow-row">
+        <div class="flow-card red-border">
+          <div class="fc-icon">&#9881;</div>
+          <div class="fc-title" style="color:#F2EDE3;">Node.js</div>
+          <div class="fc-desc" style="color:rgba(255,255,255,0.4);">运行环境</div>
+        </div>
+        <div class="flow-arrow light">&#10132;</div>
+        <div class="flow-card white-border">
+          <div class="fc-icon">&#128268;</div>
+          <div class="fc-title" style="color:#F2EDE3;">Git</div>
+          <div class="fc-desc" style="color:rgba(255,255,255,0.4);">仅 Windows</div>
+        </div>
+        <div class="flow-arrow light">&#10132;</div>
+        <div class="flow-card red-border">
+          <div class="fc-icon">&#9000;</div>
+          <div class="fc-title" style="color:#F2EDE3;">Claude Code</div>
+          <div class="fc-desc" style="color:rgba(255,255,255,0.4);">npm 安装</div>
+        </div>
+        <div class="flow-arrow light">&#10132;</div>
+        <div class="flow-card white-border">
+          <div class="fc-icon">&#128273;</div>
+          <div class="fc-title" style="color:#F2EDE3;">配置 API</div>
+          <div class="fc-desc" style="color:rgba(255,255,255,0.4);">URL + Token</div>
+        </div>
+        <div class="flow-arrow light">&#10132;</div>
+        <div class="flow-card red-border">
+          <div class="fc-icon">&#9889;</div>
+          <div class="fc-title" style="color:#F2EDE3;">启动!</div>
+          <div class="fc-desc" style="color:rgba(255,255,255,0.4);">输入 claude</div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;display:flex;gap:24px;justify-content:center;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:20px;height:3px;border-radius:2px;background:rgba(196,69,54,0.4);"></div>
+          <span style="font-size:11px;color:rgba(255,255,255,0.35);">Win + Mac 均适用</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:20px;height:3px;border-radius:2px;background:rgba(255,255,255,0.15);"></div>
+          <span style="font-size:11px;color:rgba(255,255,255,0.35);">约 10 分钟搞定</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 配图2：API 方案对比（浅底） ========== -->
+  <div class="slide-label">配图 2 · 放在「第 0 节 API 方案对比表格」之后</div>
+  <div class="slide" style="height:440px;">
+    <div class="bg-light"></div>
+    <div class="texture-light"></div>
+
+    <div class="brand-dark">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num dark">2/3</div>
+
+    <div class="content">
+      <div class="section-tag on-light">API STRATEGY</div>
+      <div class="title-light" style="font-size:22px;">API 方案怎么选？</div>
+
+      <table class="compare-table" style="margin-bottom:24px;">
+        <thead>
+          <tr>
+            <th style="color:#1A3328;border-color:rgba(26,51,40,0.2);width:28%;">维度</th>
+            <th style="color:#7A8C80;border-color:rgba(26,51,40,0.2);width:36%;">官方直连</th>
+            <th style="color:#C44536;border-color:rgba(26,51,40,0.2);width:36%;">中转站 API</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:#1A3328;font-weight:700;border-color:rgba(26,51,40,0.08);">支付方式</td>
+            <td style="color:#7A8C80;border-color:rgba(26,51,40,0.08);">海外信用卡</td>
+            <td style="color:#1A3328;border-color:rgba(26,51,40,0.08);font-weight:600;">支付宝 / 微信</td>
+          </tr>
+          <tr>
+            <td style="color:#1A3328;font-weight:700;border-color:rgba(26,51,40,0.08);">价格</td>
+            <td style="color:#7A8C80;border-color:rgba(26,51,40,0.08);">原价</td>
+            <td style="color:#1A3328;border-color:rgba(26,51,40,0.08);font-weight:600;">通常更优惠</td>
+          </tr>
+          <tr>
+            <td style="color:#1A3328;font-weight:700;border-color:rgba(26,51,40,0.08);">稳定性</td>
+            <td style="color:#7A8C80;border-color:rgba(26,51,40,0.08);">最稳定</td>
+            <td style="color:#1A3328;border-color:rgba(26,51,40,0.08);font-weight:600;">取决于服务商</td>
+          </tr>
+          <tr>
+            <td style="color:#1A3328;font-weight:700;border-color:rgba(26,51,40,0.08);">模型</td>
+            <td style="color:#7A8C80;border-color:rgba(26,51,40,0.08);">完全一致</td>
+            <td style="color:#1A3328;border-color:rgba(26,51,40,0.08);font-weight:600;">完全一致</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:rgba(196,69,54,0.08);border:1.5px solid rgba(196,69,54,0.2);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+        <div style="font-size:32px;font-weight:900;color:#C44536;flex-shrink:0;">TIP</div>
+        <div>
+          <div style="font-size:13px;color:#1A3328;font-weight:700;margin-bottom:4px;">推荐策略：多家调配</div>
+          <div style="font-size:12px;color:#7A8C80;line-height:1.6;">注册 2~3 家中转站，主力用 FoxCoder，波动时随时切换。<br>切换只需改环境变量里的 URL + Token。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 配图3：Claude Code 能力总览（暗底） ========== -->
+  <div class="slide-label">配图 3 · 放在「第 4 节 Claude Code 使用小贴士」开头</div>
+  <div class="slide" style="height:460px;">
+    <div class="bg-dark"></div>
+    <div class="texture-dark"></div>
+
+    <div class="brand-light">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num light">3/3</div>
+
+    <div class="content">
+      <div class="section-tag on-dark">CAPABILITIES</div>
+      <div class="title-dark" style="font-size:22px;">Claude Code 能干什么？</div>
+      <div style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:24px;">网页版 Claude 是聊天助手，Claude Code 是能动手干活的 AI 员工</div>
+
+      <div class="grid-3">
+        <div class="grid-card" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);">
+          <div class="gc-icon">&#128196;</div>
+          <div class="gc-title" style="color:#F2EDE3;">读写文件</div>
+          <div class="gc-desc" style="color:rgba(255,255,255,0.45);">直接操作电脑上的<br>任何代码文件</div>
+        </div>
+        <div class="grid-card" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);">
+          <div class="gc-icon">&#9000;</div>
+          <div class="gc-title" style="color:#F2EDE3;">执行命令</div>
+          <div class="gc-desc" style="color:rgba(255,255,255,0.45);">安装依赖、运行脚本<br>Git 操作等</div>
+        </div>
+        <div class="grid-card" style="background:rgba(196,69,54,0.12);border:1.5px solid rgba(196,69,54,0.25);">
+          <div class="gc-icon">&#128269;</div>
+          <div class="gc-title" style="color:#F2EDE3;">搜索代码</div>
+          <div class="gc-desc" style="color:rgba(255,255,255,0.45);">理解项目结构<br>快速定位问题</div>
+        </div>
+        <div class="grid-card" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);">
+          <div class="gc-icon">&#128230;</div>
+          <div class="gc-title" style="color:#F2EDE3;">Git 自动化</div>
+          <div class="gc-desc" style="color:rgba(255,255,255,0.45);">自动 commit<br>创建 Pull Request</div>
+        </div>
+        <div class="grid-card" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);">
+          <div class="gc-icon">&#128279;</div>
+          <div class="gc-title" style="color:#F2EDE3;">MCP 连接</div>
+          <div class="gc-desc" style="color:rgba(255,255,255,0.45);">Notion · Figma<br>数据库 · Jira</div>
+        </div>
+        <div class="grid-card" style="background:rgba(196,69,54,0.12);border:1.5px solid rgba(196,69,54,0.25);">
+          <div class="gc-icon">&#129504;</div>
+          <div class="gc-title" style="color:#F2EDE3;">持久记忆</div>
+          <div class="gc-desc" style="color:rgba(255,255,255,0.45);">跨会话记住<br>项目规则和偏好</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+  const SCALE = 2;
+  const slides = document.querySelectorAll('.slide');
+  const names = ['配图1-安装流程总览', '配图2-API方案对比', '配图3-CC能力总览'];
+
+  async function renderSlide(index) {
+    const canvas = await html2canvas(slides[index], { scale: SCALE, useCORS: true, backgroundColor: null });
+    return new Promise(resolve => canvas.toBlob(resolve));
+  }
+
+  async function downloadOne(index) {
+    const blob = await renderSlide(index);
+    saveAs(blob, names[index] + '.png');
+  }
+
+  async function downloadAll() {
+    const zip = new JSZip();
+    for (let i = 0; i < slides.length; i++) {
+      const blob = await renderSlide(i);
+      zip.file(names[i] + '.png', blob);
+    }
+    const content = await zip.generateAsync({ type: 'blob' });
+    saveAs(content, 'CC安装教程-配图.zip');
+  }
+  </script>
+</body>
+</html>

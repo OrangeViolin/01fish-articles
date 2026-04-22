@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "uuid": "88a41d0f-bb24-4b8c-b9c4-dd74970d7717",
+    "name": "火星-木星-海王星 T-Square 的具体表现",
+    "source_ref": {
+      "chunk_id": "chunk_0106",
+      "book_index": 0,
+      "snippet": "Mars-Jupiter-Neptune can be associated with an idealization and exaggeration of the masculine principle"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "火星-木星-海王星相位组合"
+    ],
+    "prerequisites": [
+      "存在火星、木星、海王星之间的硬相位"
+    ],
+    "constraints": [
+      "解释需结合具体星座落位和宫位"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (火星、木星、海王星形成T-Square) THEN 应用以下心理和行为表现逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 军事与宗教表现：\n   - 海上战争：火星（战斗）+ 木星（国外/远方）+ 海王星（海洋）= 建立庞大海军舰队及海外战争潜力。\n   - 宗教改革：愤怒（火星）针对教会（木星）并解散它（海王星）；显示巨大的宗教理想主义，愿为信仰而战。\n2. 愤怒与情绪：\n   - 扩散与夸大：愤怒感变得扩散（海王星扩散其所触及之物）和夸大（木星）。\n   - 不可预测性：愤怒可能从最初刺激源之外的任何地方点燃。\n3. 男性原则与性：\n   - 理想化与夸大：与男性原则的理想化和夸大有关。\n   - 性欲与不安全感：火星-木星部分暗示巨大的性欲；火星刑海王星可能感到性无能或其他方面的无力感。\n   - 补偿行为：由于对表现能力的不确定性，个体可能会过度行事以证明自己强壮、有活力且能赢得任何比赛（表现为欺凌行为）。\n4. 身体与健康：\n   - 伤口：射手座（大腿区域）+ 火星（伤口/炎症）= 骑马事故中的伤口（1536年）。\n   - 后果：伤口溃疡导致运动停止 -> 巨大的体重增加（腰围后来达到54英寸/137厘米）和健康状况下降。\n   - 疾病风险：该配置具有巨大潜力感染性传播疾病（如梅毒）。\n5. 行为模式：\n   - 过度扩张：在所有事情上都倾向于过度（花费巨资，大量饮食饮酒）。",
+    "variables": [
+      {
+        "name": "waist_measurement",
+        "type": "String",
+        "description": "54英寸/137厘米"
+      },
+      {
+        "name": "injury_year",
+        "type": "Integer",
+        "description": "1536"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Behavioral_Profile",
+    "result_template": "识别出该配置下的军事野心、宗教狂热、情绪爆发模式、性心理补偿机制及具体的身体健康风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理占星",
+      "医疗占星"
+    ],
+    "importance": "high",
+    "physical_manifestations": [
+      "Wounds",
+      "Ulcers",
+      "Weight gain",
+      "STDs"
+    ]
+  },
+  "schema_explanation": "添加了'physical_manifestations'字段，因为原文详细描述了从伤口溃疡到肥胖的具体身体病理表现。"
+}

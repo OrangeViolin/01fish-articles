@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "5dd02967-2cb3-4531-8f47-87cf66603965",
+    "name": "水星与城市生活",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "The Mercurial person is well-disposed to urban living."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星人",
+      "城市生活"
+    ],
+    "prerequisites": [
+      "理解水星特质"
+    ],
+    "constraints": [
+      "一般倾向，非绝对规则"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析个体与城市生活的适应性) THEN 考察水星特质"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星人与城市生活的关联（Pam Tyler观点）：\n1. 城市特征：\n   - 发生很多事情\n   - 一切都是短暂的\n   - 个体可以很大程度上匿名\n   - 自由观察，而不一定被观察\n2. 水星性格特征：\n   - 原始的窥视者\n   - 间接体验生活\n   - 处于边缘，不参与\n3. 城市生活和水星生活的共同点：\n   - 保持松散\n   - 随时能够移动、转移和躲避\n   - 根据情况需要\n4. 城市的双重性：\n   - 商业之家\n   - 也是小偷最喜欢的栖息地",
+    "variables": [
+      {
+        "name": "城市适应性",
+        "type": "评估",
+        "description": "个体对城市生活的适应程度"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "评估个体与城市生活的契合度"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "生活方式分析"
+    ],
+    "importance": "medium",
+    "source_section": "Mercury and Urban Life"
+  },
+  "schema_explanation": "城市生活适应性是水星特质的现代应用"
+}

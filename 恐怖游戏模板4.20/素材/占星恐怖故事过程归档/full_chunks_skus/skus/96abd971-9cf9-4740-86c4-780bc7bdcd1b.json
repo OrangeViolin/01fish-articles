@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "96abd971-9cf9-4740-86c4-780bc7bdcd1b",
+    "name": "水星-土星-冥王星 T-Square 的具体表现",
+    "source_ref": {
+      "chunk_id": "chunk_0106",
+      "book_index": 0,
+      "snippet": "Another theme in this T-square is death, of which Saturn and Pluto are both significators"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星-土星-冥王星相位组合"
+    ],
+    "prerequisites": [
+      "存在水星、土星、冥王星之间的硬相位"
+    ],
+    "constraints": [
+      "需结合历史背景（如16世纪婴儿死亡率）进行解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星、土星、冥王星形成T-Square) THEN 应用以下主题分析逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 子女：水星（与儿童相关的行星）位于狮子座，且第五宫（子女宫）被占据。\n   - 死亡：土星和冥王星都是死亡的征象星。\n   - 创造力：狮子座和第五宫共同分享创造力主题。\n   - 教育与沟通：涉及水星和第三宫。\n2. 兄弟姐妹的死亡：\n   - 指标：水星（兄弟姐妹）对冲土星并刑冥王星；冥王星位于第三宫（兄弟姐妹宫）。\n   - 案例：亨利八世哥哥亚瑟的死亡（水星对冲土星，刑冥王星）。\n3. 子女的死亡：\n   - 指标：土星位于第五宫且是第五宫的守护星；水星与土星和冥王星形成硬相位；天王星在第五宫刑冥王星。\n   - 历史背景：在现代，土星在第五宫本身并不描述子女死亡，但在16世纪婴儿死亡率普遍很高的星图中，它是一个强有力的征象星。\n   - 意外死亡：天王星（意外）刑冥王星（死亡）显示了意外死亡的潜力（既适用于哥哥，也适用于他自己的许多子女）。\n4. 特殊结构：\n   - 如果包含位于金牛座2度的凯龙星，该T-Square会变成大十字。",
+    "variables": [
+      {
+        "name": "historical_context",
+        "type": "Context",
+        "description": "16世纪高婴儿死亡率背景"
+      },
+      {
+        "name": "chiron_position",
+        "type": "String",
+        "description": "2 degrees Taurus"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Life_Event_Themes",
+    "result_template": "预测或解释与兄弟姐妹死亡、子女早夭、教育经历及创造力相关的重大人生事件"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "家庭占星",
+      "世代占星"
+    ],
+    "importance": "high",
+    "generational_aspect": "Uranus square Pluto"
+  },
+  "schema_explanation": "添加了'generational_aspect'字段，因为原文提到了天王星刑冥王星这一世代相位对个人死亡主题的影响。"
+}

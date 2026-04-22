@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "uuid": "95863229-ebad-4ff8-9c6c-f05f14ad1eef",
+    "name": "双鱼座宫位头的生活领域解读",
+    "source_ref": {
+      "chunk_id": "chunk_0010",
+      "book_index": 0,
+      "snippet": "Activities associated with this house may be those where the individual’s empathy..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "双鱼座宫位头",
+      "相关宫位内的生活活动"
+    ],
+    "prerequisites": [
+      "已确定宫位头落入双鱼座",
+      "理解该宫位象征的生活领域（如第五宫代表创造力、子女等）"
+    ],
+    "constraints": [
+      "必须结合全盘进行解读，不能仅凭宫头落座定论"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (某宫位头位于双鱼座) THEN (应用该宫位活动主题与牺牲法则)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. **核心活动主题定义**：\n   - 与该宫位相关的活动通常会唤醒个体的“同情心和慈悲心”。\n\n2. **具体领域应用示例（以第五宫为例）**：\n   - **针对子女（第五宫含义）**：\n     - 个体可能会对儿童感到怜悯。\n     - 倾向于想要“拯救”或救助他们。\n   - **针对创造性自我表达（第五宫含义）**：\n     - 可能的艺术形式包括：水彩画、戏剧、音乐。\n     - 尤其是舞蹈被特别提及为一种可能性。\n\n3. **潜在负面或牺牲主题**：\n   - 该宫位领域可能暗示了一定程度的“牺牲或痛苦”。\n   - 或者，这是一个个体“更自我的需求”变得微不足道的领域。\n\n4. **关键限制条件**：\n   - “正如往常一样，必须研究整个命盘”，不可单独依据此宫头做出绝对结论。",
+    "variables": [
+      {
+        "name": "house_topic",
+        "type": "String",
+        "description": "宫位所代表的具体生活领域（如爱情、事业、子女等）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Theme_Description",
+    "result_template": "该生活领域涉及同情与慈悲，可能表现为[具体活动]，但也包含潜在的牺牲或自我需求淡化。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "双鱼座"
+    ],
+    "importance": "high",
+    "interpretation_mode": "Psychological_Activity_Based"
+  },
+  "schema_explanation": "添加了 'interpretation_mode' 字段，因为该规则侧重于通过心理活动（同情、牺牲）和行为模式（艺术形式）来解读宫位。"
+}

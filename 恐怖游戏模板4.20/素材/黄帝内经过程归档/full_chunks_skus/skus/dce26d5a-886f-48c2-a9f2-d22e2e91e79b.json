@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "dce26d5a-886f-48c2-a9f2-d22e2e91e79b",
+    "name": "缪刺法原理与适应症",
+    "source_ref": {
+      "chunk_id": "chunk_0024",
+      "book_index": 0,
+      "snippet": "邪客于皮毛...流溢于大络...命曰缪刺...左取右以右取左。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "络脉病变",
+      "大络受邪",
+      "一侧疼痛"
+    ],
+    "prerequisites": [
+      "排除经脉病变",
+      "确认邪客于大络"
+    ],
+    "constraints": [
+      "与巨刺（刺经脉）相区别",
+      "痛处与经脉痛处不同"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (邪客于大络且痛处无常/左右流注) THEN 应用缪刺法"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 病机判断：\n   - 邪气侵入皮毛 -> 留而不去入孙脉 -> 留而不去入络脉 -> 闭塞不通 -> 不得入于经 -> 流溢于大络。\n   - 邪气在大络中：左注右，右注左，上下左右与经相干，布于四末。\n   - 特点：邪气无常处，不入经俞。\n\n2. 与巨刺的区别：\n   - 巨刺：邪客于经，左盛则右病，右盛则左病，必中其经。\n   - 缪刺：邪客于络，其痛与经脉缪处（痛处不同），左病取右，右病取左。\n\n3. 治疗原则：\n   - 左病刺右，右病刺左。\n   - 视其病处，缪刺之于手足爪甲上（或其他络脉反应点）。\n   - 视其脉，出其血。\n   - 间日一刺，一刺不已，五刺已（针对五脏间病变）。",
+    "variables": [
+      {
+        "name": "病变层次",
+        "type": "Anatomy",
+        "description": "大络（非经脉）"
+      },
+      {
+        "name": "疼痛特征",
+        "type": "Symptom",
+        "description": "左右流注，痛处异于经脉"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Treatment_Strategy",
+    "result_template": "采用左右交叉取穴刺络脉的方法治疗。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸",
+      "经络理论"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "明确了缪刺的定义、病机路径（邪入大络）以及与巨刺的关键区别，确立了左取右的原则。"
+}

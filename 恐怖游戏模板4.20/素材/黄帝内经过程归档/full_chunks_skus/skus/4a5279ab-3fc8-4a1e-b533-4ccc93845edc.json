@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "4a5279ab-3fc8-4a1e-b533-4ccc93845edc",
+    "name": "痿证的病因病机与独取阳明治法",
+    "source_ref": {
+      "chunk_id": "chunk_0018",
+      "book_index": 0,
+      "snippet": "五脏使人痿...治痿者独取阳明"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "痿证患者"
+    ],
+    "prerequisites": [
+      "辨别五脏热象",
+      "观察皮毛爪甲颜色"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (五脏有热导致皮毛筋骨肉病变) THEN (诊断为相应痿证并独取阳明治疗)"
+  },
+  "core_logic": {
+    "logic_type": "Process|Heuristic",
+    "execution_body": "1. 五脏痿证病机：\n   - 肺热叶焦：皮毛虚弱急薄，发为痿躄（肺主皮毛）。\n   - 心气热：下脉厥而上，下脉虚，生脉痿，枢折挈，胫纵不任地（心主血脉）。\n   - 肝气热：胆泄口苦，筋膜干，筋急而挛，发为筋痿（肝主筋）。\n   - 脾气热：胃干而渴，肌肉不仁，发为肉痿（脾主肌肉）。\n   - 肾气热：腰脊不举，骨枯而髓减，发为骨痿（肾主骨髓）。\n2. 病因：\n   - 肺痿：有所失亡，所求不得，悲哀太甚（肺热叶焦）。\n   - 脉痿：思想无穷，所愿不得，意淫于外，入房太甚（大经空虚）。\n   - 筋痿：生于肝，使内（房劳）。\n   - 肉痿：有渐于湿，以水为事，居处相湿（湿地）。\n   - 骨痿：生于大热（远行劳倦，逢大热渴，阳气内伐）。\n3. 诊断（五色）：\n   - 肺热者：色白而毛败。\n   - 心热者：色赤而络脉溢。\n   - 肝热者：色苍而爪枯。\n   - 脾热者：色黄而肉蠕动。\n   - 肾热者：色黑而齿槁。\n4. 治疗大法：\n   - 独取阳明：阳明者五脏六腑之海，主润宗筋，宗筋主束骨而利机关。阳明虚则宗筋纵，带脉不引，足痿不用。\n   - 具体操作：各补其荥而通其俞，调其虚实，和其逆顺。\n   - 因时制宜：筋、脉、骨、肉，各以其时受月（在其当旺的月份治疗）。",
+    "variables": [
+      {
+        "name": "病变脏腑",
+        "type": "String",
+        "description": "肺、心、肝、脾、肾"
+      },
+      {
+        "name": "五体表现",
+        "type": "String",
+        "description": "皮毛、血脉、筋、肌肉、骨髓的病理状态"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Treatment",
+    "result_template": "采用独取阳明的方法，补荥穴通俞穴，结合季节进行治疗"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "痿证",
+      "证"
+    ],
+    "importance": "high",
+    "source_chapter": "痿论篇"
+  },
+  "schema_explanation": "custom_attributes中添加了source_chapter以标识原文出处"
+}

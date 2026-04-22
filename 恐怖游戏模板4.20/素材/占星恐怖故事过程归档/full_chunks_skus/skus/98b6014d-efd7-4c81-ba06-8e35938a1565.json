@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "98b6014d-efd7-4c81-ba06-8e35938a1565",
+    "name": "土星与身体健康、衰老及身体部位的关联规则",
+    "source_ref": {
+      "chunk_id": "chunk_0161",
+      "book_index": 0,
+      "snippet": "Saturn sign placement equates with vulnerable areas of the body"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘 (Natal Chart)",
+      "行运盘 (Transit Chart)",
+      "个人健康分析"
+    ],
+    "prerequisites": [
+      "土星的星座位置",
+      "土星与其他行星的相位",
+      "土星所在的宫位"
+    ],
+    "constraints": [
+      "仅作为占星学参考，不替代医学诊断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析个人健康、衰老过程或身体脆弱性) THEN (应用土星相关规则)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Decision_Tree",
+    "execution_body": "1. **衰老过程分析**：土星代表最大的活动限制。\n   - 若太年轻：无力胜任某些任务。\n   - 若年事已高：许多事情变得不可能（例如：普通80岁老人无法跳过围栏或彻夜跳舞）。\n2. **疾病特征分析**：受土星影响的疾病通常表现为某种“缺乏状态”。\n   - 原因：例如营养不良或贫困。\n   - 其他类型：与衰老过程相关的疾病，如导致硬化的钙化。\n3. **听力障碍**：听觉及其障碍传统上归因于土星。\n4. **抑郁症分析**（土星的主要疾病，被称为精神疾病的“普通感冒”）：\n   - 行运触发：土星行运容易让人情绪低落。\n   - 本命配置：月亮、火星、木星与土星形成合相或困难相位，会导致抑郁症发病率高于平均水平。\n5. **身体脆弱部位识别**（基于土星星座位置）：\n   - 规则：土星的星座位置通常对应身体的脆弱区域。\n   - 示例：土星在双鱼座 -> 可能描述与鞋子的困难关系（如穿着不合脚的鞋子），导致脚部（双鱼）生硬皮（土星）、拇囊炎和鸡眼。\n   - 替代指标：太阳在双鱼座与土星形成困难相位，或者土星在第12宫，可能指示同样的倾向。\n6. **父亲健康关联**：\n   - 规则：土星星座位置或相位通常描述父亲健康问题的某个方面，以及其死亡的原因或部分原因。\n   - 示例：土星在白羊座可能指向中风或脑溢血。",
+    "variables": [
+      {
+        "name": "Saturn_Sign",
+        "type": "Sign",
+        "description": "土星所在的星座，指示脆弱身体部位"
+      },
+      {
+        "name": "Saturn_Aspects",
+        "type": "Aspect",
+        "description": "土星与个人行星（特别是月、火、木）的相位"
+      },
+      {
+        "name": "Saturn_House",
+        "type": "House",
+        "description": "土星所在的宫位（如12宫暗示类似双鱼的脚部问题）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Insight|Alert",
+    "result_template": "识别出身体潜在脆弱部位（如[星座对应部位]）、心理健康风险（抑郁倾向）及父亲健康的历史线索"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "医疗占星",
+      "心理占星",
+      "土星属性"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "涵盖衰老限制、特定疾病类型（听力、钙化、抑郁）、身体部位对应规则及父亲健康关联"
+}

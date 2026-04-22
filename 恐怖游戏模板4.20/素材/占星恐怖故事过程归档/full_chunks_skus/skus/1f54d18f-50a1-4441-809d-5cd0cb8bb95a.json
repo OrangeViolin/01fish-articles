@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "uuid": "1f54d18f-50a1-4441-809d-5cd0cb8bb95a",
+    "name": "海王星在处女座过境解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Most recent transit: 1928/9 to 1942/3. This is the major significator to describe the Depression..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "经济危机分析",
+      "医疗史研究"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "处女座象征意义理解（工作、服务、身体、小事）"
+    ],
+    "constraints": [
+      "处女座是海王星的'失势'位置",
+      "需结合其他行星因素分析战争原因"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境处女座（约14年周期） THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 大萧条的主要象征：数百万人失去（海王星）工作（处女座）\n   - 人们渴望获得工作\n   - 辛勤工作和简朴生活的精神理想化（如印度甘地的教导）\n\n2. 政治社会影响：\n   - 贫困与纯洁理想化（海王星在失势位置）导致纳粹党崛起和二战\n   - 种族主义政策出现（如南非）\n   - 小国（处女座）特别容易受害：边界无法阻挡强大邻国入侵\n   - 案例：波兰被德国入侵，芬兰被苏联入侵\n\n3. 医疗/药物发现：\n   - 海王星掌管化学和药物，处女座关注身体维护\n   - 此组合与新药发现相关\n   - 上次过境期间发现：LSD和青霉素\n   - 美国禁酒令结束，社会某种程度的净化\n\n4. 科技进步：\n   - 小事物的进步：原子分裂\n   - 美国1930年代末建立最低工资制度，有利于'小人物'\n\n5. 文化艺术表现：\n   - 电影标题反映渺小主题：《白雪公主和七个小矮人》《小妇人》《瘦人》《人鼠之间》\n   - 细节丰富的作品：《乱世佳人》\n   - 此过境有利于工艺和详细的艺术表达与技术",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "detriment_status",
+        "type": "boolean",
+        "description": "是否处于失势位置"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：工作、健康、小事"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供该过境期间的经济困境、医疗发现、小国命运和细节艺术的综合解读，注意失势位置带来的挑战性"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "经济危机",
+      "医疗发现"
+    ],
+    "importance": "high",
+    "recent_transit": "1928/9-1942/3",
+    "element": "Earth",
+    "dignity": "detriment"
+  },
+  "schema_explanation": "添加dignity字段记录海王星在处女座处于失势状态"
+}

@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "1a42d677-bed6-4fb3-a08f-2b8d73f3db61",
+    "name": "星座位于宫头的解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0135",
+      "book_index": 0,
+      "snippet": "In this house, one might want value for money..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "宫头",
+      "金牛座",
+      "本命盘中的行星",
+      "天秤座"
+    ],
+    "prerequisites": [
+      "星盘中有金牛座位于某宫宫头",
+      "确认行星落入天秤座",
+      "确认宫头星座为天秤座"
+    ],
+    "constraints": [
+      "不适用于非天秤座配置的解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (金牛座位于某宫的宫头) OR (行星位于天秤座 OR 宫头位于天秤座) THEN 应用以下解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "### 金牛座位于宫头的解读\n1. 追求性价比与价值：\n   - 在该生活领域，个体通常希望“物有所值”。\n   - 示例：一位女性在第二宫宫头有金牛座，她表示她会购买名牌服装，但只在打折时购买。\n\n2. 行为倾向与风格：\n   - 坚持久经考验的事物：倾向于固守已验证的方法。\n   - 传统主义：表现得更加传统。\n   - 务实：脚踏实地。\n   - 核心动机：受“自我保存”事务驱使。\n\n3. 他人认知：\n   - 在该生活领域，可能以现实和可靠著称。\n\n4. 占有欲表现：\n   - 在该生活领域有时会表现出占有欲。\n   - 特殊情况示例：金牛座位于第七宫宫头，可能暗示：\n     a) 倾向于吸引占有欲强的伴侣；或者\n     b) 个体对自己的伴侣表现出占有欲。\n\n### 天秤座配置的解读\n1. **行星位于天秤座的解读**：\n   - **基本特质**：该行星会获得一种“精致”的品质。\n   - **核心议题**：寻求某种形式的平衡是不可避免的问题。\n   - **关系角色**：虽然下降点及其守护星占主导地位，但天秤座的行星在婚姻类型的关系中扮演“次要共征象”的角色。它们可能描述伴侣的某些方面，或者关系本身的某些方面。\n\n2. **天秤座位于宫头的解读**：\n   - **关系影响**：伴侣和合伙事务可能会受到该宫位活动的影响。\n   - **寻找伴侣**：有时该宫位指示在哪里可以找到伴侣（注：金星、火星或第七宫守护星的落位是更强的指标）。\n   - **生活领域**：该宫位代表个人渴望分享、喜欢与他人合伙做事的生活领域。",
+    "variables": [
+      {
+        "name": "House Position",
+        "type": "Astrological House",
+        "description": "星座所在的宫位，指代具体的生活领域"
+      },
+      {
+        "name": "planet_in_libra",
+        "type": "Object",
+        "description": "落入天秤座的行星"
+      },
+      {
+        "name": "house_cusp_libra",
+        "type": "Object",
+        "description": "天秤座所在的宫头"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "根据具体星座配置，提供关于价值追求、传统务实、平衡、精致感以及特定关系动态的详细解读。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫头解读",
+      "金牛座",
+      "星座解读",
+      "天秤座"
+    ],
+    "importance": "high",
+    "sign_mode": "Fixed (固定宫)",
+    "astrological_category": "Sign_Placement_Interpretation"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs"
+}

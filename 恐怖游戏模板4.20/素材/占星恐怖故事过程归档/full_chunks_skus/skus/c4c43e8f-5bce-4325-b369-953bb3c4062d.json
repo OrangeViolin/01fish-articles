@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "uuid": "c4c43e8f-5bce-4325-b369-953bb3c4062d",
+    "name": "月亮落入第十二宫的解读",
+    "source_ref": {
+      "chunk_id": "chunk_0173",
+      "book_index": 0,
+      "snippet": "The secret here is often how needy the individual feels."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星盘",
+      "月亮",
+      "第十二宫"
+    ],
+    "prerequisites": [
+      "行星位于第十二宫",
+      "月亮相位分析"
+    ],
+    "constraints": [
+      "必须结合整张星盘和月亮的整体复杂结构仔细研究"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星位置 = 月亮 AND 落入宫位 = 第十二宫) THEN 应用此解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心秘密定义：个体感到强烈的匮乏感。\n2. 心理原型：具有“受困的孩子”的特质。\n3. 成长背景与成因分析（可能的经历）：\n   - 经历 A：母亲曾住院，导致孩子学会自力更生。\n   - 经历 B：孩子自己在幼年时期住院，导致感到脆弱、孤独和缺乏支持。\n   - 经历 C：在寄宿学校度过不快乐的岁月。\n4. 成年生活环境预测：\n   - 预测：个体可能在其生命中的某个阶段居住在某种机构中。\n   - 约束说明：月亮位于此处并不一定意味着这种经历是不快乐的，也不一定意味着它是无意识选择的。\n5. 关怀与职业模式：\n   - 模式 A：保护和照顾那些在幕后生活的人（例如：在监狱、医院或其他机构中的人）。\n   - 模式 B：保护和照顾特定的机构本身（例如：博物馆馆长等类似角色）。",
+    "variables": [
+      {
+        "name": "Moon_Position",
+        "type": "String",
+        "description": "月亮在星盘中的位置"
+      },
+      {
+        "name": "Moon_Aspects",
+        "type": "Array",
+        "description": "月亮与其他行星的相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "分析个体的情感依赖、童年形成的情结、潜在的机构居住经历以及照顾他人或机构的职业倾向。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "心理占星",
+      "情感需求"
+    ],
+    "importance": "high",
+    "planet": "Moon",
+    "house": "12th"
+  },
+  "schema_explanation": "添加 'planet' 和 'house' 字段以便于在占星知识库中快速检索特定配置。"
+}

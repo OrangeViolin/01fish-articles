@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "uuid": "47311603-1f88-46e3-b186-524dbd962132",
+    "name": "占星学中工作、写作与犯罪主题的指示因子",
+    "source_ref": {
+      "chunk_id": "chunk_0149",
+      "book_index": 0,
+      "snippet": "The houses to associate with work are the Second, Sixth and Tenth..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生盘",
+      "本命盘"
+    ],
+    "prerequisites": [
+      "行星位置",
+      "宫位划分",
+      "星座属性"
+    ],
+    "constraints": [
+      "单一指示星不足以确定职业，需全盘综合分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析命盘中的职业倾向、写作能力或犯罪相关主题) THEN (应用以下指示星关联)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "根据占星学传统，将以下天体、星座和宫位与特定生活领域相关联：\n1. **工作领域**：主要关联第2宫（收入来源）、第6宫（日常工作/服务）和第10宫（职业/天顶）。\n2. **写作领域**：\n   - **宫位**：第3宫（沟通、写作）。\n   - **行星**：水星和月亮。\n   - **星座**：双子座，这是最常与写作关联的星座。\n3. **出版领域**：第9宫和木星。\n4. **犯罪活动**：\n   - **盗窃**：主要归属于水星的范畴。火星与暴力相关，且小偷通常拥有显著的火星位置，因为'速度和大胆'是任何盗窃行为的必要条件。\n   - **谋杀**：冥王星是谋杀的指示星。\n   - **悬疑/神秘**：天蝎座是关联的星座，海王星和冥王星是关联的行星。",
+    "variables": [
+      {
+        "name": "House_2_6_10",
+        "type": "House",
+        "description": "第二、六、十宫，代表工作和职业"
+      },
+      {
+        "name": "House_3",
+        "type": "House",
+        "description": "第三宫，代表写作"
+      },
+      {
+        "name": "Mercury_Moon",
+        "type": "Planet",
+        "description": "水星和月亮，代表写作能力"
+      },
+      {
+        "name": "Gemini",
+        "type": "Sign",
+        "description": "双子座，代表写作"
+      },
+      {
+        "name": "Mars",
+        "type": "Planet",
+        "description": "火星，代表暴力、速度和大胆（常与盗窃相关）"
+      },
+      {
+        "name": "Pluto",
+        "type": "Planet",
+        "description": "冥王星，代表谋杀"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation_Guidelines",
+    "result_template": "识别出命盘中与特定领域（工作、写作、犯罪）相关的关键行星、星座和宫位组合"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "职业分析",
+      "写作指示"
+    ],
+    "importance": "high",
+    "reference_case": "Agatha Christie"
+  },
+  "schema_explanation": "添加了具体的行星、星座和宫位变量，因为文本明确列出了这些占星学符号与特定世俗活动之间的映射关系。"
+}

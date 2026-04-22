@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "uuid": "8f0724d2-18a5-4e56-9fa0-8b3d81f1e99f",
+    "name": "T型格局的心理与行为特征解读",
+    "source_ref": {
+      "chunk_id": "chunk_0107",
+      "book_index": 0,
+      "snippet": "The T-square is consistent with Henry’s obsession with having children..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "T型格局",
+      "亨利八世案例"
+    ],
+    "prerequisites": [
+      "存在包含土星、冥王星和水星的T型格局",
+      "土星对分水星",
+      "水星位于狮子座",
+      "土星位于第五宫"
+    ],
+    "constraints": [
+      "不适用于没有形成T型格局的星盘配置"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星盘中存在涉及土星、冥王星和水星的T型格局) THEN (应用以下心理与行为分析逻辑)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **智力与专注力分析**：土星和冥王星共同作用，旨在“清除思维中不必要的杂乱并有助于集中注意力”。\n2. **土星对分水星的影响**：由于土星非常精确地对分水星，这赋予了主体“非凡的精神自控力和纪律性”的潜力。\n3. **冥王星连接的影响**：与冥王星的连接带来了“强迫性的求知欲、分析和挖掘信息的欲望”。\n4. **水星位于狮子座的表现**：水星落在狮子座表明主体会“以自己的知识为荣”，且“绝不想被认为无知”。\n5. **艺术兴趣分析**：结合土星落在第五宫，水星在狮子座显示了对“戏剧及一般艺术”的兴趣。\n6. **T型格局的负面特质**：该格局与“消极思考的倾向”、“苛刻的标准”以及“即使不存在也能嗅出老鼠（多疑）”有关。\n7. **年龄增长的影响**：随着年龄增长，这种格局可能导致主体变得“多疑到偏执的程度”，这无疑也受到了当时真正的阴谋和背叛的推波助澜。\n8. **身体协调性**：T型格局有利于“需要手眼协调的运动和其他活动”。\n9. **具体生活表现**：该格局与“对生孩子的执念”一致，同时也解释了“对文书工作的厌恶”和“令人敬畏的智力”。",
+    "variables": [
+      {
+        "name": "T-Square",
+        "type": "Aspect_Configuration",
+        "description": "星盘中形成的三分相与对分相结构"
+      },
+      {
+        "name": "Saturn_Oppose_Mercury",
+        "type": "Aspect",
+        "description": "土星与水星的对分相位"
+      },
+      {
+        "name": "Mercury_Sign",
+        "type": "Zodiac_Sign",
+        "description": "水星所在的星座（此处为狮子座）"
+      },
+      {
+        "name": "Saturn_House",
+        "type": "House",
+        "description": "土星所在的宫位（此处为第五宫）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation_Profile",
+    "result_template": "生成关于个体的心理特质（如自控力、强迫性分析）、行为倾向（如多疑、厌恶文书工作）及兴趣（如戏剧、运动）的综合解读。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "T型三角",
+      "相位解读"
+    ],
+    "importance": "high",
+    "case_study": "Henry VIII"
+  },
+  "schema_explanation": "添加了'case_study'字段以明确该知识单元基于亨利八世的实际案例推导，增强了具体应用场景的参考价值。"
+}

@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "uuid": "a538256b-37de-4312-b65b-55d5fb31b7d1",
+    "name": "星座配置解读规则（白羊座与天秤座）",
+    "source_ref": {
+      "chunk_id": "merged_chunk_a538256b_ba6f83de",
+      "book_index": 0,
+      "snippet": "Planets here are usually speeded up and operate in a more impulsive... Libra adds a quality of refinement to any planet..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "行星",
+      "宫头",
+      "本命盘中的行星"
+    ],
+    "prerequisites": [
+      "星盘数据",
+      "确认行星落入白羊座或宫头为白羊座",
+      "确认行星落入天秤座",
+      "确认宫头星座为天秤座"
+    ],
+    "constraints": [
+      "不适用于落入其他星座的行星",
+      "不适用于非天秤座配置的解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星位于白羊座 OR 宫头为白羊座) THEN 应用白羊座解读逻辑；IF (行星位于天秤座 OR 宫头位于天秤座) THEN 应用天秤座解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic_Decision_Tree",
+    "execution_body": "1. **白羊座配置解读**：\n   - **行星位于白羊座的行为模式**：\n     - 基本特征：行星运行通常会加速，并以更冲动、冒险、鲁莽、果断或勇敢的方式运作。\n     - 持续性：与行星相关的行动可能只是短暂的。\n     - 心理特质：为该行星关联的心理特质增添“大胆”的品质。\n     - 竞争性：任何位于此处的行星都会带有竞争的锋芒。\n     - 特殊例外（土星）：土星在白羊座可能会害怕竞争，既害怕得第一，也害怕不得第一。\n   - **白羊座位于宫头的生命领域**：\n     - 行为表现：显示我们可能表现出大胆、勇敢重新开始、竞争激烈的领域。\n     - 行动意愿：渴望行动，并可能能够激励他人采取行动。\n     - 行动模式：能够说出“我要做我想做的事，在我想做的时候做”的领域——先行动后思考。\n     - 功能定位：该宫位可能作为个人许多活动的发射台或起点。\n     - 实例分析：例如，白羊座在第七宫头可能意味着是伴侣或合伙关系的要求激励了一个人采取行动。\n\n2. **天秤座配置解读**：\n   - **行星位于天秤座的解读**：\n     - 基本特质：该行星会获得一种“精致”的品质。\n     - 核心议题：寻求某种形式的平衡是不可避免的问题。\n     - 关系角色：虽然下降点及其守护星占主导地位，但天秤座的行星在婚姻类型的关系中扮演“次要共征象”的角色。它们可能描述伴侣的某些方面，或者关系本身的某些方面。\n   - **天秤座位于宫头的解读**：\n     - 关系影响：伴侣和合伙事务可能会受到该宫位活动的影响。\n     - 寻找伴侣：有时该宫位指示在哪里可以找到伴侣（注：金星、火星或第七宫守护星的落位是更强的指标）。\n     - 生活领域：该宫位代表个人渴望分享、喜欢与他人合伙做事的生活领域。",
+    "variables": [
+      {
+        "name": "planet",
+        "type": "String",
+        "description": "落入白羊座的特定行星名称（如土星、火星等）"
+      },
+      {
+        "name": "house_cusp",
+        "type": "Integer",
+        "description": "白羊座所在的宫位序号"
+      },
+      {
+        "name": "planet_in_libra",
+        "type": "Object",
+        "description": "落入天秤座的行星"
+      },
+      {
+        "name": "house_cusp_libra",
+        "type": "Object",
+        "description": "天秤座所在的宫头"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "根据配置的星座（白羊座或天秤座），提供关于该行星或生命领域的详细描述。对于白羊座，描述其性格特征、行为模式（如冲动、竞争性）及潜在例外。对于天秤座，描述其平衡、精致感以及特定关系动态。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "白羊座",
+      "行星解读",
+      "星座解读",
+      "天秤座"
+    ],
+    "importance": "high",
+    "astrological_element": "Fire",
+    "astrological_category": "Sign_Placement_Interpretation"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs"
+}

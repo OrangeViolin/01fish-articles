@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "uuid": "34acb9c7-ade7-4522-be7a-ab6878aeba1b",
+    "name": "凯龙的解读指南及其他半人马星体",
+    "source_ref": {
+      "chunk_id": "chunk_0018",
+      "book_index": 0,
+      "snippet": "Do not expect to equate Chiron with healing/suffering... It is best not to try to interpret Chiron as one might a traditional planet."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Chiron",
+      "Pholus",
+      "Nessus",
+      "Natal Chart"
+    ],
+    "prerequisites": [
+      "Advanced Chart Interpretation"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF conducting a full chart reading involving minor planets/centaurs THEN use these guidelines"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 凯龙的解读方法论：\n   - 不要像水星对应沟通那样直接将凯龙等同于受苦/疗愈等主题。\n   - 不要像对待传统行星那样尝试解读凯龙。\n   - 态度：等待、观察、倾听、感知和感受，保持质疑和开放的心态。\n   - 目的：为‘显而易见’事物的显现留出沉思空间，这将通过宫位、星座和相位与凯龙的象征意义相连。\n   - 比喻：像收音机一样，必须调到正确的频率才能听到音乐。\n   - 最佳实践：随时间追踪凯龙的行运，特别是合相、四分相和对分相。\n2. 经典主题：\n   - ‘无法治愈的伤口’：无法逃避的情况，为多年的‘灵魂工作’提供素材。\n   - 解决方案：通过完全的共情和接受痛苦来消除痛苦。不再试图弄清楚或修复它，而是简单地让自己与体验同在。\n   - 个性：可能描述杰出之处，或像局外人、独行侠/游牧者的感觉。\n   - 心理分裂：象征因创伤、痛苦或缺乏理解/语言处理经验而被分裂/解离的自我部分。行运像经典的萨满‘灵魂 retrieval’过程。\n3. Pholus（福波斯/酒盖）：\n   - 发现：1992年。\n   - 机制：一个小事件引发连锁反应（内在或外在后果）。\n   - 神话：狄俄尼索斯圣酒的守护者。福波斯相关事件通常涉及事情失控（醉酒、混乱、暴力）。\n   - 应对：采取必要的行动，直到洪水退去、事情平息。\n   - 祖先层面：圣坛本应关闭四代，福布斯常突出祖先过程的释放（见证过去，承认祖先的痛苦）。\n4. Nessus（涅索斯）：\n   - 核心议题：滥用权力、无助感、被利用、被压迫（特别是少数群体文化）。\n   - 结果：真正结束那些难以理解的纽带。只有当努力与灵魂的深层时机协调一致时，才会导致深层释放。\n   - 身体症状：瘙痒和燃烧的皮肤（湿疹、荨麻疹、过敏）。\n   - 神话：试图绑架德伊阿妮拉，被赫拉克勒斯射伤。临死前给德伊阿妮拉毒血药水（谎称保证忠诚），最终烧死赫拉克勒斯。",
+    "variables": [
+      {
+        "name": "Interpretation Approach",
+        "type": "Method",
+        "description": "Wait/Look/Listen vs Traditional Planetary analysis"
+      },
+      {
+        "name": "Pholus",
+        "type": "Centaurs",
+        "description": "Chain reactions and ancestral release"
+      },
+      {
+        "name": "Nessus",
+        "type": "Centaurs",
+        "description": "Abuse of power, skin issues, deep endings"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation Strategy",
+    "result_template": "Apply an intuitive, open-ended approach to Chiron and track transits for soul retrieval; identify Pholus via失控 chain reactions and Nessus via abuse/endings themes."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "星盘解读",
+      "小行星",
+      "半人马小行星"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "Combines interpretation methodology with the specific attributes of related centaurs (Pholus/Nessus) to ensure coverage of the entire text chunk within 4 units."
+}

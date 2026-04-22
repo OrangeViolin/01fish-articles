@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "efe75d72-37f8-4554-8151-95c55fde29fb",
+    "name": "核心主题识别与星体强弱判断准则",
+    "source_ref": {
+      "chunk_id": "chunk_0066",
+      "book_index": 0,
+      "snippet": "The main life storylines will be shown by T-squares, Grand Crosses..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Planets (行星)",
+      "Aspects (相位)",
+      "Angles (四角)",
+      "Houses (宫位)"
+    ],
+    "prerequisites": [
+      "Accurate Birth Time (准确的出生时间，针对四角相关内容)"
+    ],
+    "constraints": [
+      "对于行运或推运可能不完全适用（特别是逆行规则）",
+      "需区分本命盘 与卜卦 盘的规则差异"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (在分析星盘细节 OR 寻找人生主线 OR 评估星体力量) THEN (应用此识别准则)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree|Heuristic",
+    "execution_body": "1. 识别主要人生主线 的征象：\n   - 相位格局：寻找T三角、大十字及其他紧密的相位组合。\n   - 紧密相位：寻找紧密的主要相位；查看星盘中'最紧密'的相位（所有类型）常能发现重要细节。\n   - 四角轴线：若出生时间准确，寻找合相四角（上升、天顶、下降、天底）的行星，以及与四角形成的紧密（尤其是困难）相位。\n   - 星群：寻找在星座和宫位中聚集的行星群。\n   - 显著失衡：\n     * 元素、性质 或相位类型的显著过剩或缺乏。\n     * 失衡像油画的'底色'，定调整个画面。\n     * 逻辑：若某物很多，必然缺乏其他东西。必须综合所有失衡因素来看。\n\n2. 识别需关注的重点星体：\n   - 位于自己守护星座的行星：'双倍剂量的能量'，类似'双重打击'。\n   - 位于自己守护宫位的行星：获得力量。\n   - 因任何原因'突出'的行星：\n     * 接收相位最多的行星。\n     * 最高的行星（离中天MC最近）。\n\n3. 过滤与忽略规则 (Ignore/Low Priority)：\n   - 宽容度大的三分相 和六分相。\n   - 福点 及所有其他阿拉伯点：虽有相关性，但优先级很低。\n   - 逆行行星：\n     * 在本命盘工作中通常最好忽略。\n     * 原因：水星每年逆行约2个月，木星约4个月，土星及外行星各约5个月。时间跨度长，不具备个人化或特异性。\n     * 例外：在推运或卜卦技术中非常重要。\n\n4. 整体核对清单：\n   - 正面（火风）vs 负面（水土）星座的侧重：暗示外向或内向人格。\n   - 最强和最弱的元素和性质。\n   - 上升星体：合相上升点的行星将施加强大影响。\n   - 角落行星：合相MC、下降点或IC的行星（虽不如上升点强，但需加权）。\n   - 孤立行星 和互容接纳。\n   - 其他尊贵 或陷落 原因。\n   - 特定星座的主导地位及 heavily tenanted houses (星体密集的宫位)。",
+    "variables": [
+      {
+        "name": "T-square",
+        "type": "Aspect Pattern",
+        "description": "T三角相位格局"
+      },
+      {
+        "name": "Grand Cross",
+        "type": "Aspect Pattern",
+        "description": "大十字相位格局"
+      },
+      {
+        "name": "Imbalance",
+        "type": "Distribution",
+        "description": "元素/性质的分布失衡"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value|Alert",
+    "result_template": "确定星盘中最强的影响力、主要人生故事线以及应被忽略的次要因素"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "星盘分析",
+      "行星力量",
+      "相位"
+    ],
+    "importance": "high",
+    "exclusion_list": "Retrogrades (Natal), Wide soft aspects"
+  },
+  "schema_explanation": "增加了'exclusion_list'明确指出在本命盘中应忽略的指标，这是该知识单元的核心过滤机制。"
+}

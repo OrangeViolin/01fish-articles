@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "0a79043f-3119-4746-901f-fe2784597ef8",
+    "name": "水星与语言意识发展",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "There can be no coming to consciousness without language."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "意识发展"
+    ],
+    "prerequisites": [
+      "理解语言与意识的关系"
+    ],
+    "constraints": [
+      "哲学性论述，非可测量指标"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析自我发展能力) THEN 考察水星与语言的关联"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "水星与语言、意识发展的关系：\n1. 神话依据：宙斯命赫尔墨斯协助命运女神创造字母表\n2. 语言与意识的关系：\n   - 没有语言就没有意识的觉醒\n   - 当我们知道某物的名称，就能与之对话\n   - 当我们能命名某物，就能开始理解它\n3. 应用实例：\n   - 儿童认出一只猫\n   - 成人识别正在经历的情绪（羞耻、嫉妒、悲伤）\n4. 理解的力量：\n   - 理解后可以原谅自己和他人\n   - 更清晰地理解处境提供前进方向\n5. 心理治疗被称为'谈话治疗'\n6. 赫尔墨斯能自由穿梭于：\n   - 凡人与神之间\n   - 上界与下界之间\n   - 这表明水星功能让我们能够接触潜意识\n7. 任何形式的心理探索和质疑都需要水星的参与",
+    "variables": [
+      {
+        "name": "语言能力",
+        "type": "能力",
+        "description": "命名和对话的能力"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "理解水星在意识发展和心理探索中的基础作用"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "发展心理学"
+    ],
+    "importance": "high",
+    "source_section": "Language, Consciousness and Understanding"
+  },
+  "schema_explanation": "语言与意识的关系是水星的深层心理学意义"
+}

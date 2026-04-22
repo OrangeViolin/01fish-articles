@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>头图E｜留白题字</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #181818;
+    padding: 72px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; gap: 12px; padding: 14px 22px;
+    background: rgba(8,8,8,.9);
+  }
+  button { border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .main-btn { background: #c44536; color: #fff; }
+  .sub-btn { background: #4d4d4d; color: #fff; }
+  .hint { margin-left: auto; color: rgba(255,255,255,.5); font-size: 13px; display: flex; align-items: center; }
+
+  .cover {
+    width: 900px; height: 383px; position: relative; overflow: hidden; border-radius: 10px;
+    background: linear-gradient(180deg, #f8f4e9 0%, #f4eddf 100%);
+    box-shadow: 0 20px 46px rgba(0,0,0,.34);
+  }
+  .paper, .mist, .frame, .wash-left, .wash-bottom { position: absolute; inset: 0; }
+  .paper {
+    background:
+      radial-gradient(circle at 18% 20%, rgba(132,122,102,.1), transparent 0 12%),
+      radial-gradient(circle at 82% 14%, rgba(122,112,94,.08), transparent 0 10%),
+      radial-gradient(circle at 76% 82%, rgba(116,110,92,.06), transparent 0 13%);
+  }
+  .mist {
+    background:
+      radial-gradient(ellipse at 72% 24%, rgba(255,255,255,.62), transparent 0 38%),
+      radial-gradient(ellipse at 62% 68%, rgba(255,255,255,.48), transparent 0 26%);
+    filter: blur(6px);
+  }
+  .wash-left::before {
+    content: ""; position: absolute; left: -12px; top: 36px; width: 274px; height: 212px;
+    background: radial-gradient(ellipse at 20% 50%, rgba(78,74,66,.22), transparent 0 46%);
+    filter: blur(2px);
+  }
+  .wash-left::after {
+    content: ""; position: absolute; left: 26px; top: 74px; width: 210px; height: 126px;
+    background: rgba(84,80,72,.12);
+    clip-path: polygon(0 100%, 10% 70%, 22% 78%, 34% 52%, 44% 58%, 58% 26%, 76% 46%, 100% 100%);
+  }
+  .wash-bottom::before {
+    content: ""; position: absolute; right: 40px; bottom: 36px; width: 320px; height: 104px;
+    background: rgba(98,94,84,.14);
+    clip-path: polygon(0 100%, 10% 70%, 24% 78%, 40% 42%, 54% 52%, 70% 28%, 86% 42%, 100% 100%);
+  }
+  .branch {
+    position: absolute; left: 0; top: 0; width: 260px; height: 150px;
+  }
+  .branch::before, .branch::after {
+    content: ""; position: absolute; background: rgba(66,62,55,.52); border-radius: 3px;
+    transform-origin: left center;
+  }
+  .branch::before { left: 8px; top: 48px; width: 166px; height: 4px; transform: rotate(-14deg); }
+  .branch::after { left: 110px; top: 78px; width: 98px; height: 3px; transform: rotate(18deg); }
+  .leaf { position: absolute; width: 8px; height: 15px; background: rgba(66,62,54,.58); border-radius: 100% 20% 100% 20%; }
+  .frame { inset: 12px; border: 1px solid rgba(72,68,60,.14); border-radius: 8px; }
+  .brand {
+    position: absolute; left: 22px; bottom: 18px; display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: rgba(70,74,65,.38); letter-spacing: 1px;
+  }
+  .brand-mark { width: 22px; height: 22px; border: 1.4px solid rgba(70,74,65,.28); border-radius: 50%; position: relative; }
+  .brand-mark::before {
+    content: ""; position: absolute; left: 5px; top: 8px; width: 9px; height: 5px; background: #c44536; border-radius: 50% 55% 55% 50%;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; left: 2px; top: 8px; border-top: 2px solid transparent; border-bottom: 2px solid transparent; border-right: 4px solid #c44536;
+  }
+  .title-wrap {
+    position: absolute; left: 304px; top: 78px; width: 506px;
+  }
+  .top-note {
+    font-size: 12px; letter-spacing: 6px; color: rgba(84,78,68,.48); margin-bottom: 18px;
+  }
+  .title {
+    font-size: 34px; line-height: 1.75; color: #2e2922; font-weight: 700;
+  }
+  .red-line { width: 46px; height: 3px; background: #c44536; margin: 14px 0 16px; border-radius: 3px; }
+  .desc {
+    font-size: 15px; line-height: 2; color: rgba(64,60,52,.72);
+  }
+  .seal {
+    position: absolute; right: 58px; top: 44px; width: 50px; height: 50px; border: 2px solid rgba(196,69,54,.74);
+    color: #c44536; border-radius: 6px; transform: rotate(5deg);
+    display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-size: 15px; letter-spacing: 3px; font-weight: 700;
+    background: rgba(255,250,240,.3);
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="main-btn" onclick="downloadCover('main')">下载头图 900×383</button>
+    <button class="sub-btn" onclick="downloadCover('square')">下载次图 200×200</button>
+    <div class="hint">古风版E · 留白更大，像一张题字海报</div>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="paper"></div>
+    <div class="mist"></div>
+    <div class="wash-left"></div>
+    <div class="wash-bottom"></div>
+    <div class="branch"></div>
+    <div class="leaf" style="left:48px;top:68px;transform:rotate(28deg);"></div>
+    <div class="leaf" style="left:62px;top:86px;transform:rotate(4deg);"></div>
+    <div class="leaf" style="left:84px;top:74px;transform:rotate(-10deg);"></div>
+    <div class="leaf" style="left:136px;top:92px;transform:rotate(18deg);"></div>
+    <div class="leaf" style="left:150px;top:104px;transform:rotate(48deg);"></div>
+    <div class="frame"></div>
+    <div class="seal">有点上头</div>
+    <div class="title-wrap">
+      <div class="top-note">把命运写成游戏</div>
+      <div class="title">任意传记变游戏，我用AI玩儿了<br>韩愈和武则天人生剧本，有点上头</div>
+      <div class="red-line"></div>
+      <div class="desc">你不再只是读一个人的故事。<br>你会被推到那个节点前，替 Ta 选，替 Ta 犹豫，替 Ta 承担。</div>
+    </div>
+    <div class="brand"><div class="brand-mark"></div><span>01fish · blank poster</span></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover(type) {
+      const el = document.getElementById('cover');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+      if (type === 'square') {
+        const size = 400;
+        const sx = (canvas.width - size) / 2;
+        const sy = (canvas.height - size) / 2;
+        const c2 = document.createElement('canvas');
+        c2.width = size; c2.height = size;
+        c2.getContext('2d').drawImage(canvas, sx, sy, size, size, 0, 0, size, size);
+        c2.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版E_次图.png'), 'image/png');
+      } else {
+        canvas.toBlob(blob => saveAs(blob, '任意传记变游戏_古风版E_头图.png'), 'image/png');
+      }
+    }
+  </script>
+</body>
+</html>

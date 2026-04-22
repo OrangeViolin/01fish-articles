@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "18cf6f1b-5e3a-4602-b042-bfa116d8d540",
+    "name": "土星在金牛座的资源与价值课题",
+    "source_ref": {
+      "chunk_id": "chunk_0162",
+      "book_index": 0,
+      "snippet": "The lessons of Saturn in Taurus are often concerned with ownership... a strong need to accomplish something tangible."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星本命盘",
+      "土星位于金牛座的人"
+    ],
+    "prerequisites": [
+      "确认本命盘中土星落入金牛座"
+    ],
+    "constraints": [
+      "世俗预测部分主要针对行运，个人解读部分主要针对本命盘"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (土星位于金牛座) THEN 分析经济观、所有权感及物质成就模式"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 世俗与个人层面区分：\n   - 世俗/行运层面：土星经过金牛座时，对农民、陶工及所谓的金牛座行业从业者可能是一个困难时期。\n   - 个人层面：通常与“缓慢而稳定的经济增长”相关联。\n\n2. 经济心理与恐惧：\n   - 核心恐惧：深层存在对贫穷的恐惧，导致对资源的极度谨慎。\n   - 生产力焦虑：恐惧不富有成效，有强烈的完成“有形/实质性”成就的需求。\n   - 金钱态度：无论决定持有还是捐赠，通常对金钱都非常小心。因对拥有或未谨慎使用金钱的内疚感，可能表现出某种“吝啬”特质。\n\n3. 所有权与价值课题：\n   - 束缚感：个体可能感觉生活选择受限，仿佛因“物质匮乏”或“物质过剩”而身陷囹圄。\n   - 核心任务：需要精确界定自己重视什么，以及在更广泛背景下自己“值”多少。\n   - 背景差异：虽然有些人可能有经济拮据的背景，但相反的情况（富裕背景）也很常见。\n\n4. 性格组合与稳定性：\n   - 特质融合：金牛座（迟缓/稳重）+ 土星（沉重）= 进一步增强稳定性、耐心、极度的现实主义和目标坚定性。\n\n5. 物质掌控与职业方向：\n   - 物质控制力：具备对材料进行严密控制并赋予其结构和形态的能力。\n   - 适合行业：建筑、建筑学和设计。\n   - 照顾者角色：可能承担以某种方式“养活国家”的责任，或负责他人的物质/经济环境。\n   - 具体职位：司库、会计、慈善家（常见配置）。\n\n6. 家庭影响：\n   - 父亲形象：父亲可能过度关注经济问题，或者有时过度关注感官享乐。",
+    "variables": [
+      {
+        "name": "经济观念",
+        "type": "Economic_Mindset",
+        "description": "缓慢但稳定，伴随匮乏恐惧"
+      },
+      {
+        "name": "束缚感来源",
+        "type": "Constraint_Source",
+        "description": "物质匮乏或物质过剩"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "描述个体的物质安全感、价值观建立、金钱管理方式及相关的职业倾向"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落座",
+      "物质资源"
+    ],
+    "importance": "high",
+    "planet_sign": "Saturn in Taurus"
+  },
+  "schema_explanation": "custom_attributes中添加了planet_sign以明确占星语境下的具体配置"
+}

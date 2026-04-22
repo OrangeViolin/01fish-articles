@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "26cceedb-94c0-44cf-81b7-22b8eedbb8f3",
+    "name": "土星在双鱼座的占星解读",
+    "source_ref": {
+      "chunk_id": "chunk_0112",
+      "book_index": 0,
+      "snippet": "This is a gentle Saturn placement with not very many boundaries."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中土星落在双鱼座位置的个体"
+    ],
+    "prerequisites": [
+      "需要确认土星在出生图中的星座位置为双鱼座"
+    ],
+    "constraints": [
+      "需结合其他星盘因素综合判断，不可单独作为定论依据"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (出生图中土星位于双鱼座) THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "土星在双鱼座的综合解读框架：\n\n【基本特质】\n- 这是一个温和的土星位置，边界感不强\n- 个体倾向于突破任何施加于其行为上的规则或限制\n\n【行为倾向】\n- 自律能力通常不强，可能想要逃避规则和管制\n- 可能存在时间观念较差的问题\n- 对需要高标准边界维护或设立的生活领域缺乏兴趣\n\n【正面潜能】\n- 土星与双鱼座的结合可在艺术领域形成卓越的纪律性\n- 若星盘显示相关兴趣，可形成强大的精神修行纪律\n- 对精神事务持开放态度，但可能同时存在过度开放的恐惧\n- 能够设定冥想时间并真正付诸实践\n- 对音乐产业从业者是有利位置\n- 许多杰出演员拥有此配置，因为较灵活的边界更易于进入他人角色的心理世界\n\n【负面风险】\n- 薄弱的边界可能导致个体特别容易被引导或操控，陷入违背意愿或自身利益的境地\n- 容易对可能并非其责任的事务感到内疚\n- 可能存在对混乱的恐惧和/或对失控情境的厌恶\n\n【人生课题】\n- 此位置的课题通常涉及牺牲与接纳\n- 要求以某种方式展现谦卑\n- 可能需要承担在各种情境和背景下清理混乱的责任\n\n【家庭背景关联】\n- 通常存在一位曾是受害者（可能因酗酒）或因某种原因无法应对的父母\n- 个体可能最终承担起照顾他们的责任\n- 若其他因素吻合，父亲可能软弱或缺席\n\n【特殊警示】\n- 此配置有时表明个体可能比常人更易受到酒精的负面影响",
+    "variables": [
+      {
+        "name": "土星位置",
+        "type": "星座",
+        "description": "土星在出生图中的星座位置"
+      },
+      {
+        "name": "其他星盘因素",
+        "type": "综合配置",
+        "description": "用于验证和修正解读的其他占星要素"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供关于个体性格特质、行为模式、潜能发展、风险警示、人生课题及家庭背景关联的全面占星解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星位置解读",
+      "土星",
+      "双鱼座",
+      "星座对比"
+    ],
+    "importance": "high",
+    "interpretation_nature": "原型与象征性解读",
+    "applicability_scope": "个人出生图分析"
+  },
+  "schema_explanation": "添加interpretation_nature和applicability_scope字段以区分占星解读的象征性质与适用范围，避免被误解为确定性预测"
+}

@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "f6ceacb2-9f2c-4f9a-b142-dc35fde4bd83",
+    "name": "水瓶座行星与宫位解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0169",
+      "book_index": 0,
+      "snippet": "Personal planets tend to operate in a more unorthodox, atypical, independent manner..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人行星落入水瓶座",
+      "水瓶座位于宫头"
+    ],
+    "prerequisites": [
+      "行星性质认知",
+      "宫位含义理解"
+    ],
+    "constraints": [
+      "仅适用于水瓶座位置"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读行星在水瓶座或水瓶座在宫头) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 行星在水瓶座解读：\n   - 个人行星(personal planets)在水瓶座时以更非正统、非典型、独立、非传统的方式运作\n   - 就该行星所象征的领域而言，个人倾向于走自己的路\n   - 不论社会其他成员是否认可\n\n2. 水瓶座在宫头解读：\n   - 朋友通常在相关宫位活动中占重要地位\n   - 具体示例：\n     * 第七宫宫头：朋友可成为终身伴侣，反之亦然\n     * 第三宫宫头：暗示笔友关系\n   - 朋友主题贯穿该宫位事务",
+    "variables": [
+      {
+        "name": "行星/宫位",
+        "type": "mixed",
+        "description": "具体行星或宫位位置"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供行星在水瓶座或水瓶座宫头的解读指引"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星解读",
+      "宫位解读",
+      "水瓶座"
+    ],
+    "importance": "medium",
+    "interpretation_category": "chart_placement"
+  },
+  "schema_explanation": "添加interpretation_category字段以分类星盘配置解读知识"
+}

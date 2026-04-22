@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "c84e537f-b3e1-4d77-bf16-a30af6f53dbd",
+    "name": "疟疾针刺时机与禁忌",
+    "source_ref": {
+      "chunk_id": "chunk_0016",
+      "book_index": 0,
+      "snippet": "无刺熇熇之热，无刺浑浑之脉...疟之且发也...坚束其处"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "疟疾患者"
+    ],
+    "prerequisites": [
+      "准备进行针刺治疗"
+    ],
+    "constraints": [
+      "必须避开疟疾发作的高峰期"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要治疗疟疾) THEN (选择在发作前进行，避开发作盛时)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 治疗时机（攻之奈何）：\n   - 最佳时机：疟之且发也，阴阳之且移也，必从四末始。在疟疾即将发作、阴阳之气尚未相并之时。\n   - 操作方法：先其时坚束其处（四肢末端），令邪气不得入，阴气不得出。\n   - 针刺操作：审候见之，在孙络盛坚而血者皆取之。\n2. 治疗禁忌（三不刺）：\n   - 无刺熇熇之热：不要在热势极盛时针刺。\n   - 无刺浑浑之脉：不要在脉搏混乱时针刺。\n   - 无刺漉漉之汗：不要在大汗出时针刺。\n   - 原因：此皆为病逆，未可治也。工不能治其已发，为其气逆也。\n3. 治愈标准：\n   - 真气得安，邪气乃亡。\n   - 诸汗者，至其所胜日汗出也。",
+    "variables": [
+      {
+        "name": "发作状态",
+        "type": "string",
+        "description": "且发、已发（盛时）"
+      },
+      {
+        "name": "脉象状态",
+        "type": "string",
+        "description": "浑浑（混乱）或平静"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "指导在疟疾发作前进行干预，并明确禁止在发作高峰期针刺"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸禁忌",
+      "疟疾",
+      "预防"
+    ],
+    "importance": "high",
+    "source_chapter": "疟论篇第三十五"
+  },
+  "schema_explanation": "规定了疟疾针刺的具体操作时机（发作前）、辅助手段（束四肢）以及严格的治疗禁忌（高热、脉乱、大汗时禁针）。"
+}

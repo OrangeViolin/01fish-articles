@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>文章配图 · 23年前我做了一只龙虾叫Yesir</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#111; display:flex; flex-direction:column; align-items:center;
+  padding:70px 20px 80px; gap:10px;
+  font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+.toolbar {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(17,17,17,0.95); backdrop-filter:blur(10px);
+  padding:12px 20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.toolbar button { padding:8px 18px; border-radius:8px; border:none; cursor:pointer; font-size:13px; font-weight:600; }
+.btn-p { background:#C44536; color:#fff; }
+.btn-p:hover { background:#d95545; }
+.btn-s { background:rgba(255,255,255,0.1); color:#fff; }
+.btn-s:hover { background:rgba(255,255,255,0.2); }
+
+.slide-label { color:rgba(255,255,255,0.28); font-size:12px; width:800px; text-align:left; padding:2px 0; }
+.slide { width:800px; position:relative; overflow:hidden; border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,0.5); flex-shrink:0; }
+.dark { background:#1A3328; }
+.light { background:#F2EDE3; }
+
+/* Brand */
+.brand { position:absolute; top:18px; left:22px; z-index:10; display:flex; align-items:center; gap:6px; }
+.bn-d { font-size:10px; font-weight:700; letter-spacing:2px; color:rgba(255,255,255,0.28); text-transform:uppercase; }
+.bn-l { font-size:10px; font-weight:700; letter-spacing:2px; color:rgba(26,51,40,0.28); text-transform:uppercase; }
+.pg-d { position:absolute; bottom:16px; right:20px; font-size:11px; color:rgba(255,255,255,0.18); font-weight:600; }
+.pg-l { position:absolute; bottom:16px; right:20px; font-size:11px; color:rgba(26,51,40,0.18); font-weight:600; }
+
+.tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:2px; padding:4px 12px; border-radius:4px; text-transform:uppercase; }
+.tag-d { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.38); }
+.tag-l { background:rgba(26,51,40,0.07); color:rgba(26,51,40,0.38); }
+
+.content { padding:22px 30px 32px; }
+
+.h1-d { font-size:23px; font-weight:900; color:#F2EDE3; margin-top:10px; margin-bottom:5px; line-height:1.25; }
+.h1-l { font-size:23px; font-weight:900; color:#1A3328; margin-top:10px; margin-bottom:5px; line-height:1.25; }
+.sub-d { font-size:13px; color:rgba(255,255,255,0.38); margin-bottom:22px; line-height:1.55; }
+.sub-l { font-size:13px; color:rgba(26,51,40,0.38); margin-bottom:22px; line-height:1.55; }
+.red { color:#C44536; }
+
+.insight-d {
+  margin-top:18px; border-radius:8px; padding:12px 18px;
+  background:rgba(196,69,54,0.09); border-left:3px solid #C44536;
+  font-size:13px; color:rgba(255,255,255,0.68); line-height:1.65;
+}
+.insight-l {
+  margin-top:18px; border-radius:8px; padding:12px 18px;
+  background:rgba(196,69,54,0.07); border-left:3px solid #C44536;
+  font-size:13px; color:rgba(26,51,40,0.7); line-height:1.65;
+}
+
+/* ====== SLIDE 1: Architecture ====== */
+.arch-section { margin-bottom:14px; }
+.arch-year-row { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+.arch-year-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 12px; border-radius:20px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+}
+.arch-year-badge .yr-num { font-size:14px; font-weight:900; font-family:monospace; color:#F2EDE3; }
+.arch-year-badge .yr-tag { font-size:9px; letter-spacing:1px; color:rgba(255,255,255,0.4); }
+.arch-year-badge.hi { background:rgba(196,69,54,0.1); border-color:rgba(196,69,54,0.3); }
+.arch-year-badge.hi .yr-num { color:#C44536; }
+.arch-year-badge.hi .yr-tag { color:rgba(196,69,54,0.6); }
+.arch-flow { display:flex; align-items:center; gap:0; flex:1; }
+.arch-box { flex:1; border-radius:7px; padding:11px 14px; border:1.5px solid; }
+.arch-box-a { background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.09); }
+.arch-box-b { background:rgba(196,69,54,0.09); border-color:rgba(196,69,54,0.22); }
+.arch-box-label { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:3px; }
+.arch-box-label-a { color:rgba(255,255,255,0.28); }
+.arch-box-label-b { color:rgba(196,69,54,0.7); }
+.arch-box-name { font-size:14px; font-weight:800; color:#F2EDE3; }
+.arch-box-detail { font-size:11px; color:rgba(255,255,255,0.38); margin-top:2px; }
+.arch-arrow { color:rgba(255,255,255,0.22); font-size:20px; padding:0 10px; flex-shrink:0; }
+.arch-divider { width:100%; height:1px; background:rgba(255,255,255,0.07); margin:14px 0; }
+
+/* ====== SLIDE 2: Meme ====== */
+.meme-top { display:flex; gap:24px; align-items:flex-start; margin-bottom:20px; }
+.meme-word { font-size:80px; font-weight:900; color:#C44536; font-family:'SF Mono',monospace; line-height:1; padding-right:24px; border-right:2px solid rgba(196,69,54,0.2); flex-shrink:0; }
+.meme-right { flex:1; }
+.meme-latin { font-size:10px; color:rgba(26,51,40,0.38); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px; }
+.meme-quote { font-size:12px; color:rgba(26,51,40,0.58); line-height:1.75; font-style:italic; border-left:2px solid rgba(196,69,54,0.3); padding-left:12px; margin-bottom:14px; }
+.meme-why { font-size:14.5px; color:#1A3328; font-weight:700; line-height:1.55; }
+.fields-label { font-size:10px; color:rgba(26,51,40,0.35); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; margin-top:18px; }
+.fields-row { display:flex; flex-wrap:wrap; gap:7px; }
+.field-pill { font-size:10px; padding:4px 11px; border-radius:12px; background:rgba(26,51,40,0.06); border:1px solid rgba(26,51,40,0.14); color:rgba(26,51,40,0.55); font-family:'SF Mono',monospace; }
+.field-pill.k { background:rgba(196,69,54,0.08); border-color:rgba(196,69,54,0.2); color:#C44536; font-weight:700; }
+
+/* ====== SLIDE 3: VS ====== */
+.vs-layout { display:grid; grid-template-columns:1fr 56px 1fr; gap:12px; }
+.vs-header { font-size:12px; font-weight:900; letter-spacing:0.5px; padding:8px 14px; border-radius:6px; text-align:center; margin-bottom:12px; }
+.vs-h-old { background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.45); }
+.vs-h-new { background:rgba(196,69,54,0.12); color:#C44536; }
+.vs-center { display:flex; align-items:center; justify-content:center; padding-top:36px; }
+.vs-vs { font-size:11px; font-weight:700; color:rgba(255,255,255,0.18); letter-spacing:2px; }
+.vs-item { border-radius:6px; padding:10px 13px; margin-bottom:8px; font-size:11.5px; line-height:1.55; }
+.vs-item-label { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:3px; opacity:0.45; }
+.vs-item-old { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:rgba(255,255,255,0.58); }
+.vs-item-new { background:rgba(196,69,54,0.08); border:1px solid rgba(196,69,54,0.15); color:rgba(255,255,255,0.72); }
+.vs-insight { margin-top:16px; text-align:center; font-size:14px; font-weight:700; color:rgba(255,255,255,0.45); }
+.vs-insight .punch { color:#C44536; }
+
+/* ====== SLIDE 4: 4 Constants ====== */
+.grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.const-card { border-radius:10px; padding:18px 16px; background:rgba(26,51,40,0.06); border:1.5px solid rgba(26,51,40,0.1); }
+.const-num { font-size:28px; font-weight:900; color:#C44536; font-family:monospace; line-height:1; margin-bottom:6px; }
+.const-name { font-size:16px; font-weight:900; color:#1A3328; margin-bottom:4px; }
+.const-code { font-size:10px; font-family:'SF Mono',monospace; color:rgba(26,51,40,0.4); background:rgba(26,51,40,0.05); border-radius:4px; padding:2px 7px; width:fit-content; margin-bottom:6px; }
+.const-desc { font-size:12px; color:rgba(26,51,40,0.52); line-height:1.55; }
+
+/* ====== SLIDE 5: Rigid vs Flexible ====== */
+.flex-split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.flex-col { border-radius:10px; padding:18px 16px; }
+.flex-col-old { background:rgba(255,255,255,0.04); border:1.5px solid rgba(255,255,255,0.09); }
+.flex-col-new { background:rgba(196,69,54,0.08); border:1.5px solid rgba(196,69,54,0.18); }
+.flex-header { text-align:center; margin-bottom:14px; }
+.flex-year { font-size:12px; font-weight:700; font-family:monospace; letter-spacing:1px; margin-bottom:4px; }
+.flex-year-old { color:rgba(255,255,255,0.35); }
+.flex-year-new { color:#C44536; }
+.flex-title { font-size:20px; font-weight:900; }
+.flex-title-old { color:rgba(255,255,255,0.7); }
+.flex-title-new { color:#F2EDE3; }
+.flex-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+.flex-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; margin-top:6px; }
+.flex-dot-old { background:rgba(255,255,255,0.25); }
+.flex-dot-new { background:#C44536; }
+.flex-text { font-size:12.5px; line-height:1.55; }
+.flex-text-old { color:rgba(255,255,255,0.5); }
+.flex-text-new { color:rgba(255,255,255,0.72); }
+
+/* ====== SLIDE 6: 8 Principles ====== */
+.grid-8 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.p-card { border-radius:8px; padding:13px 14px; background:rgba(26,51,40,0.06); border:1.5px solid rgba(26,51,40,0.1); display:flex; gap:10px; }
+.p-left { flex-shrink:0; }
+.p-num { font-size:11px; font-weight:900; color:#C44536; font-family:monospace; width:22px; height:22px; display:flex; align-items:center; justify-content:center; border-radius:4px; background:rgba(196,69,54,0.08); }
+.p-right { flex:1; min-width:0; }
+.p-name { font-size:14px; font-weight:900; color:#1A3328; margin-bottom:2px; }
+.p-desc { font-size:11px; color:rgba(26,51,40,0.52); line-height:1.5; }
+
+/* ====== SLIDE 7 & 8: Reason list ====== */
+.reason-list { display:flex; flex-direction:column; gap:12px; }
+.reason-item { display:flex; gap:14px; align-items:flex-start; }
+.reason-num { font-size:20px; font-weight:900; font-family:monospace; flex-shrink:0; width:30px; text-align:right; }
+.reason-num-d { color:rgba(255,255,255,0.2); }
+.reason-num-l { color:rgba(26,51,40,0.15); }
+.reason-body { flex:1; border-radius:8px; padding:12px 16px; }
+.reason-body-d { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); }
+.reason-body-l { background:rgba(26,51,40,0.05); border:1px solid rgba(26,51,40,0.1); }
+.reason-title { font-size:15px; font-weight:900; margin-bottom:3px; }
+.reason-title-d { color:#F2EDE3; }
+.reason-title-l { color:#1A3328; }
+.reason-desc { font-size:12px; line-height:1.6; }
+.reason-desc-d { color:rgba(255,255,255,0.45); }
+.reason-desc-l { color:rgba(26,51,40,0.52); }
+
+/* ====== SLIDE 9: Knowledge spiral ====== */
+.kn-thickness-row { display:flex; justify-content:space-between; margin-bottom:10px; }
+.kn-t-label { font-size:10px; color:rgba(255,255,255,0.22); letter-spacing:1.5px; text-transform:uppercase; }
+.kn-bars { display:flex; align-items:flex-end; gap:0; height:100px; }
+.kn-col { flex:1; display:flex; flex-direction:column; align-items:center; }
+.kn-bar { width:68%; border-radius:4px 4px 0 0; }
+.kn-bar-cyc   { height:88px; background:rgba(196,69,54,0.55); }
+.kn-bar-owl   { height:58px; background:rgba(196,69,54,0.42); }
+.kn-bar-kg    { height:22px; background:rgba(255,255,255,0.15); }
+.kn-bar-skill { height:78px; background:rgba(196,69,54,0.60); }
+.kn-baseline { height:2px; background:rgba(255,255,255,0.1); margin-bottom:14px; }
+.kn-arrow-row { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+.kn-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.kn-dot-red { background:#C44536; opacity:0.7; }
+.kn-dot-grey { background:rgba(255,255,255,0.2); }
+.kn-conn { flex:1; height:1.5px; }
+.kn-conn-red { background:rgba(196,69,54,0.35); }
+.kn-conn-grey { background:rgba(255,255,255,0.08); }
+.kn-labels { display:flex; gap:0; }
+.kn-label { flex:1; text-align:center; padding:0 4px; }
+.kn-yr { font-size:10px; color:#C44536; font-weight:700; font-family:monospace; }
+.kn-name { font-size:12px; font-weight:900; color:#F2EDE3; margin:3px 0; }
+.kn-sub { font-size:9.5px; color:rgba(255,255,255,0.35); line-height:1.45; }
+.kn-bottom-box { margin-top:16px; border-radius:8px; padding:12px 18px; background:rgba(196,69,54,0.09); border:1px solid rgba(196,69,54,0.2); text-align:center; font-size:13px; color:rgba(255,255,255,0.65); line-height:1.65; }
+.kn-bottom-box strong { color:#C44536; }
+
+/* ====== SLIDE 10: Future architecture ====== */
+.future-arch { display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:20px; }
+.future-row { display:flex; align-items:center; gap:0; width:100%; }
+.future-box { flex:1; border-radius:7px; padding:12px 14px; text-align:center; }
+.future-box-a { background:rgba(26,51,40,0.06); border:1.5px solid rgba(26,51,40,0.12); }
+.future-box-b { background:rgba(196,69,54,0.08); border:1.5px solid rgba(196,69,54,0.2); }
+.future-box-c { background:rgba(196,69,54,0.12); border:2px solid rgba(196,69,54,0.3); }
+.future-box-name { font-size:14px; font-weight:900; color:#1A3328; }
+.future-box-name-r { font-size:14px; font-weight:900; color:#C44536; }
+.future-box-detail { font-size:10.5px; color:rgba(26,51,40,0.45); margin-top:2px; }
+.future-arrow { color:rgba(26,51,40,0.2); font-size:20px; padding:0 12px; flex-shrink:0; }
+.future-arrow-v { color:rgba(26,51,40,0.2); font-size:20px; padding:4px 0; }
+.future-dirs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:4px; }
+.future-dir { border-radius:8px; padding:14px; background:rgba(26,51,40,0.06); border:1.5px solid rgba(26,51,40,0.1); }
+.future-dir-num { font-size:10px; font-weight:800; color:#C44536; font-family:monospace; margin-bottom:4px; }
+.future-dir-name { font-size:14px; font-weight:900; color:#1A3328; margin-bottom:4px; }
+.future-dir-desc { font-size:11px; color:rgba(26,51,40,0.52); line-height:1.55; }
+
+/* Brand SVG template */
+.brand-svg-d { fill:none; }
+.brand-svg-d circle, .brand-svg-d line, .brand-svg-d path { stroke:rgba(255,255,255,0.35); }
+.brand-svg-l circle, .brand-svg-l line, .brand-svg-l path { stroke:rgba(26,51,40,0.3); }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn-p" onclick="downloadAll()">⬇ 全部下载 ZIP（10张）</button>
+  <button class="btn-s" onclick="downloadOne(0)">1</button>
+  <button class="btn-s" onclick="downloadOne(1)">2</button>
+  <button class="btn-s" onclick="downloadOne(2)">3</button>
+  <button class="btn-s" onclick="downloadOne(3)">4</button>
+  <button class="btn-s" onclick="downloadOne(4)">5</button>
+  <button class="btn-s" onclick="downloadOne(5)">6</button>
+  <button class="btn-s" onclick="downloadOne(6)">7</button>
+  <button class="btn-s" onclick="downloadOne(7)">8</button>
+  <button class="btn-s" onclick="downloadOne(8)">9</button>
+  <button class="btn-s" onclick="downloadOne(9)">10</button>
+</div>
+
+<!-- ========== 1. 两只龙虾的蓝图 (dark) ========== -->
+<div class="slide-label">配图1 · 放在「一、两只龙虾的共同蓝图」之后</div>
+<div class="slide dark" id="slide-0">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.35)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-d">01fish</span></div>
+  <div class="pg-d">1/10</div>
+  <div class="content">
+    <span class="tag tag-d">ARCHITECTURE</span>
+    <div class="h1-d">两只龙虾，同一张蓝图</div>
+    <div class="sub-d">23年间换了名字、换了武器，但骨架完全相同</div>
+    <div class="arch-section">
+      <div class="arch-year-row">
+        <div class="arch-year-badge"><span class="yr-num">2003</span><span class="yr-tag">YESIR · Java</span></div>
+        <div class="arch-flow">
+          <div class="arch-box arch-box-a"><div class="arch-box-label arch-box-label-a">INPUT</div><div class="arch-box-name">Importer</div><div class="arch-box-detail">RSS · POP3 · NNTP · Google SOAP</div></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box arch-box-b"><div class="arch-box-label arch-box-label-b">CORE</div><div class="arch-box-name">Meme</div><div class="arch-box-detail">统一信息单元 · Dublin Core</div></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box arch-box-a"><div class="arch-box-label arch-box-label-a">OUTPUT</div><div class="arch-box-name">Exporter</div><div class="arch-box-detail">RSS · Email · 文件系统</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="arch-divider"></div>
+    <div class="arch-section">
+      <div class="arch-year-row">
+        <div class="arch-year-badge hi"><span class="yr-num">2026</span><span class="yr-tag">OPENCLAW · LLM</span></div>
+        <div class="arch-flow">
+          <div class="arch-box arch-box-a"><div class="arch-box-label arch-box-label-a">INPUT</div><div class="arch-box-name">外部服务接入</div><div class="arch-box-detail">Gmail · Calendar · Slack · Discord</div></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box arch-box-b"><div class="arch-box-label arch-box-label-b">CORE</div><div class="arch-box-name">Agent 上下文</div><div class="arch-box-detail">LLM 统一理解 · 结构化自然语言</div></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box arch-box-a"><div class="arch-box-label arch-box-label-a">OUTPUT</div><div class="arch-box-name">外部服务输出</div><div class="arch-box-detail">回复 · 创建事件 · 发消息</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-d">两者解决的是同一个问题：<strong>人的信息散落在无数个互不相通的平台上，需要一个代理把它们连起来。</strong>名字换了，问题没变。</div>
+  </div>
+</div>
+
+
+<!-- ========== 2. Meme 概念 (light) ========== -->
+<div class="slide-label">配图2 · 放在「二、为什么最核心的数据单元叫Meme」之后</div>
+<div class="slide light" id="slide-1">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-l">01fish</span></div>
+  <div class="pg-l">2/10</div>
+  <div class="content">
+    <span class="tag tag-l">NAMING · CONCEPT</span>
+    <div class="h1-l">为什么不叫 Message，叫 <span class="red">Meme</span></div>
+    <div class="sub-l">命名不是随意的——这个词精确描述了系统的本质</div>
+    <div class="meme-top">
+      <div class="meme-word">Meme</div>
+      <div class="meme-right">
+        <div class="meme-latin">来源 · Richard Dawkins《自私的基因》1976</div>
+        <div class="meme-quote">"An element of culture that may be considered to be passed on by non-genetic means, esp. imitation."<br>——基因是生物信息的复制单元，meme 是文化信息的复制单元。</div>
+        <div class="meme-why">一封邮件、一条 RSS、一篇新闻——都是在互联网上流动的文化信息单元。<br>Yesir 不只是搬运数据，它是一台 <span class="red">meme 传播加速器</span>。</div>
+      </div>
+    </div>
+    <div class="fields-label">Meme 类的 15 个字段（基于 Dublin Core 元数据标准）</div>
+    <div class="fields-row">
+      <div class="field-pill k">title</div><div class="field-pill k">creator</div><div class="field-pill k">date</div><div class="field-pill k">content</div>
+      <div class="field-pill">subject</div><div class="field-pill">description</div><div class="field-pill">source</div><div class="field-pill">category</div>
+      <div class="field-pill">publisher</div><div class="field-pill">contributor</div><div class="field-pill">type</div><div class="field-pill">format</div>
+      <div class="field-pill">identifier</div><div class="field-pill">language</div><div class="field-pill">relation</div>
+    </div>
+    <div class="insight-l">1.0.0 版叫 <code style="font-family:monospace;font-size:12px;background:rgba(26,51,40,0.06);padding:2px 6px;border-radius:3px;">Mail</code>——只处理邮件。泛化后，<span class="red">Meme 完美表达了这个抽象</span>。</div>
+  </div>
+</div>
+
+
+<!-- ========== 3. 语义网 vs LLM (dark) ========== -->
+<div class="slide-label">配图3 · 放在「三、从语义网到大语言模型」之后</div>
+<div class="slide dark" id="slide-2">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.35)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-d">01fish</span></div>
+  <div class="pg-d">3/10</div>
+  <div class="content">
+    <span class="tag tag-d">COMPARISON</span>
+    <div class="h1-d">同一个目的地，不同的路径</div>
+    <div class="sub-d">感知 → 理解 → 行动，agent 核心循环 23年没变</div>
+    <div class="vs-layout">
+      <div>
+        <div class="vs-header vs-h-old">语义网方法 · 2003</div>
+        <div class="vs-item vs-item-old"><div class="vs-item-label">感知</div>为每种数据格式写专属 Importer 解析器</div>
+        <div class="vs-item vs-item-old"><div class="vs-item-label">理解</div>手工编写字段映射：From → author</div>
+        <div class="vs-item vs-item-old"><div class="vs-item-label">行动</div>按预定义规则组装输出，格式不对就崩</div>
+        <div class="vs-item vs-item-old"><div class="vs-item-label">扩展</div>写新 Importer 类 + 映射代码</div>
+      </div>
+      <div class="vs-center"><div class="vs-vs">VS</div></div>
+      <div>
+        <div class="vs-header vs-h-new">LLM 方法 · 2026</div>
+        <div class="vs-item vs-item-new"><div class="vs-item-label">感知</div>原始文本直接丢给模型</div>
+        <div class="vs-item vs-item-new"><div class="vs-item-label">理解</div>模型在训练中隐式习得语义对齐</div>
+        <div class="vs-item vs-item-new"><div class="vs-item-label">行动</div>告诉模型"写成邮件"，乱七八糟也能凑合</div>
+        <div class="vs-item vs-item-new"><div class="vs-item-label">扩展</div>写一段 prompt 描述即可</div>
+      </div>
+    </div>
+    <div class="vs-insight">语义网说"给数据加标签"，LLM 说"让我直接读出语义"—— <span class="punch">一个修路，一个飞过去了。</span></div>
+  </div>
+</div>
+
+
+<!-- ========== 4. 那些没变的 (light) ========== -->
+<div class="slide-label">配图4 · 放在「四、那些没变的东西」之后</div>
+<div class="slide light" id="slide-3">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-l">01fish</span></div>
+  <div class="pg-l">4/10</div>
+  <div class="content">
+    <span class="tag tag-l">CONSTANTS</span>
+    <div class="h1-l">23年没变的 <span class="red">4</span> 个设计决策</div>
+    <div class="sub-l">2003年这么想，今天依然完全成立</div>
+    <div class="grid-4">
+      <div class="const-card">
+        <div class="const-num">01</div>
+        <div class="const-name">插件架构</div>
+        <div class="const-code">ClassLoader.loadPlugin()</div>
+        <div class="const-desc">数据源会不断增加，系统必须开放。2003年是 Java 动态加载，今天是 MCP Server。</div>
+      </div>
+      <div class="const-card">
+        <div class="const-num">02</div>
+        <div class="const-name">本地运行</div>
+        <div class="const-code">localhost · 数据不出机器</div>
+        <div class="const-desc">接触你邮箱的 agent，数据留在本地是最起码的信任边界。23年后的安全争议围绕的还是这一点。</div>
+      </div>
+      <div class="const-card">
+        <div class="const-num">03</div>
+        <div class="const-name">定时调度</div>
+        <div class="const-code">javax.swing.Timer · 事件循环</div>
+        <div class="const-desc">人类的信息流是不间断的，agent 也必须不间断。2003年的定时器，2026年的事件循环，同一种直觉。</div>
+      </div>
+      <div class="const-card">
+        <div class="const-num">04</div>
+        <div class="const-name">统一数据模型</div>
+        <div class="const-code">class Meme → Agent Context</div>
+        <div class="const-desc">有了统一模型，每加一对源和目标的复杂度从 O(n²) 降到 O(n)。最基础的软件工程，23年没过时。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========== 5. 刚性 vs 柔性 (dark) ========== -->
+<div class="slide-label">配图5 · 放在「五、那些变了的东西」之后</div>
+<div class="slide dark" id="slide-4">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.35)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-d">01fish</span></div>
+  <div class="pg-d">5/10</div>
+  <div class="content">
+    <span class="tag tag-d">TRANSFORMATION</span>
+    <div class="h1-d">最根本的变化：从<span class="red">刚性</span>到<span class="red">柔性</span></div>
+    <div class="sub-d">能力上限从"程序员预见到的所有情况"变成了"模型能理解的所有情况"</div>
+    <div class="flex-split">
+      <div class="flex-col flex-col-old">
+        <div class="flex-header">
+          <div class="flex-year flex-year-old">2003</div>
+          <div class="flex-title flex-title-old">刚性 Agent</div>
+        </div>
+        <div class="flex-item"><div class="flex-dot flex-dot-old"></div><div class="flex-text flex-text-old">每条数据通路都是程序员预先定义的</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-old"></div><div class="flex-text flex-text-old">RSS 字段一定映射到这些字段，邮件一定映射到那些</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-old"></div><div class="flex-text flex-text-old">格式稍微非标就解析失败</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-old"></div><div class="flex-text flex-text-old">工作流是硬编码的组合：RSS→Blank, POP3→RSS</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-old"></div><div class="flex-text flex-text-old">用户从下拉框选 Importer 和 Exporter</div></div>
+      </div>
+      <div class="flex-col flex-col-new">
+        <div class="flex-header">
+          <div class="flex-year flex-year-new">2026</div>
+          <div class="flex-title flex-title-new">柔性 Agent</div>
+        </div>
+        <div class="flex-item"><div class="flex-dot flex-dot-new"></div><div class="flex-text flex-text-new">用户用自然语言描述需求，agent 自己组装通路</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-new"></div><div class="flex-text flex-text-new">LLM 从原始文本中直接识别时间、地点、参与者</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-new"></div><div class="flex-text flex-text-new">格式乱七八糟也能凑合</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-new"></div><div class="flex-text flex-text-new">工作流从预定义变成按需生成</div></div>
+        <div class="flex-item"><div class="flex-dot flex-dot-new"></div><div class="flex-text flex-text-new">用户只需说出他想要什么</div></div>
+      </div>
+    </div>
+    <div class="insight-d"><strong>从规则驱动变成了理解驱动。</strong> LLM消灭了程序员抽象和用户意图之间的翻译层。</div>
+  </div>
+</div>
+
+
+<!-- ========== 6. 8个工程直觉 (light) ========== -->
+<div class="slide-label">配图6 · 放在「六、代码里的Agent设计直觉——23年后依然有效」之后</div>
+<div class="slide light" id="slide-5">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-l">01fish</span></div>
+  <div class="pg-l">6/10</div>
+  <div class="content">
+    <span class="tag tag-l">ENGINEERING</span>
+    <div class="h1-l">代码里的 <span class="red">8</span> 个 Agent 设计直觉</div>
+    <div class="sub-l">23年后在每一个 agent 框架里依然是标配</div>
+    <div class="grid-8">
+      <div class="p-card"><div class="p-left"><div class="p-num">01</div></div><div class="p-right"><div class="p-name">反饥饿调度</div><div class="p-desc">三级优先级队列 + aging 策略，防止低优先级任务永远得不到执行</div></div></div>
+      <div class="p-card"><div class="p-left"><div class="p-num">02</div></div><div class="p-right"><div class="p-name">弹性资源池</div><div class="p-desc">5→30 线程动态伸缩，空闲缩、积压扩。今天叫 HPA</div></div></div>
+      <div class="p-card"><div class="p-left"><div class="p-num">03</div></div><div class="p-right"><div class="p-name">零侵入持久化</div><div class="p-desc">BeanUtils 反射自动序列化，插件开发者不写一行持久化代码。约定优于配置</div></div></div>
+      <div class="p-card"><div class="p-left"><div class="p-num">04</div></div><div class="p-right"><div class="p-name">原子写入</div><div class="p-desc">tmp 文件 + rename，崩溃后自动恢复。持久化必须原子</div></div></div>
+      <div class="p-card"><div class="p-left"><div class="p-num">05</div></div><div class="p-right"><div class="p-name">协议兼容韧性</div><div class="p-desc">RSS 四个互不兼容版本全部支持。真实世界不按标准来</div></div></div>
+      <div class="p-card"><div class="p-left"><div class="p-num">06</div></div><div class="p-right"><div class="p-name">编码地狱</div><div class="p-desc">GBK / BASE64 / ISO-8859-1 全兼容。多格式适配永远需要工程层</div></div></div>
+      <div class="p-card"><div class="p-left"><div class="p-num">07</div></div><div class="p-right"><div class="p-name">安全边界</div><div class="p-desc">HTTPS + 防XXE + 拒绝高危地址。能读你邮件的 agent 必须回答"凭什么信你"</div></div></div>
+      <div class="p-card"><div class="p-left"><div class="p-num">08</div></div><div class="p-right"><div class="p-name">API 会消失</div><div class="p-desc">Google SOAP API 2006年就关了。插件架构的真正价值：某个 API 消失时还能活</div></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========== 7. 为什么没活下来 (dark) ========== -->
+<div class="slide-label">配图7 · 放在「七、为什么Yesir没活下来」之后</div>
+<div class="slide dark" id="slide-6">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.35)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-d">01fish</span></div>
+  <div class="pg-d">7/10</div>
+  <div class="content">
+    <span class="tag tag-d">WHY IT DIED</span>
+    <div class="h1-d">为什么 Yesir 没活下来</div>
+    <div class="sub-d">不是"生不逢时"那么浪漫——是好几个很具体的问题叠在一起</div>
+    <div class="reason-list">
+      <div class="reason-item">
+        <div class="reason-num reason-num-d">01</div>
+        <div class="reason-body reason-body-d">
+          <div class="reason-title reason-title-d">没有用户场景兜底</div>
+          <div class="reason-desc reason-desc-d">2003年信息焦虑不够。RSS是极客玩具，NNTP更是小众中的小众。整合工具的价值上限取决于<span class="red">用户有多少东西值得整合</span>。2003年的答案：不多。</div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-d">02</div>
+        <div class="reason-body reason-body-d">
+          <div class="reason-title reason-title-d">每个数据源都是苦力活</div>
+          <div class="reason-desc reason-desc-d">一个 Pop3Importer = <span class="red">2000行</span>代码。研究协议、处理认证、解析格式、做映射、处理编码、写GUI配置面板。一个博士生课余写5个就到极限。</div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-d">03</div>
+        <div class="reason-body reason-body-d">
+          <div class="reason-title reason-title-d">"先结构化再处理"走不通</div>
+          <div class="reason-desc reason-desc-d">15个字段覆盖不了所有信息。邮件附件怎么映射？RSS里嵌的播客音频怎么表示？标准覆盖不了的地方，系统就是个瞎子。</div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-d">04</div>
+        <div class="reason-body reason-body-d">
+          <div class="reason-title reason-title-d">平台 API 极不稳定</div>
+          <div class="reason-desc reason-desc-d">没有 OAuth 标准，没有 API 版本管理共识，接口说变就变。Google SOAP 2006年就关了，别人随时可以拆桥。</div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-d">05</div>
+        <div class="reason-body reason-body-d">
+          <div class="reason-title reason-title-d">读博要毕业</div>
+          <div class="reason-desc reason-desc-d">学位论文要的是本体映射的理论工作，不是一个 Java 桌面应用。Side project 的宿命。</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-d">Yesir 的问题不在于设计错了，而在于<strong>它试图用手工劳动去填一个需要生态系统才能填的坑</strong>。</div>
+  </div>
+</div>
+
+
+<!-- ========== 8. 为什么今天能火 (light) ========== -->
+<div class="slide-label">配图8 · 放在「八、为什么今天这只龙虾能火」之后</div>
+<div class="slide light" id="slide-7">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-l">01fish</span></div>
+  <div class="pg-l">8/10</div>
+  <div class="content">
+    <span class="tag tag-l">WHY IT LIVES</span>
+    <div class="h1-l">为什么今天这只龙虾能火</div>
+    <div class="sub-l">同时成熟的 5 个条件——不是谁更聪明，是季节到了</div>
+    <div class="reason-list">
+      <div class="reason-item">
+        <div class="reason-num reason-num-l">01</div>
+        <div class="reason-body reason-body-l">
+          <div class="reason-title reason-title-l">LLM 把开发成本打到零</div>
+          <div class="reason-desc reason-desc-l">2000行 Importer → 几十行代码 + 一段 prompt。LLM承担了"理解数据格式"这个最脏最累的活。<span class="red">工程量级的变化带来产品可能性的变化。</span></div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-l">02</div>
+        <div class="reason-body reason-body-l">
+          <div class="reason-title reason-title-l">数字生活复杂度到了临界点</div>
+          <div class="reason-desc reason-desc-l">普通知识工作者同时使用 <span class="red">10+</span> 通讯协作工具。信息碎片化的痛感是2003年十倍不止。需求终于追上了解决方案。</div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-l">03</div>
+        <div class="reason-body reason-body-l">
+          <div class="reason-title reason-title-l">本地优先契合隐私焦虑</div>
+          <div class="reason-desc reason-desc-l">无数次数据泄露 + GDPR 教育了市场。强调本地运行、数据不上传，正好打中时代情绪。</div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-l">04</div>
+        <div class="reason-body reason-body-l">
+          <div class="reason-title reason-title-l">开源社区成熟度完全不同</div>
+          <div class="reason-desc reason-desc-l">GitHub <span class="red">1亿+</span> 开发者，npm/pip/cargo 生态。2003年想找一个好用的RSS解析库都费劲。</div>
+        </div>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num reason-num-l">05</div>
+        <div class="reason-body reason-body-l">
+          <div class="reason-title reason-title-l">API 经济的成熟</div>
+          <div class="reason-desc reason-desc-l">OAuth 2.0 · REST · GraphQL · Webhook——标准化路径。2003年对接每个服务都要从零摸索协议。</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-l"><strong>2003年的问题是真问题，但土壤不够肥。</strong> LLM + 开源生态 + 数字复杂度 + 隐私焦虑，四样东西同时就位，龙虾就活了。</div>
+  </div>
+</div>
+
+
+<!-- ========== 9. 知识表示螺旋 (dark) ========== -->
+<div class="slide-label">配图9 · 放在「十、知识表示：agent智能性的真正来源」之后</div>
+<div class="slide dark" id="slide-8">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.35)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-d">01fish</span></div>
+  <div class="pg-d">9/10</div>
+  <div class="content">
+    <span class="tag tag-d">KNOWLEDGE REPRESENTATION</span>
+    <div class="h1-d">知识：从厚到薄，再到厚</div>
+    <div class="sub-d">一个螺旋式回归——知识的丰富度回来了，但载体变了</div>
+    <div class="kn-thickness-row"><span class="kn-t-label">知识厚度</span><span class="kn-t-label">↑ 高</span></div>
+    <div class="kn-bars">
+      <div class="kn-col"><div class="kn-bar kn-bar-cyc"></div></div>
+      <div class="kn-col"><div class="kn-bar kn-bar-owl"></div></div>
+      <div class="kn-col"><div class="kn-bar kn-bar-kg"></div></div>
+      <div class="kn-col"><div class="kn-bar kn-bar-skill"></div></div>
+    </div>
+    <div class="kn-baseline"></div>
+    <div class="kn-arrow-row">
+      <div class="kn-dot kn-dot-red"></div><div class="kn-conn kn-conn-red"></div>
+      <div class="kn-dot kn-dot-red"></div><div class="kn-conn kn-conn-grey"></div>
+      <div class="kn-dot kn-dot-grey"></div><div class="kn-conn kn-conn-red"></div>
+      <div class="kn-dot kn-dot-red"></div>
+    </div>
+    <div class="kn-labels">
+      <div class="kn-label"><div class="kn-yr">1990s</div><div class="kn-name">Cyc</div><div class="kn-sub">形式逻辑断言<br>极厚：概念+规则+常识推理</div></div>
+      <div class="kn-label"><div class="kn-yr">2003</div><div class="kn-name">OWL / Dublin Core</div><div class="kn-sub">元数据本体<br>中等：语义约束+映射</div></div>
+      <div class="kn-label"><div class="kn-yr">2012</div><div class="kn-name">Knowledge Graph</div><div class="kn-sub">三元组 SPO<br><span style="color:rgba(255,255,255,0.28)">极薄：只有事实，没有理解</span></div></div>
+      <div class="kn-label"><div class="kn-yr">2026</div><div class="kn-name"><span class="red">Skill / Prompt</span></div><div class="kn-sub">结构化自然语言<br><span class="red">回归丰富：语义由LLM补全</span></div></div>
+    </div>
+    <div class="kn-bottom-box"><strong>Skill 就是新时代的本体</strong>——它用 LLM 能理解的结构化自然语言，做了 OWL 想做但太重了的事。知识表示一直是 agent 的灵魂。</div>
+  </div>
+</div>
+
+
+<!-- ========== 10. 下一只龙虾 (light) ========== -->
+<div class="slide-label">配图10 · 放在「十一、下一只龙虾」之后</div>
+<div class="slide light" id="slide-9">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="bn-l">01fish</span></div>
+  <div class="pg-l">10/10</div>
+  <div class="content">
+    <span class="tag tag-l">WHAT'S NEXT</span>
+    <div class="h1-l">下一只龙虾：第四层架构</div>
+    <div class="sub-l">骨架还是感知-理解-行动，但它会长出记忆、主动性和协作能力</div>
+
+    <!-- 4-layer architecture -->
+    <div class="future-arch">
+      <div class="future-row">
+        <div class="future-box future-box-a"><div class="future-box-name">数据源</div><div class="future-box-detail">感知 · Importer · 外部服务接入</div></div>
+        <div class="future-arrow">→</div>
+        <div class="future-box future-box-b"><div class="future-box-name-r">统一信息单元</div><div class="future-box-detail">Meme · Agent上下文 · LLM理解</div></div>
+        <div class="future-arrow">→</div>
+        <div class="future-box future-box-a"><div class="future-box-name">数据目标</div><div class="future-box-detail">行动 · Exporter · 外部服务输出</div></div>
+      </div>
+      <div class="future-arrow-v">↕</div>
+      <div class="future-box future-box-c" style="width:50%;align-self:center;">
+        <div class="future-box-name-r">用户模型（第四层）</div>
+        <div class="future-box-detail">记忆 · 偏好 · 行为模式 · 学习</div>
+      </div>
+    </div>
+
+    <!-- 3 future directions -->
+    <div class="future-dirs">
+      <div class="future-dir">
+        <div class="future-dir-num">NEXT 01</div>
+        <div class="future-dir-name">记忆与学习</div>
+        <div class="future-dir-desc">用了三个月的 agent 应该比第一天更了解你——知道你周一先看邮件还是日历，知道老板消息秒回但 newsletter 攒周末看。</div>
+      </div>
+      <div class="future-dir">
+        <div class="future-dir-num">NEXT 02</div>
+        <div class="future-dir-name">Agent 协作</div>
+        <div class="future-dir-desc">一只龙虾管邮件，一只管代码，第三只管日程。它们之间需要互通信息、协调行动。MCP 正在往这个方向走。</div>
+      </div>
+      <div class="future-dir">
+        <div class="future-dir-num">NEXT 03</div>
+        <div class="future-dir-name">Skill 民主化</div>
+        <div class="future-dir-desc">用自然语言描述需求，系统自动编译成 skill。从手写 Importer 到代码集成到自然语言定义，同一条路线的延伸。</div>
+      </div>
+    </div>
+
+    <div class="insight-l">23年前的那只龙虾和今天的这只，在同一片海里觅食。<strong>下一只龙虾的骨架大概还是一样的</strong>——但它会长出记忆、主动性和协作的能力。</div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SLIDES = [
+  { id:'slide-0', name:'配图01-两只龙虾的蓝图' },
+  { id:'slide-1', name:'配图02-为什么叫Meme' },
+  { id:'slide-2', name:'配图03-语义网vs大语言模型' },
+  { id:'slide-3', name:'配图04-那些没变的' },
+  { id:'slide-4', name:'配图05-刚性vs柔性' },
+  { id:'slide-5', name:'配图06-八个工程直觉' },
+  { id:'slide-6', name:'配图07-为什么没活下来' },
+  { id:'slide-7', name:'配图08-为什么今天能火' },
+  { id:'slide-8', name:'配图09-知识表示的螺旋' },
+  { id:'slide-9', name:'配图10-下一只龙虾' },
+];
+
+async function renderSlide(id) {
+  const el = document.getElementById(id);
+  return await html2canvas(el, { scale:2, useCORS:true, backgroundColor:null, logging:false });
+}
+
+async function downloadOne(idx) {
+  const { id, name } = SLIDES[idx];
+  const canvas = await renderSlide(id);
+  canvas.toBlob(b => saveAs(b, name + '.png'));
+}
+
+async function downloadAll() {
+  const zip = new JSZip();
+  for (const { id, name } of SLIDES) {
+    const canvas = await renderSlide(id);
+    const blob = await new Promise(r => canvas.toBlob(r));
+    zip.file(name + '.png', blob);
+  }
+  const content = await zip.generateAsync({ type:'blob' });
+  saveAs(content, '23年前我做了一只龙虾叫Yesir-配图全套10张.zip');
+}
+</script>
+</body>
+</html>

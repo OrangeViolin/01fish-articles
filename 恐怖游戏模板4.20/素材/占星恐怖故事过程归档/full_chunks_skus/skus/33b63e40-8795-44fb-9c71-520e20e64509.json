@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "uuid": "33b63e40-8795-44fb-9c71-520e20e64509",
+    "name": "水瓶座核心性格特质与价值观判定",
+    "source_ref": {
+      "chunk_id": "chunk_0169",
+      "book_index": 0,
+      "snippet": "Two main concerns of Aquarius are with freedom and equality..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水瓶座特质分析",
+      "个人星盘水瓶座强调者"
+    ],
+    "prerequisites": [
+      "水瓶座基本定位确认"
+    ],
+    "constraints": [
+      "不应与普通太阳水瓶座混淆理想类型",
+      "除非天王星强配置否则不一定激进革命"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析水瓶座性格特征或价值观) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心关注点判定：\n   - 两大核心关注：自由(freedom)与平等(equality)\n   - 与天秤座同样关注公平性(fairness)\n   - 拒绝摩羯座所推崇的阶级结构\n   - 认为阶级结构无法实现全民公平平等\n\n2. 平民特质：\n   - 普通人的星座（Tom, Dick and Harry）\n   - 理想型信念：每个人都是特别的，同时也都不是\n   - 不崇拜英雄，对名人不以为然\n   - 本质上厌恶等级制度和特权\n\n3. 思维特征：\n   - 好奇心/更准确说是「超然的兴趣」(detached interest)\n   - 客观、公正、超然的立场\n   - 理性、人道、逻辑性强\n   - 认知原则：法律（科学或社会）适用于一人则必须适用于所有人\n   - 延伸原则：适用于人类物种则应适用于动物界\n   - 拒绝承认基于种族、阶级、性别、性取向的国界和人际边界\n\n4. 独立性特质：\n   - 自我意志强，独立精神强\n   - 不受干涉，不接受被告知该想什么或做什么\n   - 坚持自己对几乎所有事情做出独立判断\n   - 可能对他人观点感兴趣但会独立得出判断\n   - 不在乎他人看法\n   - 不选择取悦他人的生活方式，不追随时尚\n   - 可能显得傲慢和优越，因为只信任自己的判断\n\n5. 非传统性评估：\n   - 有正当的非传统和不正统声誉\n   - 但除非天王星在星盘中强配置，否则不一定是激进或革命性的\n   - 单独来看，该类型并不热衷于改变，性情通常温和\n   - 外向型可能主导性强且固执己见\n   - 内向型虽温和但同样固执和自以为是",
+    "variables": [
+      {
+        "name": "天王星配置强度",
+        "type": "boolean",
+        "description": "天王星是否在星盘中强配置"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据特质组合判定水瓶座的性格画像和价值观取向"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "性格分析",
+      "水瓶座"
+    ],
+    "importance": "high",
+    "trait_category": "core_values"
+  },
+  "schema_explanation": "添加trait_category字段以分类性格特质类知识"
+}

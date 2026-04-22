@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "e3b58c1c-b4bd-4b6a-a6bb-7bdb70057154",
+    "name": "依发病时节预测死期",
+    "source_ref": {
+      "chunk_id": "chunk_0034",
+      "book_index": 0,
+      "snippet": "冬三月之病，病合于阳者，至春正月脉有死征，皆归于春。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "危重病人",
+      "预后不良病例"
+    ],
+    "prerequisites": [
+      "明确疾病发生的起始季节",
+      "当前脉象表现"
+    ],
+    "constraints": [
+      "需结合阴阳脉象变化",
+      "需参考岁首之气"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (确定发病季节为X AND 脉象/症状符合特定条件) THEN 预测死期"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. **冬三月之病**：\n   - 若病合于阳，至春正月脉有死征 -> 死期在春天（皆归于春）。\n   - 若在理已尽（天人势尽），草与柳叶皆杀，阴阳皆绝 -> 死期在孟春（正月）。\n\n2. **春三月之病**：\n   - 名曰“阳杀”，若阴阳皆绝 -> 死期在草干之时（秋天）。\n\n3. **夏三月之病**：\n   - 若不愈与至阴相交会 -> 死期不过十日。\n   - 若脉见阴阳交错（阴阳交） -> 死期在谦水（初冬结薄冰之时）。\n\n4. **秋三月之病**：\n   - 若三阳俱起 -> 不治自已（自愈）。\n   - 若阴阳错合（阴阳交合） -> 症状：立不能坐，坐不能起。\n   - 若三阳脉并至（独阳无阴） -> 死期在石水（冬季水冰如石之时）。\n   - 若二阴脉并至（独阴无阳） -> 死期在盛水（夏天雨季）。\n\n5. **总体原则**：上合昭昭（天），下合冥冥（地），诊决死生之期，遂合岁首。",
+    "variables": [
+      {
+        "name": "发病季节",
+        "type": "Time",
+        "description": "冬、春、夏、秋"
+      },
+      {
+        "name": "脉象特征",
+        "type": "Sign",
+        "description": "死征、阴阳皆绝、三阳俱起等"
+      },
+      {
+        "name": "死期预测",
+        "type": "Time",
+        "description": "具体的季节或物候特征"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prognosis",
+    "result_template": "预测患者的死亡时间点或季节，判断是否自愈。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "预后",
+      "时间医学",
+      "脉诊"
+    ],
+    "importance": "high",
+    "source_chapter": "阴阳类论篇第七十九"
+  },
+  "schema_explanation": "增加了domain_tags强调该知识属于预后判断和时间医学范畴。"
+}

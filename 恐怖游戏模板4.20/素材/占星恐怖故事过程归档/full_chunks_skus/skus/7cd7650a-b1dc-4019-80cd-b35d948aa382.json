@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "7cd7650a-b1dc-4019-80cd-b35d948aa382",
+    "name": "海王星落入第四宫的解读模式",
+    "source_ref": {
+      "chunk_id": "chunk_0125",
+      "book_index": 0,
+      "snippet": "对根源的渴望，理想家园的构想，双亲体现海王星特质"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人星盘",
+      "第四宫",
+      "海王星"
+    ],
+    "prerequisites": [
+      "确认海王星位于第四宫"
+    ],
+    "constraints": [
+      "具体父母形象需结合全盘确认，因为可能性繁多"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (海王星位于第四宫) THEN 分析情感归属、理想化需求及父母形象特征"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **根源渴望与分离**：\n   - 描述个体对根源的强烈渴望和向往，这暗示了个体实际上已与根源分离。\n   - 分离原因可能包括：居住地远离出生地、被收养或类似情况。\n2. **理想家园的构想**：个体梦想着理想的家，分为两种形式：\n   - 物理层面：如小溪旁、门口环绕着玫瑰的村舍。\n   - 情感层面：为所有需要的人提供庇护所和精神慰藉的开放之家。\n3. **双亲特征分析**：至少有一方父母体现了海王星的特质，可能性包括：\n   - 性格特质：温和、富有同情心、受害者或拯救者角色。\n   - 存在状态：完全缺席，或难以捉摸、难以接触。\n   - 特殊类型：极具灵性、倾向于酗酒或从事海上工作。\n4. **应用建议**：通过创造一个具有庇护所品质的理想家园（通常位于水边）来善用此配置。",
+    "variables": [
+      {
+        "name": "分离状态",
+        "type": "categorical",
+        "description": "与出生地或原生家庭的分离原因（如收养、迁移）"
+      },
+      {
+        "name": "理想家园类型",
+        "type": "categorical",
+        "description": "物理构筑或情感庇护"
+      },
+      {
+        "name": "父母海王星特质",
+        "type": "multi-select",
+        "description": "温和、受害者、缺席、酗酒、海上工作等"
+      },
+      {
+        "name": "疗愈方式",
+        "type": "descriptive",
+        "description": "创造具有庇护性质的居住环境"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "揭示个体的情感缺失、理想化倾向及通过家庭环境进行自我疗愈的途径"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "理想化"
+    ],
+    "importance": "high",
+    "planet": "Neptune",
+    "house": "4th"
+  },
+  "schema_explanation": "详细列出了父母形象的多种可能性，因为海王星具有模糊性和多样性；区分了物理和情感层面的理想家园。"
+}

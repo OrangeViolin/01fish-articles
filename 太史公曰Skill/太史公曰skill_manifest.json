@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "created": "2026-03-21T12:25:00+08:00",
+  "title": "当牛马请司马迁代吐槽，太史公曰 Skill 开源了，有话让太史公帮你说",
+  "outputs": {
+    "wechat": {
+      "markdown": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill-短文.md",
+      "html": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill-短文_preview.html",
+      "cover_image": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_头图.png",
+      "title": "当牛马请司马迁代吐槽，太史公曰 Skill 开源了，有话让太史公帮你说",
+      "author": "01fish",
+      "digest": "把吐槽、周报、请假条这些现代白话，改写成更像样的史家口吻。这套开源 skill 从 AI《史记》知识库里长出来，三层转换，一键产出太史公曰与太史公赞。",
+      "images": [
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_配图01.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_配图02.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_配图03.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_配图04.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_配图05.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_配图06.png",
+        "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/使用ai过程记录/太史公曰skill_配图07.png"
+      ]
+    }
+  }
+}

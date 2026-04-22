@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "afdc3e81-d62b-4971-890d-cd2912c935b7",
+    "name": "木星的扩张与膨胀机制",
+    "source_ref": {
+      "chunk_id": "chunk_0126",
+      "book_index": 0,
+      "snippet": "木星倾向于膨胀或扩大与其接触的任何行星或点的原则"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星相位",
+      "行星组合"
+    ],
+    "prerequisites": [
+      "星盘中的相位分析"
+    ],
+    "constraints": [
+      "需结合具体被接触的行星属性综合判断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 木星与星盘中其他行星或点形成紧密相位 THEN 应用扩张逻辑分析该领域"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心原则：木星会“膨胀”或“扩大”与其接触的任何行星或点的原则。\n2. 具体组合效应示例：\n   - 金星-木星：扩展社交生活，倾向于过度消费，拥有许多恋人。\n   - 火星-木星：扩展竞争进取精神，增加战斗和四处冒险（性方面及其他）的冲动。\n   - 木星-土星：增加负责任和尽职的态度。\n3. 语言关联特征：\n   - 许多以“over-”（过度）和“extra-”（额外）为前缀的词汇均以木星作为部分指征星，暗示某种程度的“过剩”。\n4. 物理隐喻：\n   - 木星物理上巨大、轻盈且有浮力，像气球一样；这反映了其心理上的“膨胀”特质。\n5. 表达方式：\n   - 木星所在的宫位及其接触的行星总是希望以“巨大的方式”表达自己，并需要大量的空间。",
+    "variables": [
+      {
+        "name": "target_planet",
+        "type": "string",
+        "description": "与木星形成相位的行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别生活中哪个领域被放大、扩展或呈现出‘过度’的倾向"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "相位分析"
+    ],
+    "importance": "high",
+    "interaction_pattern": "Amplification"
+  },
+  "schema_explanation": "添加interaction_pattern以明确木星作为放大器的功能"
+}

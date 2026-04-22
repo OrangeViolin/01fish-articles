@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "cd3e3414-47ae-48f1-802d-df12065638f4",
+    "name": "天干纪年与五运统岁规则",
+    "source_ref": {
+      "chunk_id": "chunk_0025",
+      "book_index": 0,
+      "snippet": "甲己之岁，土运统之；乙庚之岁，金运统之；丙辛之岁，水运统之..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "年份推算",
+      "五运六气预测"
+    ],
+    "prerequisites": [
+      "知道具体年份的天干（甲、乙、丙、丁、戊、己、庚、辛、壬、癸）"
+    ],
+    "constraints": [
+      "仅适用于推算主运（岁运）",
+      "不涉及客气或司天在泉的推算"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 需要确定某一年的岁运（大运） THEN 应用此规则"
+  },
+  "core_logic": {
+    "logic_type": "Mapping_Rule",
+    "execution_body": "1. 根据年份天干确定统岁的五运：\n   - 甲年和己年：土运统之（土运主岁）\n   - 乙年和庚年：金运统之（金运主岁）\n   - 丙年和辛年：水运统之（水运主岁）\n   - 丁年和壬年：木运统之（木运主岁）\n   - 戊年和癸年：火运统之（火运主岁）\n2. 此规则确立了每年主导的五行之气，作为分析全年气候和病机的基础。\n3. 引用原文：'甲己之岁，土运统之；乙庚之岁，金运统之；丙辛之岁，水运统之；丁壬之岁，木运统之，戊癸之岁，火运统之。'",
+    "variables": [
+      {
+        "name": "天干",
+        "type": "String",
+        "description": "年份的干支纪年中的天干部分"
+      },
+      {
+        "name": "五运",
+        "type": "String",
+        "description": "土、金、水、木、火"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "该年份的岁运为[对应的五行]运"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "五运六气"
+    ],
+    "importance": "high",
+    "source_reference": "天元纪大论篇第六十六"
+  },
+  "schema_explanation": "添加了天干和五运变量以明确映射关系；source_reference标记出处。"
+}

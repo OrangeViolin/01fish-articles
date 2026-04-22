@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "0607d745-69f6-4a17-a7f0-d8520218b405",
+    "name": "海王星在狮子座过境解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Most recent transit: 1914/6 to 1928/9. This is potentially a wonderful time for dance, drama..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "历史趋势分析",
+      "社会现象预测"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "狮子座象征意义理解（创造力、自我表达、银行业）"
+    ],
+    "constraints": [
+      "不适用于个人本命盘解读",
+      "历史事件关联需考虑其他行星因素"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境狮子座（约14年周期） THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 舞蹈、戏剧、艺术和创造力的黄金时期\n   - 自我庆祝的时代（正面和负面意义）\n   - 英雄荣耀的梦想（如第一次世界大战期间的英雄主义幻想）\n\n2. 社会现象预测：\n   - 电影产业蓬勃发展：人们热衷于去电影院\n   - 偶像崇拜倾向：人们模仿魅力四射的电影明星\n   - 电影工作室成为大生意（如Samuel Goldwyn创建Goldwyn Studios，后合并为MGM，以狮子标志闻名）\n   - 广播事业发展（如BBC获得皇家特许状）\n\n3. 心理特征分析：\n   - 繁荣与萧条的泡沫感、浮华感（'fizzy, glitzy quality of boom and bust'）\n   - 严重的自我欺骗：人们相信电影中的可能性在现实生活中也能实现\n   - 过度扩张并遭遇失败（'over-reached themselves and came unstuck'）\n\n4. 金融/经济影响：\n   - 狮子座掌管银行业和股票市场\n   - 投机性、通胀性和不真实感\n   - 典型案例：1929年10月24日黑色星期四股市崩盘，随后的大萧条（发生在海王星进入处女座期间）\n\n5. 社会进步方面：\n   - 对儿童的同情心增强\n   - 童工数量在许多国家显著减少（包括美国）\n\n6. 个人命运模式：\n   - 白手起家故事增多（及相反情况）\n   - 案例：Coco Chanel从最卑微的起点崛起；可口可乐创始人的故事（1888年起步，1919年以2500万美元出售）",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：艺术、自我、投机"
+      },
+      {
+        "name": "historical_events",
+        "type": "list",
+        "description": "关联历史事件"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供该过境期间的社会趋势、心理特征、经济影响和典型事件的综合解读，重点关注艺术繁荣与投机风险的双重性"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "社会趋势",
+      "狮子座"
+    ],
+    "importance": "high",
+    "recent_transit": "1914/6-1928/9",
+    "element": "Fire"
+  },
+  "schema_explanation": "添加recent_transit和element字段以记录过境时间和星座元素属性"
+}

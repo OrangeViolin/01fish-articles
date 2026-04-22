@@ -1,0 +1,487 @@
+{
+  "buckets": [
+    {
+      "bucket_id": "bucket_0000_a_a",
+      "sku_uuids": [
+        "c1ce29e6-7c10-4b23-9188-edbd68561fbf",
+        "d2f19ee6-7ff8-4653-be9b-474362d13017",
+        "13761f6d-f58f-419a-bbe4-88e8235ffd14",
+        "32cd1315-44b1-4bd9-84f4-65728c5da44e",
+        "b0bee6e0-26d9-472c-b19b-d59693f875c1",
+        "20b5a7f3-efe7-49b4-b8f2-af28c51f6cef",
+        "dc709207-fadb-4040-b565-a3da32660e06",
+        "6c4ee3ed-57be-4a3b-8f0d-8bf53942b607",
+        "0844abb0-c495-4a0c-a7f3-f3dac13716dd",
+        "19953741-f1c4-45ed-83e9-5893e977f645",
+        "51ebb21c-10a9-4e44-a256-5ea6cfd6e928",
+        "cff82607-163e-464c-9721-2280c93e7286",
+        "7fb2b801-8515-49f0-81a4-b459668984ed",
+        "b2ab7c64-fa84-4d11-9d4a-2fa83ca77278",
+        "b7a7f21a-7ca8-44af-bfef-e292fd0051c3",
+        "38302161-7938-4834-9759-aee9390e18b4",
+        "4cedcb2b-e203-46d2-9138-d756e2250b7e",
+        "2ee8550b-f138-4737-9b72-f417aadf035b",
+        "c91540c3-f9f2-4213-8320-52b696557802",
+        "0186bb07-662d-4713-94d6-88d265b2e99b",
+        "0c05ba7a-3386-4753-8370-ac661412f54c",
+        "66c91ec4-464e-4bb4-bd49-608ee80a45df",
+        "fa50d6b5-f492-4427-bc09-fe2470e8da3c",
+        "f8954340-67b5-431e-89df-7486efe323fd",
+        "009fb859-dc5d-49be-8590-f8f2b51663c7",
+        "35b0ec42-4918-4e6b-980e-444bfb828c42",
+        "3d94a3c2-e96a-4220-9219-7aa7af45c16e",
+        "db4665be-5b82-4f20-b15a-82bbb69b504c",
+        "363452c1-0090-412e-8497-00217d9fe951",
+        "1844e5c1-9887-4860-a0c1-91f6e41f2a60",
+        "a8b4ba5e-7f90-4d97-bd5f-19ffeff590a0",
+        "6190506c-fade-4c60-9236-ab2275c243bb",
+        "d0ed94ad-b9c9-453d-86a9-9bc3954898fa",
+        "0cf68628-47fc-43ec-adc8-d9557e6e3565",
+        "7e64b9d4-5960-4b12-afcf-73728fc315dc",
+        "156778e0-ed65-4ef2-935d-5e0fab2e3dc8",
+        "b1396c98-be93-4bb8-b033-f0d06948c826",
+        "f361c21a-2b96-46af-89bb-2c034a80bb9c",
+        "ab17d99f-70e8-499a-9220-a66a9ef900aa",
+        "db03d8d5-01c1-4abe-b370-8765951e92b7",
+        "a5afe209-4cd0-452e-a6b5-8d4f6b774a38",
+        "375be86a-b0ee-4280-9248-a161e08e3a8b"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_a_b_a",
+      "sku_uuids": [
+        "b18d4f5b-316e-4e70-82a9-ac378246d665",
+        "6809da62-f5b1-42b2-bfb6-8adac71c9a74",
+        "259a658f-6680-41f9-a181-bfdfeb655c47",
+        "a8ab2252-904f-4794-8f20-41e4dba6fb56",
+        "4701bb4c-ec8c-4380-93d8-5f512101f21d",
+        "ae734b85-0f90-40e8-90ea-0633aa1c7db0",
+        "e15c13ac-fd9e-4b75-accb-daa391cf89ec",
+        "2a1f6572-6681-419b-9e1d-70cd7be4d15b",
+        "6c18660c-dfd9-4169-bc2c-aa2ee1d2a46b",
+        "b05aaa9b-4b1f-421b-b8bc-e42b0a3e956d",
+        "6795c851-205a-40ef-8e3c-f932e79a8b9c",
+        "12af4af2-d25f-4ad7-897f-21dc0422133a",
+        "32af4567-8fdb-4587-b3e6-34f92e643102",
+        "7894e3ca-0a48-4251-8f3a-57b6f2c806a8",
+        "8eeadd63-72fa-4e05-a4eb-a0cbc6440b89",
+        "ba27b3cb-13ad-4f4e-b932-87eab81d7fae",
+        "8b35acf0-baf0-41b5-be3e-2e1b84aaa3b3",
+        "efe75d72-37f8-4554-8151-95c55fde29fb",
+        "2c741989-aebe-4d11-8ac4-96e504f5bfee",
+        "68bf1aef-f7de-4d7a-9316-9ea6cf1e60a6",
+        "aae95737-ed76-4de1-8963-6aa71a579802",
+        "efe24be6-7472-4001-9203-aa5afc1e3ddb",
+        "6bf084d2-f796-406b-a50b-8570830e236c",
+        "39668370-252b-4bab-89b2-cfbceb333250",
+        "eec59827-5bdb-49c3-948a-6c6cb92945e6",
+        "469939fc-bf49-4e8a-9c11-e4fe29f01363",
+        "f7939e42-0c12-4866-aae7-b69f4c4d10aa",
+        "99219df4-992e-4f49-81bb-fbc9828ea12c",
+        "578fe92e-6699-4b4f-bcab-64fe3b7c2ab8",
+        "18948023-775d-45a7-a217-e3923f12084d",
+        "28bad692-2182-4604-a068-58a8a6dd29b5",
+        "6c945e42-5354-4cff-8a3d-e30e130b8676",
+        "288effe9-24ae-44e9-8817-a971975994bb",
+        "211ad514-0944-4b5a-add0-932f5685daaa",
+        "28058c5d-8857-4610-b84a-6ae394318b70",
+        "a538256b-37de-4312-b65b-55d5fb31b7d1",
+        "03eabe9b-b267-492f-abdd-585cddbbb489",
+        "2dd97bd2-7cbf-414a-9d1a-06fb3eeeed90",
+        "a72c3ebb-2585-46e7-a061-2165753a3ef9",
+        "487421e4-e939-4f21-942a-fcb4a1c24682",
+        "a9c7126c-1ce2-4550-88ba-7552ee20a9ec",
+        "5d5055ab-d0a1-4543-9be4-0cc4ee0dcafe",
+        "47311603-1f88-46e3-b186-524dbd962132",
+        "62acb78d-3c50-4235-ac7f-6afcbe8eacad",
+        "fe64c094-c420-45b0-bd21-f2071bb3be15",
+        "42c6cacf-6753-4602-8074-3d3a2fec98e2",
+        "9216eaeb-3ce0-42b7-b793-b021548aee94",
+        "caec0abb-a5d1-4933-8cf5-88caea975ddc",
+        "8578dd9e-81e2-490a-8f5c-b6b8819751e4",
+        "7e3be485-ae66-423e-b6e9-c729378cc3d9",
+        "c72ed142-f3bd-4b9f-9cd6-a63de58e578d",
+        "f8c45519-db57-46ca-b526-34cbec0774c3",
+        "96ea93c7-b910-491f-b8b4-27c77afcda5b",
+        "5bbcd849-7dda-4198-9b27-a920e47b1157",
+        "ee67bf77-deb4-40a3-94c7-ab8e03a81d4f",
+        "020d957f-daa4-4757-a084-492a089a1888"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_a_b_b",
+      "sku_uuids": [
+        "fdc15e1f-8294-458e-9059-2f710394fc7f",
+        "22393789-9bef-4ba0-a2ff-50b5b4a8045b",
+        "8e8adc93-76a9-4fd4-af1b-af174fc59aa0",
+        "c0881b6a-3eb2-4af6-bf88-d55bd44eb22b",
+        "23d118c6-1171-4648-bf48-5a6cca2a13fe",
+        "a5de6797-d13e-4d21-8194-25ef6c65453a",
+        "5b723cb8-8fb3-43d0-a4aa-0880299adb49",
+        "d239c573-fb34-4abf-8abe-c53fc6e57202",
+        "9f35ce02-fb30-4b4f-814a-aebb02de5917",
+        "0a79043f-3119-4746-901f-fe2784597ef8",
+        "f94b0f3c-30f2-4641-8ca4-a49f1f4b47e8",
+        "b628f3f7-1826-49da-b7b5-14d24c242afe",
+        "9ede5a12-a8ff-455e-bf4e-5793ed8830d9",
+        "d63a62c5-4b45-4145-aacd-1e7145dfda63",
+        "ab266e64-d56b-4a79-9988-d9245c7b80fd",
+        "471d0bca-fccd-4680-8ad6-d0494f1fd73e",
+        "ea4ad89e-4488-4a45-9329-7a793eb0a065",
+        "5dd02967-2cb3-4531-8f47-87cf66603965",
+        "5b9cbd5e-dc94-4731-bfc1-16ee66e0d963",
+        "f98b6356-815b-47e6-b082-6260e4e48ad7",
+        "fc359de5-f184-4f4d-937b-4a8a1c2f108a",
+        "394bf148-03d3-43b7-8a75-ae7fa7fdfbab",
+        "9e28d708-7548-4376-aa8b-9371dd31ecb7",
+        "ec4c1162-d156-408e-8d30-a2c673ebd2b0",
+        "4fff71c0-5940-4c58-bbaf-1732c72f5218",
+        "cb175ff4-5fc3-4107-a703-332d16da3442",
+        "31d626d5-0bbe-4e0f-a332-b7d1efac46e3",
+        "503a56e1-faad-4547-8ec6-cb8bfca1224a",
+        "fe76fb8e-446b-48ff-bd81-d1695a7924ed",
+        "1d3c3eb0-81b6-49da-9266-6c03929a44ee",
+        "ab44a838-3014-4f54-9c62-e94d58744386",
+        "b604f798-4882-4387-8a73-3aee24ec6d28",
+        "639019ab-2584-4cc7-8f04-ddb0f51c9732",
+        "03a43dbe-7f06-4f21-8e22-0171ca2457df",
+        "7d24b73b-f3f7-4b76-900e-44325bec2c92",
+        "9f56b4f5-aa8b-42b4-a54a-a75b46819287",
+        "33b63e40-8795-44fb-9c71-520e20e64509",
+        "696dbd25-0244-4e6d-8a0f-34f061054b4a",
+        "3a5f7894-f8e4-41a4-a409-663041ab48a1",
+        "f6ceacb2-9f2c-4f9a-b142-dc35fde4bd83"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_b_a",
+      "sku_uuids": [
+        "0d5207ba-2ea4-4956-9a37-9c54b4164365",
+        "972aa395-03ad-4972-a420-4b8209c8bc92",
+        "95863229-ebad-4ff8-9c6c-f05f14ad1eef",
+        "9b61cfa3-0791-4b15-a641-2e2ef50fc9bc",
+        "b4209800-e471-42ef-81fc-1f815c5304c8",
+        "34acb9c7-ade7-4522-be7a-ab6878aeba1b",
+        "0607d745-69f6-4a17-a7f0-d8520218b405",
+        "1f54d18f-50a1-4441-809d-5cd0cb8bb95a",
+        "a795ff68-5ae9-4e90-a555-bc4a71a116fb",
+        "8dd42e23-8a71-47a3-b48d-d0931a932aa4",
+        "7e5452ac-3660-4433-b501-558e3ac2b47b",
+        "921d77b5-c0ac-470b-ae9c-dfd76e8af956",
+        "5d9aa713-c12b-45c9-b62b-a6204a723da4",
+        "7ce956a7-53d5-4624-ae3a-7dcd0a62d73d",
+        "75a44bb1-6994-4903-92ee-279110c79692",
+        "5171e4a0-e107-4618-96b2-2e7c98264ede"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_b_b_a",
+      "sku_uuids": [
+        "1015f157-7690-4ee0-a921-a8fad128f8ee",
+        "4c1dfd0a-220e-4903-a3d3-78d23152d2a4",
+        "6a6d080c-0e57-498a-8e94-ff13f3245d4f",
+        "5771a58f-4080-4492-b0d4-d9130f0d85e9",
+        "aa258259-ca34-4e4a-9938-0109a5c6aff3",
+        "296bdaff-209a-4336-b127-f82b11470457",
+        "9da2ac22-2154-4cb7-a407-7e1c94d7170c",
+        "27651636-d5d1-44bb-b07b-4792657e0705",
+        "36fc6898-0eaf-4060-9a76-aa480e3ce9a7",
+        "5a4c1045-ed20-4787-bae2-641f99f1749d",
+        "86e7a07c-73ff-425f-a11d-df12b0b7520f",
+        "e19da0ee-77f1-49cc-a9e2-228baa7f0f6b",
+        "4b4c6326-34f3-4995-bedc-a3ac52143889",
+        "8fd3fafe-a961-48f1-85b8-cbc7765b037f",
+        "040e101c-51fb-4db2-812d-b1cab6628d5d",
+        "6ef374cc-c356-4136-b5fa-90e409714821",
+        "593e0d09-a91e-4a7b-98cd-aba7656cfe19",
+        "ff871465-7aa0-4bb3-a150-d44609787df0",
+        "4a2f666f-47b4-41f7-b641-2cb4f842da34",
+        "db675317-2984-442b-9add-10220efab266",
+        "152fc2ad-27dd-4a3e-9bf8-86e77a3502ba",
+        "9998416c-4ea3-4542-b76b-bc59b8b4add1",
+        "520f0e05-453c-4cc7-a75f-f1c820950cdd",
+        "732301ce-8b2d-4d84-821f-d2e04deab5c3",
+        "6cf6230c-37b7-4096-967b-51cd6ec18873",
+        "462f66ea-f5fb-4f1b-a9ce-a91f74758724",
+        "8e1f9828-8857-4c15-b3c9-4705415581d3",
+        "60578d03-71d4-442a-8e85-d5dde8bf1b12",
+        "dee3fff3-8cc4-412f-9fe0-79ffb1d2cf79",
+        "0e121f56-b5fc-43eb-87aa-ca0b3d6e2e0b",
+        "583e1058-20dd-4738-8f57-cf5c199af841",
+        "9764fa6e-60ee-46e7-bf9d-a50c78870951",
+        "5548650d-13db-4c06-a0a9-a70ae6ac9ce7",
+        "d64a68b9-e453-40e1-b4f4-5a978ca3cf14",
+        "d823ee94-858a-4d9a-ad03-f0e221bf48f5",
+        "d941a30c-4352-4608-85bf-990a2fb30264",
+        "2be7e721-1369-4d08-9337-478d4af17889"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_b_b_b_a",
+      "sku_uuids": [
+        "a562f7ab-6ad1-4d3e-8632-861f9f3913cc",
+        "a1fdc0b2-82db-48ae-8695-55bbd18cd284",
+        "642a56a6-8168-4845-99b9-98b15305541b",
+        "dd102c0b-74a5-4924-9d13-c4a76aaee56f",
+        "628937ed-a6d7-4ae3-8771-6e1cfae6b10f",
+        "73b5bf1a-4e96-4c27-b96b-04fd7ee39892",
+        "389b4a9b-a2ca-4a43-81bb-4b125eefbe3e",
+        "f6fc88be-2672-4b90-ab7a-5d9c816e97b9",
+        "96abd971-9cf9-4740-86c4-780bc7bdcd1b",
+        "89378c53-e589-4c52-9c9b-e1bb82d9f215",
+        "f0e6f2f2-74e9-444d-8b60-b4f0789edcf1",
+        "0eade466-4d6f-4c33-95d0-0df339552616",
+        "98b6014d-efd7-4c81-ba06-8e35938a1565"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_b_b_b_b_a",
+      "sku_uuids": [
+        "366dc4fd-a43f-459b-83f9-7771027a4d62",
+        "8f2840c2-8dc1-4805-8b71-2c50b9bc870d",
+        "e9d0a73a-a624-4a1e-8d55-d81e7257e007",
+        "69715513-83c4-45d4-8e7e-0d1aa731dc2b",
+        "be7f4597-ff89-4ede-bcba-647e4f50ed3c",
+        "a42f9afe-d628-448f-9d09-ad40ad58d3bc",
+        "932916f4-d92b-46ef-8d79-28365b0c7f72",
+        "afdc3e81-d62b-4971-890d-cd2912c935b7",
+        "bd105815-5ac2-4fc1-9121-79b0c651ae6d",
+        "5d2ae8c7-2e45-4b19-8c39-699494ab847d",
+        "bf742e2f-a347-4da7-9621-8bfc8b203c17",
+        "1ed6fc51-bc34-458e-b1f2-7d88cb9ba40d",
+        "cac506e9-a301-4cc4-abca-3fd0235955e4",
+        "b570b59b-d0a1-4925-ab15-d3dac7881f6d",
+        "475d5066-1358-4d14-9ebf-c5a31ac280aa",
+        "7484dd2f-3295-4044-8a6e-5133056c1dde",
+        "9bdf5198-63f6-4466-aaec-c39d0e986fb8",
+        "7080a196-f0aa-440f-90c8-007dc784c5e5",
+        "ba6f83de-2270-481f-a0b1-d3e10c33bbe1",
+        "307e070b-d5b2-4424-84b1-3898047be445",
+        "90eef1c2-25ec-4e60-b7fb-885ca76e7823",
+        "6cb86e62-a2a2-4374-be68-f1fcf8a00826"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_b_b_b_b_b_a",
+      "sku_uuids": [
+        "07c97241-a7e9-4fe5-b69f-0f48bb3319de",
+        "d17c1635-8419-4197-8b22-dbe89ce4e332",
+        "f84b3c55-0556-4f77-b5d2-cb3eab7e65fc",
+        "aeb6f745-e422-4d5d-b80b-f51425e7e567",
+        "4a91b82c-8ca5-49ff-960a-44a4251fe671"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_b_b_b_b_b_b_a",
+      "sku_uuids": [
+        "f1ef5d98-37ac-42a5-a191-ef9c626f0354",
+        "0f44ae24-6224-43f7-9aec-dca4acb705ad",
+        "318dff7d-f6eb-4c20-91e1-3700783681fc",
+        "b489268d-f66b-47f6-9afb-ea0a5fc8992b",
+        "cea84571-b198-4f53-909a-78f65c9ca973",
+        "534d082f-ae29-4cfb-a7e2-f10a6d8bc67a",
+        "e521b3dc-9a65-4c6b-af43-a5d1469a9330",
+        "af5bf999-7de4-4913-b9ca-5e08391b0893",
+        "b5f17978-6a3c-4687-8b2c-3e8312d2747d",
+        "47fc2b17-3793-4bdb-810f-df45754c08c1",
+        "109b5bee-865e-4ce5-9e53-c0da7f2b3266",
+        "a40a6503-4001-4c29-86c1-294c1e34dbf9",
+        "5df23e39-d035-48ed-bc23-b7352cbf1874",
+        "6bd96b7e-1da0-400a-8582-554741df7987",
+        "e8f0d3e3-229b-4e40-95f1-cb6e3b1444a1",
+        "676e9f91-9b62-4a79-972a-960d70eb9289",
+        "d6f177fc-6de3-4c82-8c12-f722bb609c2d",
+        "7e8ffb7c-ae20-4025-b4fd-7837f292ace5",
+        "a2f21403-bf98-4fd5-88a2-3fb878af5a71",
+        "7190d7d6-adaa-42ea-bd3e-e597f1b972bf",
+        "88a41d0f-bb24-4b8c-b9c4-dd74970d7717",
+        "b2d8ca6a-9f5d-41a6-bb9c-0902635ec437",
+        "1eb5a1dd-600c-4063-a19c-aa943a686566",
+        "89e70f90-437f-41d7-9a20-311fb38da82b",
+        "bc500a7f-dfa3-48d8-a43d-82a9dac49c6f",
+        "7ed1a0f4-90d7-4568-adcd-623f736d01b3",
+        "d521705d-f448-4c8b-b942-beec98e9875f",
+        "39250d98-efb0-480b-bcbe-3524f62d2fd8",
+        "eb99d4d6-ff6b-428a-af16-4ebcd4a5ea9a",
+        "f04e4e1c-91ba-46b2-8704-6f9d5350a705",
+        "dc61d0ea-d1be-43fe-8cf9-c85aa280fab4"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0000_b_b_b_b_b_b_b",
+      "sku_uuids": [
+        "5b21b9eb-1cca-4ffd-bdea-52ce55f01a20",
+        "2b4fff88-b24b-47ae-a26c-4155ea9ba345",
+        "5445cf8d-995f-4ef3-84a2-289ad219e7ea",
+        "518331b7-5f2a-42e9-bc53-52542e1c1229",
+        "ddf27ae4-2889-462f-adb4-c18ac18baf0e",
+        "78333711-32fa-4965-a433-059ed6abcdc4",
+        "9b9da1d3-2aba-4897-ad3a-7e77769b0909",
+        "bc4a6e83-d02c-420b-8b2b-cc21f1329763",
+        "40f7975c-ef7d-4e46-870b-def7144c95e3",
+        "959f3fb6-7120-4207-b71b-c1d8014efad9",
+        "9eb4ae27-c4e4-45cb-bfa2-b7bad4d69a5c",
+        "9df2c670-c67a-44ef-865a-680be8a720c9",
+        "3f6a496f-eec5-40fa-820d-2ac54c30973d",
+        "1f46c254-78a2-43d5-9a14-58fd7b716ec5",
+        "a6adbf4a-e40c-415e-bd0b-9e17e5fcc5e1",
+        "46199d34-e172-4181-8a7d-aadd27779c1e",
+        "54161d1c-1f8a-4343-a2c2-a9d9fe57843e",
+        "844a9913-53db-4027-95e7-c366b19be222",
+        "9746e8cb-a425-4dd9-966f-832b092c0536",
+        "f49fdc1b-0129-44be-b461-784550227a30",
+        "8f0724d2-18a5-4e56-9fa0-8b3d81f1e99f",
+        "26cceedb-94c0-44cf-81b7-22b8eedbb8f3",
+        "ec085846-d48a-4881-8ad8-e0cd359dd7be",
+        "39ebb17e-ec13-4b65-9cad-f923a6facabd",
+        "7cd7650a-b1dc-4019-80cd-b35d948aa382",
+        "5c8c7a62-0408-49ea-80f3-ee756eb0a91a",
+        "3f38b19d-07da-49e6-8a9a-98afcaf71afc",
+        "95cdddbb-6ee7-4001-ba78-5c6eefcb156b",
+        "05490e03-0c06-435f-a51f-2de1b7c59509",
+        "c38fe087-cc8b-4682-8be6-feb94602fc10",
+        "bc6631cf-601b-4810-bf23-d6d33adc3827",
+        "6d642d76-3abf-4a8b-a351-16d4638e3da7",
+        "e993da5e-3286-4879-b106-e85fe687da75",
+        "8019e388-fd03-4dc2-801b-46f94b767d0e",
+        "762f5064-9abc-4771-a34d-b8a4659df696",
+        "11db2216-6b97-449d-aa35-4849e0d4c798",
+        "1a42d677-bed6-4fb3-a08f-2b8d73f3db61",
+        "e45c472b-ec65-42b0-81b7-3bf83ba0a148",
+        "7e895ae6-5142-43fd-9856-e33514c99aa8",
+        "1013be5f-0aa1-4f0a-8ffd-d859e4b60523",
+        "de093e47-b748-43ba-b1e3-1c041d805d37",
+        "d3663f91-0ea6-4742-97c3-5defd351a6ba",
+        "1c966f85-008b-4c6d-aa80-0075f71b285a",
+        "e086696c-0bb1-490b-b6a7-a0870fc2b841",
+        "5acfb239-0045-4240-a550-47ae826c7466",
+        "d486d4c9-63fa-42ed-bcb8-9b83f9dc6094",
+        "d34f1f48-99a8-49a8-944a-1faf8bda701d",
+        "c3da899e-238a-4100-8898-f732e8e7b560",
+        "6cc592ac-56f5-4b8f-8619-a7ef474fc160",
+        "352623a8-10c5-4423-9cb1-26fd0a5ddbf7",
+        "b1001a07-be02-4e1e-b5a5-145266ac015b",
+        "18cf6f1b-5e3a-4602-b042-bfa116d8d540",
+        "946c0fdd-0b32-4a12-899c-ffee9a0ed151",
+        "9f932c29-fa1c-4c92-8e52-bbda7bae4e03",
+        "c4c43e8f-5bce-4325-b369-953bb3c4062d",
+        "c58801c8-957e-42d7-ad6b-2de33cf119e9"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0015",
+      "sku_uuids": [
+        "e4fc630a-5397-4abf-b3f9-c4d1d2f99fe5",
+        "0670603e-d300-4905-9028-5cd216bbaf29"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0001",
+      "sku_uuids": [
+        "b7c5d566-18cd-4f03-9c35-8f43880fe8b2"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0002",
+      "sku_uuids": [
+        "391f719c-2496-4081-94bf-3adcaae33237"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0003",
+      "sku_uuids": [
+        "ba99f0a3-ca61-496a-a51d-45e781e40af9"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0004",
+      "sku_uuids": [
+        "3334a35d-db2b-4a37-a9e4-aede7a30fd38"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0005",
+      "sku_uuids": [
+        "b55aae58-f9a9-4637-9116-8baeffdbd8ae"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0006",
+      "sku_uuids": [
+        "59518235-c998-4715-8313-a19ce6a6c3e0"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0007",
+      "sku_uuids": [
+        "393907f3-25d2-4969-bbf1-b1ff09a95221"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0008",
+      "sku_uuids": [
+        "e88c6fcd-82c0-4274-8869-9f05bb12166d"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0009",
+      "sku_uuids": [
+        "3189ca36-9fa6-4a15-81d7-6e67e7cdb87b"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0010",
+      "sku_uuids": [
+        "8ede3fce-5271-4e08-b947-8cfe19ff191d"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0011",
+      "sku_uuids": [
+        "4f563758-8945-44c8-a8c1-d3d9f71a1358"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0012",
+      "sku_uuids": [
+        "87c2772a-0a1e-42b2-8c1f-6dfaed3061e0"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0013",
+      "sku_uuids": [
+        "0db8181a-d2d5-458b-8fd8-1780d0687d46"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0014",
+      "sku_uuids": [
+        "06f7305b-6059-4bd9-8f4c-67828eaee125"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0016",
+      "sku_uuids": [
+        "b419552f-7378-499e-8ae8-7ef46db5e746"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0017",
+      "sku_uuids": [
+        "501a21dc-8133-4424-8592-bca0956c6ef7"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0018",
+      "sku_uuids": [
+        "5a667551-4609-4532-9945-9fe8d0b750dc"
+      ]
+    },
+    {
+      "bucket_id": "bucket_0019",
+      "sku_uuids": [
+        "790a78f1-8aa5-4edf-960d-8ebf3db97018"
+      ]
+    }
+  ]
+}

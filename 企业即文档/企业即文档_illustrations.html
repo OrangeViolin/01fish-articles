@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>企业即文档 - 配图</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  h1 {
+    color: #F2EDE3;
+    font-size: 24px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+  .page-tip {
+    color: #7A8C80;
+    font-size: 14px;
+    margin-bottom: 48px;
+  }
+
+  .illust-section {
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .illust-label {
+    color: #C44536;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .download-btn {
+    margin-top: 16px;
+    padding: 8px 20px;
+    background: #1A3328;
+    color: #F2EDE3;
+    border: 1px solid #7A8C80;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .download-btn:hover {
+    background: #C44536;
+    border-color: #C44536;
+  }
+
+  /* ========================================
+     共用画布样式
+     ======================================== */
+  .canvas {
+    width: 900px;
+    background: #0F1F18;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 网格纹理 */
+  .canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(242,237,227,0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,237,227,0.012) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .canvas-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ========================================
+     图1：企业三组件与文档化
+     ======================================== */
+  .fig1 { height: 620px; }
+  .fig1 .canvas-inner { padding: 44px 56px; }
+
+  .fig1-title {
+    font-size: 22px;
+    color: #F2EDE3;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+  }
+  .fig1-subtitle {
+    font-size: 13px;
+    color: #7A8C80;
+    letter-spacing: 2px;
+    margin-bottom: 36px;
+  }
+  .fig1-accent {
+    width: 40px;
+    height: 2px;
+    background: #C44536;
+    margin-bottom: 12px;
+  }
+
+  .components-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .component-card {
+    flex: 1;
+    background: rgba(26,51,40,0.5);
+    border: 1px solid rgba(122,140,128,0.2);
+    border-radius: 8px;
+    padding: 24px 20px;
+    position: relative;
+  }
+  .component-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20px; right: 20px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+  }
+  .card-people::before { background: #C44536; }
+  .card-knowledge::before { background: #C9A96E; }
+  .card-process::before { background: #5B9A6B; }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #F2EDE3;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: #7A8C80;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .card-doc {
+    font-size: 11px;
+    color: #C9A96E;
+    background: rgba(201,169,110,0.08);
+    border-radius: 4px;
+    padding: 8px 10px;
+    line-height: 1.5;
+  }
+  .card-doc b { color: #F2EDE3; font-weight: 600; }
+
+  /* 箭头区域 */
+  .arrow-zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .arrow-line {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C44536, transparent);
+  }
+  .arrow-text {
+    font-size: 12px;
+    color: #C44536;
+    white-space: nowrap;
+    letter-spacing: 2px;
+  }
+
+  /* 底部结论 */
+  .conclusion-bar {
+    background: rgba(196,69,54,0.08);
+    border: 1px solid rgba(196,69,54,0.25);
+    border-radius: 8px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .conclusion-left {
+    font-size: 18px;
+    font-weight: 700;
+    color: #F2EDE3;
+    letter-spacing: 3px;
+  }
+  .conclusion-right {
+    text-align: right;
+  }
+  .conclusion-stat {
+    font-size: 32px;
+    font-weight: 700;
+    color: #C44536;
+    line-height: 1;
+  }
+  .conclusion-stat-label {
+    font-size: 11px;
+    color: #7A8C80;
+    margin-top: 2px;
+  }
+
+  /* ========================================
+     图2：三次革命
+     ======================================== */
+  .fig2 { height: 460px; }
+  .fig2 .canvas-inner { padding: 44px 56px; }
+
+  .fig2-title {
+    font-size: 22px;
+    color: #F2EDE3;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+  }
+  .fig2-subtitle {
+    font-size: 13px;
+    color: #7A8C80;
+    letter-spacing: 2px;
+    margin-bottom: 36px;
+  }
+
+  .revolution-timeline {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+
+  /* 连接线 */
+  .revolution-timeline::before {
+    content: '';
+    position: absolute;
+    top: 54px;
+    left: 60px;
+    right: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #7A8C80 0%, #C9A96E 50%, #C44536 100%);
+  }
+
+  .rev-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .rev-year {
+    font-size: 13px;
+    color: #7A8C80;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .rev-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    z-index: 2;
+    position: relative;
+  }
+  .rev-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid;
+    opacity: 0.3;
+  }
+  .rev1 .rev-dot { background: #7A8C80; }
+  .rev1 .rev-dot::after { border-color: #7A8C80; }
+  .rev2 .rev-dot { background: #C9A96E; }
+  .rev2 .rev-dot::after { border-color: #C9A96E; }
+  .rev3 .rev-dot { background: #C44536; }
+  .rev3 .rev-dot::after { border-color: #C44536; }
+
+  .rev-card {
+    background: rgba(26,51,40,0.5);
+    border: 1px solid rgba(122,140,128,0.2);
+    border-radius: 8px;
+    padding: 20px 16px;
+    width: 250px;
+    text-align: center;
+  }
+  .rev1 .rev-card { border-top: 2px solid #7A8C80; }
+  .rev2 .rev-card { border-top: 2px solid #C9A96E; }
+  .rev3 .rev-card { border-top: 2px solid #C44536; }
+
+  .rev-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #F2EDE3;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .rev-english {
+    font-size: 10px;
+    color: #7A8C80;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  .rev-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .rev-flow-item {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .rev-flow-input {
+    background: rgba(242,237,227,0.08);
+    color: #F2EDE3;
+  }
+  .rev-flow-arrow {
+    color: #7A8C80;
+    font-size: 14px;
+  }
+  .rev-flow-output {
+    background: rgba(201,169,110,0.12);
+    color: #C9A96E;
+  }
+
+  .rev-stat {
+    font-size: 11px;
+    color: #7A8C80;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+  .rev-stat b { color: #F2EDE3; font-weight: 600; }
+
+  /* 底部公式 */
+  .formula-bar {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: #C9A96E;
+    letter-spacing: 2px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(122,140,128,0.15);
+  }
+  .formula-bar b { color: #F2EDE3; font-size: 15px; }
+
+  /* ========================================
+     图3：Agent Team 文档驱动结构
+     ======================================== */
+  .fig3 { height: 560px; }
+  .fig3 .canvas-inner { padding: 44px 56px; }
+
+  .fig3-title {
+    font-size: 22px;
+    color: #F2EDE3;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+  }
+  .fig3-subtitle {
+    font-size: 13px;
+    color: #7A8C80;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+
+  .arch-container {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  /* 左侧：文档层 */
+  .doc-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .doc-item {
+    background: rgba(26,51,40,0.5);
+    border: 1px solid rgba(122,140,128,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
+  .doc-item-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+  }
+  .doc-item-info { flex: 1; }
+  .doc-item-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #F2EDE3;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .doc-item-role {
+    font-size: 11px;
+    color: #7A8C80;
+    line-height: 1.4;
+  }
+  .doc-item-tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .tag-constitution {
+    background: rgba(196,69,54,0.15);
+    color: #C44536;
+    border: 1px solid rgba(196,69,54,0.3);
+  }
+  .tag-capability {
+    background: rgba(201,169,110,0.12);
+    color: #C9A96E;
+    border: 1px solid rgba(201,169,110,0.25);
+  }
+  .tag-status {
+    background: rgba(91,154,107,0.12);
+    color: #5B9A6B;
+    border: 1px solid rgba(91,154,107,0.25);
+  }
+  .tag-memory {
+    background: rgba(100,160,210,0.12);
+    color: #64A0D2;
+    border: 1px solid rgba(100,160,210,0.25);
+  }
+
+  /* 中间：箭头区 */
+  .arch-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .arch-arrow-line {
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(196,69,54,0.5), rgba(201,169,110,0.5));
+  }
+  .arch-arrow-icon {
+    font-size: 24px;
+    color: #C9A96E;
+    margin: 6px 0;
+  }
+  .arch-arrow-label {
+    font-size: 11px;
+    color: #7A8C80;
+    writing-mode: vertical-rl;
+    letter-spacing: 3px;
+    text-orientation: mixed;
+  }
+
+  /* 右侧：Agent 执行层 */
+  .agent-zone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .agent-header {
+    text-align: center;
+    padding: 10px;
+    background: rgba(196,69,54,0.06);
+    border: 1px solid rgba(196,69,54,0.2);
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .agent-header-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #C44536;
+    letter-spacing: 2px;
+  }
+  .agent-header-sub {
+    font-size: 11px;
+    color: #7A8C80;
+    margin-top: 2px;
+  }
+
+  .agent-card {
+    background: rgba(26,51,40,0.35);
+    border: 1px solid rgba(122,140,128,0.15);
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .agent-emoji { font-size: 20px; flex-shrink: 0; }
+  .agent-name {
+    font-size: 12px;
+    color: #F2EDE3;
+    font-weight: 600;
+  }
+  .agent-desc {
+    font-size: 10px;
+    color: #7A8C80;
+  }
+
+  /* 底部：人的角色 */
+  .human-bar {
+    margin-top: 20px;
+    background: rgba(242,237,227,0.04);
+    border: 1px dashed rgba(242,237,227,0.15);
+    border-radius: 8px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .human-icon { font-size: 24px; }
+  .human-text {
+    font-size: 13px;
+    color: #F2EDE3;
+    letter-spacing: 1px;
+  }
+  .human-text b { color: #C9A96E; }
+
+  /* 品牌标识 */
+  .brand-mark {
+    position: absolute;
+    bottom: 16px;
+    right: 24px;
+    font-size: 11px;
+    color: rgba(122,140,128,0.35);
+    letter-spacing: 2px;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<h1>企业即文档 — 配图下载</h1>
+<p class="page-tip">点击每张图下方按钮下载 PNG（2x 高清）</p>
+
+<!-- ==========================================
+     图1：企业的三个组件与文档化程度
+     ========================================== -->
+<div class="illust-section">
+  <div class="illust-label">图 1 / 01 节配图</div>
+  <div class="canvas fig1" id="fig1">
+    <div class="canvas-inner">
+      <div class="fig1-title">企业的三个组件</div>
+      <div class="fig1-accent"></div>
+      <div class="fig1-subtitle">拆到底，全是文档</div>
+
+      <div class="components-row">
+        <div class="component-card card-people">
+          <div class="card-icon">👤</div>
+          <div class="card-title">人</div>
+          <div class="card-desc">决策、执行、积累经验<br>Drucker："两耳之间的知识——完全可移动的巨大资本资产"</div>
+          <div class="card-doc"><b>→ 文档形态：</b>知识库、决策框架、判断模型、CRM</div>
+        </div>
+        <div class="component-card card-knowledge">
+          <div class="card-icon">📚</div>
+          <div class="card-title">专业沉淀</div>
+          <div class="card-desc">二十年know-how、最佳实践<br>销售话术、技术架构、危机处理</div>
+          <div class="card-doc"><b>→ 本身就是文档的别名：</b>SOP、代码库、设计规范、案例</div>
+        </div>
+        <div class="component-card card-process">
+          <div class="card-icon">⚙️</div>
+          <div class="card-title">流程与沟通</div>
+          <div class="card-desc">汇报线、审批流、项目管理<br>信息流动、客户路径</div>
+          <div class="card-doc"><b>→ 天然是结构化信息：</b>输入 → 处理 → 输出 → 异常</div>
+        </div>
+      </div>
+
+      <div class="arrow-zone">
+        <div class="arrow-line"></div>
+        <div class="arrow-text">三个组件拆到底 ▼</div>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="conclusion-bar">
+        <div class="conclusion-left">企业 = 文档</div>
+        <div class="conclusion-right">
+          <div class="conclusion-stat">42%</div>
+          <div class="conclusion-stat-label">的机构知识从未被写下来</div>
+        </div>
+      </div>
+    </div>
+    <div class="brand-mark">01fish</div>
+  </div>
+  <button class="download-btn" onclick="download('fig1', '企业即文档_图1_三组件')">下载图1 (PNG)</button>
+</div>
+
+<!-- ==========================================
+     图2：三次"X即文档"革命
+     ========================================== -->
+<div class="illust-section">
+  <div class="illust-label">图 2 / 03 节配图</div>
+  <div class="canvas fig2" id="fig2">
+    <div class="canvas-inner">
+      <div class="fig2-title">三次"X 即文档"革命</div>
+      <div class="fig1-accent"></div>
+      <div class="fig2-subtitle">手动操作 → 文档描述 → 自动执行</div>
+
+      <div class="revolution-timeline">
+        <div class="rev-item rev1">
+          <div class="rev-year">2009</div>
+          <div class="rev-dot"></div>
+          <div class="rev-card">
+            <div class="rev-name">基础设施即代码</div>
+            <div class="rev-english">Infrastructure as Code</div>
+            <div class="rev-flow">
+              <span class="rev-flow-item rev-flow-input">YAML 配置</span>
+              <span class="rev-flow-arrow">→</span>
+              <span class="rev-flow-item rev-flow-output">服务器集群</span>
+            </div>
+            <div class="rev-stat"><b>88%</b> 企业采用<br>部署速度 <b>+50%</b></div>
+          </div>
+        </div>
+
+        <div class="rev-item rev2">
+          <div class="rev-year">2025</div>
+          <div class="rev-dot"></div>
+          <div class="rev-card">
+            <div class="rev-name">软件即文档</div>
+            <div class="rev-english">Vibe Coding</div>
+            <div class="rev-flow">
+              <span class="rev-flow-item rev-flow-input">自然语言需求</span>
+              <span class="rev-flow-arrow">→</span>
+              <span class="rev-flow-item rev-flow-output">可运行代码</span>
+            </div>
+            <div class="rev-stat"><b>92%</b> 开发者使用 AI<br>柯林斯 <b>年度词汇</b></div>
+          </div>
+        </div>
+
+        <div class="rev-item rev3">
+          <div class="rev-year">2026</div>
+          <div class="rev-dot"></div>
+          <div class="rev-card">
+            <div class="rev-name">企业即文档</div>
+            <div class="rev-english">Enterprise as Documentation</div>
+            <div class="rev-flow">
+              <span class="rev-flow-item rev-flow-input">企业文档体系</span>
+              <span class="rev-flow-arrow">→</span>
+              <span class="rev-flow-item rev-flow-output">AI Agent 运营</span>
+            </div>
+            <div class="rev-stat">Agent市场 <b>982亿美元</b><br>八年翻 <b>22倍</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        每一次革命的模式：<b>手动操作 → 文档描述 → 自动执行</b>　|　每一次都比上一次快
+      </div>
+    </div>
+    <div class="brand-mark">01fish</div>
+  </div>
+  <button class="download-btn" onclick="download('fig2', '企业即文档_图2_三次革命')">下载图2 (PNG)</button>
+</div>
+
+<!-- ==========================================
+     图3：Agent Team 文档驱动结构
+     ========================================== -->
+<div class="illust-section">
+  <div class="illust-label">图 3 / 04 节配图</div>
+  <div class="canvas fig3" id="fig3">
+    <div class="canvas-inner">
+      <div class="fig3-title">Agent Team 的文档驱动结构</div>
+      <div class="fig1-accent"></div>
+      <div class="fig3-subtitle">一份宪法 + 几份能力文件 + 一个状态文件 + AI Agent = 一家运转的公司</div>
+
+      <div class="arch-container">
+        <!-- 左：文档层 -->
+        <div class="doc-stack">
+          <div class="doc-item">
+            <div class="doc-item-icon">📜</div>
+            <div class="doc-item-info">
+              <div class="doc-item-name">CLAUDE.md</div>
+              <div class="doc-item-role">定义性格、原则、记忆系统、工作模式</div>
+            </div>
+            <div class="doc-item-tag tag-constitution">企业宪法</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item-icon">🛠️</div>
+            <div class="doc-item-info">
+              <div class="doc-item-name">Skill 文件 ×9</div>
+              <div class="doc-item-role">可执行的专业知识——输入→步骤→输出</div>
+            </div>
+            <div class="doc-item-tag tag-capability">能力模块</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item-icon">📊</div>
+            <div class="doc-item-info">
+              <div class="doc-item-name">status.md</div>
+              <div class="doc-item-role">当前优先级、进度、风险、今日焦点</div>
+            </div>
+            <div class="doc-item-tag tag-status">运行状态</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item-icon">🧠</div>
+            <div class="doc-item-info">
+              <div class="doc-item-name">context.md</div>
+              <div class="doc-item-role">历史决策、经验沉淀、每日快照</div>
+            </div>
+            <div class="doc-item-tag tag-memory">组织记忆</div>
+          </div>
+        </div>
+
+        <!-- 中：箭头 -->
+        <div class="arch-arrow">
+          <div class="arch-arrow-label">读取 · 执行</div>
+          <div style="margin: 10px 0;">
+            <svg width="40" height="24" viewBox="0 0 40 24">
+              <path d="M8 12 L28 12" stroke="#C9A96E" stroke-width="2" fill="none"/>
+              <path d="M24 6 L32 12 L24 18" stroke="#C9A96E" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 右：Agent 执行层 -->
+        <div class="agent-zone">
+          <div class="agent-header">
+            <div class="agent-header-text">AI Agent Team</div>
+            <div class="agent-header-sub">5个角色并行 · 即时扩编</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-emoji">💻</div>
+            <div>
+              <div class="agent-name">程序员</div>
+              <div class="agent-desc">写代码、debug、技术架构</div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-emoji">🎮</div>
+            <div>
+              <div class="agent-name">游戏设计师</div>
+              <div class="agent-desc">机制平衡、体验优化、关卡设计</div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-emoji">🔍</div>
+            <div>
+              <div class="agent-name">QA 测试</div>
+              <div class="agent-desc">找 bug、回归测试、质量把关</div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-emoji">📝</div>
+            <div>
+              <div class="agent-name">历史顾问 / 玩家</div>
+              <div class="agent-desc">内容审核、用户视角反馈</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部：人 -->
+      <div class="human-bar">
+        <div class="human-icon">👤</div>
+        <div class="human-text">人只做一件事 —— 告诉 agent <b>"做什么"</b> 和 <b>"做得好不好"</b></div>
+      </div>
+    </div>
+    <div class="brand-mark">01fish</div>
+  </div>
+  <button class="download-btn" onclick="download('fig3', '企业即文档_图3_Agent结构')">下载图3 (PNG)</button>
+</div>
+
+<script>
+async function download(id, filename) {
+  const el = document.getElementById(id);
+  const btn = event.target;
+  btn.textContent = '生成中...';
+  btn.disabled = true;
+  try {
+    const canvas = await html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#0F1F18'
+    });
+    const link = document.createElement('a');
+    link.download = filename + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.textContent = '已下载 ✓';
+    setTimeout(() => {
+      btn.textContent = '再次下载 (PNG)';
+      btn.disabled = false;
+    }, 2000);
+  } catch (e) {
+    btn.textContent = '下载失败，请重试';
+    btn.disabled = false;
+    console.error(e);
+  }
+}
+</script>
+
+</body>
+</html>

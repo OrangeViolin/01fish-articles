@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "2dd97bd2-7cbf-414a-9d1a-06fb3eeeed90",
+    "name": "双子座行星与宫位解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0142",
+      "book_index": 0,
+      "snippet": "Gemini lightens up – seems to almost add air – to any planet found in the sign."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "位于双子座的行星",
+      "双子座的宫位头"
+    ],
+    "prerequisites": [
+      "需要确认行星落入的星座",
+      "需要确认宫位头的星座"
+    ],
+    "constraints": [
+      "土星在双子座时注意力不易游离（例外情况）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星位于双子座 OR 宫位头是双子座) THEN 应用此解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 解读位于双子座的行星：\n   - 基本特质：该行星特质会变得“lighter and less serious”（更轻盈、不严肃），并“add air”（增加空气感）。\n   - 注意力状态：该行星的注意力容易“stray”（游离），变得“more scattered and difficult to get hold of”（更分散、难以掌握）。\n   - 例外情况：土星是例外，其注意力不易游离。\n   - 表达方式：与该行星相关的问题会被“verbalized more”（更多地口头表达）。\n   - 心理需求：个体想要“understand the aspect of themselves described by the particular planet”（理解该特定行星描述的自我层面）。\n   - 年龄影响：增加“Youth”（青春）。例如：金星，尤其是火星在双子座，可能暗示恋人之间存在“age differences”（年龄差异）。\n\n2. 解读双子座的宫位头：\n   - 核心原则：总是暗示“dualism”（二元性）。\n   - 具体二元性表现：\n     * 第七宫：两次婚姻。\n     * 第六或第十宫：两份工作。\n     * 第四或第十宫：有时指两个父母。\n   - 关联人物：“Siblings”（兄弟姐妹）经常出现在该宫位的活动中。\n   - 过去联系：可能与“schooldays”（学生时代）有联系。\n   - 活动性质：与该宫位相关的活动变得“more diverse”（更多样化）。\n   - 个体态度：带着“curiosity”（好奇心）和“rational and cerebral point of view”（理性的、脑力的观点）接近该宫位活动。",
+    "variables": [
+      {
+        "name": "Planet",
+        "type": "Symbol",
+        "description": "落入双子座的行星（如Venus, Mars, Saturn等）"
+      },
+      {
+        "name": "House",
+        "type": "Number",
+        "description": "双子座所在的宫位（如7th, 6th, 10th, 4th）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "该行星/宫位表现出轻盈、分散、双重性及理性好奇的特征，需注意土星的例外及具体的双重事件（如双份工作/婚姻）。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "双子座",
+      "行星解读",
+      "宫位解读"
+    ],
+    "importance": "high",
+    "astrological_mode": "Air (Mutable)"
+  },
+  "schema_explanation": "添加了astrological_mode字段以明确双子座的风象变动特质，有助于理解其轻盈和分散的特性。"
+}

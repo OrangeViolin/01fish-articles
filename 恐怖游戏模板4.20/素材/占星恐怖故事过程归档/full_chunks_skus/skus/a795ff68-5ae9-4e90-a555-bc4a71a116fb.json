@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "a795ff68-5ae9-4e90-a555-bc4a71a116fb",
+    "name": "海王星在天蝎座过境解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Most recent transit: 1955/7 to 1970. Both the planet and the sign love mystery..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "社会运动分析",
+      "文化变革研究"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "天蝎座象征意义理解（神秘、转化、性、死亡、权力）"
+    ],
+    "constraints": [
+      "需区分真实阴谋与想象",
+      "冥王星共同影响需考虑"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境天蝎座（约14年周期） THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 行星和星座都热爱神秘\n   - 神秘学和神秘主题的绝佳时期\n\n2. 社会现象预测：\n   - 性丑闻、间谍故事和阴谋论\n   - 间谍电影盛行，尤其是间谍与性结合（如詹姆斯·邦德）\n   - 英国1960年代：首相Harold Wilson被指控为KGB特工，大量真实和想象的MI5阴谋\n   - 美国：肯尼迪、马丁·路德·金暗杀，玛丽莲·梦露之死引发大量猜测和阴谋论\n   - 年轻人指责政府在越南战争问题上隐瞒真相\n\n3. 性与药物：\n   - 药物与性结合\n   - 避孕药推出（1960年美国，1961年英国）\n   - 社会对性更加开放\n   - '性、药物和摇滚乐'运动\n\n4. 法律变革：\n   - 英国废除死刑\n   - 放宽同性恋相关法规\n\n5. 核能发展：\n   - 古巴导弹危机开启核战争可能性\n   - 核潜艇的创建\n\n6. 黑人文化与民权：\n   - 天蝎座由冥王星守护，行星落入天蝎座有利于黑人文化\n   - 美国民权运动：Rosa Parks拒绝在公交车上给白人让座\n   - 英国：Harold Wilson抵制南非和罗得西亚白人少数领袖的要求",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：神秘、性、转化、权力"
+      },
+      {
+        "name": "rulership",
+        "type": "string",
+        "description": "冥王星守护"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供该过境期间的神秘学兴起、性革命、阴谋论、民权运动的综合解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "性革命",
+      "民权运动"
+    ],
+    "importance": "high",
+    "recent_transit": "1955/7-1970",
+    "element": "Water"
+  },
+  "schema_explanation": "天蝎座作为水象元素，强调深层情感和转化主题"
+}

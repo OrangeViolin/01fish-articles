@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI人生剧本 - 录屏画布</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; background: #E8E3D9; }
+
+        /* === 摄像头（可拖拽） === */
+        .webcam-wrap {
+            position: fixed; bottom: 80px; right: 32px; width: 160px; height: 160px;
+            border-radius: 50%; overflow: hidden; border: 3px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.15); z-index: 200; background: #1A3328; transform: rotate(-2deg);
+            cursor: grab; user-select: none;
+        }
+        .webcam-wrap.dragging { cursor: grabbing; }
+        .webcam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .webcam-wrap.off { display: none; }
+
+        /* === 工具栏（左下角） === */
+        .toolbar {
+            position: fixed; bottom: 24px; left: 24px;
+            display: flex; gap: 6px; z-index: 300;
+            background: rgba(255,255,255,0.95); padding: 6px 10px; border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1); border: 1px solid rgba(26,51,40,0.1);
+        }
+        .tb-btn {
+            width: 44px; height: 44px; border-radius: 10px; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+            background: transparent; transition: all 0.2s;
+        }
+        .tb-btn:hover { background: rgba(26,51,40,0.06); }
+        .tb-btn.active { background: #1A3328; color: white; }
+        .tb-rec {
+            background: #C44536 !important; color: white; font-size: 14px; font-weight: 700;
+            width: auto; padding: 0 18px; gap: 6px; border-radius: 22px;
+        }
+        .tb-rec:hover { background: #a33828 !important; }
+        .tb-rec .dot { width: 10px; height: 10px; border-radius: 50%; background: white; }
+
+        /* === 录制状态 === */
+        body.recording .toolbar { display: none !important; }
+        body.recording .hint { display: none !important; }
+
+        .rec-indicator {
+            position: fixed; top: 20px; left: 20px; z-index: 400;
+            display: none; align-items: center; gap: 8px;
+            background: rgba(196,69,54,0.9); color: white;
+            padding: 8px 18px; border-radius: 24px; font-size: 14px; font-weight: 700;
+            cursor: pointer; backdrop-filter: blur(8px);
+            animation: rec-pulse 1.5s ease-in-out infinite;
+        }
+        .rec-indicator .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: white; }
+        body.recording .rec-indicator { display: flex; }
+        @keyframes rec-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .rec-timer { font-family: 'Caveat', cursive; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+        /* 提示 */
+        .hint { position: fixed; top: 20px; left: 28px; font-size: 13px; color: #7A8C80; z-index: 300; transition: opacity 0.5s; }
+        .hint.hide { opacity: 0; pointer-events: none; }
+
+        /* === 设置面板 === */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+            z-index: 500; display: none; align-items: center; justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: white; border-radius: 16px; padding: 32px;
+            width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .modal h2 { font-size: 24px; font-weight: 900; color: #1A3328; margin-bottom: 24px; }
+        .modal .close-btn {
+            position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+            border-radius: 50%; border: none; background: #f0f0f0; cursor: pointer;
+            font-size: 18px; display: flex; align-items: center; justify-content: center;
+        }
+        .modal .close-btn:hover { background: #e0e0e0; }
+        .modal .info-box {
+            background: #f8f8f8; border-radius: 10px; padding: 14px 16px;
+            margin-bottom: 20px; font-size: 13px; color: #666; line-height: 1.6;
+        }
+        .modal .info-box strong { color: #1A3328; }
+        .modal .start-rec-btn {
+            width: 100%; padding: 14px; border-radius: 12px; border: none;
+            background: #C44536; color: white; font-size: 16px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .modal .start-rec-btn:hover { background: #a33828; }
+
+        /* === 美颜面板 === */
+        .beauty-panel {
+            position: fixed; bottom: 80px; left: 24px;
+            background: rgba(255,255,255,0.97); border-radius: 14px;
+            padding: 16px 20px; z-index: 350; width: 220px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12); border: 1px solid rgba(26,51,40,0.1);
+            display: none;
+        }
+        .beauty-panel.show { display: block; }
+        .bp-title { font-size: 14px; font-weight: 700; color: #1A3328; margin-bottom: 12px; }
+        .bp-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .bp-row:last-child { margin-bottom: 0; }
+        .bp-label { font-size: 12px; color: #666; min-width: 32px; }
+        .bp-row input[type=range] { flex: 1; accent-color: #1A3328; }
+        body.recording .beauty-panel { display: none !important; }
+
+        /* === 网站演示层（全屏） === */
+        .web-layer {
+            position: fixed; inset: 0; z-index: 100;
+            display: none; flex-direction: column;
+            background: #E8E3D9;
+        }
+        .web-layer.show { display: flex; }
+        .web-bar {
+            height: 40px; background: rgba(26,51,40,0.95); display: flex; align-items: center;
+            padding: 0 12px; gap: 8px; flex-shrink: 0;
+        }
+        body.recording .web-bar { display: none; }
+        .web-bar-url {
+            flex: 1; font-size: 13px; color: #F2EDE3; font-family: monospace;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .web-bar-btn {
+            background: none; border: 1px solid rgba(242,237,227,0.3); color: #F2EDE3;
+            border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+        }
+        .web-bar-btn:hover { background: rgba(242,237,227,0.1); }
+        .web-iframe {
+            flex: 1; border: none; width: 100%; background: white;
+        }
+
+        /* 网站管理弹窗 */
+        .web-modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+            z-index: 500; display: none; align-items: center; justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .web-modal-overlay.show { display: flex; }
+        .web-modal {
+            background: white; border-radius: 16px; padding: 32px;
+            width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: relative; max-height: 80vh; display: flex; flex-direction: column;
+        }
+        .web-modal h2 { font-size: 24px; font-weight: 900; color: #1A3328; margin-bottom: 20px; }
+        .web-modal .close-btn {
+            position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+            border-radius: 50%; border: none; background: #f0f0f0; cursor: pointer;
+            font-size: 18px; display: flex; align-items: center; justify-content: center;
+        }
+        .web-modal .close-btn:hover { background: #e0e0e0; }
+        .web-url-input-row {
+            display: flex; gap: 8px; margin-bottom: 16px;
+        }
+        .web-url-input {
+            flex: 1; padding: 10px 14px; border: 2px solid #ddd; border-radius: 10px;
+            font-size: 14px; outline: none;
+        }
+        .web-url-input:focus { border-color: #1A3328; }
+        .web-url-add-btn {
+            padding: 10px 20px; border-radius: 10px; border: none;
+            background: #1A3328; color: white; font-size: 14px; font-weight: 700;
+            cursor: pointer; white-space: nowrap;
+        }
+        .web-url-add-btn:hover { background: #2a4a3a; }
+        .web-url-list {
+            flex: 1; overflow-y: auto; min-height: 60px;
+        }
+        .web-url-item {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+            border-radius: 8px; margin-bottom: 6px; background: #f8f8f8;
+        }
+        .web-url-item:hover { background: #f0f0f0; }
+        .web-url-item .idx {
+            width: 24px; height: 24px; border-radius: 50%; background: #1A3328; color: white;
+            font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .web-url-item .url-text {
+            flex: 1; font-size: 13px; color: #333; word-break: break-all;
+        }
+        .web-url-item .go-btn {
+            padding: 4px 12px; border-radius: 6px; border: 1px solid #1A3328;
+            background: white; color: #1A3328; font-size: 12px; cursor: pointer;
+        }
+        .web-url-item .go-btn:hover { background: #1A3328; color: white; }
+        .web-url-item .del-btn {
+            padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd;
+            background: white; color: #999; font-size: 12px; cursor: pointer;
+        }
+        .web-url-item .del-btn:hover { background: #C44536; color: white; border-color: #C44536; }
+        .web-url-empty {
+            text-align: center; color: #999; font-size: 13px; padding: 24px 0;
+        }
+
+        /* === 导航栏 === */
+        .nav-bar {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 6px; z-index: 300;
+            background: rgba(26,51,40,0.9); padding: 8px 16px; border-radius: 28px;
+            backdrop-filter: blur(12px);
+        }
+        body.recording .nav-bar { display: none !important; }
+        .nav-dot-web {
+            width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(242,237,227,0.3);
+            background: transparent; color: #F2EDE3; font-size: 14px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+        }
+        .nav-dot-web:hover { border-color: #F2EDE3; background: rgba(242,237,227,0.1); }
+        .nav-dot-web.active { background: #C44536; border-color: #C44536; }
+
+        /* === 欢迎页（无网站时显示） === */
+        .welcome {
+            position: fixed; inset: 0; z-index: 50;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: #F2EDE3; text-align: center;
+        }
+        .welcome.hide { display: none; }
+        .welcome h1 { font-size: 36px; color: #1A3328; font-weight: 900; margin-bottom: 12px; }
+        .welcome p { font-size: 16px; color: #7A8C80; margin-bottom: 32px; }
+        .welcome .start-btn {
+            padding: 14px 36px; border-radius: 12px; border: none;
+            background: #1A3328; color: #F2EDE3; font-size: 16px; font-weight: 700;
+            cursor: pointer;
+        }
+        .welcome .start-btn:hover { background: #2a4a3a; }
+
+        /* === 实时字幕 === */
+        .subtitle-bar {
+            position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+            z-index: 250; pointer-events: none;
+            max-width: 70vw; text-align: center;
+            display: none;
+        }
+        .subtitle-bar.show { display: block; }
+        .subtitle-text {
+            display: inline-block; background: rgba(0,0,0,0.7); color: white;
+            padding: 10px 24px; border-radius: 8px; font-size: 22px; font-weight: 600;
+            line-height: 1.6; backdrop-filter: blur(4px);
+            max-width: 100%; word-break: break-word;
+        }
+        .subtitle-text:empty { display: none; }
+    </style>
+</head>
+<body>
+    <div class="hint" id="hint">🌐 导航点切换网站 · ← → 翻页 · 📋 提词器</div>
+
+    <!-- 欢迎页（无网站时显示） -->
+    <div class="welcome" id="welcome">
+        <h1>录屏画布</h1>
+        <p>添加要演示的网站，开始录制</p>
+        <button class="start-btn" id="welcomeStartBtn">选择网站</button>
+    </div>
+
+    <!-- 摄像头 -->
+    <div class="webcam-wrap off" id="webcam"><video id="camVideo" autoplay playsinline muted></video></div>
+
+    <!-- 录制指示器 -->
+    <div class="rec-indicator" id="recIndicator" title="点击停止录制">
+        <div class="rec-dot"></div>
+        <span>REC</span>
+        <span class="rec-timer" id="recTimer">00:00</span>
+    </div>
+
+    <!-- 实时字幕 -->
+    <div class="subtitle-bar" id="subtitleBar">
+        <span class="subtitle-text" id="subtitleText"></span>
+    </div>
+
+    <!-- 网站演示层（全屏 iframe） -->
+    <div class="web-layer" id="webLayer">
+        <div class="web-bar">
+            <span class="web-bar-url" id="webBarUrl">—</span>
+            <button class="web-bar-btn" id="webBarManage" title="管理网站">管理网站</button>
+        </div>
+        <iframe class="web-iframe" id="webIframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allowfullscreen></iframe>
+    </div>
+
+    <!-- 网站管理弹窗 -->
+    <div class="web-modal-overlay" id="webModal">
+        <div class="web-modal">
+            <button class="close-btn" id="closeWebModal">&times;</button>
+            <h2>网站演示</h2>
+            <div class="web-url-input-row">
+                <input class="web-url-input" id="webUrlInput" type="url" placeholder="输入网址，如 https://example.com">
+                <button class="web-url-add-btn" id="webUrlAddBtn">添加</button>
+            </div>
+            <div class="web-url-list" id="webUrlList">
+                <div class="web-url-empty">还没有添加网站</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <button class="tb-btn" id="btnTeleprompter" title="提词器">📋</button>
+        <button class="tb-btn" id="btnCamToggle" title="摄像头开关">📷</button>
+        <button class="tb-btn" id="btnBeauty" title="美颜">✨</button>
+        <button class="tb-btn" id="btnSubtitle" title="实时字幕">💬</button>
+        <button class="tb-btn tb-rec" id="btnRecord" title="开始录制">
+            <div class="dot"></div>
+            <span>录制</span>
+        </button>
+    </div>
+
+    <!-- 美颜面板 -->
+    <div class="beauty-panel" id="beautyPanel">
+        <div class="bp-title">美颜</div>
+        <div class="bp-row"><span class="bp-label">美白</span><input type="range" min="0" max="100" value="25" id="sliderWhiten"></div>
+        <div class="bp-row"><span class="bp-label">瘦脸</span><input type="range" min="0" max="100" value="12" id="sliderSlim"></div>
+        <div class="bp-row"><span class="bp-label">美牙</span><input type="range" min="0" max="100" value="20" id="sliderTeeth"></div>
+        <div class="bp-row"><span class="bp-label">磨皮</span><input type="range" min="0" max="100" value="10" id="sliderSmooth"></div>
+    </div>
+
+    <!-- 录制确认面板 -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <button class="close-btn" id="closeSettings">&times;</button>
+            <h2>开始录制</h2>
+            <div class="info-box">
+                <strong>16:9 全屏录制</strong><br>
+                点击开始后选择当前标签页。录完自动下载 webm 文件。<br>
+                各平台（视频号/小红书/抖音）都支持 16:9 横屏上传。
+            </div>
+            <button class="start-rec-btn" id="startRecBtn">
+                <div style="width:10px;height:10px;border-radius:50%;background:white;"></div>
+                开始录制
+            </button>
+        </div>
+    </div>
+
+    <!-- 导航栏（只有网站导航点，由 JS 动态渲染） -->
+    <div class="nav-bar" id="navBar"></div>
+
+    <script>
+// ========================
+// 预填网址
+// ========================
+const WEB_URLS = [
+    'https://mp.weixin.qq.com/s/g-IKlkuWbt5iLg_YUuGMkQ',
+    'https://pdf2app.cn/home',
+];
+
+// ========================
+// 提词器脚本
+// ========================
+const SCRIPTS = {
+    'https://mp.weixin.qq.com/s/g-IKlkuWbt5iLg_YUuGMkQ': `我们做了一个特别上头的东西——把历史人物传记，变成可以亲手玩的人生剧本。\n\n你不是在读韩愈，你是在替韩愈做选择。写不写《论佛骨表》？轻则贬官，重则杀头，这个按钮你敢不敢按？\n\n[滚动文章，展示韩愈和武则天的部分]\n\n武则天更狠，有些选择你根本按不下去。它不是游戏，是一面镜子。`,
+    'https://pdf2app.cn/home': `这就是我们的工具，pdf2app。操作极简——上传一本人物传记 PDF，选一个模板，AI 就会帮你生成一个完整的互动游戏。\n\n[点击上传区域，展示界面]\n\n你看这里，选择"体验 TA 的一生"模板，AI 会自动把传记拆成关键命运节点、对话、抉择点，半小时左右就能拿到成品。\n\n[展示模板选择界面]\n\n韩愈、武则天、曾国藩、苏东坡——这些都是用这个流程生成的。甚至你奶奶的故事，只要有一篇传记，都能变成可以走进去的人生。`,
+};
+
+// ========================
+// DOM 引用
+// ========================
+const webLayer = document.getElementById('webLayer');
+const webIframe = document.getElementById('webIframe');
+const webBarUrl = document.getElementById('webBarUrl');
+const webModal = document.getElementById('webModal');
+const webUrlInput = document.getElementById('webUrlInput');
+const webUrlList = document.getElementById('webUrlList');
+const navBar = document.getElementById('navBar');
+const welcome = document.getElementById('welcome');
+const hint = document.getElementById('hint');
+
+// 提前声明（避免 TDZ 错误）
+let prompterWin = null;
+let prompterDoc = null;
+let prompterScrolling = false;
+let prompterScrollTimer = null;
+
+let currentWebIdx = -1;
+
+// ========================
+// 网站导航
+// ========================
+function goWebsite(idx) {
+    if (idx < 0 || idx >= WEB_URLS.length) return;
+    currentWebIdx = idx;
+    welcome.classList.add('hide');
+    webLayer.classList.add('show');
+    webIframe.src = WEB_URLS[idx];
+    webBarUrl.textContent = WEB_URLS[idx];
+    renderWebNavDots();
+    updateTeleprompter();
+}
+
+function updateWelcome() {
+    if (WEB_URLS.length > 0) {
+        if (currentWebIdx === -1) goWebsite(0);
+    } else {
+        welcome.classList.remove('hide');
+        webLayer.classList.remove('show');
+    }
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (currentWebIdx < WEB_URLS.length - 1) goWebsite(currentWebIdx + 1);
+    }
+    if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (currentWebIdx > 0) goWebsite(currentWebIdx - 1);
+    }
+});
+
+setTimeout(() => hint.classList.add('hide'), 5000);
+
+// ========================
+// 网站管理
+// ========================
+function addWebUrl(url) {
+    url = url.trim();
+    if (!url) return;
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    WEB_URLS.push(url);
+    renderWebUrlList();
+    renderWebNavDots();
+    updateWelcome();
+}
+
+function removeWebUrl(idx) {
+    WEB_URLS.splice(idx, 1);
+    renderWebUrlList();
+    renderWebNavDots();
+    if (WEB_URLS.length === 0) {
+        currentWebIdx = -1;
+        webLayer.classList.remove('show');
+        webIframe.src = 'about:blank';
+        welcome.classList.remove('hide');
+    } else if (currentWebIdx >= WEB_URLS.length) {
+        goWebsite(WEB_URLS.length - 1);
+    }
+}
+
+function renderWebUrlList() {
+    if (WEB_URLS.length === 0) {
+        webUrlList.innerHTML = '<div class="web-url-empty">还没有添加网站</div>';
+        return;
+    }
+    webUrlList.innerHTML = WEB_URLS.map((u, i) => `
+        <div class="web-url-item">
+            <span class="idx">${i + 1}</span>
+            <span class="url-text">${u}</span>
+            <button class="go-btn" data-go="${i}">前往</button>
+            <button class="del-btn" data-del="${i}">&#10005;</button>
+        </div>
+    `).join('');
+    webUrlList.querySelectorAll('.go-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            webModal.classList.remove('show');
+            goWebsite(parseInt(btn.dataset.go));
+        });
+    });
+    webUrlList.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', () => removeWebUrl(parseInt(btn.dataset.del)));
+    });
+}
+
+function renderWebNavDots() {
+    navBar.innerHTML = '';
+    WEB_URLS.forEach((u, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-dot-web' + (i === currentWebIdx ? ' active' : '');
+        btn.dataset.webIdx = i;
+        btn.textContent = '\u{1F310}';
+        btn.title = u;
+        btn.addEventListener('click', () => goWebsite(i));
+        navBar.appendChild(btn);
+    });
+}
+
+document.getElementById('welcomeStartBtn').addEventListener('click', () => webModal.classList.add('show'));
+document.getElementById('webBarManage').addEventListener('click', () => webModal.classList.add('show'));
+document.getElementById('closeWebModal').addEventListener('click', () => webModal.classList.remove('show'));
+document.getElementById('webUrlAddBtn').addEventListener('click', () => {
+    addWebUrl(webUrlInput.value);
+    webUrlInput.value = '';
+});
+webUrlInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        addWebUrl(webUrlInput.value);
+        webUrlInput.value = '';
+    }
+});
+
+// ========================
+// 摄像头
+// ========================
+const webcam = document.getElementById('webcam');
+const camVideo = document.getElementById('camVideo');
+const btnCamToggle = document.getElementById('btnCamToggle');
+let camOn = false;
+
+async function startCam() {
+    try {
+        camVideo.srcObject = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        camOn = true;
+        btnCamToggle.classList.add('active');
+        webcam.classList.remove('off');
+    } catch(e) { webcam.classList.add('off'); }
+}
+function stopCam() {
+    if (camVideo.srcObject) camVideo.srcObject.getTracks().forEach(t => t.stop());
+    camOn = false;
+    btnCamToggle.classList.remove('active');
+    webcam.classList.add('off');
+}
+btnCamToggle.addEventListener('click', () => camOn ? stopCam() : startCam());
+
+startCam();
+
+// 摄像头拖拽
+(function initWebcamDrag() {
+    let dragging = false, offsetX, offsetY;
+    webcam.addEventListener('mousedown', e => {
+        dragging = true;
+        const rect = webcam.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        webcam.classList.add('dragging');
+        e.preventDefault();
+        e.stopPropagation();
+    });
+    document.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        webcam.style.left = (e.clientX - offsetX) + 'px';
+        webcam.style.top = (e.clientY - offsetY) + 'px';
+        webcam.style.right = 'auto';
+        webcam.style.bottom = 'auto';
+    });
+    document.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        webcam.classList.remove('dragging');
+    });
+})();
+
+// ========================
+// 提词器（Document PiP + 降级弹窗）
+// ========================
+const TELEPROMPTER_CSS = `
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; }
+    body { font-family:-apple-system,sans-serif; background:rgba(250,250,250,0.96); color:#333; display:flex; flex-direction:column; }
+    .header { padding:12px 16px; background:white; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between; }
+    .header h2 { font-size:14px; color:#333; display:flex; align-items:center; gap:6px; }
+    .page-label { font-size:13px; font-weight:700; color:#1A3328; }
+    .controls { padding:10px 16px; background:white; border-bottom:1px solid #eee; }
+    .ctrl-row { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .ctrl-row:last-child { margin-bottom:0; }
+    .ctrl-label { font-size:12px; color:#666; min-width:50px; }
+    .ctrl-row input[type=range] { flex:1; accent-color:#1A3328; }
+    .play-btn { width:30px; height:30px; border-radius:50%; border:2px solid #1A3328; background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:12px; }
+    .play-btn:hover { background:#1A3328; color:white; }
+    .script-area { padding:16px; flex:1; overflow-y:auto; }
+    .script-text { font-size:20px; line-height:2.0; color:#222; white-space:pre-wrap; font-weight:500; }
+    .script-text .cue { color:#999; font-size:14px; font-weight:400; }
+    .note { padding:8px 16px; font-size:11px; color:#999; border-top:1px solid #eee; text-align:center; }
+`;
+
+const TELEPROMPTER_HTML = `
+    <div class="header">
+        <h2>\u{1F4CB} 提词器</h2>
+        <span class="page-label" id="pLabel">\u2014</span>
+    </div>
+    <div class="controls">
+        <div class="ctrl-row">
+            <button class="play-btn" id="playBtn">\u25B6</button>
+            <span class="ctrl-label">滚动</span>
+            <input type="range" id="speedSlider" min="0" max="100" value="30">
+        </div>
+        <div class="ctrl-row">
+            <span class="ctrl-label" style="margin-left:40px;">透明度</span>
+            <input type="range" id="opacitySlider" min="20" max="100" value="85">
+        </div>
+    </div>
+    <div class="script-area" id="scriptArea">
+        <div class="script-text" id="scriptText">选择网站开始...</div>
+    </div>
+    <div class="note">始终置顶 \u00B7 不会出现在录制中</div>
+`;
+
+async function openTeleprompter() {
+    if (prompterWin && !prompterWin.closed) { prompterWin.focus(); return; }
+    try {
+        if ('documentPictureInPicture' in window) {
+            prompterWin = await documentPictureInPicture.requestWindow({ width: 380, height: 480 });
+            prompterDoc = prompterWin.document;
+        } else { throw new Error('fallback'); }
+    } catch(e) {
+        prompterWin = window.open('', 'teleprompter', 'width=380,height=480,top=50,left=50');
+        prompterDoc = prompterWin.document;
+    }
+    const style = prompterDoc.createElement('style');
+    style.textContent = TELEPROMPTER_CSS;
+    prompterDoc.head.appendChild(style);
+    prompterDoc.body.innerHTML = TELEPROMPTER_HTML;
+    setupTeleprompterEvents();
+    updateTeleprompter();
+}
+
+function setupTeleprompterEvents() {
+    if (!prompterDoc) return;
+    const opacitySlider = prompterDoc.getElementById('opacitySlider');
+    const playBtn = prompterDoc.getElementById('playBtn');
+    const speedSlider = prompterDoc.getElementById('speedSlider');
+    const scriptArea = prompterDoc.getElementById('scriptArea');
+    if (opacitySlider) {
+        opacitySlider.addEventListener('input', () => {
+            prompterDoc.body.style.opacity = opacitySlider.value / 100;
+        });
+        prompterDoc.body.style.opacity = opacitySlider.value / 100;
+    }
+    if (playBtn) {
+        playBtn.addEventListener('click', () => {
+            prompterScrolling = !prompterScrolling;
+            playBtn.textContent = prompterScrolling ? '\u23F8' : '\u25B6';
+            if (prompterScrolling) {
+                prompterScrollTimer = setInterval(() => {
+                    if (scriptArea) scriptArea.scrollTop += (parseInt(speedSlider.value) / 50);
+                }, 16);
+            } else { clearInterval(prompterScrollTimer); }
+        });
+    }
+}
+
+function updateTeleprompter() {
+    if (!prompterDoc) return;
+    try {
+        let label, rawText;
+        if (currentWebIdx >= 0 && currentWebIdx < WEB_URLS.length) {
+            const url = WEB_URLS[currentWebIdx];
+            label = `网站 ${currentWebIdx + 1} / ${WEB_URLS.length}`;
+            rawText = SCRIPTS[url] || `正在演示：${url}\n\n[自由演示]`;
+        } else {
+            label = '\u2014';
+            rawText = '选择网站开始...\n提词器会自动同步当前网站的脚本';
+        }
+        const html = rawText.replace(/\[([^\]]+)\]/g, '<span class="cue">[$1]</span>');
+        const textEl = prompterDoc.getElementById('scriptText');
+        const labelEl = prompterDoc.getElementById('pLabel');
+        const areaEl = prompterDoc.getElementById('scriptArea');
+        if (textEl) textEl.innerHTML = html;
+        if (labelEl) labelEl.textContent = label;
+        if (areaEl) areaEl.scrollTop = 0;
+        if (prompterScrolling) {
+            prompterScrolling = false;
+            const btn = prompterDoc.getElementById('playBtn');
+            if (btn) btn.textContent = '\u25B6';
+            clearInterval(prompterScrollTimer);
+        }
+    } catch(e) {}
+}
+
+document.getElementById('btnTeleprompter').addEventListener('click', openTeleprompter);
+
+// ========================
+// 录制面板
+// ========================
+const settingsModal = document.getElementById('settingsModal');
+const btnRecord = document.getElementById('btnRecord');
+const recIndicator = document.getElementById('recIndicator');
+const recTimer = document.getElementById('recTimer');
+
+btnRecord.addEventListener('click', () => settingsModal.classList.add('show'));
+document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('show'));
+
+document.getElementById('startRecBtn').addEventListener('click', () => {
+    settingsModal.classList.remove('show');
+    actualStartRecording();
+});
+
+recIndicator.addEventListener('click', stopRecording);
+
+// ========================
+// 录制功能
+// ========================
+let mediaRecorder = null;
+let recordedChunks = [];
+let recStartTime = 0;
+let recTimerInterval = null;
+
+async function actualStartRecording() {
+    try {
+        const displayStream = await navigator.mediaDevices.getDisplayMedia({
+            video: { displaySurface: 'browser' },
+            audio: false,
+            preferCurrentTab: true,
+            selfBrowserSurface: 'include',
+            systemAudio: 'exclude'
+        });
+        let micStream = null;
+        try {
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        } catch(e) { console.warn('麦克风不可用，仅录制画面'); }
+        const tracks = [...displayStream.getVideoTracks()];
+        if (micStream) tracks.push(...micStream.getAudioTracks());
+        const combinedStream = new MediaStream(tracks);
+        recordedChunks = [];
+        const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+            ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+        mediaRecorder = new MediaRecorder(combinedStream, { mimeType });
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = saveRecording;
+        displayStream.getVideoTracks()[0].onended = () => stopRecording();
+        mediaRecorder.start(100);
+        document.body.classList.add('recording');
+        recStartTime = Date.now();
+        recTimerInterval = setInterval(updateRecTimer, 200);
+    } catch(e) {
+        if (e.name !== 'NotAllowedError') alert('录制启动失败: ' + e.message);
+    }
+}
+
+function stopRecording() {
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+    mediaRecorder.stop();
+    mediaRecorder.stream.getTracks().forEach(t => t.stop());
+    document.body.classList.remove('recording');
+    clearInterval(recTimerInterval);
+}
+
+function saveRecording() {
+    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const ts = new Date().toISOString().slice(0,19).replace(/[T:]/g, '-');
+    a.href = url;
+    a.download = `录屏-${ts}.webm`;
+    a.click();
+    URL.revokeObjectURL(url);
+    recordedChunks = [];
+}
+
+function updateRecTimer() {
+    const elapsed = Math.floor((Date.now() - recStartTime) / 1000);
+    const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+    const s = String(elapsed % 60).padStart(2, '0');
+    recTimer.textContent = `${m}:${s}`;
+}
+
+// ========================
+// 美颜滤镜
+// ========================
+const beautyPanel = document.getElementById('beautyPanel');
+const sliderWhiten = document.getElementById('sliderWhiten');
+const sliderSlim = document.getElementById('sliderSlim');
+const sliderTeeth = document.getElementById('sliderTeeth');
+const sliderSmooth = document.getElementById('sliderSmooth');
+
+document.getElementById('btnBeauty').addEventListener('click', () => {
+    beautyPanel.classList.toggle('show');
+});
+
+function applyBeauty() {
+    const w = parseInt(sliderWhiten.value);
+    const t = parseInt(sliderTeeth.value);
+    const sm = parseInt(sliderSmooth.value);
+    const sl = parseInt(sliderSlim.value);
+    const brightness = 1 + w * 0.004;
+    const saturate = Math.max(0.65, 1 - w * 0.0035);
+    const contrast = 1 + t * 0.006;
+    const blur = sm * 0.03;
+    const slimFactor = 1 - sl * 0.0015;
+    const base = 1.2;
+    const sx = -(base * slimFactor);
+    const sy = base;
+    camVideo.style.filter = `brightness(${brightness}) saturate(${saturate}) contrast(${contrast}) blur(${blur}px)`;
+    camVideo.style.transform = `scale(${sx}, ${sy})`;
+}
+
+[sliderWhiten, sliderSlim, sliderTeeth, sliderSmooth].forEach(s => {
+    s.addEventListener('input', applyBeauty);
+});
+applyBeauty();
+
+// ========================
+// 实时字幕（Web Speech API）
+// ========================
+const subtitleBar = document.getElementById('subtitleBar');
+const subtitleText = document.getElementById('subtitleText');
+const btnSubtitle = document.getElementById('btnSubtitle');
+let subtitleOn = false;
+let recognition = null;
+let subtitleClearTimer = null;
+
+function startSubtitle() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { alert('当前浏览器不支持语音识别，请使用 Chrome'); return; }
+    recognition = new SR();
+    recognition.lang = 'zh-CN';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onresult = e => {
+        let interim = '', final = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+            const t = e.results[i][0].transcript;
+            if (e.results[i].isFinal) final += t;
+            else interim += t;
+        }
+        subtitleText.textContent = final || interim;
+        clearTimeout(subtitleClearTimer);
+        if (final) {
+            subtitleClearTimer = setTimeout(() => { subtitleText.textContent = ''; }, 3000);
+        }
+    };
+    recognition.onerror = e => {
+        if (e.error === 'no-speech') return;
+        console.warn('语音识别错误:', e.error);
+    };
+    recognition.onend = () => {
+        if (subtitleOn) recognition.start();
+    };
+    recognition.start();
+    subtitleOn = true;
+    subtitleBar.classList.add('show');
+    btnSubtitle.classList.add('active');
+}
+
+function stopSubtitle() {
+    subtitleOn = false;
+    if (recognition) { recognition.abort(); recognition = null; }
+    subtitleBar.classList.remove('show');
+    subtitleText.textContent = '';
+    btnSubtitle.classList.remove('active');
+    clearTimeout(subtitleClearTimer);
+}
+
+btnSubtitle.addEventListener('click', () => subtitleOn ? stopSubtitle() : startSubtitle());
+
+// ========================
+// 初始化：渲染预填网址并显示第一个
+// ========================
+renderWebUrlList();
+renderWebNavDots();
+updateWelcome();
+    </script>
+</body>
+</html>

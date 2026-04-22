@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "ab266e64-d56b-4a79-9988-d9245c7b80fd",
+    "name": "水星与交通短途旅行",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Any planets in Gemini, plus the ruler of the Third House, will provide additional information."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "第三宫",
+      "双子座",
+      "交通"
+    ],
+    "prerequisites": [
+      "水星复合体分析"
+    ],
+    "constraints": [
+      "第三宫可能更直接相关"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析交通和短途旅行) THEN 考察水星复合体"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星复合体描述的交通维度：\n1. 基本原则：没有交通就没有商业，货物必须从A运送到B\n2. 核心概念：'运送'（conveyance）是水星的关键\n3. 相关指标（按重要性排序）：\n   - 第三宫行星（可能比水星更直接相关）\n   - 水星\n   - 双子座行星\n   - 第三宫守护星\n4. 描述内容：\n   a. 短途旅行和从A到B的所有方面\n      - 身体层面\n      - 心理层面（学校是学习建立心理连接的地方）\n   b. 去哪里和为什么去\n      - 为了娱乐\n      - 为了上班\n      - 其他原因\n   c. 如何去\n      - 公交/汽车/火车/自行车\n      - 走远路还是最短路线\n      - 影响选择的因素\n      - 经常旅行还是倾向于待在家\n5. 特殊关联：\n   - 射手座和土星：与火车相关\n   - 水星本身或双子座强调：喜欢骑自行车\n   - 海王星和水象星座：水上旅行\n   - 月亮或巨蟹座影响：房车旅行\n   - 火星：偏好速度\n   - 土星：慢但稳",
+    "variables": [
+      {
+        "name": "交通方式",
+        "type": "方式",
+        "description": "偏好的交通方式"
+      },
+      {
+        "name": "旅行频率",
+        "type": "频率",
+        "description": "短途旅行的频率"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述交通偏好和短途旅行模式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "交通分析"
+    ],
+    "importance": "medium",
+    "source_section": "Transport and Short Journeys"
+  },
+  "schema_explanation": "交通分析涉及水星复合体的综合考察"
+}

@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "9da2ac22-2154-4cb7-a407-7e1c94d7170c",
+    "name": "占星学实践的核心目标与基础语言",
+    "source_ref": {
+      "chunk_id": "chunk_0040",
+      "book_index": 0,
+      "snippet": "the astrology student needs to become fluent in the basic language of the horoscope"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星师",
+      "占星学学生"
+    ],
+    "prerequisites": [
+      "探索情境内在真相的意愿",
+      "提升意识的意愿"
+    ],
+    "constraints": [
+      "仅限于“尽可能”发现真相（受限于可能性）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (目标是从事占星实践 OR 想要利用占星学阐明情况) THEN (必须掌握星盘基础语言)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **确立核心目标**：占星师的工作本质是“尽可能发现情境的内在真相”。\n2. **认识学科潜力**：占星学具有“几乎无限的潜力”，主要体现在以下两个方面：\n   - 增加意识\n   - 阐明无数的情况\n3. **满足学习先决条件**：为了实现上述目标，占星学学生必须变得“熟练掌握星盘的基本语言”。\n4. **掌握五大语言组件**：星盘的基本语言由以下五个具体部分组成：\n   - Elements (元素)\n   - Signs (星座)\n   - Planets (行星)\n   - Houses (宫位)\n   - Aspects (相位)",
+    "variables": [
+      {
+        "name": "inner_truth",
+        "type": "concept",
+        "description": "情境的内在真相"
+      },
+      {
+        "name": "basic_language",
+        "type": "list",
+        "description": "星盘的基础语言组件（元素、星座、行星、宫位、相位）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Capability",
+    "result_template": "具备阐明情况并提升意识的能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "基础理论",
+      "教育"
+    ],
+    "importance": "high",
+    "source_perspective": "作者个人观点"
+  },
+  "schema_explanation": "添加了'source_perspective'字段，因为原文明确使用了'in my view'（在我看来），表明这是作者的主观定义而非绝对公理。"
+}

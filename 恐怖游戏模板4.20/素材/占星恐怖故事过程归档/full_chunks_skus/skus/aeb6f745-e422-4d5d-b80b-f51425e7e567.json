@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "aeb6f745-e422-4d5d-b80b-f51425e7e567",
+    "name": "第七宫投射与镜像机制",
+    "source_ref": {
+      "chunk_id": "chunk_0137",
+      "book_index": 0,
+      "snippet": "Unconsciously we ascribe traits to others through the mechanism of projection"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "第七宫行星配置",
+      "下降点配置"
+    ],
+    "prerequisites": [
+      "理解心理投射概念",
+      "识别第七宫行星和星座"
+    ],
+    "constraints": [
+      "投射内容需结合具体行星和星座特质解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 第七宫有行星落入 THEN 分析该行星代表的投射机制"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 投射机制核心原理：\n   - 无意识地将特质归因于他人\n   - 这些特质实际上是我们自己的，但我们未意识到\n   - 我们将这些特质'投射'到他人身上\n   - 体验'他人'作为相关星座或行星的字面化身\n2. '非我'之宫的运作：\n   - 第七宫是'外面'、'那边'、'不是我'的宫位\n   - 直到最后我们发现并拥有这些特定属性\n   - 我们先在他人身上发现这些特质，然后在自己身上找到\n3. 能量给予方式：\n   - 有意识或无意识地给予他人\n   - 通过与他人在一起时的行为表现\n   - 有时通过工作给予（案例：理发师金星在此，给予'非我'美丽和价值）\n4. 具体案例解读：\n   - 土星在第七宫：倾向于指责任何他人（不仅是伴侣）控制欲强，或习惯性地害怕他人，预期被惩罚\n   - 金星在第七宫案例：女演员总是被安排扮演邋遢角色，因为她否认自己的金星，认为'其他人'才是美丽的\n5. 字面婚姻：我们实际上与第七宫描述的人结婚",
+    "variables": [
+      {
+        "name": "投射行星",
+        "type": "行星",
+        "description": "落入第七宫的行星，决定投射特质"
+      },
+      {
+        "name": "投射星座",
+        "type": "星座",
+        "description": "第七宫宫头星座或落入行星的星座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "揭示个人无意识投射模式，帮助识别需要整合的自我特质"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理投射",
+      "自我整合"
+    ],
+    "importance": "high",
+    "psychological_mechanism": "projection"
+  },
+  "schema_explanation": "添加psychological_mechanism字段标识核心心理机制类型"
+}

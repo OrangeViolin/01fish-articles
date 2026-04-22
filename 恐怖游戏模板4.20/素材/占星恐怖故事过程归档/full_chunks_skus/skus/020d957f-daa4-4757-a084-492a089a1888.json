@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "uuid": "020d957f-daa4-4757-a084-492a089a1888",
+    "name": "双鱼座基础占星学定义",
+    "source_ref": {
+      "chunk_id": "chunk_0170",
+      "book_index": 0,
+      "snippet": "Element: Water, Mode: Mutable, Ruler: Neptune (modern) and Jupiter (traditional)"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "双鱼座星座",
+      "双鱼座位置行星",
+      "双鱼座强项个人"
+    ],
+    "prerequisites": [
+      "占星学基础体系",
+      "星座分类系统"
+    ],
+    "constraints": [
+      "不适用于其他星座",
+      "需结合整张星盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析对象涉及双鱼座特质或行星落入双鱼座 THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 元素归属：双鱼座属于水象星座\n   - 水象特质：情感、直觉、敏感性\n   - 与巨蟹座、天蝎座同属水象\n\n2. 模式分类：双鱼座属于变动模式\n   - 变动特质：适应性强、承诺恐惧、难以定义和固定\n   - 与双子座、处女座、射手座同属变动模式\n   - 表现：逃避承诺、难以被限定或归类\n\n3. 守护星系统：\n   - 现代守护星：海王星\n   - 传统守护星：木星\n   - 双守护星影响：兼具海王星的超越性、逃避倾向和木星的扩展性\n\n4. 符号与字形解读：\n   - 字形：两条鱼朝相反方向游动的象形图\n   - 象征意义：鱼没有特定的游动方向\n   - 核心隐喻：双鱼座需要在逆流而上或顺流而下之间做出选择\n   - 典型双鱼座困境：方向选择的矛盾性",
+    "variables": [
+      {
+        "name": "元素",
+        "type": "string",
+        "description": "水象"
+      },
+      {
+        "name": "模式",
+        "type": "string",
+        "description": "变动"
+      },
+      {
+        "name": "现代守护星",
+        "type": "string",
+        "description": "海王星"
+      },
+      {
+        "name": "传统守护星",
+        "type": "string",
+        "description": "木星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供双鱼座的基础分类信息，用于星盘解读的起点"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座分类",
+      "基础概念"
+    ],
+    "importance": "high",
+    "知识类型": "定义型知识"
+  },
+  "schema_explanation": "添加知识类型字段以区分定义性知识与过程性知识"
+}

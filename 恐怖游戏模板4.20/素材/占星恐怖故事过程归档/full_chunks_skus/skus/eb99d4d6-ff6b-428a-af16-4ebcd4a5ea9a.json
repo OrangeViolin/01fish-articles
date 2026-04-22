@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "eb99d4d6-ff6b-428a-af16-4ebcd4a5ea9a",
+    "name": "土星在巨蟹座",
+    "source_ref": {
+      "chunk_id": "chunk_0163",
+      "book_index": 0,
+      "snippet": "The lessons of Saturn in Cancer are lessons concerning safety and protection."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中土星位于巨蟹座的人"
+    ],
+    "prerequisites": [
+      "确认土星位于巨蟹座"
+    ],
+    "constraints": [
+      "需结合整体星盘解读，不应孤立看待"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (土星位于巨蟹座) THEN 应用以下安全、家庭与情感模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **核心主题**：努力工作以获得安全感；课程涉及安全与保护，即如何既不过度保护，也不保护不足。\n2. **社会与家庭观念**：\n   - 社会可能思考父母的实际责任，权衡纪律与关怀理解。\n   - 家庭责任可能沉重。\n   - 理解家庭既是抵御严酷世界的保护源，也可能是一种监禁形式。\n3. **家庭经历**（存在多种情景）：\n   - 可能经历严格的家庭生活或早期的家庭/家庭艰苦。\n   - 可能是纪律严明的父母、尽职的母亲，或仅仅是对家庭的焦虑（害怕失去家庭或担心个别成员）。\n   - 许多人会在父母年老时照顾他们。\n4. **职业与防御**：\n   - 适合从事安全和防御行业（包括武装部队）。\n   - 强烈捍卫家庭、家园（有时是国家）的主题；可能喜欢城堡和其他类型的防御性住宅（“家是城堡”）。\n5. **情感表达**：\n   - 谨慎表达感情，普遍感到脆弱。\n   - 通过身体建立防御，例如通过健身使身体像岩石一样坚硬。",
+    "variables": [
+      {
+        "name": "土星位置",
+        "type": "String",
+        "description": "星盘中土星所在的星座位置"
+      },
+      {
+        "name": "家庭动态",
+        "type": "Context",
+        "description": "家庭氛围、父母关系及安全感来源"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "识别个体在安全感建立、家庭责任、防御机制及情感表达方面的特征与挑战"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "土星",
+      "巨蟹座",
+      "家庭与安全"
+    ],
+    "importance": "high",
+    "astrological_theme": "安全、保护与防御机制"
+  },
+  "schema_explanation": "添加了'astrological_theme'以明确该配置的核心占星学议题"
+}

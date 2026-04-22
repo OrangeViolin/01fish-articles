@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "uuid": "642a56a6-8168-4845-99b9-98b15305541b",
+    "name": "木星-土星20年周期与总统死亡规律",
+    "source_ref": {
+      "chunk_id": "chunk_0050",
+      "book_index": 0,
+      "snippet": "These two planets have a 20-year cycle with the conjunctions..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "世俗占星",
+      "经济周期",
+      "政治历史"
+    ],
+    "prerequisites": [
+      "分析木星与土星的周期性合相"
+    ],
+    "constraints": [
+      "历史规律仅供参考，非绝对因果"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析木星-土星20年周期) THEN 应用其元素转换规律及总统死亡周期规则"
+  },
+  "core_logic": {
+    "logic_type": "Formula/Heuristic",
+    "execution_body": "1. 周期基本规律：\n   - 周期长度：20年。\n   - 元素规律：合相在同一元素（土、气、水、火）中持续大约一个世纪，目前正从土向气移动。\n\n2. 世俗与社会影响：\n   - 与经济繁荣与萧条、重大立法变更有关。\n   - 两颗行星都与政府有关，也与著名政治家的死亡有关。\n\n3. 美国总统死亡周期（特定规则）：\n   - 规则：自1840年以来，每当两颗行星在就职前后合相（在土象星座）时，在任美国总统都会死亡（自然原因或暗杀）。\n   - 例外：罗纳德·里根是唯一的例外，合相发生在天秤座的气象星座；他被枪击但康复了。\n\n4. 个人层面影响：\n   - 通常描述稳定的经济增长。\n   - 可能在乐观与悲观、自信与缺乏自信之间摇摆。\n   - 生活境遇迫使个人对生活、上帝或自己的信念受到测试。\n   - 与道德准则、宗教教育或宗教纪律有关；强烈的对错感可能导致无法达到自己高标准时的内疚。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Prediction/Analysis",
+    "result_template": "预测社会经济趋势及特定政治风险（如美国总统周期），或分析个人的信念与经济状况"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "世俗占星",
+      "政治",
+      "经济"
+    ],
+    "importance": "high",
+    "aspect_type": "Mundane"
+  },
+  "schema_explanation": "添加了aspect_type以区分个人心理相位与世俗周期"
+}

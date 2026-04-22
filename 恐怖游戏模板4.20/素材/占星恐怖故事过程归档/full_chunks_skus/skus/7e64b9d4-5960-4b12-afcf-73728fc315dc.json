@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "7e64b9d4-5960-4b12-afcf-73728fc315dc",
+    "name": "冥王星的天文参数与轨道运行规律",
+    "source_ref": {
+      "chunk_id": "chunk_0098",
+      "book_index": 0,
+      "snippet": "Pluto (small and dense) feels more like a golf ball. Its orbit is highly eccentric."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "冥王星 (Pluto)",
+      "柯伊伯带天体",
+      "矮行星"
+    ],
+    "prerequisites": [
+      "基础天文学知识",
+      "太阳系结构认知"
+    ],
+    "constraints": [
+      "数据基于2006年IAU重新分类前后的观测综合",
+      "部分轨道特征具有长期变化性"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析冥王星的物理属性或计算其轨道位置) THEN (应用以下天文数据与规则)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. **发现与基本性质**：\n   - 发现时间：1930年2月18日下午4点，由Clyde Tombaugh在洛厄尔天文台发现。\n   - 物理形态：体积小且密度大（像高尔夫球），直径1,430英里（2,300公里），比地球的月球还小。\n\n2. **轨道特征**：\n   - 轨道周期：247.7年（恒星周期）。\n   - 轨道形状：高度离心（呈椭圆形），且相对于黄道面的倾角为17.2度。\n   - 自转方向：与大多数行星相反（逆行）。\n   - 逆行运动：每年有5个月处于逆行状态。\n   - 在星座停留时间：由于轨道离心，在每个星座停留的时间在10到30年之间变化。\n\n3. **与海王星的距离关系**：\n   - 尽管平均距离太阳最远（平均距离是地球的40倍，约36.7亿英里/59亿公里），但在其248年的轨道周期中，有20年比海王星更靠近太阳。\n   - 最近一次发生时间：1979年1月21日至1999年2月11日。\n   - 距离变化范围：近日点约27亿英里（44亿公里），远日点约46亿英里（75亿公里）。\n\n4. **卫星系统**：\n   - 唯一已知卫星：Charon（卡戎），发现于1978年6月22日。\n   - 特征：直径约727英里（1172公里），约为冥王星直径的一半。\n\n5. **分类演变**：\n   - 2006年8月24日：国际天文学联合会（IAU）撤销其行星地位，重新归类为“矮行星”。\n   - 同期被归类的还有：Ceres（谷神星，从最大的小行星升级）和Eris（阋神星，原UB313）。",
+    "variables": [
+      {
+        "name": "Sidereal_Period",
+        "type": "Duration",
+        "description": "绕太阳公转一周的时间，约247.7年"
+      },
+      {
+        "name": "Orbital_Inclination",
+        "type": "Angle",
+        "description": "轨道相对于黄道面的倾角，17.2度"
+      },
+      {
+        "name": "Mean_Distance",
+        "type": "Distance",
+        "description": "距离太阳的平均距离，约3.67 billion miles / 5.9 billion km"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "确定冥王星在天体力学中的具体参数、位置及其当前分类状态"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "占星学基础",
+      "天体力学"
+    ],
+    "importance": "high",
+    "reclassification_date": "2006-08-24"
+  },
+  "schema_explanation": "添加reclassification_date以强调冥王星定义变更的关键时间节点，这是现代天文学理解该天体的核心背景。"
+}

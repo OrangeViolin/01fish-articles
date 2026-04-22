@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "uuid": "d34f1f48-99a8-49a8-944a-1faf8bda701d",
+    "name": "处女座生理与心理特征",
+    "source_ref": {
+      "chunk_id": "chunk_0157",
+      "book_index": 0,
+      "snippet": "Virgo is associated with the small intestine... and possibly with the spleen."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星学中的处女座星座",
+      "位于处女座的行星",
+      "处女座宫头"
+    ],
+    "prerequisites": [
+      "出生星图中有处女座配置"
+    ],
+    "constraints": [
+      "不适用于无处女座配置的个体"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析对象为处女座或其相关配置) THEN 应用此生理与心理特征分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 生理部位关联：\n   - 主要关联：小肠（包括十二指肠、空肠和回肠）。\n   - 次要关联：脾脏。\n2. 生理功能与特质对应：\n   - 小肠功能：促进食物的运输和吸收，将大块食物分解为小分子，这符合处女座的任务特质。\n   - 脾脏功能：保护免受细菌感染和败血症的侵害；其作用常被医学界忽视或低估，这符合处女座“保持清洁”但常被忽略的特质。\n3. 健康总体状况：\n   - 处女座是一个相对脆弱的星座，但由于处女座人倾向于生活清洁、挑剔和在大多数事情上适度，健康状况通常出人意料地好。\n4. 健康风险因素：\n   - 倾向于担忧（worry）是破坏健康的最主要特质。\n5. 行星影响（位于处女座）：\n   - 任何位于处女座的行星都会沾染上某种程度的辨别力、洞察力或批判性。\n   - 月亮或金星在此：可能会对所涉及的人持批判态度，并倾向于分析他们的关系。\n   - 心理特征：“渺小感”常进入该行星所掌管事物的心理方程中。\n6. 宫位影响（处女座在宫头）：\n   - 个体的批判能力在此得到最充分利用。\n   - 个体可能会在与该宫位相关的活动上特别自我批判，并因此倾向于在该领域被低估。\n   - 或者，此宫位可能是个体寻求服务他人的地方。",
+    "variables": [
+      {
+        "name": "sign_position",
+        "type": "String",
+        "description": "星座位置（如行星、宫头）"
+      },
+      {
+        "name": "planet_type",
+        "type": "String",
+        "description": "行星类型（如月亮、金星）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "提供关于处女座相关的生理功能、健康倾向及心理批判机制的分析"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "医疗占星",
+      "心理占星"
+    ],
+    "importance": "high",
+    "body_parts": [
+      "Small Intestine",
+      "Spleen"
+    ]
+  },
+  "schema_explanation": "添加了body_parts字段以明确列出解剖学关联，因为文本详细描述了器官功能与星座特质的对应关系。"
+}

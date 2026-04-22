@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "1844e5c1-9887-4860-a0c1-91f6e41f2a60",
+    "name": "月亮的天文学特征与运动规律",
+    "source_ref": {
+      "chunk_id": "chunk_0062",
+      "book_index": 0,
+      "snippet": "直径约2160英里，自转与公转周期均为27.3天，日行13度12分。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "月球",
+      "地月系统"
+    ],
+    "prerequisites": [
+      "基础天文观测数据",
+      "距离与视角计算基础"
+    ],
+    "constraints": [
+      "数据为平均值，具体数值在椭圆轨道中会有微小变化"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要确定月球的物理属性、视觉现象或运行周期) THEN (应用此知识单元)"
+  },
+  "core_logic": {
+    "logic_type": "Process|Heuristic",
+    "execution_body": "1. **视大小与日食原理**：\n   - 虽然太阳直径是月球的约400倍，但日地距离也是月地距离的约400倍（9300万英里 vs 约23.9万英里）。\n   - 结果：从地球看去，太阳与月亮视直径大致相同，这使得日全食（月球完全遮挡太阳盘面）成为可能。\n\n2. **物理参数**：\n   - 平均距离：239,000 英里 / 384,000 公里。\n   - 直径：约 2,160 英里 / 3,476 公里（约为地球直径的 1/4）。\n\n3. **自转与公转（潮汐锁定）**：\n   - 自转周期：27.3 天。\n   - 公转周期：约 27.3 天。\n   - 结果：由于周期同步，月球总是以同一面朝向地球（同步自转）。\n   - 背面观测：1959年由苏联无人航天器首次拍摄；1969年美国宇航员首次登月。\n\n4. **反光率**：\n   - 反射率：仅反射 7% 的太阳光线。\n   - 亮度对比：即使在满月时，太阳亮度也比月球高约 400,000 倍。\n\n5. **运动周期**：\n   - 停留时间：在每个黄道星座停留约 2.5 天。\n   - 平均日运动：13 度 12 分（约每 2 小时移动 1 度）。",
+    "variables": [
+      {
+        "name": "moon_diameter",
+        "type": "number",
+        "description": "月球直径"
+      },
+      {
+        "name": "rotation_period",
+        "type": "number",
+        "description": "自转周期（天）"
+      },
+      {
+        "name": "daily_motion",
+        "type": "angle",
+        "description": "平均日运动度数"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value|Fact",
+    "result_template": "返回具体的物理常数、运行周期或解释视觉现象（如日食、潮汐锁定）的成因"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "行星科学",
+      "占星学基础"
+    ],
+    "importance": "high",
+    "data_source_section": "Astronomy"
+  },
+  "schema_explanation": "添加'data_source_section'以区分文本中的天文学与神话学部分；'domain_tags'标记为占星学基础，因为这是占星文档的上下文。"
+}

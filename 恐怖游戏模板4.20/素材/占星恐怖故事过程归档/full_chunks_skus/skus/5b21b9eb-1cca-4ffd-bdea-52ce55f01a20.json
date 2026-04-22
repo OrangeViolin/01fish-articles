@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "5b21b9eb-1cca-4ffd-bdea-52ce55f01a20",
+    "name": "木星落入第四宫",
+    "source_ref": {
+      "chunk_id": "chunk_0124",
+      "book_index": 0,
+      "snippet": "富有的祖先或良好的家庭背景，需要宽敞的住所，可能有宗教联系或海外生活经历。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人本命星盘"
+    ],
+    "prerequisites": [
+      "木星位于第四宫"
+    ],
+    "constraints": [
+      "无特殊限制"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (木星位于第四宫) THEN 应用以下扩展与道德模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 祖先背景：这在道德或经济方面都暗示着富有的祖先。此人通常来自“好”家庭，通常最初来自海外。\n2. 族谱：许多人能够将家谱追溯到几代之前。\n3. 住房需求：有些拥有此配置的人会有大房子，但也许所有人都需要在家居环境中感到空间感。\n4. 地理位置：家毗邻（或位于）教堂、宗教建筑或马厩的情况并不少见。\n5. 待客之道：待客之道通常很显著。\n6. 居住变动：个体可能会在国外生活一部分时间。\n7. 深度探索：不仅在系谱学方面，而且有时从前世的角度来看，许多拥有此配置的人对最广泛意义上的自己来自哪里感兴趣。",
+    "variables": [
+      {
+        "name": "木星",
+        "type": "行星",
+        "description": "代表扩张、财富、哲学和宗教"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "评估家族资源的丰富程度、对居住空间的需求以及对精神起源或海外生活的探索。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "家族与信仰"
+    ],
+    "importance": "medium",
+    "schema_explanation": "标准结构"
+  },
+  "schema_explanation": "标准结构"
+}

@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "uuid": "7894e3ca-0a48-4251-8f3a-57b6f2c806a8",
+    "name": "空宫解读方法",
+    "source_ref": {
+      "chunk_id": "chunk_0053",
+      "book_index": 0,
+      "snippet": "A so-called empty house does not mean that the house is less important or that the particular area of life sounds a dumb note."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "没有行星落入的宫位",
+      "星盘解读"
+    ],
+    "prerequisites": [
+      "已知的星盘结构",
+      "宫头星座信息",
+      "行星守护关系知识"
+    ],
+    "constraints": [
+      "即使宫内有行星，宫主星仍然重要",
+      "需结合星座、宫位和相位综合分析宫主星"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (某宫位没有行星落入) THEN 应用此解读方法"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 理解空宫的基本原则：\n   - 空宫（untenanted）并不意味着该宫位不重要\n   - 空宫不代表该生活领域'哑火'或无效\n   - 例如：第二宫空宫不代表永远不会赚钱或花钱\n\n2. 空宫解读步骤：\n   a) 找到空宫宫头所在的星座\n   b) 确定该星座的守护星（ruler）\n   c) 分析该守护星的位置信息：\n      - 所在星座（sign）\n      - 所在宫位（house）\n      - 所形成的相位（aspect）\n   d) 宫头星座本身也提供关于该宫运作方式的重要信息\n\n3. 宫主星分析的重要性层级：\n   - 当宫位有行星时：宫主星分析是补充性的\n   - 当宫位空宫时：宫主星分析是关键性的（crucial）\n\n4. 综合解读原则：\n   - 每个星盘因素都需结合其他所有因素分析\n   - 需考虑年龄和文化背景\n   - 同一行星在不同星盘中的最佳解读可能差异巨大\n   - 外行星的宫位位置尤其复杂，影响深远\n   - 星座位置和（更重要的）相位可能彻底改变行星的表现方式",
+    "variables": [
+      {
+        "name": "空宫编号",
+        "type": "宫位(1-12)",
+        "description": "没有行星落入的宫位"
+      },
+      {
+        "name": "宫头星座",
+        "type": "星座",
+        "description": "空宫起始点所在的星座"
+      },
+      {
+        "name": "宫主星",
+        "type": "行星",
+        "description": "宫头星座的守护星"
+      },
+      {
+        "name": "宫主星位置",
+        "type": "复合信息",
+        "description": "星座、宫位、相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "通过分析宫头星座及其守护星的位置（星座、宫位、相位）来获取空宫所代表生活领域的信息"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "星盘综合分析"
+    ],
+    "importance": "high",
+    "related_rule": "行星靠近宫头边界时影响相邻宫位"
+  },
+  "schema_explanation": "添加related_rule字段记录文本中提及的相关规则：行星靠近宫头时可解读为同时影响两个宫位"
+}

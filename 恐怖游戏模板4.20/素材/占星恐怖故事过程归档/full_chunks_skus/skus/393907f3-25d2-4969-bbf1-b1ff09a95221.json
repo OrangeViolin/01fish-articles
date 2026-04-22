@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "393907f3-25d2-4969-bbf1-b1ff09a95221",
+    "name": "目录章节序号标记",
+    "source_ref": {
+      "chunk_id": "chunk_0044",
+      "book_index": 0,
+      "snippet": "vii)"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "文档目录",
+      "目录章节"
+    ],
+    "prerequisites": [
+      "文档上下文标题为 Contents (Part 1) (Part 1) (Part 4)"
+    ],
+    "constraints": [
+      "当前片段不包含章节标题正文，仅包含序号"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (文本内容为 'vii)' AND 位于目录部分) THEN 识别为目录索引项"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 定位文本片段中的具体字符 'vii)'。\n2. 确认该字符位于父级标题 'Contents (Part 1) (Part 1) (Part 4)' 的管辖范围内。\n3. 解析 'vii)' 为罗马数字，其对应的整数值为 7。\n4. 识别该标记在文档结构中的作用：表示这是目录列表中的第七个条目。\n5. 注意事项：当前输入仅包含索引标记，缺失对应的章节标题文本或页码信息，仅保留了结构位置。",
+    "variables": [
+      {
+        "name": "index_string",
+        "type": "String",
+        "description": "原始文本 'vii)'"
+      },
+      {
+        "name": "index_value",
+        "type": "Integer",
+        "description": "解析后的数值 7"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "识别到目录中的第 7 个条目索引"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "文档结构",
+      "元数据解析"
+    ],
+    "importance": "low",
+    "is_stub": true
+  },
+  "schema_explanation": "字段 'is_stub' 标记为 true 是因为该片段内容极少，仅包含序号，不包含完整的章节知识，故作为结构片段处理。"
+}

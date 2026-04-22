@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Density Heatmap</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 20px; color: #00d9ff; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; }
+        .stat { text-align: center; padding: 15px 25px; background: #16213e; border-radius: 10px; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #00d9ff; }
+        .stat-label { font-size: 12px; color: #888; margin-top: 5px; }
+        .weights { text-align: center; margin-bottom: 30px; color: #888; font-size: 14px; }
+        .chart-container {
+            background: #16213e; border-radius: 10px; padding: 20px;
+            margin: 0 auto; max-width: 1200px;
+        }
+        .chart-title { text-align: center; margin-bottom: 15px; color: #888; font-size: 14px; }
+        .chart {
+            display: flex; align-items: flex-end; justify-content: center;
+            height: 300px; gap: 2px; padding: 10px 0;
+            border-bottom: 2px solid #333;
+        }
+        .bar {
+            flex: 1; max-width: 25px; min-width: 8px;
+            border-radius: 3px 3px 0 0;
+            cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+            position: relative;
+        }
+        .bar:hover { opacity: 0.8; transform: scaleY(1.02); }
+        .x-axis {
+            display: flex; justify-content: space-between;
+            padding: 10px 0; color: #666; font-size: 11px;
+        }
+        .y-axis {
+            position: absolute; left: 10px; top: 50%;
+            transform: rotate(-90deg) translateX(-50%);
+            color: #666; font-size: 12px;
+        }
+        .tooltip {
+            position: fixed; max-width: 350px; padding: 15px;
+            background: #0f0f23; border: 1px solid #00d9ff;
+            border-radius: 8px; display: none; z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .tooltip h3 { color: #00d9ff; margin-bottom: 10px; font-size: 14px; }
+        .tooltip p { margin: 5px 0; font-size: 12px; }
+        .legend {
+            display: flex; justify-content: center; align-items: center;
+            gap: 10px; margin-top: 30px;
+        }
+        .gradient-bar {
+            width: 200px; height: 20px; border-radius: 4px;
+            background: linear-gradient(to right, rgb(0,100,255), rgb(255,200,0), rgb(255,50,50));
+        }
+        .legend-label { color: #888; font-size: 12px; }
+        .mean-line {
+            position: absolute; left: 0; right: 0;
+            border-top: 2px dashed rgba(0, 217, 255, 0.5);
+            z-index: 10;
+        }
+        .mean-label {
+            position: absolute; right: -45px; top: -8px;
+            color: #00d9ff; font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Knowledge Density Heatmap</h1>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-value">34</div>
+            <div class="stat-label">Total Chunks</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">12.2</div>
+            <div class="stat-label">Mean Score</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">17.7</div>
+            <div class="stat-label">Max Score</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">7.7</div>
+            <div class="stat-label">Min Score</div>
+        </div>
+    </div>
+
+    <div class="weights">
+        Weights: Logic=1.00,
+        Entity=0.00,
+        Struct=0.00
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title">Density Score Throughout the Book (Left = Beginning, Right = End)</div>
+        <div class="chart" style="position: relative;">
+
+            <div class="mean-line" style="bottom: 45.57389429089962%;">
+                <span class="mean-label">Mean: 12.2</span>
+            </div>
+
+            <div class="bar"
+                 style="height: 79.05364988444697%; background: rgb(255, 112, 29);"
+                 data-index="0"
+                 data-id="chunk_0001"
+                 data-title="Part 1"
+                 data-score="15.6"
+                 data-logic="15.6"
+                 data-entity="27.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="中全国国中百佳医图药书出出版版单社位  郭  霭春中医黃  经典白话解帝  ![crop\-1\-1\.png](./images/crop\-1\-1\.png)  系列內  素經问  郭霭春编著 ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 28.566292500601413%; background: rgb(145, 157, 109);"
+                 data-index="1"
+                 data-id="chunk_0002"
+                 data-title="四季养生与阴阳总论"
+                 data-score="10.5"
+                 data-logic="10.5"
+                 data-entity="16.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="[2〕容平指草木形态到秋天已达成熟阶段。  [3〕兴起。  〔4〕飧（sūn孙）泄完谷不化的泄泻。  【白话解】  秋季三个月，是草木自然成熟的季节。天气劲急，地气清明。在这个季节，人们应当早卧早起，...">
+            </div>
+
+            <div class="bar"
+                 style="height: 32.9326584859978%; background: rgb(167, 165, 87);"
+                 data-index="2"
+                 data-id="chunk_0003"
+                 data-title="《生气通天论》注释与白话解：天气与养生"
+                 data-score="11.0"
+                 data-logic="11.0"
+                 data-entity="14.2"
+                 data-struct="0.0"
+                 data-gold="35"
+                 data-preview="【注释】  〔1〕天明即天蒙。阴霾晦暗。  -------------------  〔2〕不精“精”，与“晴”通。即不晴。  〔3〕数(shuò朔）屡次。  〔4〕天地四时不相保春、夏、秋、冬不能保...">
+            </div>
+
+            <div class="bar"
+                 style="height: 32.9036427633634%; background: rgb(167, 165, 87);"
+                 data-index="3"
+                 data-id="chunk_0004"
+                 data-title="Part 4"
+                 data-score="11.0"
+                 data-logic="11.0"
+                 data-entity="13.2"
+                 data-struct="0.0"
+                 data-gold="83"
+                 data-preview="逆春气，则少阳不生，肝气内变。逆夏气，则太阳不长，心气内洞。逆秋气，则（太阴）〔少阴〕不收，肺气焦满。逆冬气，则(少阴）〔太阴〕不藏，肾气独沉[。夫四时阴阳[2]者，万物之根本也，所以圣人春夏养阳，秋...">
+            </div>
+
+            <div class="bar"
+                 style="height: 35.18287780340304%; background: rgb(179, 170, 75);"
+                 data-index="4"
+                 data-id="chunk_0005"
+                 data-title="Part 5"
+                 data-score="11.2"
+                 data-logic="11.2"
+                 data-entity="15.2"
+                 data-struct="0.0"
+                 data-gold="87"
+                 data-preview="北方属冬，阴凝而生寒，寒气能使水气旺，水能产生咸味，咸味能滋养肾气，肾气能滋养骨髓，骨髓充实又能养肝，肾气关联于耳。它的变化在天为六气的寒，在地为五行的水，在人体为骨髓，在五脏为肾，在五色为黑，在五音...">
+            </div>
+
+            <div class="bar"
+                 style="height: 5%; background: rgb(0, 100, 255);"
+                 data-index="5"
+                 data-id="chunk_0006"
+                 data-title="六六九九与气、候、节气的定义"
+                 data-score="7.7"
+                 data-logic="7.7"
+                 data-entity="19.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="[3〕 三候谓之气三候称为一个节气。“气”，指节气。  [4〕各从其主治治病就应顺从其当王之气。  〔5〕五运相袭五行运行之气，相互承袭。  〔6〕巷（ī基）周年。  [7〕时立气布一年之中分立四时，...">
+            </div>
+
+            <div class="bar"
+                 style="height: 37.42209115705042%; background: rgb(190, 174, 64);"
+                 data-index="6"
+                 data-id="chunk_0007"
+                 data-title="Part 7"
+                 data-score="11.4"
+                 data-logic="11.4"
+                 data-entity="15.1"
+                 data-struct="0.0"
+                 data-gold="79"
+                 data-preview="-------------------  知道一年中当王之气的加临，节气的盛衰，虚实产生的原因，就不能当医生。  帝曰：五运（之）〔终〕始，如环无端，其太过不及何如？岐伯曰：五气更立[]，各有所胜，盛...">
+            </div>
+
+            <div class="bar"
+                 style="height: 24.186919467127517%; background: rgb(123, 148, 131);"
+                 data-index="7"
+                 data-id="chunk_0008"
+                 data-title="汤液醪醴论：病之本末与治疗原则"
+                 data-score="10.1"
+                 data-logic="10.1"
+                 data-entity="10.5"
+                 data-struct="0.0"
+                 data-gold="35"
+                 data-preview="[2〕病成病情严重。  〔3〕数指技术。  〔4〕远近即亲疏。  【白话解】  黄帝说：凡病在初起的时候，是极其轻浅而单纯的，病邪只是潜留在皮肤里。现在经医生一看，说是病已成了，发展得很不好，结果针石...">
+            </div>
+
+            <div class="bar"
+                 style="height: 34.2333632937465%; background: rgb(174, 168, 80);"
+                 data-index="8"
+                 data-id="chunk_0009"
+                 data-title="Part 9"
+                 data-score="11.1"
+                 data-logic="11.1"
+                 data-entity="13.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="！  汤液醪醴论篇第十四  -------------------  帝曰：其有不从毫毛而生，五脏阳以竭也，津液充郭[]，其魄独居[2，孤精于内，气耗于外，形不可与衣相保，此四极[3]急而动中，是气拒...">
+            </div>
+
+            <div class="bar"
+                 style="height: 32.65951047637057%; background: rgb(166, 165, 88);"
+                 data-index="9"
+                 data-id="chunk_0010"
+                 data-title="Part 10"
+                 data-score="10.9"
+                 data-logic="10.9"
+                 data-entity="11.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="秋时的脉象，微毛而有冲和之象的，叫做平脉，如果毛多而冲和的胃气少，就主肺脏有病；假如但见毛脉而无胃气，就要死亡；若毛脉中兼见弦脉，预测延至春天就要生病；倘若弦极了，就会立即生病。秋时脏真之气高藏于肺，...">
+            </div>
+
+            <div class="bar"
+                 style="height: 46.30090228317498%; background: rgb(236, 192, 18);"
+                 data-index="10"
+                 data-id="chunk_0011"
+                 data-title="Part 11"
+                 data-score="12.3"
+                 data-logic="12.3"
+                 data-entity="11.3"
+                 data-struct="0.0"
+                 data-gold="78"
+                 data-preview="〔3〕独陷下脉沉伏不起。  〔4〕蠕蠕然指脉来应手有力。“蠕蠕然”，应为“需需然”。  [5〕浑浑然指脉来应手无力的样子。“浑浑然”，应为“挥挥然”。  [6〕徐徐然似有似无的样子。  [7〕俱有“同...">
+            </div>
+
+            <div class="bar"
+                 style="height: 39.27009252621337%; background: rgb(200, 178, 54);"
+                 data-index="11"
+                 data-id="chunk_0012"
+                 data-title="Part 12"
+                 data-score="11.6"
+                 data-logic="11.6"
+                 data-entity="10.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="帝曰：人生有形，不离阴阳，天地合气，别为九野，分为四时，月有小大，日有短长，万物并至，不可胜量，虚实啮吟，敢问其方？  【白话解】  黄帝道：人生而有形体，离不开阴阳；天地之气相合以后，才有了世界的一...">
+            </div>
+
+            <div class="bar"
+                 style="height: 75.53174148192741%; background: rgb(255, 123, 25);"
+                 data-index="12"
+                 data-id="chunk_0013"
+                 data-title="太阴阳明经脉与津液运行"
+                 data-score="15.2"
+                 data-logic="15.2"
+                 data-entity="32.6"
+                 data-struct="0.0"
+                 data-gold="64"
+                 data-preview="黄帝道：脾脏不能主一个时季，是什么原因？岐伯说：脾属土而位居中央，它从四时里分旺于四脏，就是在四季之末各十八日里，不得独主一个时季。因为脾脏的功用，是在土之精妙，土的意义，相当于天地生养万物一样，从头...">
+            </div>
+
+            <div class="bar"
+                 style="height: 37.62219958901175%; background: rgb(191, 175, 63);"
+                 data-index="13"
+                 data-id="chunk_0014"
+                 data-title="阳明脉解：恶人与火的病理"
+                 data-score="11.4"
+                 data-logic="11.4"
+                 data-entity="27.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="。  阳明脉解篇第三十  【提要】本篇主要解释阳明经脉的病变症状。十二经脉，所以突出阳明，是因为胃受水谷，以养五脏六腑，气和则为益，受邪则病甚，故别解之。  -------------------  ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 28.436222019826545%; background: rgb(145, 156, 109);"
+                 data-index="14"
+                 data-id="chunk_0015"
+                 data-title="阳明脉解与阳明热病狂症"
+                 data-score="10.5"
+                 data-logic="10.5"
+                 data-entity="22.0"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="帝曰：其恶人何也？岐伯曰：阳明厥则喘而惋，惋则恶人。帝曰：或喘而死者，或喘而生者，何也？岐伯曰：厥逆连[脏则死，连经则生。  【注释】  〔1〕连及、到的意思。  【白话解】  黄帝问：它讨厌人，又是...">
+            </div>
+
+            <div class="bar"
+                 style="height: 46.65209258126713%; background: rgb(237, 193, 17);"
+                 data-index="15"
+                 data-id="chunk_0016"
+                 data-title="Part 16"
+                 data-score="12.3"
+                 data-logic="12.3"
+                 data-entity="10.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="卷第九  热论篇第三十一  【提要】本篇对热病的成因、症状、传变、治疗、预后、禁忌作了较详细的解释，是一篇最早而重要的热病文献。  黄帝问曰：今夫热病[者。皆伤寒[2]之类也。或愈或死。其死皆以六七日...">
+            </div>
+
+            <div class="bar"
+                 style="height: 36.2374492398393%; background: rgb(184, 172, 70);"
+                 data-index="16"
+                 data-id="chunk_0017"
+                 data-title="Part 17"
+                 data-score="11.3"
+                 data-logic="11.3"
+                 data-entity="12.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="黄帝道：疟疾的发作，有的隔二日，有的隔至数日；发作时有的口渴，有的不口渴，这是什么缘故？岐伯说：它所以隔几天再发作，是因为邪气与卫气会于风府的时间，有时是相错的，不能相得俱出，所以停几天才再发作。疟疾...">
+            </div>
+
+            <div class="bar"
+                 style="height: 48.8322739474859%; background: rgb(249, 197, 5);"
+                 data-index="17"
+                 data-id="chunk_0018"
+                 data-title="Part 18"
+                 data-score="12.5"
+                 data-logic="12.5"
+                 data-entity="12.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="少阳经脉发生病变所引起的腰痛，疼的时候就好像用针刺皮肤一样，顺着经脉的动息，使人不能俯仰，也不能回头看。治疗时应该刺成骨的起点出血，如在夏季，不要刺出血。  阳明令人腰痛，不可以顾，顾如有见者，善悲，...">
+            </div>
+
+            <div class="bar"
+                 style="height: 53.49480041218507%; background: rgb(255, 189, 3);"
+                 data-index="18"
+                 data-id="chunk_0019"
+                 data-title="Part 19"
+                 data-score="13.0"
+                 data-logic="13.0"
+                 data-entity="10.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="足太阴经厥逆，小腿拘挛，心痛连及腹部，这要治它主病之经。足少阴经厥逆，腹部虚满，呕逆、下泄清水，这要治它主病之经。足厥阴经厥逆，筋挛、腰痛，小便不通，胡言乱语，这要治它主病之经。假如太阴、少阴、厥阴同...">
+            </div>
+
+            <div class="bar"
+                 style="height: 45.824644215107%; background: rgb(233, 191, 21);"
+                 data-index="19"
+                 data-id="chunk_0020"
+                 data-title="Part 20"
+                 data-score="12.2"
+                 data-logic="12.2"
+                 data-entity="10.3"
+                 data-struct="0.0"
+                 data-gold="82"
+                 data-preview="黄帝问曰：愿闻禁数[]。岐伯对曰：脏有要害[2]，不可不察，肝生于左，肺藏于右，心部于表，肾治于里，脾为之使，胃为之市，鬲育之上，中有父母，七节之傍，中有小心，从之  ----------------...">
+            </div>
+
+            <div class="bar"
+                 style="height: 46.817182037635234%; background: rgb(238, 193, 16);"
+                 data-index="20"
+                 data-id="chunk_0021"
+                 data-title="Part 21"
+                 data-score="12.3"
+                 data-logic="12.3"
+                 data-entity="15.0"
+                 data-struct="0.0"
+                 data-gold="88"
+                 data-preview="足少阳脉气所发者六十二穴：两角上各二（〕，直目上发际内各五[2]，耳前角上各—[3〕，耳前角下各—[4]，锐发下各[5]，客主人各一，耳后陷中各—[6〕，下关各一，耳下牙车之后各—[7]，缺盆各一，掖...">
+            </div>
+
+            <div class="bar"
+                 style="height: 61.35005690882741%; background: rgb(255, 165, 11);"
+                 data-index="21"
+                 data-id="chunk_0022"
+                 data-title="黄帝与岐伯论血气的虚实与并走"
+                 data-score="13.8"
+                 data-logic="13.8"
+                 data-entity="11.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="黄帝道：很好！我已经听到关于虚实的各种表现，但还不知道它们是怎样产生的？岐伯说：虚实的发生，是由于邪气与血气相混杂，以致阴阳相互间失去平衡。这样，气窜乱于卫分，血逆行于经络，血气都离了本位，就形成了一...">
+            </div>
+
+            <div class="bar"
+                 style="height: 54.34225962154136%; background: rgb(255, 186, 4);"
+                 data-index="22"
+                 data-id="chunk_0023"
+                 data-title="黄帝问虚实之要与岐伯论阴阳邪气"
+                 data-score="13.1"
+                 data-logic="13.1"
+                 data-entity="19.2"
+                 data-struct="0.0"
+                 data-gold="65"
+                 data-preview="-------------------  【注释】  [1〕血与气相失血和气失去了相互联系。  [2〕大厥指突然昏倒的中风之类疾病。  【白话解】  黄帝道：人体最重要的，就是血和气了，现在您却说血偏...">
+            </div>
+
+            <div class="bar"
+                 style="height: 60.81576739549062%; background: rgb(255, 167, 10);"
+                 data-index="23"
+                 data-id="chunk_0024"
+                 data-title="Part 24"
+                 data-score="13.7"
+                 data-logic="13.7"
+                 data-entity="10.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="【注释】  〔1〕阴与阳阴经和阳经。  [2〕阴阳指男女。  【白话解】  黄帝道：实是从什么渠道来的？虚又是从什么渠道去的？关于虚实的关键，我希望听你讲一讲这其中的缘故。岐伯说：阴经和阳经，都有输人...">
+            </div>
+
+            <div class="bar"
+                 style="height: 46.825186374913685%; background: rgb(238, 193, 16);"
+                 data-index="24"
+                 data-id="chunk_0025"
+                 data-title="Part 25"
+                 data-score="12.3"
+                 data-logic="12.3"
+                 data-entity="13.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="黄帝问曰：天有五行，御五位（&#39;，以生寒、暑、燥、湿、风。人有五脏，化五气，以生喜、怒、思、忧、恐。论言[2]五运相袭而皆治之，终期[3之日，周而复始，余已知之矣，愿闻其与三阴三阳之候奈何合之？  【注...">
+            </div>
+
+            <div class="bar"
+                 style="height: 44.20776808485939%; background: rgb(225, 188, 29);"
+                 data-index="25"
+                 data-id="chunk_0026"
+                 data-title="Part 26"
+                 data-score="12.1"
+                 data-logic="12.1"
+                 data-entity="12.2"
+                 data-struct="0.0"
+                 data-gold="66"
+                 data-preview="[5〕亢则害，承乃制过盛为“亢”，凡事物亢极就要产生亢害的作用，“承制”承其下的，要克制它。  【白话解】  黄帝道：好！希望听你讲讲关于六气主时的位置是怎样的?岐伯说：春分节以后是少阴君火的位置；君...">
+            </div>
+
+            <div class="bar"
+                 style="height: 100.0%; background: rgb(255, 50, 50);"
+                 data-index="26"
+                 data-id="chunk_0027"
+                 data-title="五运平气、不及与太过的命名"
+                 data-score="17.7"
+                 data-logic="17.7"
+                 data-entity="17.2"
+                 data-struct="0.0"
+                 data-gold="68"
+                 data-preview="水运不及的，如果四维之月有湿润埃云的正常气候，那么就会时常有和风生发的感应；如果四维之月有尘埃迷暗，暴雨如注的变化，那么就会时常有暴风飞扬，摇折草木的情况。它的灾害，往往发生在北方，在人体应在肾脏，其...">
+            </div>
+
+            <div class="bar"
+                 style="height: 59.777204633611284%; background: rgb(255, 170, 9);"
+                 data-index="27"
+                 data-id="chunk_0028"
+                 data-title="Part 28"
+                 data-score="13.6"
+                 data-logic="13.6"
+                 data-entity="12.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="【注释】  〔1〕常会正常的规律。  [2〕灾合遇到发生灾害。  [3〕敷和布散和气。  [4]生荣滋生繁荣。  〔5〕舒启舒展开放。  [6]振怒。  [7〕 散落飘散零落。  [8〕 销烁煎熬溶化...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.23103188689565%; background: rgb(255, 199, 0);"
+                 data-index="28"
+                 data-id="chunk_0029"
+                 data-title="Part 29"
+                 data-score="12.7"
+                 data-logic="12.7"
+                 data-entity="13.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="但同是一个地区的气候，而生化寿天，各有不同，这是什么缘故？岐伯说：这是高下不同的缘故，地势的差异所导致的。地势崇高的地方多寒，属于阴气所治；地势低下的地方多热，属于阳气所治；阳气太过，四时气候就到得早...">
+            </div>
+
+            <div class="bar"
+                 style="height: 42.18467183773026%; background: rgb(215, 184, 39);"
+                 data-index="29"
+                 data-id="chunk_0030"
+                 data-title="Part 30"
+                 data-score="11.9"
+                 data-logic="11.9"
+                 data-entity="10.5"
+                 data-struct="0.0"
+                 data-gold="82"
+                 data-preview="凡此少阳司天之政，气化运行先天，天气正，地气扰，风乃暴举〔]，木偃沙飞，炎火乃流，阴行阳化，雨乃时应，火木同德，上应荧惑岁星，其谷丹苍[2]，其政严，其令扰，故风热参布[3]，云物沸腾，太阴横流[4]...">
+            </div>
+
+            <div class="bar"
+                 style="height: 48.01983371372288%; background: rgb(244, 196, 10);"
+                 data-index="30"
+                 data-id="chunk_0031"
+                 data-title="Part 31"
+                 data-score="12.5"
+                 data-logic="12.5"
+                 data-entity="12.5"
+                 data-struct="0.0"
+                 data-gold="54"
+                 data-preview="![crop\-520\-1\.png](./images/crop\-520\-1\.png)  山泽焦枯，土凝霜卤（，佛乃发也，其气五，夜零白露，林莽声凄，怫之兆也。  【注释】  〔1〕土凝霜卤...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.1152203287188%; background: rgb(255, 181, 6);"
+                 data-index="31"
+                 data-id="chunk_0032"
+                 data-title="Part 32"
+                 data-score="13.3"
+                 data-logic="13.3"
+                 data-entity="8.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="黄帝道：讲得好！那么怎样治疗呢？岐伯说：凡是在泉之气，风气太过而伤于体内的，主治用辛凉之药，辅佐用苦味之药，用甘味缓和肝木，用辛味来散其风邪；热气太过而伤于体内的，主治用咸寒之药，辅佐用甘苦之药，用酸...">
+            </div>
+
+            <div class="bar"
+                 style="height: 39.464197705215874%; background: rgb(201, 178, 53);"
+                 data-index="32"
+                 data-id="chunk_0033"
+                 data-title="Part 33"
+                 data-score="11.6"
+                 data-logic="11.6"
+                 data-entity="9.9"
+                 data-struct="0.0"
+                 data-gold="75"
+                 data-preview="黄帝道：脉相从而病相反的，怎样诊断呢？岐伯说：脉至与症状相一致，但按之不鼓动而无力的，这就不是真正阳病，各种阳证阳脉都是这样。黄帝道：凡是阴证而相反的，其脉象怎样？岐伯说：脉至与病症相\-\-致，但按...">
+            </div>
+
+            <div class="bar"
+                 style="height: 44.01566399017649%; background: rgb(224, 188, 30);"
+                 data-index="33"
+                 data-id="chunk_0034"
+                 data-title="Part 34"
+                 data-score="12.1"
+                 data-logic="12.1"
+                 data-entity="15.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="治病之道，气内为宝，循求其理，求之不得，过在表里。守数据治，无失俞理，能行此术，终身不殆。不知俞理，五脏菀熟〔，痈发六腑。诊病不审，是谓失常。谨守此治，与经相明。《上经》、《下经》，揆度阴阳，奇恒五中...">
+            </div>
+
+        </div>
+        <div class="x-axis">
+            <span>Chapter 1</span>
+            <span>→ Book Progress →</span>
+            <span>Chapter 6</span>
+        </div>
+    </div>
+
+    <div class="legend">
+        <span class="legend-label">Low (7.7)</span>
+        <div class="gradient-bar"></div>
+        <span class="legend-label">High (17.7)</span>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        const tooltip = document.getElementById('tooltip');
+        document.querySelectorAll('.bar').forEach(bar => {
+            bar.addEventListener('mouseenter', (e) => {
+                const rect = bar.getBoundingClientRect();
+                tooltip.innerHTML = `
+                    <h3>#${parseInt(bar.dataset.index) + 1}: ${bar.dataset.title}</h3>
+                    <p><strong>Score:</strong> ${bar.dataset.score}</p>
+                    <p><strong>Logic:</strong> ${bar.dataset.logic} | <strong>Entity:</strong> ${bar.dataset.entity} | <strong>Struct:</strong> ${bar.dataset.struct}</p>
+                    <p><strong>Gold:</strong> ${bar.dataset.gold}</p>
+                    <p style="color: #888; margin-top: 8px;">${bar.dataset.preview}</p>
+                `;
+                tooltip.style.display = 'block';
+                tooltip.style.left = Math.min(rect.left, window.innerWidth - 370) + 'px';
+                tooltip.style.top = (rect.top - tooltip.offsetHeight - 10) + 'px';
+                if (parseInt(tooltip.style.top) < 10) {
+                    tooltip.style.top = (rect.bottom + 10) + 'px';
+                }
+            });
+            bar.addEventListener('mouseleave', () => {
+                tooltip.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

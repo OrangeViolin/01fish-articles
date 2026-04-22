@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "a538256b-37de-4312-b65b-55d5fb31b7d1",
+    "name": "白羊座行星与宫位解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0133",
+      "book_index": 0,
+      "snippet": "Planets here are usually speeded up and operate in a more impulsive..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "行星",
+      "宫头"
+    ],
+    "prerequisites": [
+      "星盘数据",
+      "确认行星落入白羊座或宫头为白羊座"
+    ],
+    "constraints": [
+      "不适用于落入其他星座的行星"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星位于白羊座 OR 宫头为白羊座) THEN 应用白羊座解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 解析行星位于白羊座的行为模式：\n   - 基本特征：行星运行通常会加速，并以更冲动、冒险、鲁莽、果断或勇敢的方式运作。\n   - 持续性：与行星相关的行动可能只是短暂的。\n   - 心理特质：为该行星关联的心理特质增添“大胆”的品质。\n   - 竞争性：任何位于此处的行星都会带有竞争的锋芒。\n   - 特殊例外（土星）：土星在白羊座可能会害怕竞争，既害怕得第一，也害怕不得第一。\n\n2. 解析白羊座位于宫头的生命领域：\n   - 行为表现：显示我们可能表现出大胆、勇敢重新开始、竞争激烈的领域。\n   - 行动意愿：渴望行动，并可能能够激励他人采取行动。\n   - 行动模式：能够说出“我要做我想做的事，在我想做的时候做”的领域——先行动后思考。\n   - 功能定位：该宫位可能作为个人许多活动的发射台或起点。\n   - 实例分析：例如，白羊座在第七宫头可能意味着是伴侣或合伙关系的要求激励了一个人采取行动。",
+    "variables": [
+      {
+        "name": "planet",
+        "type": "String",
+        "description": "落入白羊座的特定行星名称（如土星、火星等）"
+      },
+      {
+        "name": "house_cusp",
+        "type": "Integer",
+        "description": "白羊座所在的宫位序号"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "提供关于该行星或生命领域的性格特征、行为模式及潜在例外的详细描述"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "白羊座",
+      "行星解读"
+    ],
+    "importance": "high",
+    "astrological_element": "Fire"
+  },
+  "schema_explanation": "添加了astrological_element字段以标识星座元素属性，有助于后续分类检索"
+}

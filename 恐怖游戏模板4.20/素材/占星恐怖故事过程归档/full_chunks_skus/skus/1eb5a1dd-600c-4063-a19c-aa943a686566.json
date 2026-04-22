@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "1eb5a1dd-600c-4063-a19c-aa943a686566",
+    "name": "木星的探索冲动与自由需求",
+    "source_ref": {
+      "chunk_id": "chunk_0126",
+      "book_index": 0,
+      "snippet": "木星模式下的我们总是寻求探索并走得更远...不喜欢责任和各种形式的限制"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星落座",
+      "木星落宫",
+      "木星与其他行星的硬相位"
+    ],
+    "prerequisites": [
+      "对行星能量的基本理解"
+    ],
+    "constraints": [
+      "探索形式取决于与之形成紧密相位的行星类型"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 木星处于显著位置或分析个人成长动力 THEN 评估探索形式与对空间/自由的需求"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 探索冲动的来源：\n   - 源于不满和不安感（觉得“别处的草更绿”）。\n   - 满足感与探索冲动是对立的；探索欲必然产生于不满和不安。\n   - 这种不安感对成长和进步是有用的。\n2. 探索形式的判定（基于紧密相位的行星）：\n   - 与金星或火星相连：通过人际关系寻求探索。\n   - 与水星相连：探索更具智力/脑力性质。\n   - 与海王星相连：可能倾向于探索精神事物。\n   - 默认/一般形式：旅行（长途旅行）。\n3. 空间与自由需求：\n   - 木星不喜欢责任和各种形式的限制。\n   - 木星所在的宫位及其接触的行星需要“大量的空间”来表达。\n   - 缺乏责任和束缚时，移动的冲动更容易满足。\n4. 高等教育与旅行：\n   - 木星关注长途旅行（物理上和精神上）。\n   - 教育过程（特别是涉及意义或社会理解的活动）能开阔思维，类似于旅行。",
+    "variables": [
+      {
+        "name": "aspect_planet",
+        "type": "enum",
+        "description": "决定探索类型的相位行星 [Venus, Mars, Mercury, Neptune]"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action|Behavior_Profile",
+    "result_template": "确定个人寻求成长和自由的具体方式（如旅行、学习、情感冒险等）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "行为模式",
+      "心理需求"
+    ],
+    "importance": "medium",
+    "core_drive": "Exploration"
+  },
+  "schema_explanation": "添加core_drive字段以强调探索是此知识单元的核心驱动力"
+}

@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "created": "2026-04-07T21:30:00+08:00",
+  "title": "装上这个skill，给你的 Agent 造一个科技情报中心",
+  "outputs": {
+    "wechat": {
+      "html": "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/给你的Agent装一个科技情报中心_preview.html",
+      "cover_image": "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/头图.png",
+      "title": "装上这个skill，给你的 Agent 造一个科技情报中心",
+      "author": "01fish",
+      "digest": "7个数据源并行采集，4个AI分析师独立研判，1个主编跨源综合。一杯咖啡的时间，GitHub/HN/PH/Reddit/X全量获取，还能点评即执行。",
+      "images": [
+        "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/配图-1.png",
+        "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/配图-2.png",
+        "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/配图-3.png",
+        "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/配图-4.png",
+        "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/配图-5.png",
+        "/home/01fish/TT/项目1：01fish-assistant/归档/给你的Agent装一个科技情报中心/配图-6.png"
+      ]
+    }
+  }
+}

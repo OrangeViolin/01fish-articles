@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "11db2216-6b97-449d-aa35-4849e0d4c798",
+    "name": "土星在水瓶座的特质与影响",
+    "source_ref": {
+      "chunk_id": "chunk_0148",
+      "book_index": 0,
+      "snippet": "Saturn in Aquarius can suggest a strong sense of social responsibility"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中土星位于水瓶座的人",
+      "进行占星解读的咨询者"
+    ],
+    "prerequisites": [
+      "已确定出生图中土星位置在水瓶座",
+      "需要结合整个出生图进行综合分析"
+    ],
+    "constraints": [
+      "单一位置不能完全定义个人特质",
+      "需考虑其他行星相位和宫位的影响"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (出生图中土星位于水瓶座) THEN 应用此解读框架"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "土星在水瓶座的解读包含以下多个层面：\n\n1. **社会责任感层面**：\n   - 此位置暗示强烈的社会责任感\n   - 虽然可能存在对群体的不信任感\n   - 但承担群体发展进步的责任（无论群体大小、正式或非正式）可以成为此土星位置的积极运用方式\n\n2. **人际关系模式**：\n   - 可能与年长者建立友谊关系\n   - 渴望与权威人物（如雇主）保持友好关系\n   - 这种对权威关系的渴求是一个重要心理特征\n\n3. **原生家庭影响**：\n   - 此位置有时描述一位父亲的形象\n   - 父亲被感知为总是与朋友在外而非待在家中\n   - 这种父亲形象可能导致对群体情境的潜在不信任\n   - 这是一种早期经验对成年后群体态度的影响模式\n\n4. **心理矛盾核心**：\n   - 存在对群体的不信任与承担群体责任之间的张力\n   - 这种矛盾可以通过主动承担责任来转化",
+    "variables": [
+      {
+        "name": "土星位置",
+        "type": "星座",
+        "description": "土星所在的黄道星座位置"
+      },
+      {
+        "name": "群体类型",
+        "type": "分类",
+        "description": "小型或大型、正式或非正式的群体"
+      },
+      {
+        "name": "权威人物",
+        "type": "对象",
+        "description": "如雇主、上级等具有权威地位的人"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供关于个人社会责任感模式、群体关系态度、权威关系动态及潜在原生家庭影响的综合洞察"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "土星解读"
+    ],
+    "importance": "medium",
+    "interpretation_level": "星座层面",
+    "polarity": "风象星座",
+    "rulership": "传统守护星"
+  },
+  "schema_explanation": "添加interpretation_level和polarity字段以标明解读层级和元素属性，rulership字段说明土星在水瓶座的传统守护关系"
+}

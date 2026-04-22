@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "ba99f0a3-ca61-496a-a51d-45e781e40af9",
+    "name": "宏观宇宙与微观宇宙原理",
+    "source_ref": {
+      "chunk_id": "chunk_0042",
+      "book_index": 0,
+      "snippet": "All happenings in the universe are also reflected inside every individual."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "宇宙",
+      "个体",
+      "自然界",
+      "占星学研究"
+    ],
+    "prerequisites": [
+      "接受整体论世界观"
+    ],
+    "constraints": [
+      "非传统科学实证模型"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析个体与世界的关系 OR 探索占星学运作机制) THEN (应用此全息原理)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **统一性原则**：宇宙是一个统一体，其所有部分都是相互依赖的。这是神秘学、新时代和疗愈领域大多数主题的基础。\n2. **相互依存的后果**：如果宇宙是一个整体，其中的一切都是整体的一部分，那么伤害其中的一小部分（即使踩到一只蚂蚁）也意味着伤害了整体，包括我们自己。\n3. **宏观宇宙与微观宇宙的关系**：\n   - **定义**：宇宙中发生的一切表现（宏观宇宙）也都反映在每个个体内部（微观宇宙）。\n   - **科学/炼金术依据**：\n     - 这一概念是昨天炼金术士和今天量子物理学的核心。\n     - **科学验证**：科学证实大自然可以分解为构成元素周期表的 **118种元素**。\n   - **结论**：每个人实际上都包含了周围世界的所有方面——所有的植物、动物、矿物和天体。",
+    "variables": [
+      {
+        "name": "macrocosm",
+        "type": "Concept",
+        "description": "宏观宇宙，指整体宇宙及其所有表现"
+      },
+      {
+        "name": "microcosm",
+        "type": "Concept",
+        "description": "微观宇宙，指反映宏观宇宙的个体"
+      },
+      {
+        "name": "elements_count",
+        "type": "Integer",
+        "description": "构成自然界的元素周期表元素数量 (118)"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Insight",
+    "result_template": "认识到个体内部包含了外部世界的所有元素和规律"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "炼金术",
+      "量子物理",
+      "整体论"
+    ],
+    "importance": "high",
+    "supporting_science": "元素周期表 (118 elements)"
+  },
+  "schema_explanation": "Added 'supporting_science' to capture the specific reference to the 118 elements used to justify the concept."
+}

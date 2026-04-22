@@ -1,0 +1,18 @@
+---
+id: chunk_0161
+title: More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 2)
+---
+
+the ageing process. Age imposes the greatest restraint on our activities. If too young, we are unequal to a number of tasks. Likewise, in advancing years, while some things become possible, many things become impossible. The average eighty-year-old cannot leap over fences nor dance the night away. Hearing and disorders of hearing have also traditionally been ascribed to Saturn. Diseases influenced by Saturn will usually be characterized by some state of deficiency, caused for example by malnutrition or poverty. Or diseases associated with other aspects of the ageing process, such as calcification which causes hardening. Depression – the so-called ‘common cold’ of mental illness – is the great Saturnian malady with transits from Saturn prone to bringing us ‘down’, and natal conjunctions or hard aspects to Saturn from the Moon, Mars, and Jupiter in particular, resulting in an above-average incidence of depression.
+
+More on Health
+
+Possibly because of its tendency towards psychological denial, the sign placement of Saturn sometimes equates with vulnerable areas of the body. Thus, for example, Saturn in Pisces (to use a comparatively light-hearted example) may, for instance, describe a difficult relationship with footwear (e.g. the wearing of ill-fitting shoes) resulting in hard skin (Saturn) on the feet (Pisces) and bunions and corns. A Sun in Pisces in hard aspect to Saturn, or Saturn in the Twelfth House, may indicate the same tendency. Our Saturn sign placement or aspects often also describe an aspect of our father’s health problems and often, in very general terms, the cause or partial cause of his death. Thus, Saturn in Aries might point to a stroke or cerebral haemorrhage, for instance.
+
+The Metal
+
+Saturn’s metal is lead. It is the heaviest, dullest and most impenetrable metal, used in places where a high degree of protection is required. It is the least conductible, least malleable and most inflexible of metals. Radiologists use lead aprons for instance when taking X-rays to protect themselves from the radioactivity. Over time, metals which have isotopes heavier than lead eventually turn into lead, thus the age of the various metals can be deduced by the amount of lead present in the ore. Scientists also use lead for measuring time. The earliest industrial disease – lead poisoning – was known as Saturnism and is characterized by fatigue, headaches and depression. Lead used to be added to petrol to slow an engine’s combustion.
+
+### Saturn Through The Signs
+
+Saturn is in each sign for two-and-a-half years and thus the aspects made to and from the planet and its house placement are likely to be much more telling than its zodiac sign. The sign in which Saturn is placed will have some relevance but the exact manifestations can vary hugely depending on these other factors. Nevertheless, it is hoped that what follows will prompt some useful ideas. The sign position will become more important if Saturn has prominence in the chart for some reason – for instance, if it falls on one of the angles. Given that Saturn is in a sign for so long, it will say something about what is happening at more collective levels. For example, when Saturn is going through Gemini, society at large is likely to be discussing educational standards and methods, and perhaps matters of literacy, language and grammar. Any faults in transport systems would probably come under scrutiny, too.

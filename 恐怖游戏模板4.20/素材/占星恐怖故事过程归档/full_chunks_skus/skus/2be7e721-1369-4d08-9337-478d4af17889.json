@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "2be7e721-1369-4d08-9337-478d4af17889",
+    "name": "射手座宫头解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0167",
+      "book_index": 0,
+      "snippet": "Travel, foreigners or foreign countries will often come into the life through the activities of the given house"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "射手座位于宫头的宫位"
+    ],
+    "prerequisites": [
+      "宫位系统",
+      "射手座位于某宫头",
+      "木星位置和状态信息"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF 射手座位于某宫头 THEN 应用此宫位主题解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 核心主题识别：\n   - 旅行、外国人或外国事务会通过该宫位的相关活动进入生活\n   - 这是射手座宫头的普遍规律\n\n2. 具体宫位应用示例：\n   - 第四宫宫头：个人可能居住在国外\n   - 第八宫宫头：可能在国外投资\n   - 第十一宫宫头：可能享受外国朋友的友谊\n   - 以此类推其他宫位\n\n3. 运势判断：\n   - 由于木星守护射手座，通常在该射手座宫位的相关活动中较为幸运\n   - 这是普遍倾向，非绝对\n\n4. 过度扩张警示：\n   - 该领域可能容易出现夸张或过度慷慨的情况\n   - 此时需要参考木星的位置和状态来澄清情况\n   - 木星的配置是解读的关键补充信息",
+    "variables": [
+      {
+        "name": "house_number",
+        "type": "integer",
+        "description": "射手座所在宫头的宫位编号"
+      },
+      {
+        "name": "jupiter_placement",
+        "type": "string",
+        "description": "木星的位置和状态"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "该宫位涉及旅行/外国事务的主题解读，以及运势倾向和潜在风险提示"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "星座宫头"
+    ],
+    "importance": "high",
+    "ruling_planet": "木星"
+  },
+  "schema_explanation": "添加ruling_planet字段以标识射手座守护星，这对解读逻辑至关重要"
+}

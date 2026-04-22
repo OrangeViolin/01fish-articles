@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "cac506e9-a301-4cc4-abca-3fd0235955e4",
+    "name": "第十一宫配置对团体动力、竞争模式及社交心理的解读",
+    "source_ref": {
+      "chunk_id": "chunk_0130",
+      "book_index": 0,
+      "snippet": "Mars in the Eleventh suggests fighting for the group... Saturn limits time with friends."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "第十一宫行星配置"
+    ],
+    "prerequisites": [
+      "确认第十一宫内的行星及其相位",
+      "分析行星所在的星座"
+    ],
+    "constraints": [
+      "需区分行星在第十一宫与在其他宫位时社交含义的差异"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (第十一宫含有火星、金星、土星或拥挤的行星配置) THEN 分析其团队、竞争与社交模式"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 分析第十一宫的拥挤状态（含水星、金星、火星）：\n   - 基础含义：属于拥有共同兴趣（水星）和价值观（金星）的团体的一部分。\n   - 竞争维度：金星和火星的存在暗示朋友之间存在竞争和对抗（这是运动员的宿命）。\n\n2. 分析第十一宫的火星（及其相位）：\n   - 团队竞争：描述在团队（第十一宫）中进行短距离（双子座）的竞争（火星）。（注：占星学上将1800米归类为短距离）。\n   - 战斗动机：倾向于更容易为群体而战，而不仅仅是为了自己（如士兵为国而战，凯莉为英国而跑）。\n   - 社交能力：是体育界各类社交网络的极佳配置；足智多谋，善于为棘手问题找到解决方案。\n   - 激励他人：若与海王星对分，具有鼓励甚至诱惑他人（尤其是儿童，若海王星在第五宫）支持其愿景或追求自己梦想的能力。\n   - 双重梦想：火星-海王星对分相可能描述童年双重梦想（如军队教官 vs 获胜运动员）。\n\n3. 分析第十一宫的土星：\n   - 社交限制：暗示与朋友相处的时间可能有限。\n - 关系特质：在早期生活中难以建立更肤浅的友谊；这种尴尬可能促使个人（如凯莉）转而追求田径运动以在竞争中获得关注和爱。\n   - 心理动机：孩子通过获胜获得兄弟姐妹和同龄人没有的优势。\n\n4. 分析第十一宫的金星（及其相位）：\n   - 声望与朋友：作为五颗行星的守护星且在自己星座，预示良好的声望和好朋友。\n   - 关系波动：与天王星的八分之三相可能描述关系中的断绝关系或沟通误解。",
+    "variables": [
+      {
+        "name": "Mars in 11th House",
+        "type": "Placement",
+        "description": "火星位于第十一宫，象征团体中的行动与竞争"
+      },
+      {
+        "name": "Saturn in 11th House",
+        "type": "Placement",
+        "description": "土星位于第十一宫，象征社交限制与严肃性"
+      },
+      {
+        "name": "Mars-Neptune Opposition",
+        "type": "Aspect",
+        "description": "火星与海王星的对分相，连接现实竞争与理想愿景"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Behavioral_Profile",
+    "result_template": "构建出在团体中既合作又竞争的双重性格，以及童年社交受限转化为职业动力的心理路径"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "社会占星",
+      "运动心理学",
+      "宫位解读"
+    ],
+    "importance": "high",
+    "specific_note": "包含具体的距离界定（1800米作为短距离）作为双子座火星的特殊语境"
+  },
+  "schema_explanation": "添加了'specific_note'以保留文本中关于'1800米'这一特定占星分类的细节，体现了解读的具体性"
+}

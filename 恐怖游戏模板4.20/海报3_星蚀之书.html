@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>星蚀之书 · 推广海报 16:9</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    padding: 40px;
+    font-family: 'Noto Serif SC', -apple-system, 'PingFang SC', serif;
+  }
+  .download-btn {
+    position: fixed; top: 24px; right: 24px; z-index: 999;
+    background: #C44536; color: #fff; border: none;
+    padding: 12px 24px; font-size: 14px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer; border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(196,69,54,0.5);
+  }
+  .download-btn:hover { background: #A73A2C; }
+
+  .poster {
+    width: 1600px; height: 900px;
+    position: relative; overflow: hidden;
+    background: #050614;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.8);
+    display: flex;
+  }
+
+  .bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 25% 35%, rgba(100,50,180,0.3) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(196,69,54,0.2) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(20,15,50,0.5) 0%, transparent 70%),
+      linear-gradient(135deg, #050614 0%, #0e0a24 45%, #050614 100%);
+  }
+  .noise {
+    position: absolute; inset: 0; opacity: 0.08;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  /* 星点 */
+  .stars {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .stars span {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #f4ebd4;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(244,235,212,0.8);
+  }
+  .stars .big {
+    width: 3px; height: 3px;
+    box-shadow: 0 0 8px rgba(244,235,212,0.9);
+  }
+  .stars .gold {
+    background: #D4A84B;
+    box-shadow: 0 0 6px rgba(212,168,75,0.9);
+  }
+
+  /* 星象圈 */
+  .zodiac-ring {
+    position: absolute;
+    top: 50%; left: 32%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border: 1px solid rgba(212,168,75,0.25);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .zodiac-ring::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border: 1px dashed rgba(212,168,75,0.15);
+    border-radius: 50%;
+  }
+  .zodiac-ring::after {
+    content: '';
+    position: absolute;
+    inset: 100px;
+    border: 1px solid rgba(196,69,54,0.2);
+    border-radius: 50%;
+  }
+  .zodiac-marks {
+    position: absolute; inset: 0;
+  }
+  .zodiac-marks span {
+    position: absolute;
+    top: 50%; left: 50%;
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 18px;
+    color: rgba(212,168,75,0.4);
+    transform-origin: 0 0;
+  }
+
+  .brand {
+    position: absolute; top: 32px; left: 40px; z-index: 20;
+    color: rgba(244,235,212,0.85); font-size: 16px; letter-spacing: 4px;
+    background: rgba(0,0,0,0.4); padding: 8px 14px;
+    border: 1px solid rgba(212,168,75,0.5); backdrop-filter: blur(4px);
+  }
+  .brand .dot { color: #D4A84B; margin: 0 4px; }
+
+  .warning-strip {
+    position: absolute; top: 0; right: 0;
+    background: #D4A84B; color: #1a0a0a;
+    padding: 10px 40px; font-size: 14px; letter-spacing: 6px;
+    font-weight: 700; z-index: 15;
+    box-shadow: 0 4px 16px rgba(212,168,75,0.4);
+  }
+
+  .left-col {
+    position: relative;
+    width: 560px; height: 100%;
+    padding: 100px 0 60px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 10;
+  }
+  .episode-num {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 22px; color: #D4A84B;
+    letter-spacing: 8px; margin-bottom: 16px;
+    text-shadow: 0 0 12px rgba(212,168,75,0.5);
+  }
+  .main-title-vertical { display: flex; align-items: flex-start; gap: 20px; }
+  .main-title-cn {
+    font-family: 'Ma Shan Zheng', serif;
+    writing-mode: vertical-rl;
+    font-size: 180px; color: #f4ebd4;
+    font-weight: 900; letter-spacing: 8px; line-height: 1;
+    text-shadow:
+      0 0 30px rgba(212,168,75,0.5),
+      6px 6px 0 #0a0818,
+      0 8px 20px rgba(0,0,0,0.9);
+    height: 720px;
+  }
+  .main-title-cn .red { color: #D4A84B; }
+  .en-stack {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px; color: rgba(244,235,212,0.5);
+    letter-spacing: 4px; writing-mode: vertical-rl;
+    font-style: italic; height: 520px;
+    margin-top: 12px;
+  }
+
+  .mid-col {
+    flex: 1;
+    padding: 120px 50px 60px 50px;
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 10; position: relative;
+  }
+  .tagline {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 48px; color: #f4ebd4;
+    line-height: 1.3; letter-spacing: 4px;
+    margin-bottom: 36px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  }
+  .tagline .accent {
+    color: #D4A84B;
+    text-shadow: 0 0 20px rgba(212,168,75,0.7), 0 4px 10px rgba(0,0,0,0.95);
+  }
+  .tagline .red {
+    color: #C44536;
+    text-shadow: 0 0 20px rgba(196,69,54,0.7), 0 4px 10px rgba(0,0,0,0.95);
+  }
+
+  .rules-box {
+    border: 1px solid rgba(212,168,75,0.4);
+    padding: 24px 28px;
+    background: rgba(5,6,20,0.6);
+    backdrop-filter: blur(4px);
+  }
+  .rules-title {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #D4A84B; font-size: 20px;
+    letter-spacing: 6px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .rules-title::before, .rules-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,168,75,0.5), transparent);
+  }
+  .rules-item {
+    font-family: 'Noto Serif SC', serif;
+    color: rgba(244,235,212,0.85);
+    font-size: 17px; line-height: 1.7; letter-spacing: 1px;
+    padding: 6px 0; position: relative; padding-left: 24px;
+  }
+  .rules-item::before {
+    content: '✦'; position: absolute; left: 0; top: 7px;
+    color: #D4A84B; font-size: 12px;
+  }
+  .rules-item .key { color: #D4A84B; font-weight: 700; }
+  .rules-item .red { color: #C44536; font-weight: 700; }
+
+  .source-tag {
+    margin-top: 32px;
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 10px 18px;
+    background: rgba(212,168,75,0.12);
+    border: 1px solid rgba(212,168,75,0.4);
+    align-self: flex-start;
+  }
+  .source-tag .label { color: rgba(244,235,212,0.5); font-size: 13px; letter-spacing: 3px; }
+  .source-tag .book { color: #f4ebd4; font-family: 'Ma Shan Zheng', serif; font-size: 22px; letter-spacing: 3px; }
+
+  .right-col {
+    width: 340px;
+    padding: 80px 50px 50px 30px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 10; position: relative;
+  }
+  .right-col::before {
+    content: ''; position: absolute; left: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(212,168,75,0.4), transparent);
+  }
+
+  .cta-text {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #f4ebd4; font-size: 28px;
+    letter-spacing: 6px; text-align: center;
+    margin-bottom: 4px;
+    text-shadow: 0 0 14px rgba(212,168,75,0.5);
+  }
+  .cta-sub {
+    color: rgba(244,235,212,0.5);
+    font-size: 12px; letter-spacing: 4px;
+    margin-bottom: 24px; text-align: center;
+  }
+
+  .qr-box {
+    width: 220px; height: 220px; padding: 16px;
+    background: #f4ebd4;
+    border: 3px solid #D4A84B;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 30px rgba(212,168,75,0.4);
+    position: relative;
+  }
+  .qr-box img { width: 100%; height: 100%; display: block; }
+  .qr-corner { position: absolute; width: 16px; height: 16px; border: 2px solid #D4A84B; }
+  .qr-corner.tl { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+  .qr-corner.tr { top: -3px; right: -3px; border-left: none; border-bottom: none; }
+  .qr-corner.bl { bottom: -3px; left: -3px; border-right: none; border-top: none; }
+  .qr-corner.br { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+
+  .scan-label {
+    margin-top: 20px; font-size: 14px;
+    color: rgba(244,235,212,0.8); letter-spacing: 5px;
+  }
+  .build-tag {
+    position: absolute; bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px; color: rgba(244,235,212,0.3);
+    letter-spacing: 3px; white-space: nowrap;
+  }
+  .footer-line {
+    position: absolute; bottom: 30px; left: 40px;
+    font-size: 13px; color: rgba(244,235,212,0.4);
+    letter-spacing: 3px; z-index: 20;
+  }
+  .footer-line .c { color: #D4A84B; margin: 0 6px; }
+</style>
+</head>
+<body>
+  <button class="download-btn" id="downloadBtn">DOWNLOAD PNG</button>
+
+  <div class="poster" id="poster">
+    <div class="bg"></div>
+    <div class="noise"></div>
+
+    <div class="zodiac-ring">
+      <div class="zodiac-marks">
+        <span style="transform: rotate(0deg) translate(280px, -10px);">白羊</span>
+        <span style="transform: rotate(30deg) translate(280px, -10px);">金牛</span>
+        <span style="transform: rotate(60deg) translate(280px, -10px);">双子</span>
+        <span style="transform: rotate(90deg) translate(280px, -10px);">巨蟹</span>
+        <span style="transform: rotate(120deg) translate(280px, -10px);">狮子</span>
+        <span style="transform: rotate(150deg) translate(280px, -10px);">处女</span>
+        <span style="transform: rotate(180deg) translate(280px, -10px);">天秤</span>
+        <span style="transform: rotate(210deg) translate(280px, -10px);">天蝎</span>
+        <span style="transform: rotate(240deg) translate(280px, -10px);">射手</span>
+        <span style="transform: rotate(270deg) translate(280px, -10px);">摩羯</span>
+        <span style="transform: rotate(300deg) translate(280px, -10px);">水瓶</span>
+        <span style="transform: rotate(330deg) translate(280px, -10px);">双鱼</span>
+      </div>
+    </div>
+
+    <div class="stars">
+      <span style="top: 8%; left: 12%;"></span>
+      <span class="big" style="top: 15%; left: 38%;"></span>
+      <span class="gold" style="top: 22%; left: 55%;"></span>
+      <span style="top: 28%; left: 72%;"></span>
+      <span class="big gold" style="top: 35%; left: 88%;"></span>
+      <span style="top: 45%; left: 8%;"></span>
+      <span class="gold" style="top: 52%; left: 25%;"></span>
+      <span class="big" style="top: 60%; left: 62%;"></span>
+      <span style="top: 70%; left: 42%;"></span>
+      <span class="gold" style="top: 78%; left: 15%;"></span>
+      <span style="top: 85%; left: 68%;"></span>
+      <span class="big gold" style="top: 88%; left: 82%;"></span>
+      <span style="top: 12%; left: 65%;"></span>
+      <span style="top: 40%; left: 48%;"></span>
+      <span class="big" style="top: 75%; left: 35%;"></span>
+    </div>
+
+    <div class="brand">01fish<span class="dot">·</span>AI 恐怖游戏生成器</div>
+    <div class="warning-strip">⚠ 高能 · 慎入</div>
+
+    <div class="left-col">
+      <div class="episode-num">· EP 03 ·</div>
+      <div class="main-title-vertical">
+        <div class="main-title-cn">星蚀<span class="red">之书</span></div>
+        <div>
+          <div class="en-stack">BOOK OF STAR ECLIPSE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mid-col">
+      <div class="tagline">
+        你以为在<span class="accent">读星盘</span><br>
+        其实是<span class="red">星盘</span>背后<br>
+        那双眼在<span class="red">读你</span>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-title">观星守则</div>
+        <div class="rules-item">凌晨三点十七分，<span class="key">不要抬头看星</span>，宇宙正在盯回来</div>
+        <div class="rules-item">若星盘<span class="key">自动旋转</span>，立刻合上书，不要记录看到的任何字</div>
+        <div class="rules-item">出现<span class="red">第十三星座</span>时，说出你自己的名字并离开房间</div>
+      </div>
+
+      <div class="source-tag">
+        <span class="label">书源</span>
+        <span class="book">《当代占星研究》</span>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="cta-text">扫码占卜</div>
+      <div class="cta-sub">SCAN TO DIVINE</div>
+      <div class="qr-box">
+        <span class="qr-corner tl"></span>
+        <span class="qr-corner tr"></span>
+        <span class="qr-corner bl"></span>
+        <span class="qr-corner br"></span>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fra-b95223d5-fe01-4f23-aee3-3b1f202dbcf4.apps.pdf2app.cn%2F" crossorigin="anonymous" alt="QR">
+      </div>
+      <div class="scan-label">星象·开启</div>
+      <div class="build-tag">基于 pdf2skills.memect.cn 构建</div>
+    </div>
+
+    <div class="footer-line">PDF<span class="c">→</span>AI<span class="c">→</span>HORROR GAME · 把任意古籍扔进 AI，变成恐怖游戏</div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const btn = document.getElementById('downloadBtn');
+    btn.textContent = 'RENDERING...';
+    btn.style.pointerEvents = 'none';
+    html2canvas(document.getElementById('poster'), {
+      scale: 2, useCORS: true, allowTaint: true,
+      backgroundColor: '#050614', width: 1600, height: 900
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = '海报3_星蚀之书_1600x900.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      btn.textContent = 'DOWNLOAD PNG';
+      btn.style.pointerEvents = '';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>太史公曰 Skill 头图</title>
+<style>
+  :root {
+    --bg: #120f1f;
+    --ink: #1c1730;
+    --paper: #fff7ef;
+    --paper-2: #ffe7d4;
+    --red: #ff6b57;
+    --orange: #ff9a3d;
+    --yellow: #ffd84d;
+    --green: #2bc48a;
+    --cyan: #4fc3ff;
+    --blue: #4b6bff;
+    --purple: #8a63ff;
+    --pink: #ff66c4;
+    --text: #fff7f1;
+    --muted: rgba(255,247,241,.72);
+    --shadow: 0 24px 60px rgba(18,15,31,.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255,106,87,.34), transparent 20%),
+      radial-gradient(circle at 88% 18%, rgba(79,195,255,.24), transparent 18%),
+      radial-gradient(circle at 76% 84%, rgba(138,99,255,.22), transparent 18%),
+      linear-gradient(180deg, #171225 0%, #0d0a17 100%);
+    min-height: 100vh;
+    padding: 80px 20px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .toolbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: rgba(8,7,14,.84);
+    backdrop-filter: blur(12px);
+  }
+
+  .toolbar button {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .btn-main {
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(255,107,87,.28);
+  }
+
+  .btn-sec {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+  }
+
+  .hint {
+    color: rgba(255,255,255,.56);
+    font-size: 13px;
+    letter-spacing: .3px;
+  }
+
+  .cover {
+    width: 900px;
+    height: 383px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 8% 18%, rgba(255,216,77,.92), transparent 16%),
+      radial-gradient(circle at 90% 18%, rgba(79,195,255,.8), transparent 18%),
+      radial-gradient(circle at 72% 78%, rgba(138,99,255,.78), transparent 18%),
+      linear-gradient(135deg, #23183b 0%, #17112a 42%, #271437 100%);
+    box-shadow: var(--shadow);
+    isolation: isolate;
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.1);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: .35;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  .noise {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,255,255,.06) 0 1px, transparent 1px),
+      radial-gradient(circle at 68% 66%, rgba(255,255,255,.05) 0 1px, transparent 1px),
+      radial-gradient(circle at 74% 24%, rgba(255,255,255,.06) 0 1px, transparent 1px);
+    background-size: 26px 26px, 34px 34px, 22px 22px;
+    opacity: .55;
+    pointer-events: none;
+  }
+
+  .blob, .ring, .node, .spark { position: absolute; pointer-events: none; }
+
+  .blob.a {
+    width: 250px; height: 250px; left: -40px; top: 40px;
+    background: radial-gradient(circle, rgba(255,102,196,.58), rgba(255,102,196,0));
+    filter: blur(12px);
+  }
+  .blob.b {
+    width: 280px; height: 280px; right: -36px; top: -30px;
+    background: radial-gradient(circle, rgba(79,195,255,.42), rgba(79,195,255,0));
+    filter: blur(12px);
+  }
+  .blob.c {
+    width: 260px; height: 260px; right: 130px; bottom: -80px;
+    background: radial-gradient(circle, rgba(255,154,61,.38), rgba(255,154,61,0));
+    filter: blur(14px);
+  }
+
+  .ring {
+    border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,.12);
+  }
+
+  .ring.r1 { width: 240px; height: 240px; right: 34px; top: 84px; }
+  .ring.r2 { width: 120px; height: 120px; left: 34px; bottom: 24px; border-color: rgba(255,216,77,.24); }
+
+  .node {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 7px rgba(255,255,255,.08);
+  }
+
+  .node.n1 { right: 146px; top: 108px; background: var(--cyan); }
+  .node.n2 { right: 92px; top: 196px; background: var(--pink); }
+  .node.n3 { right: 220px; top: 258px; background: var(--yellow); }
+  .node.n4 { left: 62px; top: 64px; background: var(--green); }
+
+  .spark {
+    width: 74px; height: 74px;
+    border-radius: 22px;
+    transform: rotate(18deg);
+    border: 1px solid rgba(255,255,255,.08);
+    background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+    backdrop-filter: blur(6px);
+  }
+  .spark.s1 { right: 286px; top: 18px; }
+  .spark.s2 { left: 238px; bottom: 24px; transform: rotate(-14deg); }
+
+  .brand {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,.54);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    z-index: 2;
+  }
+
+  .brand-mark {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--yellow));
+    box-shadow: 0 0 0 4px rgba(255,107,87,.12);
+  }
+
+  .left {
+    position: absolute;
+    left: 34px;
+    top: 48px;
+    width: 548px;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.84);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    backdrop-filter: blur(8px);
+  }
+
+  .eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    box-shadow: 0 0 12px rgba(79,195,255,.55);
+  }
+
+  .title {
+    margin-top: 16px;
+    color: var(--text);
+    font-size: 46px;
+    line-height: 1.05;
+    font-weight: 960;
+    letter-spacing: -1.8px;
+    text-wrap: balance;
+  }
+
+  .title .hot {
+    color: #20152f;
+    background: linear-gradient(135deg, var(--yellow), #fff2a7);
+    border-radius: 18px;
+    padding: 2px 12px 5px;
+    box-shadow: 0 12px 28px rgba(255,216,77,.28);
+  }
+
+  .title .accent {
+    background: linear-gradient(135deg, #ffb16d, #ff6b57 54%, #ff66c4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: .2px;
+  }
+
+  .chips {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .chip {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 12px 24px rgba(0,0,0,.14);
+  }
+
+  .chip.c1 { background: linear-gradient(135deg, #ffd84d, #ffb94d); color: #392400; }
+  .chip.c2 { background: linear-gradient(135deg, #58d7ff, #6e95ff); color: #08162e; }
+  .chip.c3 { background: linear-gradient(135deg, #ff8f78, #ff66c4); color: #3d0722; }
+  .chip.c4 { background: linear-gradient(135deg, #51d68e, #a2ef6f); color: #113321; }
+  .chip.c5 { background: rgba(255,255,255,.12); color: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.14); }
+
+  .bubble {
+    position: absolute;
+    right: 34px;
+    top: 42px;
+    width: 276px;
+    padding: 20px 22px 18px;
+    border-radius: 32px;
+    background:
+      linear-gradient(180deg, rgba(255,247,239,.98) 0%, rgba(255,232,214,.96) 100%);
+    box-shadow: 0 20px 38px rgba(9,8,16,.28);
+    z-index: 3;
+  }
+
+  .bubble::after {
+    content: "";
+    position: absolute;
+    left: 34px;
+    bottom: -18px;
+    width: 28px;
+    height: 28px;
+    background: #ffead8;
+    clip-path: polygon(0 0, 100% 0, 14% 100%);
+    transform: rotate(8deg);
+  }
+
+  .bubble-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .bubble-tag {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: #fff;
+    letter-spacing: .4px;
+  }
+
+  .bubble-ai {
+    font-size: 11px;
+    color: rgba(28,23,48,.56);
+    font-weight: 800;
+    letter-spacing: .6px;
+  }
+
+  .bubble-main {
+    color: var(--ink);
+    font-family: KaiTi, STKaiti, "Songti SC", serif;
+    font-size: 28px;
+    line-height: 1.24;
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+
+  .bubble-main .mark {
+    color: var(--red);
+    font-weight: 800;
+  }
+
+  .bubble-sub {
+    margin-top: 8px;
+    color: rgba(28,23,48,.62);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  .stack {
+    position: absolute;
+    right: 40px;
+    bottom: 28px;
+    width: 284px;
+    height: 186px;
+    z-index: 2;
+  }
+
+  .card {
+    position: absolute;
+    border-radius: 22px;
+    box-shadow: 0 16px 34px rgba(9,8,16,.22);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.16);
+  }
+
+  .card.bg1 {
+    inset: 28px 36px 0 18px;
+    background: linear-gradient(135deg, rgba(79,195,255,.24), rgba(138,99,255,.24));
+    transform: rotate(-7deg);
+  }
+
+  .card.bg2 {
+    inset: 16px 14px 14px 44px;
+    background: linear-gradient(135deg, rgba(255,107,87,.28), rgba(255,216,77,.24));
+    transform: rotate(8deg);
+  }
+
+  .card.main {
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,244,232,.96) 100%);
+    transform: rotate(-2deg);
+    padding: 16px 18px;
+  }
+
+  .main-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .main-title {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: .2px;
+  }
+
+  .pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(138,99,255,.12);
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .lines {
+    display: grid;
+    gap: 8px;
+  }
+
+  .line {
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(28,23,48,.12), rgba(28,23,48,.04));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .line::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    border-radius: inherit;
+  }
+
+  .line.l1::after { width: 72%; background: linear-gradient(90deg, var(--red), var(--orange)); }
+  .line.l2::after { width: 88%; background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+  .line.l3::after { width: 58%; background: linear-gradient(90deg, var(--green), #9ce866); }
+  .line.l4::after { width: 79%; background: linear-gradient(90deg, var(--yellow), #ffb24d); }
+
+  .comment {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(28,23,48,.04);
+  }
+
+  .comment .label {
+    color: rgba(28,23,48,.44);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    margin-bottom: 6px;
+  }
+
+  .comment .text {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 800;
+  }
+
+  .comment .text .hl {
+    color: var(--red);
+  }
+
+  .footer-left, .footer-right {
+    position: absolute;
+    bottom: 16px;
+    font-size: 11px;
+    color: rgba(255,255,255,.42);
+    z-index: 3;
+    letter-spacing: .5px;
+  }
+
+  .footer-left { left: 24px; }
+  .footer-right { right: 24px; }
+
+  .square {
+    width: 1080px;
+    height: 1080px;
+    position: absolute;
+    left: -99999px;
+    top: 0;
+    overflow: hidden;
+    border-radius: 44px;
+    background:
+      radial-gradient(circle at 18% 14%, rgba(255,216,77,.92), transparent 18%),
+      radial-gradient(circle at 86% 14%, rgba(79,195,255,.78), transparent 18%),
+      radial-gradient(circle at 70% 82%, rgba(138,99,255,.78), transparent 20%),
+      linear-gradient(135deg, #24183c 0%, #171127 40%, #29133a 100%);
+    box-shadow: var(--shadow);
+  }
+
+  .square::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border-radius: 34px;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+
+  .square .left {
+    left: 72px;
+    top: 88px;
+    width: 820px;
+  }
+
+  .square .title {
+    font-size: 86px;
+    line-height: 1.02;
+    max-width: 900px;
+  }
+
+  .square .subtitle {
+    max-width: 760px;
+    font-size: 24px;
+    margin-top: 18px;
+  }
+
+  .square .chips {
+    margin-top: 22px;
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .square .chip {
+    font-size: 20px;
+    padding: 11px 17px;
+    border-radius: 999px;
+  }
+
+  .square .bubble {
+    right: 74px;
+    top: 404px;
+    width: 424px;
+    padding: 24px 26px 20px;
+    border-radius: 30px;
+  }
+
+  .square .bubble-main {
+    font-size: 36px;
+  }
+
+  .square .bubble-sub {
+    font-size: 18px;
+  }
+
+  .square .stack {
+    left: 74px;
+    right: 74px;
+    bottom: 78px;
+    width: auto;
+    height: 214px;
+  }
+
+  .square .main-title { font-size: 22px; }
+  .square .pill { font-size: 16px; padding: 8px 14px; }
+  .square .line { height: 14px; }
+  .square .comment { padding: 14px 16px; margin-top: 14px; }
+  .square .comment .label { font-size: 13px; }
+  .square .comment .text { font-size: 20px; }
+  .square .brand { top: 34px; left: 38px; font-size: 18px; }
+  .square .brand-mark { width: 24px; height: 24px; }
+  .square .footer-left, .square .footer-right { font-size: 16px; bottom: 26px; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn-main" onclick="downloadNode('cover-main', '太史公曰skill_头图.png', 2)">下载头图 900×383</button>
+    <button class="btn-sec" onclick="downloadNode('cover-square', '太史公曰skill_次图.png', 2)">下载次图 1080×1080</button>
+  </div>
+  <div class="hint">更偏热梗海报感，适合这篇“牛马请司马迁代吐槽”的题目。</div>
+
+  <div class="cover" id="cover-main">
+    <div class="noise"></div>
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+    <div class="blob c"></div>
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="node n1"></div>
+    <div class="node n2"></div>
+    <div class="node n3"></div>
+    <div class="node n4"></div>
+    <div class="spark s1"></div>
+    <div class="spark s2"></div>
+
+    <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+
+    <div class="left">
+      <div class="eyebrow"><span class="dot"></span><span>OPEN SOURCE SKILL · SIMA-QIAN-STYLE</span></div>
+      <div class="title">当<span class="hot">牛马</span>请司马迁<br>代<span class="accent">吐槽</span></div>
+      <div class="subtitle">太史公曰 Skill 开源了。有话让太史公帮你说，周报、请假条、班味吐槽，都能多长出一层史官冷评。</div>
+      <div class="chips">
+        <div class="chip c1">牛马吐槽</div>
+        <div class="chip c2">周报重写</div>
+        <div class="chip c3">请假条文学</div>
+        <div class="chip c4">AI 二创</div>
+        <div class="chip c5">有话让太史公帮你说</div>
+      </div>
+    </div>
+
+    <div class="bubble">
+      <div class="bubble-top">
+        <div class="bubble-tag">太史公曰</div>
+        <div class="bubble-ai">AI STYLE ENGINE</div>
+      </div>
+      <div class="bubble-main"><span class="mark">太史公曰：</span>其为牛马久矣，欲怒不敢，乃借周报以发之。</div>
+      <div class="bubble-sub">不是简单翻古文，是把现代废话重写出《史记》的旁观感、判断感和阴阳感。</div>
+    </div>
+
+    <div class="stack">
+      <div class="card bg1"></div>
+      <div class="card bg2"></div>
+      <div class="card main">
+        <div class="main-head">
+          <div class="main-title">今日输入</div>
+          <div class="pill">一键改成太史公曰</div>
+        </div>
+        <div class="lines">
+          <div class="line l1"></div>
+          <div class="line l2"></div>
+          <div class="line l3"></div>
+          <div class="line l4"></div>
+        </div>
+        <div class="comment">
+          <div class="label">COMMENT BAIT</div>
+          <div class="text">把你的一句<span class="hl">吐槽</span>丢进来，看看司马迁会怎么说。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-left">github.com/baojie/shiji-kb</div>
+    <div class="footer-right">labs/sima-qian-style</div>
+  </div>
+
+  <div class="square" id="cover-square">
+    <div class="noise"></div>
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+    <div class="blob c"></div>
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="node n1"></div>
+    <div class="node n2"></div>
+    <div class="node n3"></div>
+    <div class="node n4"></div>
+    <div class="spark s1"></div>
+    <div class="spark s2"></div>
+
+    <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+
+    <div class="left">
+      <div class="eyebrow"><span class="dot"></span><span>OPEN SOURCE SKILL · SIMA-QIAN-STYLE</span></div>
+      <div class="title">当<span class="hot">牛马</span>请司马迁<br>代<span class="accent">吐槽</span></div>
+      <div class="subtitle">太史公曰 Skill 开源了。把周报、请假条和班味吐槽，改写成一段像模像样的《史记》冷评。</div>
+      <div class="chips">
+        <div class="chip c1">牛马吐槽</div>
+        <div class="chip c2">周报重写</div>
+        <div class="chip c3">请假条文学</div>
+      </div>
+    </div>
+
+    <div class="bubble">
+      <div class="bubble-top">
+        <div class="bubble-tag">太史公曰</div>
+        <div class="bubble-ai">AI STYLE ENGINE</div>
+      </div>
+      <div class="bubble-main"><span class="mark">太史公曰：</span>其为牛马久矣，欲怒不敢，乃借周报以发之。</div>
+      <div class="bubble-sub">欢迎把你的一句现代吐槽丢进来，看看它如何长成史官语气。</div>
+    </div>
+
+    <div class="stack">
+      <div class="card bg1"></div>
+      <div class="card bg2"></div>
+      <div class="card main">
+        <div class="main-head">
+          <div class="main-title">任意文字 → 太史公曰</div>
+          <div class="pill">可调用 Skill</div>
+        </div>
+        <div class="lines">
+          <div class="line l1"></div>
+          <div class="line l2"></div>
+          <div class="line l3"></div>
+          <div class="line l4"></div>
+        </div>
+        <div class="comment">
+          <div class="label">COMMENT BAIT</div>
+          <div class="text">把你的一句吐槽丢进来，看看司马迁会怎么说。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-left">github.com/baojie/shiji-kb</div>
+    <div class="footer-right">有话让太史公帮你说</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadNode(id, filename, scale) {
+      const node = document.getElementById(id);
+      const canvas = await html2canvas(node, {
+        scale: scale || 2,
+        useCORS: true,
+        backgroundColor: null
+      });
+      canvas.toBlob(blob => saveAs(blob, filename));
+    }
+  </script>
+</body>
+</html>

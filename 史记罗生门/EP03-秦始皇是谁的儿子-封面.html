@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>史记罗生门 EP03 封面</title>
+<style>
+  :root {
+    --paper: #f5ecda;
+    --paper-2: #eedfc3;
+    --ink: #183227;
+    --red: #c74a34;
+    --gold: #d9a34b;
+    --jade: #2c5a4f;
+    --ai: #53b8b0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #101010; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  .toolbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.88); padding: 14px 20px; display: flex; justify-content: center; z-index: 100; }
+  .toolbar button { padding: 10px 20px; border-radius: 10px; border: none; background: var(--red); color: #fff; font-size: 14px; cursor: pointer; font-weight: 700; }
+  .cover {
+    width: 600px; height: 600px; position: relative; overflow: hidden; border-radius: 24px;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(255,255,255,0.2), transparent 24%),
+      radial-gradient(circle at 18% 82%, rgba(217,163,75,0.12), transparent 22%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    box-shadow: 0 26px 70px rgba(0,0,0,0.24);
+  }
+  .cover::before { content: ""; position: absolute; inset: 16px; border-radius: 18px; border: 1px solid rgba(24,50,39,0.08); }
+  .brand { position: absolute; top: 24px; left: 26px; z-index: 10; display: flex; align-items: center; gap: 6px; color: rgba(24,50,39,0.35); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(199,74,52,0.12); }
+  .ep-tag { position: absolute; top: 24px; right: 26px; z-index: 10; font-size: 13px; font-weight: 800; color: rgba(24,50,39,0.3); letter-spacing: 2px; }
+  .ep-tag .num { color: var(--red); }
+  .ring {
+    position: absolute; top: 54px; left: 36px; width: 152px; height: 152px; border-radius: 50%;
+    border: 2px dashed rgba(83,184,176,0.22);
+  }
+  .pill {
+    position: absolute; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.8);
+    color: var(--jade); font-size: 11px; font-weight: 800; border: 1px solid rgba(83,184,176,0.14);
+    box-shadow: 0 8px 18px rgba(24,50,39,0.05);
+  }
+  .pill.p1 { top: 72px; left: 28px; }
+  .pill.p2 { top: 156px; left: 130px; }
+  .card {
+    position: absolute; top: 100px; right: 66px; width: 170px; min-height: 190px; padding: 18px 16px;
+    background: rgba(255,255,255,0.56); border: 1px solid rgba(24,50,39,0.08); border-radius: 20px;
+    box-shadow: 0 16px 30px rgba(24,50,39,0.08); transform: rotate(5deg);
+  }
+  .card-kicker { font-size: 11px; font-weight: 800; color: rgba(199,74,52,0.82); letter-spacing: 1px; margin-bottom: 10px; }
+  .card-title { font-family: KaiTi, STKaiti, "Songti SC", serif; font-size: 28px; color: var(--ink); line-height: 1.2; font-weight: 700; }
+  .card-sub { margin-top: 12px; font-size: 12px; line-height: 1.55; color: rgba(24,50,39,0.48); }
+  .quote {
+    position: absolute; top: 160px; left: 56px; font-family: Georgia, serif; font-size: 180px; line-height: 1;
+    color: rgba(199,74,52,0.08); font-weight: 700;
+  }
+  .seal {
+    position: absolute; right: 36px; bottom: 92px; width: 54px; height: 54px; border-radius: 12px;
+    background: rgba(199,74,52,0.1); border: 1px solid rgba(199,74,52,0.15); display: flex; align-items: center; justify-content: center;
+    transform: rotate(-6deg); font-family: KaiTi, STKaiti, serif; font-size: 22px; color: var(--red); font-weight: 700;
+  }
+  .content { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 28px; z-index: 10; }
+  .title { font-family: KaiTi, STKaiti, "Songti SC", serif; font-size: 54px; font-weight: 700; color: var(--ink); line-height: 1.18; letter-spacing: 2px; margin-bottom: 10px; }
+  .title .red { color: var(--red); }
+  .subtitle { font-size: 16px; color: rgba(24,50,39,0.54); line-height: 1.6; margin-bottom: 16px; }
+  .series-bar { display: flex; align-items: center; gap: 8px; }
+  .series-bar .line { width: 28px; height: 2px; background: var(--red); opacity: 0.4; border-radius: 1px; }
+  .series-bar .text { font-size: 11px; font-weight: 700; color: rgba(24,50,39,0.3); letter-spacing: 3px; }
+  .tags { position: absolute; bottom: 24px; right: 26px; z-index: 10; display: flex; gap: 6px; }
+  .tag { font-size: 9px; padding: 3px 8px; border-radius: 4px; background: rgba(24,50,39,0.04); color: rgba(24,50,39,0.3); border: 1px solid rgba(24,50,39,0.06); }
+</style>
+</head>
+<body>
+  <div class="toolbar"><button onclick="downloadCover()">下载封面 (3000×3000)</button></div>
+  <div class="cover" id="cover">
+    <div class="brand"><span class="brand-dot"></span><span>01fish</span></div>
+    <div class="ep-tag">EP<span class="num">03</span></div>
+    <div class="ring"></div>
+    <div class="pill p1">流言链</div>
+    <div class="pill p2">官方口径</div>
+    <div class="quote">?</div>
+    <div class="card">
+      <div class="card-kicker">政治传说</div>
+      <div class="card-title">知有身<br>自匿有身</div>
+      <div class="card-sub">门客夸张<br>反秦传播<br>民间演绎</div>
+    </div>
+    <div class="seal">疑</div>
+    <div class="content">
+      <div class="title">秦始皇<br>是谁的<span class="red">儿子</span></div>
+      <div class="subtitle">一个没有证人的秘密，为什么传了一百多年</div>
+      <div class="series-bar"><span class="line"></span><span class="text">史记罗生门 · AI侦探的史源追踪</span></div>
+    </div>
+    <div class="tags"><span class="tag">秦始皇</span><span class="tag">吕不韦</span><span class="tag">赵姬</span></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover() {
+      const canvas = await html2canvas(document.getElementById('cover'), { scale: 5, useCORS: true, backgroundColor: null });
+      canvas.toBlob(blob => saveAs(blob, 'EP03-秦始皇是谁的儿子-封面.png'), 'image/png');
+    }
+  </script>
+</body>
+</html>

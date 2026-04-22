@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "7e8ffb7c-ae20-4025-b4fd-7837f292ace5",
+    "name": "火元素特征与心理解读",
+    "source_ref": {
+      "chunk_id": "chunk_0091",
+      "book_index": 0,
+      "snippet": "Fire provides warmth and light... upbeat quality, enthusiasm, innate faith."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星图",
+      "白羊座",
+      "狮子座",
+      "射手座"
+    ],
+    "prerequisites": [
+      "星图中有火元素强调"
+    ],
+    "constraints": [
+      "当星图中土元素或水元素占主导时，火元素特质可能被抑制"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析火元素白羊座、狮子座或射手座) OR (评估火元素的强调) THEN 应用此心理学描述"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心特质分析：\n   - 象征温暖与光明，具有“上升”特质（热度上升）。\n   - 表现为乐观、热情、对生活及自身的天生信念。\n   - 具有感染力的乐观主义，享受生活，有时具有类似“小跳虎(Tigger)”般的活力。\n\n2. 情绪与恢复力：\n   - 如同炉火中被放置原木而暂时受抑，火象类型不会长期消沉。\n   - 不记仇。\n\n3. 元素互动（修正机制）：\n   - 遇到土或水元素更强时：这些元素会抑制火象行星的表现。\n   - 遇到风元素：会“煽风点火”，助长火焰。\n\n4. 具体火象星座的激励方式：\n   - 白羊座：通过事业、先锋或战士的理念被点燃。\n   - 狮子座：通过荣誉、忠诚或高尚精神来激励他人。\n   - 射手座：通过探索意义的渴望及“走得更远”的欲望（身体/情感/精神）来驱动他人。\n\n5. 目的与行为倾向：\n   - 目的：领导、激励并赋予他人信心。\n   - 倾向：积极、外向、自发。\n   - 优势：善于“促成事情发生”，具有冲动和愿景。\n   - 劣势/盲点：不喜欢被动情境，低估“存在”本身的价值。\n\n6. 过度发展 的表现：\n   - 阶段性崩溃，因做得过多而耗尽自己。\n   - 耗尽他人（特别是务实型），对琐碎小事表现出过度热情。\n   - 缺乏现实主义（“头在天花板上”导致“脚不着地”）。\n   - 缺乏冷静、优雅、敏感、同情心和微妙特质（这些可能出现在星图其他部分）。",
+    "variables": [
+      {
+        "name": "Element_Dominance",
+        "type": "String",
+        "description": "星图中主导元素的类型（火、土、风、水）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "描述个体的乐观程度、领导风格、激励方式及潜在的耗竭风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "元素分析",
+      "心理学"
+    ],
+    "importance": "high",
+    "element_type": "Fire"
+  },
+  "schema_explanation": "element_type字段用于区分此知识单元属于四大元素中的哪一种，便于分类检索。"
+}

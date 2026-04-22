@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "658fbddf-3566-4b83-ad91-8c164e5d5245",
+    "name": "气血虚实判定与大厥预后",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "多余的就叫做实，不足的就叫做虚...如手足还暖就能活，否则就会死去"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人体气血状态",
+      "大厥病患者"
+    ],
+    "prerequisites": [
+      "对气血运行状态的观察",
+      "区分气偏胜与血偏胜",
+      "检查手足温度"
+    ],
+    "constraints": [
+      "需区分经脉与络脉（大络、孙络）的气血状态"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要判断虚实病机或诊断大厥预后) THEN 应用此逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 基本定义：\n   - 实：多余者\n   - 虚：不足者\n2. 虚的判定逻辑：\n   - 相对性：气偏胜时血显得不足；血偏胜时气显得不足\n   - 病理状态：血和气失掉了正常的相互联系（血与气相失）\n3. 实的判定逻辑：\n   - 部位：大络和孙络\n   - 机制：气血流注到经脉去的过程中，血与气相混杂\n4. 病理演变（大厥）：\n   - 形成条件：血和气混杂后，循着经络上逆\n   - 症状：突然昏死过去\n5. 预后判断（生死关键）：\n   - 生：如手足还暖\n   - 死：如手足不暖",
+    "variables": [
+      {
+        "name": "气血偏胜状态",
+        "type": "Observation",
+        "description": "观察气或气哪一方处于偏盛状态"
+      },
+      {
+        "name": "手足温度",
+        "type": "Sign",
+        "description": "大厥发作时患者手足是否回暖"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis|Prognosis",
+    "result_template": "判定病性为虚或实；若为大厥，根据手足温度判定存活或死亡"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "病因病机",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "tcm_syndrome": "大厥"
+  },
+  "schema_explanation": "custom_attributes增加了tcm_syndrome字段以标识特定的中医病名（大厥），domain_tags用于标记领域知识分类。"
+}

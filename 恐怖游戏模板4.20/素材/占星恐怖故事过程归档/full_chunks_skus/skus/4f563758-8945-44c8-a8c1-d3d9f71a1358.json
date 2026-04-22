@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "uuid": "4f563758-8945-44c8-a8c1-d3d9f71a1358",
+    "name": "占星师咨询前准备程序",
+    "source_ref": {
+      "chunk_id": "chunk_0068",
+      "book_index": 0,
+      "snippet": "在门铃响起前，占星师应能凭记忆画出星盘并掌握所有动态配置"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "执业占星师",
+      "占星学生"
+    ],
+    "prerequisites": [
+      "客户出生数据",
+      "客户星盘"
+    ],
+    "constraints": [
+      "时间限制（需在咨询前完成）",
+      "初始阶段可能耗时较长"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (即将进行客户咨询预约) THEN (执行详细星盘分析与记忆)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 深度研究：在预约之前，占星师必须深入研究客户的星盘，即使尚未完全理解所有内容的含义，也必须掌握所有要素的位置。\n2. 结构记忆：目标是当门铃响起（客户到达）时，占星师能够基本凭记忆画出整个星盘。\n3. 关键识别：确认星盘中正在形成的各种相位。\n4. 失衡分析：记录并注意星盘中存在的各种失衡（Imbalances）。\n5. 动态预测（条件性）：如果咨询涉及预测工作，必须在脑海中印刻以下动态信息：\n   - 各种行运行星\n   - 推进行星\n   - 行进行星\n   - 以及上述行星形成的相位\n6. 技能提升：虽然初学者可能会对此感到畏惧，但随着经验的积累，这一准备工作可以在很短的时间内完成。",
+    "variables": [
+      {
+        "name": "natal_chart_positions",
+        "type": "array",
+        "description": "星盘中行星、星座、宫位的原始位置"
+      },
+      {
+        "name": "aspects",
+        "type": "array",
+        "description": "星体之间形成的几何角度关系"
+      },
+      {
+        "name": "imbalances",
+        "type": "object",
+        "description": "星盘中元素或模式分布的不平衡状态"
+      },
+      {
+        "name": "transits",
+        "type": "array",
+        "description": "当前时刻行星经过星盘特定位置的情况"
+      },
+      {
+        "name": "progressions",
+        "type": "array",
+        "description": "基于时间推进法（如次限）计算的行星位置"
+      },
+      {
+        "name": "directions",
+        "type": "array",
+        "description": "基于主限等指向法计算的行星位置"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "State",
+    "result_template": "占星师已完全内化星盘结构，在咨询开始时无需查阅资料即可流畅解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星咨询技巧",
+      "专业发展",
+      "预测分析"
+    ],
+    "importance": "high",
+    "skill_level_note": "Requires practice to increase speed"
+  },
+  "schema_explanation": "添加 'skill_level_note' 字段是因为文中明确对比了学生（可能感到畏惧）和有经验的占星师（能在短时间内完成），指出了该过程随熟练度变化的特性。"
+}

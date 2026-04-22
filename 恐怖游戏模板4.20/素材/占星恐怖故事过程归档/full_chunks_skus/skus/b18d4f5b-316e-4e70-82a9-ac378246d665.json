@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "uuid": "b18d4f5b-316e-4e70-82a9-ac378246d665",
+    "name": "太阳位置判断出生时间段",
+    "source_ref": {
+      "chunk_id": "chunk_0053",
+      "book_index": 0,
+      "snippet": "The Sun's position in any horoscope will give you an immediate idea as to the time of day a person was born."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘中的太阳位置",
+      "出生时间验证"
+    ],
+    "prerequisites": [
+      "已计算出的星盘",
+      "太阳所在宫位或象限信息",
+      "出生地点（用于确定日出日落时间）"
+    ],
+    "constraints": [
+      "日出日落时间因季节和地点差异很大",
+      "需考虑夏令时调整",
+      "等宫制下MC与第十宫可能不重合"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要验证出生时间 OR 需要从太阳位置推断出生时段) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 首先判断太阳所在的半球位置：\n   - 上半球（包含第三、四象限）：白天出生，日出与日落之间（有阳光）\n   - 下半球（上升-下降轴线下方，即第一、二象限）：夜间出生，日落后至日出前（黑暗）\n\n2. 根据象限细分四个时间段：\n   - 第四象限（太阳穿过第12、11、10宫）：日出至正午出生\n   - 第三象限（太阳穿过第9、8、7宫）：正午至日落出生\n   - 第二象限（太阳穿过第6、5、4宫）：日落至午夜出生\n   - 第一象限（太阳从第3宫移向第2、1宫）：午夜至日出出生\n\n3. 太阳运行方向说明：\n   - 宫位1-12按逆时针方向排列\n   - 太阳、月亮和行星从地球视角看呈顺时针方向移动\n   - 太阳从第一象限上升，穿过上升点（日出），进入第四象限（上午）\n   - 穿过中天（MC）进入第三象限（下午）\n   - 穿过下降点（约日落时分）进入第二象限（傍晚）\n   - 到达天底（IC，约午夜）准备从第二象限移入第一象限\n\n4. 季节性调整注意事项：\n   - 英国冬季：太阳约早上8点升起，下午中旬落下\n   - 英国夏季：太阳最早3:45 am升起（英国夏令时4:45 am），傍晚很晚落下\n   - 夏令时调整：若出生在夏令时期间（时钟拨快一小时），需减去一小时后再判断\n\n5. 验证用途：可用于检查星盘计算是否正确。例如：上午10点出生的人，太阳必须在第四象限（第10、11、12宫所在位置）",
+    "variables": [
+      {
+        "name": "太阳象限位置",
+        "type": "象限编号(1-4)",
+        "description": "太阳所在的象限"
+      },
+      {
+        "name": "太阳半球位置",
+        "type": "上半球/下半球",
+        "description": "相对于地平线的位置"
+      },
+      {
+        "name": "出生季节",
+        "type": "季节",
+        "description": "用于调整日出日落时间"
+      },
+      {
+        "name": "夏令时标记",
+        "type": "布尔值",
+        "description": "是否处于夏令时期间"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "输出出生时间段判断：白天/夜间出生，以及具体四时段之一（日出-正午/正午-日落/日落-午夜/午夜-日出）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星盘验证",
+      "宫位系统"
+    ],
+    "importance": "high",
+    "source_section": "Interpretation and the Houses"
+  },
+  "schema_explanation": "添加source_section字段记录知识来源的具体章节，便于追溯"
+}

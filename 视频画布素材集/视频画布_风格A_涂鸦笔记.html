@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风格A：涂鸦笔记风</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #F2EDE3;
+            /* 纸张纹理 */
+            background-image:
+                radial-gradient(circle, rgba(26,51,40,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(26,51,40,0.02) 1px, transparent 1px);
+            background-size: 20px 20px, 100% 28px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            height: 100vh;
+            cursor: grab;
+            user-select: none;
+        }
+        body:active { cursor: grabbing; }
+
+        .canvas {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            padding: 40px 100px;
+            height: 100vh;
+            width: max-content;
+        }
+
+        /* ===== 涂鸦手绘基础 ===== */
+
+        /* 手绘边框 - 用多层 box-shadow 模拟不规则感 */
+        .card {
+            flex-shrink: 0;
+            position: relative;
+            border-radius: 3px;
+            /* 手绘风：微微倾斜，不完美的阴影 */
+            filter: url(#roughen);
+        }
+
+        /* 手绘风框线 */
+        .sketch-border {
+            position: absolute;
+            inset: -4px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sketch-border svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .sketch-border svg rect {
+            fill: none;
+            stroke: #1A3328;
+            stroke-width: 2.5;
+            rx: 6;
+        }
+
+        /* 涂鸦装饰元素 */
+        .doodle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* 手绘下划线 */
+        .underline-sketch {
+            display: inline-block;
+            position: relative;
+        }
+        .underline-sketch::after {
+            content: '';
+            position: absolute;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            height: 8px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='8'%3E%3Cpath d='M0,5 Q25,1 50,4 T100,5 T150,3 T200,5' stroke='%23C44536' stroke-width='2.5' fill='none' opacity='0.7'/%3E%3C/svg%3E") repeat-x;
+            background-size: 200px 8px;
+        }
+
+        /* 手绘圈 */
+        .circle-sketch {
+            display: inline-block;
+            position: relative;
+        }
+        .circle-sketch::before {
+            content: '';
+            position: absolute;
+            inset: -12px -16px;
+            border: 2.5px solid #C44536;
+            border-radius: 50% 45% 55% 48%;
+            opacity: 0.6;
+            transform: rotate(-2deg);
+        }
+
+        /* ===== 卡片样式 ===== */
+
+        .card-title {
+            width: 560px;
+            height: 500px;
+            background: #1A3328;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(-0.8deg);
+            /* 手绘风阴影 */
+            box-shadow:
+                3px 3px 0 #1A3328,
+                6px 6px 0 rgba(26,51,40,0.15);
+        }
+
+        .card-title .logo {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: #7A8C80;
+            margin-bottom: 24px;
+            letter-spacing: 0.1em;
+        }
+
+        .card-title h1 {
+            font-size: 44px;
+            color: #F2EDE3;
+            line-height: 1.35;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .card-title .subtitle {
+            font-size: 18px;
+            color: #7A8C80;
+            line-height: 1.8;
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+        }
+
+        /* 涂鸦装饰：标题旁的小图 */
+        .card-title .doodle-book {
+            position: absolute;
+            top: 28px;
+            right: 32px;
+            font-size: 48px;
+            opacity: 0.15;
+            transform: rotate(12deg);
+        }
+
+        .card-title .doodle-star {
+            position: absolute;
+            bottom: 28px;
+            left: 32px;
+        }
+
+        /* 数据卡 */
+        .card-impact {
+            width: 420px;
+            height: 500px;
+            background: #F2EDE3;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(0.5deg);
+            border: 2.5px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.12);
+        }
+
+        .big-number {
+            font-family: 'Caveat', cursive;
+            font-size: 120px;
+            font-weight: 700;
+            color: #C44536;
+            line-height: 1;
+        }
+
+        .big-label {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 800;
+            margin-top: 4px;
+            margin-bottom: 24px;
+        }
+
+        .impact-detail {
+            font-size: 16px;
+            color: #7A8C80;
+            line-height: 2;
+        }
+
+        .doodle-arrow-down {
+            margin: 16px 0;
+        }
+
+        /* 痛点卡 */
+        .card-pain {
+            width: 500px;
+            height: 500px;
+            background: #F2EDE3;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(-0.6deg);
+            border: 2.5px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.12);
+        }
+
+        .card-pain h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 28px;
+        }
+
+        .pain-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .pain-icon {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+        }
+
+        .pain-text {
+            font-size: 17px;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .pain-punchline {
+            margin-top: 28px;
+            padding: 20px;
+            background: rgba(196,69,54,0.06);
+            border-left: 3px solid #C44536;
+            border-radius: 0 8px 8px 0;
+            transform: rotate(0.3deg);
+        }
+
+        .pain-punchline p {
+            font-size: 20px;
+            color: #1A3328;
+            font-weight: 800;
+            line-height: 1.6;
+        }
+
+        /* 三步卡 */
+        .card-steps {
+            width: 520px;
+            height: 500px;
+            background: #1A3328;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(0.4deg);
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.2);
+        }
+
+        .card-steps h2 {
+            font-size: 28px;
+            color: #F2EDE3;
+            font-weight: 900;
+            margin-bottom: 32px;
+            font-family: 'Caveat', cursive;
+            font-size: 34px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .step-bubble {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            background: #C44536;
+            color: #F2EDE3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            font-family: 'Caveat', cursive;
+            /* 不规则圆形 */
+            border-radius: 50% 45% 55% 48%;
+            transform: rotate(-3deg);
+        }
+
+        .step-body h3 {
+            font-size: 20px;
+            color: #F2EDE3;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .step-body p {
+            font-size: 14px;
+            color: #7A8C80;
+            line-height: 1.6;
+        }
+
+        .step-doodle-connector {
+            margin-left: 20px;
+            margin-bottom: 8px;
+            margin-top: -4px;
+        }
+
+        /* 架构卡 */
+        .card-arch {
+            width: 580px;
+            height: 500px;
+            background: #F2EDE3;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(-0.3deg);
+            border: 2.5px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.12);
+        }
+
+        .card-arch h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 28px;
+        }
+
+        .arch-block {
+            background: white;
+            border: 2px solid #1A3328;
+            padding: 18px 22px;
+            margin-bottom: 8px;
+            transform: rotate(-0.3deg);
+            position: relative;
+        }
+
+        .arch-block:nth-child(odd) { transform: rotate(0.3deg); }
+
+        .arch-block h3 {
+            font-size: 17px;
+            color: #1A3328;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .arch-block p {
+            font-size: 13px;
+            color: #7A8C80;
+            line-height: 1.6;
+        }
+
+        .arch-block .tag {
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: #C44536;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-family: 'Caveat', cursive;
+            font-size: 14px;
+            transform: rotate(2deg);
+        }
+
+        .arch-connector {
+            text-align: center;
+            padding: 2px 0;
+        }
+
+        /* 成本卡 */
+        .card-cost {
+            width: 460px;
+            height: 500px;
+            background: #F2EDE3;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(0.5deg);
+            border: 2.5px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.12);
+        }
+
+        .card-cost h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 28px;
+        }
+
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 2px dashed rgba(26,51,40,0.15);
+        }
+
+        .cost-label {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .cost-val {
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
+            font-weight: 700;
+            color: #1A3328;
+        }
+
+        .cost-val.highlight { color: #C44536; }
+
+        .cost-note {
+            margin-top: 20px;
+            padding: 14px 18px;
+            background: rgba(26,51,40,0.05);
+            border-radius: 4px;
+            font-size: 14px;
+            color: #7A8C80;
+            line-height: 1.7;
+            text-align: center;
+            transform: rotate(-0.5deg);
+            border: 1.5px dashed rgba(26,51,40,0.2);
+        }
+
+        /* 金句卡 */
+        .card-quote {
+            width: 500px;
+            height: 500px;
+            background: #1A3328;
+            padding: 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(-0.5deg);
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.2);
+        }
+
+        .quote-doodle {
+            margin-bottom: 20px;
+        }
+
+        .quote-text {
+            font-size: 30px;
+            color: #F2EDE3;
+            font-weight: 900;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .quote-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: #7A8C80;
+            line-height: 1.8;
+        }
+
+        /* 闭环卡 */
+        .card-loop {
+            width: 560px;
+            height: 500px;
+            background: #F2EDE3;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(0.3deg);
+            border: 2.5px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.12);
+        }
+
+        .card-loop h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 32px;
+        }
+
+        .loop-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .loop-pill {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            border: 2px solid #1A3328;
+            background: white;
+            color: #1A3328;
+        }
+
+        .loop-pill.active {
+            background: #C44536;
+            border-color: #C44536;
+            color: white;
+            transform: rotate(-1deg);
+        }
+
+        .loop-arrow-svg { flex-shrink: 0; }
+
+        .loop-insight {
+            margin-top: 24px;
+            font-size: 16px;
+            color: #7A8C80;
+            line-height: 1.8;
+        }
+
+        /* 收尾卡 */
+        .card-end {
+            width: 420px;
+            height: 500px;
+            background: #1A3328;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(-0.4deg);
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.2);
+        }
+
+        .card-end .end-fish {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .card-end .end-name {
+            font-family: 'Caveat', cursive;
+            font-size: 42px;
+            color: #F2EDE3;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-end .end-tagline {
+            font-size: 16px;
+            color: #7A8C80;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .card-end .end-cta {
+            background: #C44536;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 4px;
+            font-size: 17px;
+            font-weight: 700;
+            transform: rotate(-1deg);
+            box-shadow: 3px 3px 0 rgba(196,69,54,0.3);
+        }
+
+        /* 手绘连接箭头 */
+        .arrow-doodle {
+            flex-shrink: 0;
+            margin: 0 -20px;
+        }
+
+        /* 摄像头 */
+        .webcam-wrap {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50% 45% 55% 48%;
+            overflow: hidden;
+            border: 3px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.2);
+            z-index: 200;
+            background: #1A3328;
+            transform: rotate(-2deg);
+        }
+        .webcam-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+        .webcam-wrap.hidden { display: none; }
+
+        .rec-controls {
+            position: fixed;
+            top: 20px;
+            left: 24px;
+            display: flex;
+            gap: 8px;
+            z-index: 200;
+        }
+        .rec-btn {
+            background: rgba(26,51,40,0.85);
+            color: #F2EDE3;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+        .rec-btn:hover { background: #1A3328; }
+        .rec-btn.active { background: #C44536; }
+
+        .progress-bar {
+            position: fixed; top: 0; left: 0;
+            height: 3px; background: #C44536; z-index: 100;
+            transition: width 0.1s;
+        }
+        .page-indicator {
+            position: fixed; top: 20px; right: 32px;
+            font-family: 'Caveat', cursive;
+            font-size: 20px; color: #7A8C80; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="page-indicator" id="pageIndicator">1 / 9</div>
+
+    <div class="webcam-wrap" id="webcamWrap">
+        <video id="webcamVideo" autoplay playsinline muted></video>
+    </div>
+    <div class="rec-controls">
+        <button class="rec-btn" id="toggleCam">📷 摄像头</button>
+        <button class="rec-btn" id="toggleSize">大/小</button>
+    </div>
+
+    <!-- SVG 涂鸦素材 -->
+    <svg style="position:absolute;width:0;height:0;">
+        <defs>
+            <!-- 手绘星星 -->
+            <symbol id="doodle-star" viewBox="0 0 40 40">
+                <path d="M20,2 L24,14 L38,14 L27,22 L31,36 L20,28 L9,36 L13,22 L2,14 L16,14 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </symbol>
+            <!-- 手绘箭头 -->
+            <symbol id="doodle-arrow-right" viewBox="0 0 80 30">
+                <path d="M2,15 C15,13 30,16 45,14 C55,13 60,15 70,14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M62,6 L72,15 L62,24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <!-- 手绘向下箭头 -->
+            <symbol id="doodle-arrow-down" viewBox="0 0 30 40">
+                <path d="M15,2 C14,10 16,20 15,30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8,24 L15,33 L22,24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <!-- 手绘灯泡 -->
+            <symbol id="doodle-bulb" viewBox="0 0 40 50">
+                <path d="M20,4 C10,4 4,12 4,20 C4,28 12,30 14,36 L26,36 C28,30 36,28 36,20 C36,12 30,4 20,4Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <line x1="14" y1="40" x2="26" y2="40" stroke="currentColor" stroke-width="2"/>
+                <line x1="15" y1="44" x2="25" y2="44" stroke="currentColor" stroke-width="2"/>
+                <!-- 光线 -->
+                <line x1="20" y1="0" x2="20" y2="-3" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                <line x1="34" y1="8" x2="37" y2="6" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                <line x1="6" y1="8" x2="3" y2="6" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            </symbol>
+            <!-- 手绘咖啡杯 -->
+            <symbol id="doodle-coffee" viewBox="0 0 50 50">
+                <path d="M8,18 L8,40 C8,44 14,48 25,48 C36,48 42,44 42,40 L42,18" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M42,22 C46,22 50,26 50,30 C50,34 46,36 42,36" fill="none" stroke="currentColor" stroke-width="2"/>
+                <!-- 热气 -->
+                <path d="M18,14 C18,10 22,10 22,6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                <path d="M25,12 C25,8 29,8 29,4" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                <path d="M32,14 C32,10 36,10 36,6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+            </symbol>
+            <!-- 手绘书本 -->
+            <symbol id="doodle-book" viewBox="0 0 50 45">
+                <path d="M25,8 L25,42" stroke="currentColor" stroke-width="2"/>
+                <path d="M4,6 C4,6 14,4 25,8 C36,4 46,6 46,6 L46,40 C46,40 36,38 25,42 C14,38 4,40 4,40 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            </symbol>
+            <!-- 手绘闪电 -->
+            <symbol id="doodle-zap" viewBox="0 0 30 40">
+                <path d="M18,2 L6,20 L16,20 L12,38 L26,16 L16,16 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <div class="canvas" id="canvas">
+
+        <!-- 1. 标题卡 -->
+        <div class="card card-title">
+            <div class="doodle-book" style="position:absolute;top:24px;right:28px;opacity:0.12;">
+                <svg width="56" height="50"><use href="#doodle-book" style="color:#F2EDE3"/></svg>
+            </div>
+            <div class="doodle" style="position:absolute;bottom:24px;left:28px;opacity:0.15;">
+                <svg width="36" height="36"><use href="#doodle-star" style="color:#C44536"/></svg>
+            </div>
+            <div class="doodle" style="position:absolute;top:50px;left:36px;opacity:0.1;transform:rotate(20deg);">
+                <svg width="28" height="28"><use href="#doodle-star" style="color:#F2EDE3"/></svg>
+            </div>
+            <div class="logo">01fish · #001</div>
+            <h1>春节七天<br>我造了一座<br><span class="underline-sketch">AI 印书厂</span></h1>
+            <div class="subtitle">120 本书 · 20 亿 Token · 一个春节</div>
+        </div>
+
+        <!-- → -->
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 2. 数据冲击 -->
+        <div class="card card-impact">
+            <div class="doodle" style="position:absolute;top:20px;right:20px;opacity:0.08;transform:rotate(-15deg);">
+                <svg width="40" height="40"><use href="#doodle-zap" style="color:#C44536"/></svg>
+            </div>
+            <div class="big-number">120</div>
+            <div class="big-label">本书</div>
+            <div class="impact-detail">
+                7 天 · 全自动生成<br>
+                每本 10–16 万字
+            </div>
+            <div class="doodle-arrow-down">
+                <svg width="30" height="40"><use href="#doodle-arrow-down" style="color:#7A8C80" opacity="0.4"/></svg>
+            </div>
+            <div class="big-number" style="font-size:64px;">20亿</div>
+            <div class="big-label" style="font-size:20px;">Token</div>
+            <div style="font-family:'Caveat',cursive;font-size:18px;color:#7A8C80;margin-top:8px;">
+                ≈ 一整套《二十四史》
+            </div>
+        </div>
+
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 3. 痛点 -->
+        <div class="card card-pain">
+            <div class="doodle" style="position:absolute;top:16px;right:24px;opacity:0.1;transform:rotate(10deg);">
+                <svg width="44" height="40"><use href="#doodle-book" style="color:#1A3328"/></svg>
+            </div>
+            <h2>为什么要造这个？</h2>
+            <div class="pain-item">
+                <div class="pain-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#C44536" stroke-width="2"/><line x1="8" y1="8" x2="20" y2="20" stroke="#C44536" stroke-width="2.5"/><line x1="20" y1="8" x2="8" y2="20" stroke="#C44536" stroke-width="2.5"/></svg>
+                </div>
+                <span class="pain-text">想学 Verilog 时序分析，教材一半在讲布尔代数</span>
+            </div>
+            <div class="pain-item">
+                <div class="pain-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#C44536" stroke-width="2"/><line x1="8" y1="8" x2="20" y2="20" stroke="#C44536" stroke-width="2.5"/><line x1="20" y1="8" x2="8" y2="20" stroke="#C44536" stroke-width="2.5"/></svg>
+                </div>
+                <span class="pain-text">想系统学大模型，书要么太浅要么太旧</span>
+            </div>
+            <div class="pain-item">
+                <div class="pain-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#C44536" stroke-width="2"/><line x1="8" y1="8" x2="20" y2="20" stroke="#C44536" stroke-width="2.5"/><line x1="20" y1="8" x2="8" y2="20" stroke="#C44536" stroke-width="2.5"/></svg>
+                </div>
+                <span class="pain-text">垂直领域硬核教程，要么过时，要么没人写</span>
+            </div>
+            <div class="pain-punchline">
+                <p>不是书不够多<br>是 <span class="circle-sketch" style="color:#C44536;">「恰好适合我」</span> 的书不够</p>
+            </div>
+        </div>
+
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 4. 三步 -->
+        <div class="card card-steps">
+            <div class="doodle" style="position:absolute;top:20px;right:24px;opacity:0.1;">
+                <svg width="44" height="50"><use href="#doodle-coffee" style="color:#F2EDE3"/></svg>
+            </div>
+            <h2>怎么用？三步</h2>
+            <div class="step">
+                <div class="step-bubble">1</div>
+                <div class="step-body">
+                    <h3>跟龙虾说一句话</h3>
+                    <p>"帮我写一本 Verilog 相关的书"</p>
+                </div>
+            </div>
+            <div class="step-doodle-connector">
+                <svg width="30" height="28"><use href="#doodle-arrow-down" style="color:#7A8C80" opacity="0.25"/></svg>
+            </div>
+            <div class="step">
+                <div class="step-bubble">2</div>
+                <div class="step-body">
+                    <h3>去泡杯咖啡 ☕</h3>
+                    <p>系统自动拆大纲、逐章生成、排版导出</p>
+                </div>
+            </div>
+            <div class="step-doodle-connector">
+                <svg width="30" height="28"><use href="#doodle-arrow-down" style="color:#7A8C80" opacity="0.25"/></svg>
+            </div>
+            <div class="step">
+                <div class="step-bubble">3</div>
+                <div class="step-body">
+                    <h3>回来拿 PDF</h3>
+                    <p>12 章 · 6 万字 · 公式代码全齐</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 5. 架构 -->
+        <div class="card card-arch">
+            <div class="doodle" style="position:absolute;top:16px;right:24px;opacity:0.08;transform:rotate(15deg);">
+                <svg width="36" height="45"><use href="#doodle-bulb" style="color:#1A3328"/></svg>
+            </div>
+            <h2>怎么做到的？</h2>
+            <div class="arch-block" style="transform:rotate(-0.5deg);">
+                <span class="tag">最关键</span>
+                <h3>① 大纲生成</h3>
+                <p>输入主题 → AI 拆解章节。Prompt 塞满结构化约束，大纲决定书的质量。</p>
+            </div>
+            <div class="arch-connector">
+                <svg width="30" height="28"><use href="#doodle-arrow-down" style="color:#7A8C80" opacity="0.3"/></svg>
+            </div>
+            <div class="arch-block" style="transform:rotate(0.3deg);">
+                <h3>② 逐章流式生成</h3>
+                <p>带着前几章摘要 + 当前大纲写，不会"写着写着忘了"。断了自动续。</p>
+            </div>
+            <div class="arch-connector">
+                <svg width="30" height="28"><use href="#doodle-arrow-down" style="color:#7A8C80" opacity="0.3"/></svg>
+            </div>
+            <div class="arch-block" style="transform:rotate(-0.2deg);">
+                <h3>③ 渲染 & 导出 PDF</h3>
+                <p>Markdown → LaTeX 公式 + Mermaid 图 + 代码高亮 → 精美 PDF。</p>
+            </div>
+        </div>
+
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 6. 成本 -->
+        <div class="card card-cost">
+            <h2>💰 算一笔账</h2>
+            <div class="cost-item">
+                <span class="cost-label">总消耗</span>
+                <span class="cost-val highlight">20 亿 Token</span>
+            </div>
+            <div class="cost-item">
+                <span class="cost-label">GLM-5 写书</span>
+                <span class="cost-val">10 亿</span>
+            </div>
+            <div class="cost-item">
+                <span class="cost-label">Claude+GPT 造系统</span>
+                <span class="cost-val">~7 亿</span>
+            </div>
+            <div class="cost-item">
+                <span class="cost-label">总输出</span>
+                <span class="cost-val highlight">1500 万字</span>
+            </div>
+            <div class="cost-note">
+                ☝️ 大部分 Token 花在「造印书厂」<br>不是在「印书」
+            </div>
+        </div>
+
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 7. 金句 -->
+        <div class="card card-quote">
+            <div class="quote-doodle">
+                <svg width="56" height="50"><use href="#doodle-book" style="color:#F2EDE3" opacity="0.15"/></svg>
+            </div>
+            <div class="quote-text">
+                <span class="underline-sketch">书只是产品</span><br>
+                <span style="color:#C44536;">流水线才是资产</span>
+            </div>
+            <div class="quote-sub">
+                福特不是手工造了一辆车<br>
+                而是先造了一条流水线<br>
+                再让流水线去造车
+            </div>
+            <div class="doodle" style="position:absolute;bottom:24px;right:28px;opacity:0.1;transform:rotate(-10deg);">
+                <svg width="36" height="36"><use href="#doodle-star" style="color:#C44536"/></svg>
+            </div>
+        </div>
+
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 8. 闭环 -->
+        <div class="card card-loop">
+            <div class="doodle" style="position:absolute;top:20px;left:24px;opacity:0.08;transform:rotate(-15deg);">
+                <svg width="32" height="40"><use href="#doodle-zap" style="color:#C44536"/></svg>
+            </div>
+            <h2>真正兴奋的闭环</h2>
+            <div class="loop-row">
+                <div class="loop-pill">💡 一个念头</div>
+                <svg class="loop-arrow-svg" width="36" height="20"><use href="#doodle-arrow-right" style="color:#7A8C80" opacity="0.4"/></svg>
+                <div class="loop-pill active">Auto Writer</div>
+                <svg class="loop-arrow-svg" width="36" height="20"><use href="#doodle-arrow-right" style="color:#7A8C80" opacity="0.4"/></svg>
+                <div class="loop-pill">📖 一本书</div>
+            </div>
+            <div class="loop-row">
+                <div class="loop-pill">📖 一本书</div>
+                <svg class="loop-arrow-svg" width="36" height="20"><use href="#doodle-arrow-right" style="color:#7A8C80" opacity="0.4"/></svg>
+                <div class="loop-pill active">pdf2skills</div>
+                <svg class="loop-arrow-svg" width="36" height="20"><use href="#doodle-arrow-right" style="color:#7A8C80" opacity="0.4"/></svg>
+                <div class="loop-pill">🤖 AI 技能</div>
+            </div>
+            <div class="loop-row">
+                <div class="loop-pill">🤖 AI 技能</div>
+                <svg class="loop-arrow-svg" width="36" height="20"><use href="#doodle-arrow-right" style="color:#7A8C80" opacity="0.4"/></svg>
+                <div class="loop-pill active">📱 手机</div>
+                <svg class="loop-arrow-svg" width="36" height="20"><use href="#doodle-arrow-right" style="color:#7A8C80" opacity="0.4"/></svg>
+                <div class="loop-pill">🎯 随时调用</div>
+            </div>
+            <div class="loop-insight">
+                从念头 → 书 → 知识助手<br>
+                这条通路，这个春节搓通了
+            </div>
+        </div>
+
+        <div class="arrow-doodle">
+            <svg width="80" height="30"><use href="#doodle-arrow-right" style="color:#1A3328" opacity="0.3"/></svg>
+        </div>
+
+        <!-- 9. 收尾 -->
+        <div class="card card-end">
+            <div class="doodle" style="position:absolute;top:28px;left:28px;opacity:0.1;">
+                <svg width="28" height="28"><use href="#doodle-star" style="color:#F2EDE3"/></svg>
+            </div>
+            <div class="doodle" style="position:absolute;bottom:28px;right:28px;opacity:0.1;transform:rotate(20deg);">
+                <svg width="28" height="28"><use href="#doodle-star" style="color:#C44536"/></svg>
+            </div>
+            <div class="end-fish">🐟</div>
+            <div class="end-name">01fish</div>
+            <div class="end-tagline">
+                造东西的人<br>
+                记录造东西的故事
+            </div>
+            <div class="end-cta">关注 01fish</div>
+        </div>
+
+    </div>
+
+    <script>
+        // 拖拽滚动
+        const body = document.body;
+        let isDown = false, startX, scrollLeft;
+        body.addEventListener('mousedown', e => { isDown = true; startX = e.pageX; scrollLeft = window.scrollX; });
+        body.addEventListener('mouseup', () => isDown = false);
+        body.addEventListener('mouseleave', () => isDown = false);
+        body.addEventListener('mousemove', e => {
+            if (!isDown) return;
+            e.preventDefault();
+            window.scrollTo(scrollLeft - (e.pageX - startX) * 1.5, 0);
+        });
+
+        // 进度 + 页码
+        const cards = document.querySelectorAll('.card');
+        const progressBar = document.getElementById('progressBar');
+        const pageIndicator = document.getElementById('pageIndicator');
+        function updateProgress() {
+            const max = document.documentElement.scrollWidth - window.innerWidth;
+            progressBar.style.width = (max > 0 ? window.scrollX / max * 100 : 0) + '%';
+            const center = window.scrollX + window.innerWidth / 2;
+            let cur = 1;
+            cards.forEach((c, i) => {
+                const r = c.getBoundingClientRect();
+                if (center >= window.scrollX + r.left) cur = i + 1;
+            });
+            pageIndicator.textContent = cur + ' / ' + cards.length;
+        }
+        window.addEventListener('scroll', updateProgress);
+        updateProgress();
+
+        // 键盘翻页
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') window.scrollBy({ left: 600, behavior: 'smooth' });
+            if (e.key === 'ArrowLeft') window.scrollBy({ left: -600, behavior: 'smooth' });
+        });
+
+        // 摄像头
+        const webcamWrap = document.getElementById('webcamWrap');
+        const webcamVideo = document.getElementById('webcamVideo');
+        const toggleCam = document.getElementById('toggleCam');
+        const toggleSize = document.getElementById('toggleSize');
+        let camOn = false, camBig = false;
+        async function startCam() {
+            try {
+                webcamVideo.srcObject = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                camOn = true; toggleCam.classList.add('active'); webcamWrap.classList.remove('hidden');
+            } catch(e) { webcamWrap.classList.add('hidden'); }
+        }
+        function stopCam() {
+            if (webcamVideo.srcObject) webcamVideo.srcObject.getTracks().forEach(t => t.stop());
+            camOn = false; toggleCam.classList.remove('active'); webcamWrap.classList.add('hidden');
+        }
+        toggleCam.addEventListener('click', () => camOn ? stopCam() : startCam());
+        toggleSize.addEventListener('click', () => {
+            camBig = !camBig;
+            webcamWrap.style.width = camBig ? '280px' : '180px';
+            webcamWrap.style.height = camBig ? '280px' : '180px';
+        });
+        startCam();
+    </script>
+</body>
+</html>

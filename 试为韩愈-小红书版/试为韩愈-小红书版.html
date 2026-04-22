@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小红书图片 - 试为韩愈</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 30px 20px 80px;
+    padding-top: 70px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .slide {
+    width: 540px; height: 720px;
+    position: relative; overflow: hidden;
+    border-radius: 8px; margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  .bg-dark {
+    position: absolute; inset: 0;
+    background: #1A3328;
+  }
+  .bg-dark::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 15%, rgba(255,255,255,0.03) 0%, transparent 50%),
+      radial-gradient(circle at 20% 85%, rgba(0,0,0,0.08) 0%, transparent 50%);
+  }
+
+  .bg-light {
+    position: absolute; inset: 0;
+    background: #F2EDE3;
+  }
+
+  /* 宣纸纹理（浅底增强） */
+  .bg-light::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(200,190,170,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(210,200,180,0.15) 0%, transparent 50%);
+  }
+
+  .brand-tag {
+    position: absolute; top: 24px; left: 28px;
+    display: flex; align-items: center; gap: 8px; z-index: 3;
+  }
+  .brand-tag svg { width: 22px; height: 22px; }
+  .brand-tag span { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+  .brand-tag.light span { color: rgba(255,255,255,0.5); }
+  .brand-tag.dark span { color: rgba(26,51,40,0.4); }
+
+  .page-num {
+    position: absolute; bottom: 24px; right: 28px;
+    font-size: 12px; z-index: 3;
+  }
+  .page-num.light { color: rgba(255,255,255,0.2); }
+  .page-num.dark { color: rgba(26,51,40,0.2); }
+
+  .content {
+    position: absolute; inset: 0;
+    padding: 28px;
+    display: flex; flex-direction: column;
+    z-index: 2;
+  }
+
+  .cover-content {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+  }
+  .cover-title {
+    font-size: 36px; font-weight: 900; color: #F2EDE3;
+    line-height: 1.4; letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .cover-accent {
+    width: 48px; height: 3px;
+    background: #C44536; border-radius: 2px;
+    margin: 24px auto;
+  }
+  .cover-hook {
+    font-size: 17px; font-weight: 600; color: rgba(242,237,227,0.7);
+    line-height: 1.8; letter-spacing: 1px;
+  }
+
+  .slide-title {
+    font-size: 26px; font-weight: 800; color: #F2EDE3;
+    line-height: 1.3; margin-bottom: 6px; letter-spacing: 1px;
+  }
+  .slide-title.dark { color: #1A3328; }
+
+  .slide-subtitle {
+    font-size: 13px; color: rgba(242,237,227,0.4);
+    margin-bottom: 20px; letter-spacing: 1px;
+  }
+  .slide-subtitle.dark { color: rgba(26,51,40,0.4); }
+
+  .accent-bar {
+    width: 36px; height: 3px;
+    background: #C44536; border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .text-block {
+    font-size: 15px; color: rgba(242,237,227,0.8);
+    line-height: 2; letter-spacing: 0.5px;
+  }
+  .text-block.dark { color: #333; }
+  .text-block strong { color: #F2EDE3; font-weight: 700; }
+  .text-block.dark strong { color: #1A3328; font-weight: 700; }
+  .text-block .red { color: #C44536; font-weight: 700; }
+
+  .info-row {
+    display: flex; align-items: center;
+    padding: 12px 16px; border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .info-row.on-dark { background: rgba(255,255,255,0.06); }
+  .info-row.on-light { background: rgba(26,51,40,0.06); }
+  .info-row .label {
+    font-size: 13px; font-weight: 700; min-width: 70px;
+    color: #C44536;
+  }
+  .info-row .value { font-size: 13px; flex: 1; }
+  .info-row.on-dark .value { color: rgba(242,237,227,0.7); }
+  .info-row.on-light .value { color: #555; }
+
+  .step {
+    display: flex; gap: 14px; margin-bottom: 14px;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #C44536; color: #F2EDE3;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-text { font-size: 14px; line-height: 1.7; }
+  .step-text.on-dark { color: rgba(242,237,227,0.8); }
+  .step-text.on-dark strong { color: #F2EDE3; font-weight: 700; }
+  .step-text.on-light { color: #444; }
+  .step-text.on-light strong { color: #1A3328; font-weight: 700; }
+
+  .cta-box {
+    border: 1px solid rgba(242,237,227,0.2); border-radius: 10px;
+    padding: 16px 20px; text-align: center; margin-top: 12px;
+  }
+  .cta-box .cta-label {
+    font-size: 11px; color: rgba(242,237,227,0.3);
+    margin-bottom: 6px; letter-spacing: 2px;
+  }
+  .cta-box .cta-url {
+    font-size: 13px; color: #C44536; font-weight: 600;
+    word-break: break-all;
+  }
+
+  .spacer { flex: 1; }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px; display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+  }
+  .toolbar .btn {
+    background: #1A3328; color: #F2EDE3; border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 600; cursor: pointer;
+  }
+  .toolbar .btn.accent { background: #C44536; }
+  .toolbar .progress {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    min-width: 100px; text-align: center;
+  }
+
+  /* 朱砂印章 */
+  .seal {
+    width: 56px; height: 56px;
+    border: 2.5px solid #C44536;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    transform: rotate(-3deg);
+    margin-bottom: 20px;
+  }
+  .seal span {
+    font-size: 20px; font-weight: 700; color: #C44536;
+    letter-spacing: 2px; writing-mode: vertical-rl; line-height: 1.2;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn accent" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn" onclick="downloadOne()">下载当前</button>
+  <span class="progress" id="progress"></span>
+</div>
+
+<!-- ==================== 第 1 张：封面 ==================== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content cover-content">
+    <div class="seal"><span>韩愈</span></div>
+    <div class="cover-title">我用AI把<br>韩愈的传记<br>做成了一个<br>互动游戏</div>
+    <div class="cover-accent"></div>
+    <div class="cover-hook">9 章剧情 · 7 个决策点 · 35 张水墨画<br>你来替韩愈做选择</div>
+    <div style="height:32px"></div>
+    <div style="font-size:14px;color:rgba(242,237,227,0.3);letter-spacing:2px;">AI + 古典文学 = ？</div>
+  </div>
+  <div class="page-num light">1/9</div>
+</div>
+
+<!-- ==================== 第 2 张：先看成品 ==================== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="white"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:60px;">
+    <div class="slide-title dark">先看成品</div>
+    <div class="slide-subtitle dark">公元819年，你是51岁的韩愈</div>
+    <div class="accent-bar"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+      <div style="background:rgba(26,51,40,0.08);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">9</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:700;margin-top:4px;">章剧情</div>
+        <div style="font-size:10px;color:rgba(26,51,40,0.4);margin-top:2px;">从少年到病逝</div>
+      </div>
+      <div style="background:rgba(26,51,40,0.08);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">7</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:700;margin-top:4px;">个决策点</div>
+        <div style="font-size:10px;color:rgba(26,51,40,0.4);margin-top:2px;">你替韩愈做选择</div>
+      </div>
+      <div style="background:rgba(26,51,40,0.08);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">35</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:700;margin-top:4px;">张水墨画</div>
+        <div style="font-size:10px;color:rgba(26,51,40,0.4);margin-top:2px;">AI 生成全部配图</div>
+      </div>
+      <div style="background:rgba(26,51,40,0.08);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">12</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:700;margin-top:4px;">段对话</div>
+        <div style="font-size:10px;color:rgba(26,51,40,0.4);margin-top:2px;">聊天气泡式古风</div>
+      </div>
+    </div>
+    <div style="border-left:3px solid #C44536;padding:12px 16px;background:rgba(26,51,40,0.04);border-radius:0 8px 8px 0;">
+      <p style="font-size:14px;color:#555;line-height:1.8;font-style:italic;">"不是让你背韩愈的年表，<br>是让你站在他的十字路口，<br><strong style="color:#1A3328;">替他做决定。</strong>"</p>
+    </div>
+    <div class="spacer"></div>
+    <div style="text-align:center;color:rgba(26,51,40,0.3);font-size:12px;">电脑手机都能玩</div>
+  </div>
+  <div class="page-num dark">2/9</div>
+</div>
+
+<!-- ==================== 第 3 张：怎么做的 ==================== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title">从一本书到一个游戏</div>
+    <div class="slide-subtitle">三步，把传记变成互动体验</div>
+    <div class="accent-bar"></div>
+    <div style="height:8px"></div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text on-dark"><strong>拆书</strong><br>《康震评说韩愈》拆成 36 个 skills<br>不是"韩愈生于768年"<br>而是"谏迎佛骨为什么是以命相搏"</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text on-dark"><strong>设计游戏机制</strong><br>36 个 skills → 9 章剧情<br>每章有叙事、对话、决策<br>最后一个总结页对比你和韩愈的选择</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text on-dark"><strong>写代码 + 画画</strong><br>原生 HTML/CSS/JS，不用框架<br>AI 生成 35 张水墨风格配图<br>总共 <span style="color:#C44536;font-weight:700;">3471 行代码</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div style="text-align:center;font-size:12px;color:rgba(242,237,227,0.25);">全过程 AI 协作完成</div>
+  </div>
+  <div class="page-num light">3/9</div>
+</div>
+
+<!-- ==================== 第 4 张：设计哲学 ==================== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="white"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title dark">永远不说「你错了」</div>
+    <div class="slide-subtitle dark">这个游戏最核心的设计决策</div>
+    <div class="accent-bar"></div>
+    <div class="text-block dark" style="margin-bottom:16px;">
+      韩愈冒死上书谏迎佛骨<br>
+      你选了"保持沉默"——<br>
+      游戏不会说你错了。<br><br>
+      因为<span class="red">沉默在当时完全合理</span><br>
+      韩愈身边的每一个同僚都选了沉默<br>
+      他们不傻，他们只是更珍惜自己的命
+    </div>
+    <div style="background:rgba(26,51,40,0.06);border-radius:10px;padding:16px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div style="background:#C44536;color:white;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;">3分</div>
+        <div style="font-size:13px;color:#1A3328;">最韩愈的选择 — 肯定你 + 补充背景</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div style="background:rgba(26,51,40,0.2);color:#1A3328;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;">1分</div>
+        <div style="font-size:13px;color:#555;">合理但非韩愈 — "你会理解他吗？"</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:rgba(26,51,40,0.1);color:rgba(26,51,40,0.5);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;">0分</div>
+        <div style="font-size:13px;color:#888;">偏离韩愈 — 不批判，用韩愈原话反问</div>
+      </div>
+    </div>
+    <div style="border-left:3px solid #C44536;padding:10px 14px;background:rgba(26,51,40,0.04);border-radius:0 8px 8px 0;">
+      <p style="font-size:13px;color:#555;line-height:1.8;font-style:italic;">不是老师对学生的单向灌输<br>是两个人在同一个十字路口，<strong style="color:#1A3328;">互相追问</strong></p>
+    </div>
+  </div>
+  <div class="page-num dark">4/9</div>
+</div>
+
+<!-- ==================== 第 5 张：视觉设计 ==================== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title">只用 7 种颜色</div>
+    <div class="slide-subtitle">水墨画不需要一百种颜色</div>
+    <div class="accent-bar"></div>
+    <!-- 色板 -->
+    <div style="display:flex;gap:8px;margin-bottom:20px;justify-content:center;">
+      <div style="text-align:center;">
+        <div style="width:40px;height:40px;border-radius:8px;background:#1a1a1a;margin-bottom:4px;"></div>
+        <div style="font-size:9px;color:rgba(242,237,227,0.4);">墨色</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:40px;height:40px;border-radius:8px;background:#f5f0e8;border:1px solid rgba(255,255,255,0.1);margin-bottom:4px;"></div>
+        <div style="font-size:9px;color:rgba(242,237,227,0.4);">宣纸</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:40px;height:40px;border-radius:8px;background:#c23b22;margin-bottom:4px;"></div>
+        <div style="font-size:9px;color:rgba(242,237,227,0.4);">朱砂</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:40px;height:40px;border-radius:8px;background:#c5a55a;margin-bottom:4px;"></div>
+        <div style="font-size:9px;color:rgba(242,237,227,0.4);">金色</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:40px;height:40px;border-radius:8px;background:#5a7a6a;margin-bottom:4px;"></div>
+        <div style="font-size:9px;color:rgba(242,237,227,0.4);">青绿</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:40px;height:40px;border-radius:8px;background:#8a8a7a;margin-bottom:4px;"></div>
+        <div style="font-size:9px;color:rgba(242,237,227,0.4);">苔灰</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.9);border:1px solid rgba(255,255,255,0.1);margin-bottom:4px;"></div>
+        <div style="font-size:9px;color:rgba(242,237,227,0.4);">白</div>
+      </div>
+    </div>
+    <!-- 4 种动画 -->
+    <div style="font-size:14px;color:rgba(242,237,227,0.5);margin-bottom:12px;letter-spacing:1px;">4 种核心动画</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+        <div style="font-size:22px;margin-bottom:6px;">🖌️</div>
+        <div style="font-size:13px;color:#F2EDE3;font-weight:700;">毛笔落字</div>
+        <div style="font-size:10px;color:rgba(242,237,227,0.4);line-height:1.6;">模糊到清晰<br>像墨渍渗开</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+        <div style="font-size:22px;margin-bottom:6px;">🏔️</div>
+        <div style="font-size:13px;color:#F2EDE3;font-weight:700;">诗句浮现</div>
+        <div style="font-size:10px;color:rgba(242,237,227,0.4);line-height:1.6;">一行一行升起<br>间隔 800ms</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+        <div style="font-size:22px;margin-bottom:6px;">💬</div>
+        <div style="font-size:13px;color:#F2EDE3;font-weight:700;">聊天气泡</div>
+        <div style="font-size:10px;color:rgba(242,237,227,0.4);line-height:1.6;">像微信聊天<br>但是古风配色</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+        <div style="font-size:22px;margin-bottom:6px;">🌊</div>
+        <div style="font-size:13px;color:#F2EDE3;font-weight:700;">水墨转场</div>
+        <div style="font-size:10px;color:rgba(242,237,227,0.4);line-height:1.6;">墨晕散开<br>场景切换</div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:12px;background:rgba(255,255,255,0.04);border-radius:8px;">
+      <div style="font-size:13px;color:rgba(242,237,227,0.6);">CG 场景全部用<span style="color:#C44536;font-weight:700;">背影或剪影</span><br>不画正脸，留给你想象</div>
+    </div>
+  </div>
+  <div class="page-num light">5/9</div>
+</div>
+
+<!-- ==================== 第 6 张：代码数据 ==================== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="white"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title dark">项目全览</div>
+    <div class="slide-subtitle dark">3471 行代码，每一行都为叙事服务</div>
+    <div class="accent-bar"></div>
+    <!-- 代码分布 SVG -->
+    <div style="background:#1A3328;border-radius:12px;padding:20px;margin-bottom:14px;">
+      <div style="color:rgba(242,237,227,0.4);font-size:11px;letter-spacing:2px;margin-bottom:14px;">代码分布</div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+          <span style="color:rgba(242,237,227,0.6);">JSON（剧情脚本）</span>
+          <span style="color:#C44536;font-weight:700;">857 行</span>
+        </div>
+        <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+          <div style="width:25%;height:100%;background:#C44536;border-radius:4px;"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+          <span style="color:rgba(242,237,227,0.6);">CSS（主题 + 动画 + CG）</span>
+          <span style="color:#c5a55a;font-weight:700;">1072 行</span>
+        </div>
+        <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+          <div style="width:31%;height:100%;background:#c5a55a;border-radius:4px;"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+          <span style="color:rgba(242,237,227,0.6);">JavaScript（游戏引擎）</span>
+          <span style="color:#5a7a6a;font-weight:700;">876 行</span>
+        </div>
+        <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+          <div style="width:25%;height:100%;background:#5a7a6a;border-radius:4px;"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+          <span style="color:rgba(242,237,227,0.6);">HTML + Python</span>
+          <span style="color:rgba(242,237,227,0.5);font-weight:700;">666 行</span>
+        </div>
+        <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+          <div style="width:19%;height:100%;background:rgba(242,237,227,0.3);border-radius:4px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-row on-light"><div class="label">AI 画图</div><div class="value">35 张水墨风（硅基流动 API + Qwen）</div></div>
+    <div class="info-row on-light"><div class="label">框架</div><div class="value">零框架，原生 HTML/CSS/JS</div></div>
+    <div class="info-row on-light"><div class="label">后端</div><div class="value">Flask，只负责存档和读档</div></div>
+    <div class="info-row on-light"><div class="label">部署</div><div class="value">阿里云 ECS，一键启动</div></div>
+    <div class="spacer"></div>
+    <div style="text-align:center;font-size:12px;color:rgba(26,51,40,0.3);">没有一行代码是为了炫技而写的</div>
+  </div>
+  <div class="page-num dark">6/9</div>
+</div>
+
+<!-- ==================== 第 7 张：最触动的时刻 ==================== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="justify-content:center;padding:48px 36px;">
+    <div style="font-size:14px;color:rgba(242,237,227,0.3);letter-spacing:3px;margin-bottom:28px;">第七章 · 贬谪蓝关</div>
+    <div style="border-left:3px solid #C44536;padding:16px 20px;background:rgba(255,255,255,0.04);border-radius:0 8px 8px 0;margin-bottom:24px;">
+      <p style="font-size:16px;color:rgba(242,237,227,0.85);line-height:2.2;font-style:italic;">
+        韩愈被贬潮州<br>
+        带着全家老小走八千里路<br>
+        路过蓝关的时候<br>
+        大雪封山<br><br>
+        他的小女儿韩挐<br>
+        <span style="color:#C44536;font-weight:700;">在半路上病死了</span>
+      </p>
+    </div>
+    <div style="text-align:center;margin-bottom:28px;">
+      <div style="font-size:15px;color:rgba(242,237,227,0.6);line-height:2;">
+        游戏在这里没有选项<br>
+        没有"你想怎么做"<br><br>
+        因为韩愈本人也没有选择<br>
+        <strong style="color:#F2EDE3;">他只能继续走</strong>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:14px;color:rgba(242,237,227,0.35);font-style:italic;line-height:2;">
+      "知汝远来应有意<br>好收吾骨瘴江边"
+    </div>
+  </div>
+  <div class="page-num light">7/9</div>
+</div>
+
+<!-- ==================== 第 8 张：升华 ==================== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="white"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="justify-content:center;padding:48px 36px;">
+    <div class="seal" style="align-self:center;margin-bottom:24px;"><span>韩愈</span></div>
+    <div style="text-align:center;margin-bottom:28px;">
+      <div style="font-size:15px;color:#555;line-height:2.2;letter-spacing:0.5px;">
+        苏轼评韩愈——
+      </div>
+    </div>
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="font-size:22px;color:#1A3328;font-weight:800;line-height:2;letter-spacing:4px;">
+        文起八代之衰<br>
+        道济天下之溺<br>
+        忠犯人主之怒<br>
+        勇夺三军之帅
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:15px;color:#555;line-height:2.2;">
+        这四句话概括了韩愈的一生<br><br>
+        但在玩完这个游戏之后<br>
+        你不需要苏轼来告诉你——<br><br>
+        <strong style="color:#C44536;font-size:18px;">你自己走了一遍他的路<br>你知道了</strong>
+      </div>
+    </div>
+  </div>
+  <div class="page-num dark">8/9</div>
+</div>
+
+<!-- ==================== 第 9 张：行动召唤 ==================== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title">来替韩愈做一次选择</div>
+    <div class="slide-subtitle">电脑手机都能玩，建议电脑</div>
+    <div class="accent-bar"></div>
+
+    <div class="cta-box" style="margin-bottom:12px;">
+      <div class="cta-label">试为韩愈 · 在线体验</div>
+      <div class="cta-url">链接见评论区置顶</div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div style="text-align:center;padding:20px;background:rgba(255,255,255,0.04);border-radius:10px;margin-bottom:12px;">
+      <div style="font-size:15px;color:rgba(242,237,227,0.7);line-height:1.8;margin-bottom:10px;">
+        想看完整创作过程<br>
+        关注我，主页有详细文章
+      </div>
+      <div style="font-size:13px;color:rgba(242,237,227,0.5);line-height:1.8;margin-top:12px;">
+        评论区聊聊你的选择<br>
+        你会选"以死直谏"还是"保持沉默"？
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div style="text-align:center;font-size:12px;color:rgba(242,237,227,0.2);line-height:1.8;">
+      基于《康震评说唐宋八大家·韩愈》<br>
+      AI 调研撰写 · 01fish 主导审校
+    </div>
+  </div>
+  <div class="page-num light">9/9</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SCALE = 2;
+async function renderSlide(s) {
+  return html2canvas(s, { scale: SCALE, useCORS: true, backgroundColor: null, width: 540, height: 720, logging: false });
+}
+function canvasToBlob(c) { return new Promise(r => c.toBlob(r, 'image/png')); }
+
+async function downloadAll() {
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const zip = new JSZip();
+  for (let i = 0; i < slides.length; i++) {
+    progress.textContent = `渲染第 ${i+1}/${slides.length} 张...`;
+    try {
+      const canvas = await renderSlide(slides[i]);
+      zip.file(`小红书-试为韩愈-${String(i+1).padStart(2,'0')}.png`, await canvasToBlob(canvas));
+    } catch(e) { progress.textContent = `第 ${i+1} 张失败`; }
+  }
+  progress.textContent = '打包中...';
+  saveAs(await zip.generateAsync({type:'blob'}), '小红书-试为韩愈-全部.zip');
+  progress.textContent = `${slides.length} 张已下载`;
+}
+
+async function downloadOne() {
+  const slides = document.querySelectorAll('.slide');
+  const vc = window.innerHeight / 2;
+  let idx = 0, min = Infinity;
+  slides.forEach((s,i) => {
+    const d = Math.abs(s.getBoundingClientRect().top + 360 - vc);
+    if (d < min) { min = d; idx = i; }
+  });
+  const progress = document.getElementById('progress');
+  progress.textContent = '渲染中...';
+  const canvas = await renderSlide(slides[idx]);
+  saveAs(await canvasToBlob(canvas), `小红书-试为韩愈-${String(idx+1).padStart(2,'0')}.png`);
+  progress.textContent = `第 ${idx+1} 张已下载`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "1015f157-7690-4ee0-a921-a8fad128f8ee",
+    "name": "失谐相位判定与解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0115",
+      "book_index": 0,
+      "snippet": "Dissociate aspects can only occur when a planet is found at the beginning or end of a sign."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "位于星座开头或末尾的行星",
+      "角度点",
+      "其他天体"
+    ],
+    "prerequisites": [
+      "行星所在星座位置",
+      "了解元素和模式的对应规则"
+    ],
+    "constraints": [
+      "仅当行星位于星座起始或末端时才可能发生"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 行星位于星座边界位置且形成的相位跨越不同元素/模式 THEN 识别为失谐相位"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 定义识别：\n   - 失谐相位是指打破一般元素和模式规则的相位\n   - 相位处于'出星座'状态\n   - 只能发生在行星（或角度或其他天体）位于星座开头或末尾时\n\n2. 判定示例：\n   - 正常情况：金牛座对冲天蝎座，双子座对冲射手座\n   - 失谐情况：行星在金牛座对冲射手座的行星\n   - 具体实例：一个天体在金牛座29度，另一个天体在双子座2度，它们实际上形成相当紧密的对冲\n\n3. 核心原则：\n   - 数值分离（度数）才是重要的，而非星座关系\n   - 一些占星师忽略失谐相位，但学生可以确信数值分离的重要性\n\n4. 解读特点：\n   - 失谐三分相：可能比同元素三分相更有用，因为可能稍微不那么被动\n   - 失谐硬相位（刑相、对冲）：可能比同模式硬相位在表现上稍微柔和一些",
+    "variables": [
+      {
+        "name": "行星位置",
+        "type": "坐标",
+        "description": "行星所在星座及度数"
+      },
+      {
+        "name": "相位类型",
+        "type": "分类",
+        "description": "三分相、刑相、对冲等"
+      },
+      {
+        "name": "元素匹配",
+        "type": "布尔",
+        "description": "两行星所在星座元素是否匹配"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "失谐相位类型、解读修正建议（更主动的三分相或更柔和的硬相位）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "相位理论",
+      "特殊相位"
+    ],
+    "importance": "medium",
+    "alternative_names": [
+      "出星座相位",
+      "失谐相位"
+    ]
+  },
+  "schema_explanation": "添加alternative_names字段记录该概念的不同称呼"
+}

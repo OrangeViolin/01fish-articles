@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预览</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .tip {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #d97759;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="tip">💡 全选(Cmd+A)复制(Cmd+C)后粘贴到公众号编辑器</div>
+    <div class="content">
+        <section style="background-color: rgb(248, 250, 248); border-radius: 12px; padding: 16px; max-width: 680px; margin: 0 auto; width: 100%; box-sizing: border-box;"><h1 style="display: block; padding: 0.8em 1.5em; margin: 1.5em auto 1.5em; color: #1A3A2A; font-size: 23px; font-weight: bold; text-align: center; letter-spacing: 0.1em; line-height: 1.2; width: 80%; background-image: repeating-linear-gradient(45deg, rgba(26,58,42,0.03), rgba(26,58,42,0.03) 2px, transparent 2px, transparent 8px); border-top: 2px solid #1A3A2A; border-bottom: 2px solid #1A3A2A;">一本书、一个 Skill、一个 Agent Team，一小时交付完整游戏</h1><hr style="height: 1px; border: none; margin: 2.5em auto; background: linear-gradient(to right, rgba(26,58,42,0), rgba(26,58,42,0.5), rgba(26,58,42,0)); width: 80%; text-align: center; color: #1A3A2A; font-size: 1.2em;"><h2 style="margin: 2em 0 0.75em 0px; padding: 0px 0px 0.5em 12px; border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4); font-size: 21px; font-weight: bold; line-height: 1.2; color: #1A3A2A; letter-spacing: 0.1em; font-family: 'KaiTi', 'STKaiti', 'SimSun', serif;">先看结果</h2><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">一个人、一台电脑、一个小时。<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">我用 Claude Code 做了一款叫《枢纽：天下之道》的策略游戏——基于施展老师《枢纽：3000年的中国》的核心论点，玩家在&quot;中原、草原、西域、高原、海洋&quot;五大空间中做决策，经历三千年兴衰轮转，回答一个永恒之问：<strong style="color: #E8594A; font-weight: bold;">何谓中国？</strong></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><figure style="margin: 1.5em 0;; font-size: 16px">
+      <img src="images/game-start.png" alt="游戏开始画面" style="max-width: 100%; margin: 1.5em auto; display: block; border: 8px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" class="rich_pages wxw-img" />
+      <figcaption style="text-align: center; font-size: 0.9em; color: #666; font-family: 'KaiTi', 'STKaiti', serif;"><span style="visibility: visible;">游戏开始画面</span></figcaption>
+    </figure></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">单文件 HTML，浏览器打开即玩。828 行代码，水墨风界面，七大区域各有兴/武/文/商四维属性，每个历史事件都有三个选项影响全局走向。</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><figure style="margin: 1.5em 0;; font-size: 16px">
+      <img src="images/game-play.png" alt="游戏界面" style="max-width: 100%; margin: 1.5em auto; display: block; border: 8px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" class="rich_pages wxw-img" />
+      <figcaption style="text-align: center; font-size: 0.9em; color: #666; font-family: 'KaiTi', 'STKaiti', serif;"><span style="visibility: visible;">游戏界面</span></figcaption>
+    </figure></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">这不是我一个人写的。<strong style="color: #E8594A; font-weight: bold;">是 Claude Code 带着 Agent Team 帮我设计、帮我写的。</strong></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">而让它具备&quot;游戏设计大师&quot;能力的秘密，就是一个 Skill 文件。</p><blockquote style="font-style: normal; padding: 0.5em 1em; border-left: 4px solid #1A3A2A; color: #666; background: rgba(26,58,42, 0.03); margin: 1.2em 0;"><p style="margin: 0; color: #666; line-height: 2; text-indent: 0;; font-size: 16px">想直接玩？游戏在这里：<a href="https://orangeviolin.github.io/pivot-game/" style="color: #1A3A2A; text-decoration: none; border-bottom: 1px solid rgba(26,58,42,0.3);">https://orangeviolin.github.io/pivot-game/</a></p><p style="margin: 0; color: #666; line-height: 2; text-indent: 0;; font-size: 16px">目前还是初版，欢迎大家多提建议，我会继续让 Claude Code 来优化迭代。</p></blockquote>
+<hr style="height: 1px; border: none; margin: 2.5em auto; background: linear-gradient(to right, rgba(26,58,42,0), rgba(26,58,42,0.5), rgba(26,58,42,0)); width: 80%; text-align: center; color: #1A3A2A; font-size: 1.2em;"><h2 style="margin: 2em 0 0.75em 0px; padding: 0px 0px 0.5em 12px; border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4); font-size: 21px; font-weight: bold; line-height: 1.2; color: #1A3A2A; letter-spacing: 0.1em; font-family: 'KaiTi', 'STKaiti', 'SimSun', serif;">一、Skill 长什么样？从一本书到一套可执行知识</h2><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">什么是 Claude Code Skill？</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">Skill 是 Claude Code 的&quot;技能插件&quot;——一个 Markdown 文件，放在 <code style="font-size: 90%; color: #1A3A2A; background: rgba(26,58,42,0.1); padding: 3px 6px; border-radius: 4px; font-family: 'Source Code Pro', monospace;">~/.claude/skills/</code> 目录下。当你和 Claude Code 对话时，它会根据触发词自动加载对应的 Skill，让 AI 拥有某个领域的专业知识和工作流程。</p><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">PDF → Skill：把一本书变成 AI 的专业技能</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><a href="https://pdf2skills.memect.cn/" style="color: #1A3A2A; text-decoration: none; border-bottom: 1px solid rgba(26,58,42,0.3);">pdf2skills.memect.cn</a> 可以把 PDF/EPUB 书籍解析为结构化的 Skill 文件。上传一本书，它会：</p><ol style="list-style: none; padding: 0; margin: 1em 0; font-size: 16px;"><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">1. <strong style="color: #E8594A; font-weight: bold;">理解书的知识结构</strong> — 不是简单摘抄，而是提炼可执行的方法论</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">2. <strong style="color: #E8594A; font-weight: bold;">生成技能目录</strong> — 每个知识点变成一个独立的 Skill，有明确的&quot;何时用&quot;和&quot;怎么用&quot;</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">3. <strong style="color: #E8594A; font-weight: bold;">输出标准格式</strong> — 直接兼容 Claude Code 的 Skill 系统</li></ol><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><figure style="margin: 1.5em 0;; font-size: 16px">
+      <img src="images/pdf2skills-site.png" alt="pdf2skills 网站" style="max-width: 100%; margin: 1.5em auto; display: block; border: 8px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" class="rich_pages wxw-img" />
+      <figcaption style="text-align: center; font-size: 0.9em; color: #666; font-family: 'KaiTi', 'STKaiti', serif;"><span style="visibility: visible;">pdf2skills 网站</span></figcaption>
+    </figure></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">我上传了 Wendy Despain 的《游戏设计的100个原理》，它生成了 <strong style="color: #E8594A; font-weight: bold;">22 个 Skill</strong>：</p><table style="width: 100%; border-collapse: collapse; margin: 1.5em 0; border: 1px solid rgba(26,58,42,0.3);"><thead>
+<tr><th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">类别</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">生成的 Skill</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">覆盖内容</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">核心设计</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">game-design-methodology, game-development-planning</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">核心循环、项目规划</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">机制平衡</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">dynamic-difficulty-adjustment, doubling-halving-balance, flow-state-design-framework</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">难度曲线、心流、快速调参</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">角色系统</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">character-optimization-design, reinforcement-feedback-systems</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">属性系统、奖惩机制</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">关卡体验</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">game-competency-puzzle-design, experience-pacing-structure, environmental-storytelling</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">谜题、节奏、环境叙事</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">交互设计</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">fitts-law-ui-aiming, hicks-law-decision-optimization, golden-ratio-design, visual-player-guidance</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Fitts/Hick定律、黄金比例、视觉引导</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">玩家心理</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">player-psychology-decisions, player-error-handling, fundamental-attribution-error</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">认知偏差、容错、归因分析</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">测试管理</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">game-prototyping-testing, game-team-management</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">原型测试、团队协作</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">主题一致</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">synergy-thematic-design, user-centered-design</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">主题协同、以用户为中心</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">每个 Skill 都是一个独立的 Markdown 文件，有 frontmatter 元数据：</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><figure style="margin: 1.5em 0;; font-size: 16px">
+      <img src="images/skill-example.png" alt="Skill 文件示例" style="max-width: 100%; margin: 1.5em auto; display: block; border: 8px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" class="rich_pages wxw-img" />
+      <figcaption style="text-align: center; font-size: 0.9em; color: #666; font-family: 'KaiTi', 'STKaiti', serif;"><span style="visibility: visible;">Skill 文件示例</span></figcaption>
+    </figure></p><pre style="background: #faf8f5; border-radius: 8px; padding: 1.2em; margin: 1.5em 0; overflow-x: auto; font-size: 14px; line-height: 1.5; font-family: 'Source Code Pro', monospace; border-top: 3px solid #1A3A2A; box-shadow: 0 2px 8px rgba(26,58,42, 0.1);"><code class="hljs language-yaml" style="background: none; padding: 0; font-family: 'Source Code Pro', monospace; font-size: 14px; color: #333; line-height: 1.5;"><span class="hljs-meta">---</span>
+<span class="hljs-attr">name:</span> <span class="hljs-string">user-centered-design</span>
+<span class="hljs-attr">description:</span> <span class="hljs-string">Apply</span> <span class="hljs-string">ISO</span> <span class="hljs-number">9241</span><span class="hljs-number">-210</span> <span class="hljs-string">User-Centered</span> <span class="hljs-string">Design</span> <span class="hljs-string">principles</span> <span class="hljs-string">when</span> <span class="hljs-string">designing</span>
+  <span class="hljs-string">interfaces,</span> <span class="hljs-string">systems,</span> <span class="hljs-string">or</span> <span class="hljs-string">games.</span>
+<span class="hljs-meta">---
+</span></code></pre>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">里面是<strong style="color: #E8594A; font-weight: bold;">可执行的设计框架</strong>，不是书的摘要，而是&quot;当你遇到这个问题时，按这些步骤操作&quot;的专业手册。</p><hr style="height: 1px; border: none; margin: 2.5em auto; background: linear-gradient(to right, rgba(26,58,42,0), rgba(26,58,42,0.5), rgba(26,58,42,0)); width: 80%; text-align: center; color: #1A3A2A; font-size: 1.2em;"><h2 style="margin: 2em 0 0.75em 0px; padding: 0px 0px 0.5em 12px; border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4); font-size: 21px; font-weight: bold; line-height: 1.2; color: #1A3A2A; letter-spacing: 0.1em; font-family: 'KaiTi', 'STKaiti', 'SimSun', serif;">二、如何投喂给 Claude Code？</h2><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">第一步：从 pdf2skills 下载 Skill 包</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">在 pdf2skills 页面点击 Download，拿到完整的技能目录。22 个独立 Skill，每个有自己的 <code style="font-size: 90%; color: #1A3A2A; background: rgba(26,58,42,0.1); padding: 3px 6px; border-radius: 4px; font-family: 'Source Code Pro', monospace;">SKILL.md</code> 和 <code style="font-size: 90%; color: #1A3A2A; background: rgba(26,58,42,0.1); padding: 3px 6px; border-radius: 4px; font-family: 'Source Code Pro', monospace;">references/</code> 参考文档。</p><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">第二步：合并为一个主 Skill + 参考文档</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">22 个零散 Skill 直接用不太方便。我让 Claude Code 帮我做了一件事：</p><blockquote style="font-style: normal; padding: 0.5em 1em; border-left: 4px solid #1A3A2A; color: #666; background: rgba(26,58,42, 0.03); margin: 1.2em 0;"><p style="margin: 0; color: #666; line-height: 2; text-indent: 0;; font-size: 16px">“把这 22 个 Skill 整合为一个完整的游戏设计助手，主文件覆盖完整流程，细节保留为 reference。”</p></blockquote>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">Claude Code 生成了这样的目录结构：</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><figure style="margin: 1.5em 0;; font-size: 16px">
+      <img src="images/skill-tree.png" alt="Skill 目录结构" style="max-width: 100%; margin: 1.5em auto; display: block; border: 8px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" class="rich_pages wxw-img" />
+      <figcaption style="text-align: center; font-size: 0.9em; color: #666; font-family: 'KaiTi', 'STKaiti', serif;"><span style="visibility: visible;">Skill 目录结构</span></figcaption>
+    </figure></p><pre style="background: #faf8f5; border-radius: 8px; padding: 1.2em; margin: 1.5em 0; overflow-x: auto; font-size: 14px; line-height: 1.5; font-family: 'Source Code Pro', monospace; border-top: 3px solid #1A3A2A; box-shadow: 0 2px 8px rgba(26,58,42, 0.1);"><code style="background: none; padding: 0; font-family: 'Source Code Pro', monospace; font-size: 14px; color: #333; line-height: 1.5;">~/.claude/skills/game-design/
+├── skill.md                    # 主技能文件（完整设计流程 + 速查表）
+└── references/                 # 22 个深度参考文档
+    ├── character-optimization-design.md
+    ├── doubling-halving-balance.md
+    ├── dynamic-difficulty-adjustment.md
+    ├── ...（共 22 个参考文档）
+    └── visual-player-guidance.md
+</code></pre>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><strong style="color: #E8594A; font-weight: bold;">主文件 <code style="font-size: 90%; color: #1A3A2A; background: rgba(26,58,42,0.1); padding: 3px 6px; border-radius: 4px; font-family: 'Source Code Pro', monospace;">skill.md</code></strong> 是一个完整的游戏设计操作手册，把书中 100 个原理提炼为 <strong style="color: #E8594A; font-weight: bold;">8 个阶段的工作流</strong>：</p><ol style="list-style: none; padding: 0; margin: 1em 0; font-size: 16px;"><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">1. <strong style="color: #E8594A; font-weight: bold;">概念定义</strong> — 支柱、问题陈述、80/20、约束三角</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">2. <strong style="color: #E8594A; font-weight: bold;">核心循环</strong> — 用动词定义、验证 8 项要求</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">3. <strong style="color: #E8594A; font-weight: bold;">机制与平衡</strong> — 心流框架、动态难度、加倍减半法、奖惩系统、属性系统</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">4. <strong style="color: #E8594A; font-weight: bold;">关卡与体验</strong> — 挑战分类、谜题设计、节奏控制、环境叙事</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">5. <strong style="color: #E8594A; font-weight: bold;">视觉与交互</strong> — 视觉引导、Fitts/Hick 定律、黄金比例</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">6. <strong style="color: #E8594A; font-weight: bold;">玩家心理</strong> — 认知偏差、决策设计、错误处理、归因偏差</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">7. <strong style="color: #E8594A; font-weight: bold;">原型与测试</strong> — 4 种测试方法、迭代循环</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">8. <strong style="color: #E8594A; font-weight: bold;">团队管理</strong> — 共享愿景、多样性悖论、沟通原则</li></ol><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><strong style="color: #E8594A; font-weight: bold;">4 种工作模式</strong>自动切换：</p><table style="width: 100%; border-collapse: collapse; margin: 1.5em 0; border: 1px solid rgba(26,58,42,0.3);"><thead>
+<tr><th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">模式</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">触发场景</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">从零开始</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">“我想做一个游戏”</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">走完整设计流程</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">专项咨询</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">“怎么设计难度曲线”</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">调用对应专项知识</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">诊断修复</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">“玩家反馈太难了”</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">定位问题 → 给方案</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">评审优化</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">“帮我看看这个设计”</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">用原理体系做 review</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">需要深入某个专项时，22 个 reference 随时可加载。</p><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">第三步：安装完成</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">把文件夹放到 <code style="font-size: 90%; color: #1A3A2A; background: rgba(26,58,42,0.1); padding: 3px 6px; border-radius: 4px; font-family: 'Source Code Pro', monospace;">~/.claude/skills/game-design/</code> 目录下，就完成了。</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">下次你说&quot;帮我设计一个游戏&quot;或者&quot;这个难度曲线怎么调&quot;，这个 Skill 就会被触发。Claude Code 瞬间变成一个读过《游戏设计的100个原理》的专业游戏设计师。</p><hr style="height: 1px; border: none; margin: 2.5em auto; background: linear-gradient(to right, rgba(26,58,42,0), rgba(26,58,42,0.5), rgba(26,58,42,0)); width: 80%; text-align: center; color: #1A3A2A; font-size: 1.2em;"><h2 style="margin: 2em 0 0.75em 0px; padding: 0px 0px 0.5em 12px; border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4); font-size: 21px; font-weight: bold; line-height: 1.2; color: #1A3A2A; letter-spacing: 0.1em; font-family: 'KaiTi', 'STKaiti', 'SimSun', serif;">三、Agent Team 实战：设计《枢纽：天下之道》</h2><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">有了游戏设计的 Skill，接下来是实战。我选了施展老师的《枢纽：3000年的中国》作为游戏素材——这本书用&quot;多元互构&quot;的视角重新解读中国历史，本身就是一个绝佳的策略游戏素材。</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">同样，《枢纽》也通过 pdf2skills 解析为了 Skill，生成了 <strong style="color: #E8594A; font-weight: bold;">9 个分析框架</strong>：</p><table style="width: 100%; border-collapse: collapse; margin: 1.5em 0; border: 1px solid rgba(26,58,42,0.3);"><thead>
+<tr><th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">Skill</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">cognitive-blueprint-framework</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">认知蓝图如何塑造感知</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">geographic-constraint-analysis</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">地理因素作为约束而非决定论</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">geopolitics-empire-analysis</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">大国行为的双层国际秩序模型</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">historical-evaluation-framework</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">历史人物/事件的双重评价框架</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">development-constraints-analysis</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">制造业主导发展的约束分析</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">legal-economic-systems-analysis</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">普通法与大陆法的经济影响比较</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">paradigm-shift-mechanism</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">范式转换的机制分析</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">carbon-capability-analysis</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">碳排放谈判的杠杆分析</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">document-header-identification</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">文档元数据提取</td>
+</tr>
+</tbody>
+</table>
+<h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">阶段一：并行情报收集</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">我提出需求后，Claude Code 立刻启动了 <strong style="color: #E8594A; font-weight: bold;">3 个 Agent 并行工作</strong>：</p><table style="width: 100%; border-collapse: collapse; margin: 1.5em 0; border: 1px solid rgba(26,58,42,0.3);"><thead>
+<tr><th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">Agent</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">任务</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">产出</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">EPUB 解析</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">提取《枢纽》书籍内容</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">七大子区域、四轮大循环、核心论点</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Game Design Skill</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">分析游戏设计框架</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">8 阶段设计流程、22 个专项模块</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">原理参考</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">整理 100 个游戏设计原理</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Hick 定律、心流框架、Fitts 定律等</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">三个 Agent 各干各的，互不等待，几分钟内素材全部到位。</p><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">阶段二：完整设计文档</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">三个 Agent 交卷后，Claude Code 综合所有素材走完 <strong style="color: #E8594A; font-weight: bold;">8 阶段设计流程</strong>：</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><figure style="margin: 1.5em 0;; font-size: 16px">
+      <img src="images/design-process.png" alt="设计全过程" style="max-width: 100%; margin: 1.5em auto; display: block; border: 8px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" class="rich_pages wxw-img" />
+      <figcaption style="text-align: center; font-size: 0.9em; color: #666; font-family: 'KaiTi', 'STKaiti', serif;"><span style="visibility: visible;">设计全过程</span></figcaption>
+    </figure></p><ol style="list-style: none; padding: 0; margin: 1em 0; font-size: 16px;"><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">1. <strong style="color: #E8594A; font-weight: bold;">概念定义</strong> — 三根支柱：经略/博弈/演化</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">2. <strong style="color: #E8594A; font-weight: bold;">核心循环</strong> — 观察→权衡→决策→连锁反应（3 分钟历史决策循环）</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">3. <strong style="color: #E8594A; font-weight: bold;">机制平衡</strong> — 五大空间互为条件、四轮历史大循环、过渡走廊</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">4. <strong style="color: #E8594A; font-weight: bold;">关卡体验</strong> — 沙盒+转型点混合结构、7-10 分钟节奏</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">5. <strong style="color: #E8594A; font-weight: bold;">视觉交互</strong> — 水墨风、Hick 定律（每次最多 3 选项）、Fitts 定律（底部大按钮）</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">6. <strong style="color: #E8594A; font-weight: bold;">玩家心理</strong> — 打破&quot;中原=中国&quot;的确认偏差，通过玩传达&quot;多元共生&gt;单一统治&quot;</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">7. <strong style="color: #E8594A; font-weight: bold;">结局系统</strong> — 5 种结局，最佳结局&quot;天下枢纽&quot;直接呼应书的核心论点</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">8. <strong style="color: #E8594A; font-weight: bold;">技术方案</strong> — 单文件 HTML，浏览器即玩</li></ol><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">阶段三：拍板</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">设计文档出来后，我看了一遍——觉得方向很好，游戏的核心机制完美契合了书的论点。</p><blockquote style="font-style: normal; padding: 0.5em 1em; border-left: 4px solid #1A3A2A; color: #666; background: rgba(26,58,42, 0.03); margin: 1.2em 0;"><p style="margin: 0; color: #666; line-height: 2; text-indent: 0;; font-size: 16px">“我觉得你设计得很好啊！就按照你设计的，指挥的 agent team 干吧！进仓刺激好玩儿，又有知识趣味，靠你了啊。”</p></blockquote>
+<h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">阶段四：并行实现</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">Claude Code 再次启动 <strong style="color: #E8594A; font-weight: bold;">3 个内容 Agent</strong>，同时自己写核心引擎：</p><table style="width: 100%; border-collapse: collapse; margin: 1.5em 0; border: 1px solid rgba(26,58,42,0.3);"><thead>
+<tr><th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">并行任务</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">负责人</th>
+<th style="background: linear-gradient(to bottom, rgba(26,58,42,0.15), rgba(26,58,42,0.05)); padding: 0.8em; text-align: left; font-weight: bold; border-bottom: 2px solid rgba(26,58,42,0.5);; font-size: 16px">产出</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Era 1 事件（商周~秦汉）</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Agent (Sonnet)</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">8+1 个历史事件</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Era 2 事件（汉~唐）</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Agent (Sonnet)</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">8+1 个历史事件</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Era 3-4 事件（宋~今）</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Agent (Sonnet)</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">16+2 个历史事件</td>
+</tr>
+<tr><td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">游戏引擎 + UI + 全部集成</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">Claude Code 自己</td>
+<td style="padding: 0.8em; border-bottom: 1px solid rgba(26,58,42,0.1);; font-size: 16px">828 行完整游戏</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">最终产出：一个完整的单文件 HTML 游戏。</p><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">游戏亮点</h3><ul style="list-style: none; padding: 0; margin: 1em 0; font-size: 16px;"><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• <strong style="color: #E8594A; font-weight: bold;">七大空间面板</strong>：中原、草原、西域、过渡地带、高原、西南、海洋，各有兴/武/文/商四维属性</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• <strong style="color: #E8594A; font-weight: bold;">SVG 动态地图</strong>：区域节点和连接线实时反映状态变化</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• <strong style="color: #E8594A; font-weight: bold;">历史事件卡片</strong>：每个事件配有历史引文和三个决策选项</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• <strong style="color: #E8594A; font-weight: bold;">水墨风 UI</strong>：金色主题 + 楷体字 + 渐变背景，完整的东方美学</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• <strong style="color: #E8594A; font-weight: bold;">多结局系统</strong>：你的每一个决策都在塑造&quot;何谓中国&quot;的答案</li></ul><hr style="height: 1px; border: none; margin: 2.5em auto; background: linear-gradient(to right, rgba(26,58,42,0), rgba(26,58,42,0.5), rgba(26,58,42,0)); width: 80%; text-align: center; color: #1A3A2A; font-size: 1.2em;"><h2 style="margin: 2em 0 0.75em 0px; padding: 0px 0px 0.5em 12px; border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4); font-size: 21px; font-weight: bold; line-height: 1.2; color: #1A3A2A; letter-spacing: 0.1em; font-family: 'KaiTi', 'STKaiti', 'SimSun', serif;">四、拿走即用：游戏设计 Skill 下载</h2><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">我把整合好的游戏设计 Skill 主文件发布到了 GitHub Gist，方便大家直接使用：</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><strong style="color: #E8594A; font-weight: bold;">Skill 在线地址：</strong>
+<a href="https://gist.github.com/OrangeViolin/53ad898cdbc8734d8bb5c6a6ddf5cec4" style="color: #1A3A2A; text-decoration: none; border-bottom: 1px solid rgba(26,58,42,0.3);">https://gist.github.com/OrangeViolin/53ad898cdbc8734d8bb5c6a6ddf5cec4</a></p><h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">快速安装</h3><pre style="background: #faf8f5; border-radius: 8px; padding: 1.2em; margin: 1.5em 0; overflow-x: auto; font-size: 14px; line-height: 1.5; font-family: 'Source Code Pro', monospace; border-top: 3px solid #1A3A2A; box-shadow: 0 2px 8px rgba(26,58,42, 0.1);"><code class="hljs language-bash" style="background: none; padding: 0; font-family: 'Source Code Pro', monospace; font-size: 14px; color: #333; line-height: 1.5;"><span class="hljs-comment"># 1. 创建目录</span>
+<span class="hljs-built_in">mkdir</span> -p ~/.claude/skills/game-design
+
+<span class="hljs-comment"># 2. 下载 skill.md</span>
+curl -L https://gist.githubusercontent.com/OrangeViolin/53ad898cdbc8734d8bb5c6a6ddf5cec4/raw/skill.md -o ~/.claude/skills/game-design/skill.md
+
+<span class="hljs-comment"># 3. 完成！对 Claude Code 说&quot;帮我设计一个游戏&quot;即可</span>
+</code></pre>
+<h3 style="padding: 0px 0px 0.4em 12px; font-size: 19px; line-height: 1.6; margin: 2em 0 0.75em; font-weight: 600; color: #1A3A2A; text-shadow: 1px 1px 1px rgba(255,255,255,0.7); border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4);">使用方式</h3><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">装好后，你可以这样和 Claude Code 对话：</p><ul style="list-style: none; padding: 0; margin: 1em 0; font-size: 16px;"><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• “帮我设计一个 roguelike 游戏”→ 触发完整设计流程</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• “这个关卡难度曲线怎么调？” → 触发心流框架 + 动态难度专项知识</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• “玩家反馈界面太复杂了” → 触发 Hick 定律 + 视觉引导诊断</li><li style="margin: 0.5em 0; padding: 0; line-height: 1.8; font-size: 16px;">• “帮我 review 这个游戏设计文档” → 触发评审模式，用 100 个原理做检查</li></ul><hr style="height: 1px; border: none; margin: 2.5em auto; background: linear-gradient(to right, rgba(26,58,42,0), rgba(26,58,42,0.5), rgba(26,58,42,0)); width: 80%; text-align: center; color: #1A3A2A; font-size: 1.2em;"><h2 style="margin: 2em 0 0.75em 0px; padding: 0px 0px 0.5em 12px; border-left: 4px solid #1A3A2A; border-bottom: 1px dashed rgba(26,58,42,0.4); font-size: 21px; font-weight: bold; line-height: 1.2; color: #1A3A2A; letter-spacing: 0.1em; font-family: 'KaiTi', 'STKaiti', 'SimSun', serif;">写在最后</h2><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">这个实验最让我兴奋的不是游戏本身，而是整个工作流：</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><strong style="color: #E8594A; font-weight: bold;">一本书 → 一套 Skill → 一个大师级助手 → 一个完整作品</strong></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><a href="https://pdf2skills.memect.cn/" style="color: #1A3A2A; text-decoration: none; border-bottom: 1px solid rgba(26,58,42,0.3);">pdf2skills.memect.cn</a> 把&quot;读书&quot;这件事变成了&quot;装备升级&quot;。每上传一本书，你的 Claude Code 就多一项专业技能。</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">而 Claude Code 的 Agent Team 机制，让你可以像项目经理一样指挥多个 Agent 并行工作——一个去解析书、一个去做设计、一个去写代码、一个去填内容。<strong style="color: #E8594A; font-weight: bold;">不是你帮 AI 干活，是 AI 帮你组建了一个团队。</strong></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">试试看？把你书架上那本落灰的专业书扔进 pdf2skills，给你的 Claude Code 装上新技能，然后说一句：</p><blockquote style="font-style: normal; padding: 0.5em 1em; border-left: 4px solid #1A3A2A; color: #666; background: rgba(26,58,42, 0.03); margin: 1.2em 0;"><p style="margin: 0; color: #666; line-height: 2; text-indent: 0;; font-size: 16px">“帮我设计一个游戏。”</p></blockquote>
+<p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;"><strong style="color: #E8594A; font-weight: bold;">《枢纽：天下之道》在线试玩：</strong> <a href="https://orangeviolin.github.io/pivot-game/" style="color: #1A3A2A; text-decoration: none; border-bottom: 1px solid rgba(26,58,42,0.3);">https://orangeviolin.github.io/pivot-game/</a></p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">游戏目前还是初版，欢迎大家体验后提建议，我会持续用 Claude Code 迭代优化。</p><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">感兴趣的朋友，可以加我微信，备注 <strong style="color: #E8594A; font-weight: bold;">pdf2app</strong>，拉你进产品群一起交流玩耍。</p><hr style="height: 1px; border: none; margin: 2.5em auto; background: linear-gradient(to right, rgba(26,58,42,0), rgba(26,58,42,0.5), rgba(26,58,42,0)); width: 80%; text-align: center; color: #1A3A2A; font-size: 1.2em;"><p style="margin: 1.2em 0; letter-spacing: 0.1em; color: #333; text-align: justify; line-height: 2; font-size: 16px;">本文涉及的游戏仅为个人学习与娱乐目的，无任何商业用途。《游戏设计的100个原理》(Wendy Despain) 和《枢纽：3000年的中国》(施展) 两本书均已购买纸质版。</p></section>
+    </div>
+    <script>
+        // 自动选中内容
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const content = document.querySelector('.content');
+                if (content) {
+                    const range = document.createRange();
+                    range.selectNodeContents(content);
+                    const selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
+        

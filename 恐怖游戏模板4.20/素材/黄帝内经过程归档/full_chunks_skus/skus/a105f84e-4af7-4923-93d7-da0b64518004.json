@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "a105f84e-4af7-4923-93d7-da0b64518004",
+    "name": "胃脘痈诊断与卧不安、不得偃仰病机",
+    "source_ref": {
+      "chunk_id": "chunk_0019",
+      "book_index": 0,
+      "snippet": "诊此者当候胃脉，其脉当沉细，沉细者气逆...故胃脘为痈也。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "胃脘痈患者",
+      "卧不安患者",
+      "不得偃仰患者"
+    ],
+    "prerequisites": [
+      "脉诊条件",
+      "询问睡眠与体位习惯"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (疑似胃脘痈 OR 睡眠障碍 OR 不能仰卧) THEN (应用对应诊断逻辑)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 胃脘痈诊断法：\n   - 步骤1：检查胃脉（跌阳脉）。\n   - 步骤2：脉象特征应为“沉细”。\n   - 步骤3：病机分析——沉细表示气逆；气逆则人迎脉（颈动脉）甚盛跳动；甚盛表示有热。\n   - 步骤4：结论——人迎是胃脉，气逆且盛，导致热聚结在胃口而不得散发，形成胃脘痈。\n\n2. 卧不安（睡眠不安宁）病机：\n   - 原因：五脏有所损伤，或情绪过于偏颇（情有所倚）。\n   - 机理：如果不能消除这种原因（悬其病），睡眠就不能安宁。\n\n3. 不得偃仰（不能仰卧）病机：\n   - 生理基础：肺者脏之盖也（肺脏覆盖各器官）。\n   - 病机：肺气盛则脉大（络脉胀大）。\n   - 结果：肺络胀大导致不能仰卧。",
+    "variables": [
+      {
+        "name": "胃脉",
+        "type": "Pulse",
+        "description": "指跌阳脉，足背部动脉"
+      },
+      {
+        "name": "人迎脉",
+        "type": "Pulse",
+        "description": "颈部动脉，反映胃气状况"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis",
+    "result_template": "确诊胃脘痈，或解释卧不安与不得偃仰的内在病机"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医诊断学",
+      "脉诊",
+      "病因病机"
+    ],
+    "importance": "high",
+    "source_section": "病能论篇第四十六"
+  },
+  "schema_explanation": "涵盖了胃脘痈的特定脉诊逻辑以及睡眠和体位障碍的脏腑病机分析。"
+}

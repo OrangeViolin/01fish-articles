@@ -1,0 +1,32 @@
+---
+id: chunk_0149
+title: and an Illustration of T-Squares (Part 3) (Part 1)
+---
+
+### Profile: Agatha Christie
+
+‘Agatha Christie has given more pleasure in bed than any other woman.’
+
+Nancy Banks-Smith
+
+Astrology students sometimes like to divide a horoscope interpretation into areas such as work, relationships, money, health, etc. While this can be done, the reality is that a particular characteristic of a person will not be confined to only one area of life. A theme will work through the life on many levels and each will inform upon the other. Also, anything major concerning the person’s life (and their relationships, health and work are usually major life areas) usually encapsulates the psychology of the whole chart and is not merely contained within a few houses. Concentrating on the area of work or vocation, let’s take an example of someone whose work is pretty well known, the late writer Agatha Christie, to see the extent to which the whole chart is implicated.
+
+Agatha⁸ was the author of 77 detective novels, several books of short stories, six romantic stories under the pseudonym Mary Westmacott, several plays (including The Mousetrap, which is the world’s longest-running play), an autobiography and a book of poems. She is outstanding not for what she wrote, or even for the amount that she wrote, but for the fact that she has outsold every other novelist – ever. Creator of such characters as Hercule Poirot and Miss Marple, her books have literally sold in their billions and countless film and TV adaptations have been made from them. Agatha was not a thriller-writer; her main genre, and the one in which she excelled, was cosy crime. The cosy mystery has no blood, no gore, no gruesome details. The characters tend to be stereotypical and thus comfortingly familiar. The morality is old-fashioned – there are goodies and baddies and justice always conquers in the end. The success of the cosy crime novel surely lies in its capacity to paint a comforting and reassuring (albeit quite false) world of order and fairness. Precisely the kind of world that someone with the Moon in Libra might need to believe in.
+
+Given the popularity and abundance of Agatha’s output, the fact that she was a writer should be overwhelmingly obvious from her whole chart, and it is. While Agatha’s detective stories were surely much more than ‘work’ for her (perhaps a soul’s purpose, a personal form of therapy, an outlet for her unconscious and other issues), let’s remind ourselves of the usual significators we might be looking for in terms of work and writing. The houses to associate with work are the Second, Sixth and Tenth, and the house to associate with writing is the Third House. The planets most associated with writing are Mercury and the Moon. The sign to associate with writing is principally Gemini. The Ninth House and Jupiter are also associated with publishing. And the significators for the fact that the bulk of her work dealt with crime of one sort or another? Criminal activities, notably theft, come mostly under the umbrella of Mercury. Mars can be associated with violence and the thief also tends to have a prominent Mars because speed and daring are always a requirement in any theft. Pluto can be associated with murder. Scorpio is the sign, and Neptune and Pluto the planets, that are associated with mystery. Turning to Agatha’s chart we find:
+
+With Virgo rising, Mercury is the chart ruler and it also gains prominence by being the Sun ruler as well. The planet is placed in the Second House, which describes the source of an individual’s income. Note that, while Mercury is a planet to associate with writing, it also embraces all other communicative activities and so, on its own, Mercury here might describe some other more common Mercurial occupation such as secretarial duties, commerce or work in transport. It probably is descriptive of someone who values education, reading, communicating and corresponding with others, provided that such communication is harmonious (Libra), but the occupational possibilities are many. Because Mercury is placed in Libra, Agatha might have earned her wages through ‘balancing the books’; she might have become a book-keeper. The abundance of possibilities explains why the whole chart has to be studied.
+
+Venus, ruler of the MC (one’s vocation), is placed in the Third House of writing in Scorpio – the sign to associate with mystery, detection and, arguably, murder. Venus is also semi-square Mars. As Libra is on the Third House cusp, Venus is also the ruler of the Third House.
+
+There are two planets (Neptune conjunct Pluto) and the North Node in the Tenth House of vocation and they are all placed in Gemini, which is the zodiac sign most associated with writing. Pluto is the significator of the biggest taboo – murder – and thus a career about imaginary murder (with the input of Neptune) and, it has to be said, idealizing murder (refining it, taking the act very far from its hideous reality), is well-shown. Indeed Agatha’s murder stories have become a source of escapism for the public through film and TV. Neptune and Pluto were conjunct in Gemini for decades but will not routinely appear in the Tenth House of vocation for the majority of people born during the period. One might argue that Agatha’s work has endured so well because she ‘spoke’ for her generation and because her work embodies a particular time in English history.
+
+The Sixth House is the house most associated with work. A ruler of the Sixth House (Uranus) is in Agatha’s Third House of writing. (The Third House is also the house of siblings and it was Agatha’s sister who first persuaded her to have a go at writing.)
+
+Mercury gains further prominence by the tight semi-square aspect it makes to the Ascendant. Had Agatha been born many minutes earlier or later in the day, this aspect would not be present; it is very personal to her. Mercury is also worthy of interest because, other than this semi-square, it is unaspected.
+
+The Sun in Virgo is tightly square Mars and the Moon is widely so. Therefore, Agatha’s writing would provide a socially acceptable way of expressing the potential violence of these aspects. It is a great aspect for a criminal, although of course most people with it are not criminals.
+
+![](../Images/image-M12E0EDU.jpg)
+
+Agatha Christie:15 September 1890, 4 a.m. GMT, Torquay, England (50N28, 3W30)

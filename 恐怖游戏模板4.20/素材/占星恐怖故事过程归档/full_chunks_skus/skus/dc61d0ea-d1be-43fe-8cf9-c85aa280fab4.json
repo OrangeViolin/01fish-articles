@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "uuid": "dc61d0ea-d1be-43fe-8cf9-c85aa280fab4",
+    "name": "太阳落入第十二宫的解读",
+    "source_ref": {
+      "chunk_id": "chunk_0173",
+      "book_index": 0,
+      "snippet": "The giving of the self to the collective is the theme..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星盘",
+      "太阳",
+      "第十二宫"
+    ],
+    "prerequisites": [
+      "行星位于第十二宫",
+      "确认宫位系统划分"
+    ],
+    "constraints": [
+      "需结合整体星盘解读，排除其他行星的强烈干扰"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星位置 = 太阳 AND 落入宫位 = 第十二宫) THEN 应用此解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题定义：将自我奉献给集体。\n2. 行为角色分析：\n   - 角色 A：成为“王座背后的掌权者”，在幕后工作（例如：电视公司的灯光工程师）。\n   - 角色 B：成为世界领袖（许多世界领袖有此配置）。\n   - 领导代价：意味着必须牺牲个人生活的某些方面，即“自我牺牲”和“奉献自我”。\n3. 心理历史与情感需求：\n   - 常有被忽视的感觉，特别是被父亲忽视。\n   - 个体通常未察觉自己对认可和声望的需求。\n4. “秘密敌人”识别（内在冲突）：\n   - 定义：秘密敌人即潜藏的自我或内在声音。\n   - 内在对话内容：声称“没人会看到你”、“你会被忽视”。\n   - 行为反应路径：基于上述声音，个体通常会选择两条路径之一：\n     * 路径 1：决定留在幕后工作。\n     * 路径 2：全力以赴寻求关注。\n5. 活力时刻：在黄昏时刻感到最有活力。",
+    "variables": [
+      {
+        "name": "Sun_Position",
+        "type": "String",
+        "description": "太阳在星盘中的位置"
+      },
+      {
+        "name": "House_System",
+        "type": "String",
+        "description": "使用的宫位系统"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "分析个体的奉献方式、潜在的牺牲、被忽视的情结及其对幕后或台前生活的选择倾向。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "心理占星"
+    ],
+    "importance": "high",
+    "planet": "Sun",
+    "house": "12th"
+  },
+  "schema_explanation": "添加 'planet' 和 'house' 字段以便于在占星知识库中快速检索特定配置。"
+}

@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "uuid": "156778e0-ed65-4ef2-935d-5e0fab2e3dc8",
+    "name": "冥王星的神话原型与季节循环象征",
+    "source_ref": {
+      "chunk_id": "chunk_0098",
+      "book_index": 0,
+      "snippet": "Persephone ate a pomegranate... she should spend two-thirds of the year above ground."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "冥王星神话",
+      "冥王星占星含义",
+      "Persephone (Persephone)",
+      "Hades (Pluto)"
+    ],
+    "prerequisites": [
+      "希腊神话基础",
+      "罗马神话对应关系"
+    ],
+    "constraints": [
+      "神话解释侧重于心理学象征而非单纯的故事叙述"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读冥王星的象征意义或分析其与季节/周期的关系) THEN (参考以下神话逻辑)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. **神格身份与词源**：\n   - 希腊名：Hades（哈迪斯），掌管冥界。\n   - 罗马名：Pluto（普鲁托），意为“富者”，源于地下埋藏的珍贵矿物、金属及有机物质。\n   - 别名：Dis（拉丁语意为富有）。\n   - 心理学关联：与前缀“dis-”的词汇相关（如Discharge释放, Dismiss解雇/摒弃, Distance距离），象征消除、远离或不可触及。\n\n2. **冥界统治**：\n   - 宇宙三分：推翻Kronos后，三兄弟抽签——Zeus（宙斯）掌管天空，Poseidon（波塞冬）掌管海洋，Hades掌管冥界。\n   - 冥界结构：\n     - 普通灵魂等待审判之地。\n     - 英雄去往Elysian Fields（极乐世界）。\n     - 作恶者去往Tartarus（塔耳塔洛斯）。\n   - 守护者：三头犬Cerberus（刻耳柏洛斯）防止灵魂离开。\n   - 隐身特性：Hades佩戴独眼巨人赠予的隐身盔，永远在冥界隐形，极少来到地面。\n\n3. **Persephone神话与季节象征**：\n   - 绑架情节：Hades想要迎娶侄女Persephone（宙斯与Demeter之女），遭Demeter拒绝。Hades趁Persephone采花时，制造一朵水仙花，趁机将其掳走。\n   - 共谋隐喻：宙斯对女儿的绑架负有共谋责任，象征高层权力（宙斯）往往与地下势力（冥王）勾结（如现实中的政客与黑手党）。\n   - 永恒羁绊：Persephone在冥界吃下石榴（象征生育力及隐藏种子的冬季），使她与Hades的结合无法解除。\n   - 季节分配协议：最终达成协议，Persephone每年三分之二时间在地面与Demeter在一起，三分之一时间在冥界与Hades在一起。\n   - 象征意义：这一比例精确对应季节——冬季约占一年三分之一（无果实生长），春夏两季占三分之二。",
+    "variables": [
+      {
+        "name": "Persephone_Cycle_Ratio",
+        "type": "Fraction",
+        "description": "地上2/3，地下1/3，象征季节更替"
+      },
+      {
+        "name": "Pomegranate_Symbolism",
+        "type": "Concept",
+        "description": "生育力与隐藏的种子，象征地下世界或冬天的属性"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "理解冥王星代表的‘隐形’、‘财富’、‘地下势力’以及‘季节/周期性回归’的本质"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "神话学",
+      "原型心理学",
+      "象征主义"
+    ],
+    "importance": "high",
+    "key_archetype": "The Abductor / The Ruler of the Underworld"
+  },
+  "schema_explanation": "添加key_archetype以明确冥王星在心理层面的核心角色，有助于理解其在占星学中的‘地下’与‘转化’含义。"
+}

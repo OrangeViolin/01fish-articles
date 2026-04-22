@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "uuid": "83796125-880c-4fda-a23d-b5aafca24c58",
+    "name": "热病五十九俞治疗法",
+    "source_ref": {
+      "chunk_id": "chunk_0021",
+      "book_index": 0,
+      "snippet": "治热病五十九俞...头上五行行五者，以越诸阳之热逆也。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "热病",
+      "高热",
+      "脏腑热盛"
+    ],
+    "prerequisites": [
+      "诊断为热病",
+      "区分热邪所在部位"
+    ],
+    "constraints": [
+      "需针对不同部位的热邪选穴",
+      "以泻热为主"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 患者患有热病（发热、烦躁等） THEN 选取五十九俞中的相应穴位进行泻热"
+  },
+  "core_logic": {
+    "logic_type": "Therapeutic_Protocol",
+    "execution_body": "1. 头部诸阳之热（25穴）：\n   - 穴位：头上五行，行五者。\n   - 作用：以越诸阳之热逆。\n\n2. 胸中之热（8穴）：\n   - 穴位：大杼、膺俞（中府）、缺盆、背俞（风门）。\n   - 作用：以泻胸中之热。\n\n3. 胃中之热（8穴）：\n   - 穴位：气街、三里、巨虚上廉、巨虚下廉。\n   - 作用：以泻胃中之热。\n\n4. 四肢之热（8穴）：\n   - 穴位：云门、髃骨、委中、髓空。\n   - 作用：以泻四肢之热。\n\n5. 五脏之热（10穴）：\n   - 穴位：五脏俞傍五（每一脏俞之旁，各有一穴，即肺俞、心俞、肝俞、脾俞、肾俞之旁）。\n   - 作用：以泻五脏之热。\n\n6. 总计：凡此五十九穴者，皆热之左右（热邪所经过和聚集之处）。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Treatment_Plan",
+    "result_template": "根据热邪部位（头、胸、胃、四肢、脏）选取对应组别的穴位"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "热病",
+      "针灸选穴",
+      "治则治法"
+    ],
+    "importance": "high",
+    "source_chapter": "水热穴论篇第六十一"
+  },
+  "schema_explanation": "将59个穴位按解剖和功能区域分为5组，便于临床针对热邪部位精准选穴"
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "ea4ad89e-4488-4a45-9329-7a793eb0a065",
+    "name": "水星与青春特质",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Similarly we tend to take a benign view of youth and overlook some degree of youthful mischief-making."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "青春特质"
+    ],
+    "prerequisites": [
+      "理解赫尔墨斯神话"
+    ],
+    "constraints": [
+      "象征性特质"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析青春特质和资源fulness) THEN 参考水星特质"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星与青春特质的关联：\n1. 赫尔墨斯在众神中的人气：\n   - 尽管顽皮、偷窃和恶作剧\n   - 足智多谋和能够与任何人交谈、去任何地方的能力\n   - 使他成为最有价值的盟友\n2. 解决问题的能力：\n   - 一次又一次帮助众神摆脱各种困境\n   - 正如足智多谋和清晰思维（横向思维）帮助我们摆脱困境\n3. 受欢迎的另一原因：\n   - 不太把自己或生活当真\n   - 轻松、有趣、年轻\n4. 对青春的态度：\n   - 我们倾向于对青春持宽容态度\n   - 忽略一定程度的青春恶作剧",
+    "variables": [
+      {
+        "name": "青春特质",
+        "type": "特质集合",
+        "description": "轻松、有趣、足智多谋、恶作剧"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "理解水星代表的青春特质和问题解决能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "原型分析"
+    ],
+    "importance": "medium",
+    "source_section": "Youth"
+  },
+  "schema_explanation": "青春特质是水星原型的重要组成部分"
+}

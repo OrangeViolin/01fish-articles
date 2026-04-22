@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "e45c472b-ec65-42b0-81b7-3bf83ba0a148",
+    "name": "狮子座象征体系与特征分析",
+    "source_ref": {
+      "chunk_id": "chunk_0144",
+      "book_index": 0,
+      "snippet": "In the animal kingdom, Leo is most obviously reminiscent of the large wild cats..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星学中的狮子座人群",
+      "星盘中具有显著狮子座特质的人"
+    ],
+    "prerequisites": [
+      "确认星盘中狮子座的行星分布（如太阳、月亮、上升等）"
+    ],
+    "constraints": [
+      "不适用于无狮子座影响力的星盘解读",
+      "个体差异可能使某些特征表现不明显"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星盘中存在狮子座行星配置 OR 需解读狮子座原型特质) THEN 应用此特征分析模型"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **动物界象征关联**:\n   - **主要联想**: 最明显地让人联想到大型野生猫科动物，尤其是狮子。\n   - **皇室关联**: 也可与皇室相关的动物联系在一起，例如天鹅绝对属于狮子座特质，孔雀也可能属于此类。\n\n2. **色彩、品味与风格特征**:\n   - **自我认同**: 此类人可能对自己的品味、外貌或家居感到自豪。\n   - **色彩偏好**: 可能喜欢强烈的色彩表达，特别是皇室蓝以及明亮、强烈或暖色调。\n   - **材质偏好**: 有时喜欢金色、浮华和炫耀的风格。\n   - **风格需求**: 经常需要创造个人化和独特的风格。\n   - **心理需求**: 即使是更内向、低调的类型，通常也有给人留下深刻印象的需求。\n   - **心理根源**: 有时过于夸张的狮子座风格可以追溯到诸如土星在狮子座这样的行星配置：个体可能潜意识里害怕被忽视。\n\n3. **身体部位关联**:\n   - **主要器官**: 心脏是与狮子座相关的主要器官。\n   - **次要部位**: 脊柱和上背部也可能在其管辖范围内。\n   - **象征意义**: 鉴于狮子座非常关注荣誉、自豪和正直，这种与背部的传统联系不足为奇。\n\n4. **生活方式与人际关系**:\n   - **健康风险**: 放纵和富裕的生活往往是狮子座类型的败笔。\n   - **对待儿童**: 狮子座类型自己就像巨大的孩子，通常非常喜欢孩子，但自己很少有孩子。",
+    "variables": [
+      {
+        "name": "Saturn_in_Leo",
+        "type": "Astrological_Aspect",
+        "description": "土星位于狮子座的位置，可能导致潜意识里害怕被忽视，从而引发夸张风格"
+      },
+      {
+        "name": "Leo_Planets",
+        "type": "Chart_Configuration",
+        "description": "位于狮子座的行星数量（如第四宫有三颗行星），影响特质强度"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile_Analysis",
+    "result_template": "根据上述象征体系，分析对象表现出[动物象征]、[审美风格偏好]以及[身体/健康关注点]等狮子座特质。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座原型",
+      "狮子座",
+      "医疗占星"
+    ],
+    "importance": "high",
+    "symbolic_archetype": "The King/Queen"
+  },
+  "schema_explanation": "添加了'domain_tags'以区分占星学领域，'symbolic_archetype'用于标识原型的核心本质。"
+}

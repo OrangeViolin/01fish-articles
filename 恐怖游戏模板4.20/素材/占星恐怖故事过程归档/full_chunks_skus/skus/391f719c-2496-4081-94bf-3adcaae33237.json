@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "uuid": "391f719c-2496-4081-94bf-3adcaae33237",
+    "name": "心理咨询导向的占星咨询流程",
+    "source_ref": {
+      "chunk_id": "chunk_0039",
+      "book_index": 0,
+      "snippet": "The astrologer’s job may actually be less about predicting..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "面临职场困境的客户",
+      "与权威人物（如上司、父母）有冲突的客户",
+      "星图中有特定行星配置（如第十宫冥王星）的个体"
+    ],
+    "prerequisites": [
+      "客户的出生星图",
+      "当前行星行进数据（如土星）",
+      "客户对当前处境的主观感受描述"
+    ],
+    "constraints": [
+      "当客户仅要求预测未来而不愿探讨心理根源时可能受限",
+      "不适用于需要紧急医疗或法律干预的危机情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (客户咨询关于权威人物的冲突，例如职场上司压迫感或家庭关系问题) THEN (启动此心理投射分析与赋能流程)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. **识别占星配置**：分析客户星图中的相关行星位置（例如：第十宫的冥王星）以及当前天空中的行进（例如：土星与冥王星合相）。这些配置描述了客户当前的感受和处境。\n2. **解读象征意义**：应用占星知识，将星象与现实生活对应。例如，第十宫指代所有的权威人物，包括父母。通过星象理解客户所面临的压迫感来源。\n3. **探究心理投射**：基于象征意义，向客户提出探索性问题，例如：'你的老板是否让你想起了过去的某个人？' 或 '你以前是否有过类似的感觉？'。\n4. **确认情绪模式**：根据客户的反馈（例如：老板让她想起了严厉的母亲，让她感到像五岁时一样被批评），确认客户将童年时期的无力感和被批评感投射到了当前的权威人物身上。\n5. **赋能与视角转换**：\n   - 指出作为孩子在父母面前无能为力，但作为成年人，现在面对老板处于比面对母亲更强的地位。\n   - 强调当前情况是一个处理和解决'感到被批评和无助'这一心理议题的机会。\n6. **预警与决策支持**：\n   - 告知客户：如果现在不处理这些内心问题，即使更换环境（换工作），未来很可能再次遇到类似的'行李'（baggage）。\n   - 无论是选择辞职还是留下，核心目的是带着尽可能多的觉察去做决定，并为此承担责任。",
+    "variables": [
+      {
+        "name": "natal_chart_planet",
+        "type": "Symbol",
+        "description": "客户本命盘中的行星位置，如第十宫冥王星"
+      },
+      {
+        "name": "transit_planet",
+        "type": "Symbol",
+        "description": "当前行进的行星，如土星"
+      },
+      {
+        "name": "authority_figure",
+        "type": "Person",
+        "description": "现实生活中的权威人物，如老板"
+      },
+      {
+        "name": "projected_parent",
+        "type": "Person",
+        "description": "被投射到现实关系中的早期权威形象，如母亲"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "客户获得对当前冲突的心理洞察，能够区分过去与现在的现实，并在觉察的基础上自主做出职业或生活决策"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理咨询",
+      "占星咨询",
+      "心理投射"
+    ],
+    "importance": "high",
+    "example_case": "Mrs. Bloggs 与上司冲突案"
+  },
+  "schema_explanation": "添加 'example_case' 字段是因为源文本提供了一个非常具体的Mrs. Bloggs案例，这对理解该抽象流程至关重要。"
+}

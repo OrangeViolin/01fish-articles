@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "2ee8550b-f138-4737-9b72-f417aadf035b",
+    "name": "凯龙星占星解读原则",
+    "source_ref": {
+      "chunk_id": "chunk_0059",
+      "book_index": 0,
+      "snippet": "凯龙星象征着那些因为太明显而被我们忽视的‘隐藏’事物。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "凯龙星",
+      "本命盘"
+    ],
+    "prerequisites": [
+      "已确定凯龙星在星盘中的位置"
+    ],
+    "constraints": [
+      "不适用于非占星分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要解读星盘中的凯龙星含义) THEN 应用此象征逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 解读‘隐藏性’：凯龙星象征着那些‘因为太明显而被我们忽视’的事物。正如它在 19 世纪末的照片底片中一直存在但未被注意到一样，在星盘中它代表那些显而易见却被忽略的隐藏因素。\n2. 解读‘微小但强大’：凯龙星直径非常小，仅 111 英里（180 公里）。它描述那些‘因为太小而看似微不足道但实际上强大’的事物。\n3. 解读‘抗拒分类’：凯龙星在天文学上被多次重新分类（曾定义为小行星、彗星、‘行星状天体’），目前仍保持‘双重分类’（彗星 95P 和小行星 2060）。因此，凯龙星在星盘中的含义‘抗拒分类且难以描述’。\n4. 参考天文学特征：凯龙星通常位于土星和天王星之间，但会跨越其他天体的轨道。它拥有一条时隐时现的彗尾，长度可达 186,420 英里（300,000 公里）。",
+    "variables": [
+      {
+        "name": "凯龙星直径",
+        "type": "数值",
+        "description": "111 英里 / 180 公里"
+      },
+      {
+        "name": "彗尾长度",
+        "type": "数值",
+        "description": "最大 186,420 英里 / 300,000 公里"
+      },
+      {
+        "name": "分类状态",
+        "type": "文本",
+        "description": "双重分类：彗星 95P 和小行星 2060"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Insight",
+    "result_template": "识别星盘中看似微不足道或明显但被忽视的领域，这些领域实际上具有强大的影响力或抗拒标准分类。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "凯龙星",
+      "天文象征"
+    ],
+    "importance": "high",
+    "source_author": "Melanie Reinhart (Co-writer)"
+  },
+  "schema_explanation": "添加了 'source_author' 字段，因为文本明确指出部分内容是合著的，且凯龙星部分主要归功于 Melanie Reinhart。"
+}

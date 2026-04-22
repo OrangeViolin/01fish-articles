@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "uuid": "c58801c8-957e-42d7-ad6b-2de33cf119e9",
+    "name": "土星落入第十二宫的心理机制与行为模式",
+    "source_ref": {
+      "chunk_id": "chunk_0174",
+      "book_index": 0,
+      "snippet": "土星落入第十二宫通常表现为对社会苦难的责任感..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中土星位于第十二宫的个体"
+    ],
+    "prerequisites": [
+      "确认土星在第十二宫的位置"
+    ],
+    "constraints": [
+      "不适用于土星位于其他宫位的情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (土星位于第十二宫) THEN 应用此心理与行为分析逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 心理责任感分析：\n   - 个体往往感到对社会上的所有苦难负有责任。\n   - 可能会承担照顾精神病患者或被社会边缘化人群的责任。\n   - 或者仅仅是协助那些需要帮助的人。\n\n2. 投射与自我认知：\n   - 倾向于将他人视为孤独和抑郁的。\n   - 真正的秘密（甚至可能对自己保密）是他们自己的孤立感。\n\n3. 恐惧与防御机制：\n   - 通常存在对混乱、与他人融合、迷失自我或失去控制（如精神疾病）的恐惧。\n   - 这种恐惧可能导致控制行为，试图将混乱拒之门外。\n\n4. 成长与掌控：\n   - 随着时间和个人经验的积累，个体可以成为这些领域的专家（符合土星的特质）。\n\n5. 童年环境与内化规则：\n   - 情况A：童年时期很少有明确的界限和规则，但孩子对环境中隐含的‘应该’（oughts）和‘应当’（shoulds）非常敏感。\n   - 情况B：存在大量游离的愧疚感。\n\n6. 行为表现的二元性：\n   - 表现一：由于愧疚感，难以执行界限并掌握自己的权威。\n   - 表现二：相反的情况，表现出特别的控制欲，理由是为了抵御混乱。\n\n7. 父亲形象的影响：\n   - 这种控制通常不是有意识的。\n   - 父亲往往在幕后操纵个体的心理弦线，即使父亲本人缺席或非常‘隐蔽’。",
+    "variables": [
+      {
+        "name": "土星位置",
+        "type": "astrological_placement",
+        "description": "确认土星位于第十二宫"
+      },
+      {
+        "name": "童年规则清晰度",
+        "type": "categorical",
+        "description": "童年时期界限和规则的明确程度（明确/隐含/缺失）"
+      },
+      {
+        "name": "父亲角色",
+        "type": "role",
+        "description": "父亲在个体生活中的参与度和影响力"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Psychological_Profile",
+    "result_template": "识别出个体的责任感来源、潜在的恐惧（混乱/失控）、愧疚感机制以及父亲形象的潜在影响，判断其行为模式是倾向于被动顺从还是过度控制。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理占星",
+      "土星",
+      "第十二宫"
+    ],
+    "importance": "high",
+    "archetype": "The Taskmaster / The Hermit",
+    "key_themes": [
+      "Guilt",
+      "Boundaries",
+      "Hidden Authority",
+      "Isolation"
+    ]
+  },
+  "schema_explanation": "添加了‘archetype’（原型）和‘key_themes’（关键主题）字段，因为土星在占星学中具有明确的原型特征，且该文本强调了特定的心理主题（如愧疚和界限），这些对于理解该配置至关重要。"
+}

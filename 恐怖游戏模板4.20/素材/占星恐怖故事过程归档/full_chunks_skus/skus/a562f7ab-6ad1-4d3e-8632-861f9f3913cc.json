@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "a562f7ab-6ad1-4d3e-8632-861f9f3913cc",
+    "name": "月亮的事件启动原则",
+    "source_ref": {
+      "chunk_id": "chunk_0065",
+      "book_index": 0,
+      "snippet": "the lunations... make things happen. Lunations trigger the ‘events in waiting’"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "预测占星",
+      "行运分析"
+    ],
+    "prerequisites": [
+      "当前天象",
+      "个人本命星盘"
+    ],
+    "constraints": [
+      "仅当分析事件发生时机时适用"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (预测事件发生时机或分析当前生活动态) THEN (应用月亮启动原则)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. **启动机制**：\n   - 月亮在占星学中扮演发令枪的角色，使事情发生。\n   - 核心概念：月相触发“等待中的事件”使其成为“实际发生的事件”。\n\n2. **关键启动因子**：\n   - **Lunations (月相)**：包括新月和满月。\n   - **Eclipses (食相)**：日食和月食。\n   - **Quarter Moons (四分相)**：程度较轻，但也属于启动因子。\n\n3. **技术执行步骤**：\n   - 研究天空中的行星及其行运。\n   - 观察这些行运行星如何触及个人本命星盘中的因素。\n   - 重点分析月相（新月/满月/食相）对这些本命因素的触发作用。",
+    "variables": [
+      {
+        "name": "Lunations",
+        "type": "Astrological Event",
+        "description": "新月和满月，主要的事件触发器"
+      },
+      {
+        "name": "Eclipses",
+        "type": "Astrological Event",
+        "description": "食相，强有力的启动点"
+      },
+      {
+        "name": "Events in waiting",
+        "type": "Concept",
+        "description": "潜在的可能性，等待月相触发转化为现实"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prediction",
+    "result_template": "特定时间段内潜在事件转化为现实的可能性及具体表现"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "预测占星",
+      "行运",
+      "时机判断"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "添加 'importance: high' 因为这是占星预测中事件定时的核心机制。"
+}

@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "790a78f1-8aa5-4edf-960d-8ebf3db97018",
+    "name": "土星的金属象征（铅）及其在星座中的解读原则",
+    "source_ref": {
+      "chunk_id": "chunk_0161",
+      "book_index": 0,
+      "snippet": "Saturn’s metal is lead... aspects made to and from the planet... more telling than its zodiac sign"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘解读",
+      "时事占星 (Mundane Astrology)",
+      "象征主义研究"
+    ],
+    "prerequisites": [
+      "土星的星座位置",
+      "土星的相位",
+      "土星的宫位"
+    ],
+    "constraints": [
+      "土星在星座停留时间长（2.5年），需区分个人与集体层面"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析土星的象征意义、判断土星在盘中的重要性或解读集体趋势) THEN (应用此逻辑)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Process",
+    "execution_body": "1. **金属象征（铅）特性分析**：\n   - 物理特性：最重、最钝、最不可穿透、导电性最低、延展性最差、最不灵活。\n   - 用途：用于需要高度保护的场所（如放射科医生使用铅围裙防辐射）；用于测量时间（比铅重的同位素金属最终会变成铅，通过矿石中的铅含量推断金属年龄）；曾作为汽油添加剂以减缓发动机燃烧。\n   - 毒性象征：最早的工业疾病——铅中毒（Saturnism），特征为疲劳、头痛和抑郁。\n2. **星座运行周期**：土星在每个星座停留2.5年。\n3. **解读优先级判断**：\n   - 基本原则：土星形成和接受的相位及其宫位位置通常比其黄道星座位置更能说明问题。\n   - 具体表现：星座的确切表现形式会根据这些其他因素巨大变化。\n4. **星座重要性的增强条件**：\n   - 如果土星在星盘中突出（例如落入四宫/角宫之一），则星座位置变得更重要。\n5. **集体层面解读**：\n   - 由于土星在星座停留时间长，它能说明更集体层面发生的事情。\n   - 示例：当土星经过双子座时，社会大众可能讨论教育标准和方法、识字率、语言和语法问题，以及交通系统的故障。",
+    "variables": [
+      {
+        "name": "Saturn_Duration",
+        "type": "Constant",
+        "description": "2.5 years per sign"
+      },
+      {
+        "name": "Saturn_Prominence",
+        "type": "Boolean",
+        "description": "Is Saturn on an angle?"
+      },
+      {
+        "name": "Collective_Themes",
+        "type": "String",
+        "description": "Societal topics based on sign (e.g. Gemini -> Education)"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation_Guideline",
+    "result_template": "确定解读重心（相位/宫位优先于星座），并根据土星当前星座推断社会集体趋势"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "象征主义",
+      "时事占星",
+      "解读原则"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "整合了土星的物质象征（铅）及其在星盘解读中的层级逻辑（相位/宫位 > 星座）和集体意义"
+}

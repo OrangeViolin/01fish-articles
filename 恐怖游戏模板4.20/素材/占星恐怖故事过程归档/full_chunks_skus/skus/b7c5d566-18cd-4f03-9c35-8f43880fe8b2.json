@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "b7c5d566-18cd-4f03-9c35-8f43880fe8b2",
+    "name": "小行星解读方法论与容限度规则",
+    "source_ref": {
+      "chunk_id": "chunk_0019",
+      "book_index": 0,
+      "snippet": "Note that one probably needs to use tight orbs (1 degree), especially with these minor asteroids."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Minor Asteroids (小行星)",
+      "Asteroid Aspects (小行星相位)"
+    ],
+    "prerequisites": [
+      "精确的出生数据",
+      "精确的星历表"
+    ],
+    "constraints": [
+      "仅适用于对特定生活领域有显著影响的小行星（如Arachne）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析小行星的影响 OR 观察小行星形成的相位) THEN 应用此技术流程"
+  },
+  "core_logic": {
+    "logic_type": "Process|Interpretation_Technique",
+    "execution_body": "1. 基本原则：\n   - 个体小行星是非常具体的生活领域的征象星。\n   - 需要大量研究来确定这些具体领域是什么。\n\n2. 技术要求（容限度）：\n   - 必须使用紧容限，通常为1度（tight orbs），尤其是对于这些小行星。\n\n3. 案例解析逻辑（Arachne 阿拉克尼）：\n   - **象征对应**：Arachne与蜘蛛相关联。天蝎座与厕所相关联，通常也与蜘蛛相关联。\n   - **互动分析（人与人）**：如果一个人的土星（责任/限制）在天蝎座正好合相另一个人的Arachne：这象征着该人承担起处理由该小行星所代表的事物（在此例中为移动蜘蛛）的责任。\n   - **行运分析**：如果行运Arachne正好合相本命太阳并刑本命土星：这象征着该主题的激活或凸显。\n   - **世相关联**：特定事件的发行日期（如电影《Arachnophobia》在英国的发行日1999年10月1日）可能发生当太阳和Arachne精确合相时。",
+    "variables": [
+      {
+        "name": "Orb",
+        "type": "Angular_Distance",
+        "description": "容限度，小行星通常需控制在1度以内"
+      },
+      {
+        "name": "Arachne",
+        "type": "Minor_Asteroid",
+        "description": "阿拉克尼小行星，象征蜘蛛及其相关恐惧"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Insight",
+    "result_template": "识别小行星所象征的具体生活领域，并通过精确的相位（1度容限）分析其当前的激活状态或人际互动中的表现。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "卜卦占星",
+      "择时占星",
+      "本命占星"
+    ],
+    "importance": "medium",
+    "precision_requirement": "High (1 degree)"
+  },
+  "schema_explanation": "添加'precision_requirement'字段以强调小行星解读必须使用紧容限的关键技术约束。"
+}

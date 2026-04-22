@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "3a5f7894-f8e4-41a4-a409-663041ab48a1",
+    "name": "水瓶座身体部位与风格关联",
+    "source_ref": {
+      "chunk_id": "chunk_0169",
+      "book_index": 0,
+      "snippet": "The ankles are the main part of the body traditionally associated with Aquarius..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水瓶座健康占星",
+      "水瓶座风格分析",
+      "星盘解读"
+    ],
+    "prerequisites": [
+      "水瓶座基本定位"
+    ],
+    "constraints": [
+      "太阳在水瓶座为落陷位置"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读水瓶座身体关联或风格偏好) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 身体部位关联：\n   - 主要部位：脚踝(ankles)\n   - 扩展范围：膝盖以下至脚的整个腿部\n   - 与狮子座（对宫）管辖心脏相对，水瓶座管辖整个循环系统\n   - 心肌梗死（心脏病发作）和中风常始于腿部血栓\n   - 太阳在水瓶座为落陷(detriment)位置——可能不是最强健的星座\n   - 天王星（守护星）与神经系统相关，可观察到某种神经质或紧张特质\n\n2. 颜色关联：\n   - 电蓝色(Electric blue)\n   - 海蓝宝石色\n   - 绿松石色\n   - 偶尔欣赏鲜艳色彩的点缀\n\n3. 风格偏好：\n   - 喜好非常古老和非常当代的混合\n   - 常倾向于混合两者\n   - 厌恶繁琐装饰(fripperies)\n   - 偏好更朴素、更鲜明的风格\n   - 典型水瓶座着装感常为民族风或至少有些独特\n   - 常混合最新时尚与祖母旧衣和慈善商店好货\n   - 常有中性气质(androgynous quality)，可反映在个人风格中\n   - 中性气质与神话事实相关：乌拉诺斯(Uranus)——当代水瓶座守护星——被阉割\n\n4. 广泛兴趣关联：\n   - 对自然、野生动物和荒野有强烈欣赏\n   - 动物界应与鸟类关联：象征自由，且怀疑许多候鸟通过探测电磁信号导航\n   - 观鸟者常强调此星座\n   - 被天空吸引者：天文学家、占星师、航空业者（空乘、飞行员、空管等）\n\n5. 科技与进步关联：\n   - 与科技和科学关联的星座\n   - 关注进步（如其所见）：通过机器人使人从枯燥任务中解放、使人从疾病中解放\n   - 现实层面：机械使人失业，疾病治疗可能只是症状压制",
+    "variables": [
+      {
+        "name": "解读维度",
+        "type": "enum",
+        "description": "身体/颜色/风格/兴趣"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供水瓶座身体部位、健康倾向、颜色偏好和风格特征的综合解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "医疗占星",
+      "风格分析",
+      "水瓶座"
+    ],
+    "importance": "medium",
+    "association_category": "physical_style"
+  },
+  "schema_explanation": "添加association_category字段以分类身体与风格关联知识"
+}

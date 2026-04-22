@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "4a91b82c-8ca5-49ff-960a-44a4251fe671",
+    "name": "第七宫传统关联与扩展领域",
+    "source_ref": {
+      "chunk_id": "chunk_0137",
+      "book_index": 0,
+      "snippet": "Traditionally, the Seventh is also associated with open enemies, as opposed to the Twelfth House"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "第七宫配置",
+      "上升-下降轴"
+    ],
+    "prerequisites": [
+      "理解宫位传统含义",
+      "识别轴线和相位"
+    ],
+    "constraints": [
+      "公开敌人与第十二宫隐藏敌人需区分"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析敌对关系、法律事务、出生环境或健康议题 THEN 应用第七宫扩展关联"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 公开敌人关联：\n   - 第七宫关联公开敌人，与第十二宫隐藏敌人相对\n   - 婚姻宫也是敌人宫的原因：投射机制使然\n   - 公开或公众敌人包括：对手、世仇、各种竞赛\n   - 历史演变：过去的决斗 → 今日的法律对抗、诉讼和诉讼\n2. 平衡需求：处理伴侣和敌人都需要平衡自身需求与他人需求\n3. 意识成长机会：\n   - 第七宫是提供变得更清醒的机会之宫\n   - 特别是通过一对一相遇学习合作艺术\n4. 父母关系描述：\n   - 有时第七宫描述父母的关系\n   - 这通常是我们所知道的第一个伙伴关系\n   - 因此很可能影响我们自己的关系模式\n5. 死亡门户：\n   - 占星家Manilius称此宫头为'死亡门户'\n   - 实践中发现与此有关联\n   - 行星过运此角度有时'巧合'与特定行星和星座相关的疾病\n6. 健康关联原理：\n   - 第七宫与上升点对冲，上升点描述身体\n   - 作为轴线，一侧的相位自动引发另一侧的相位\n   - 人们常将疾病视为来自'外面'，与个人无关\n7. 出生环境描述：\n   - 上升/下降作为轴线\n   - 第七宫宫头常描述出生时涉及他人的环境\n   - 包括：邻床的人、助产士、产科医生等",
+    "variables": [
+      {
+        "name": "轴线相位",
+        "type": "相位配置",
+        "description": "上升-下降轴上的行星相位"
+      },
+      {
+        "name": "过运行星",
+        "type": "行星",
+        "description": "过运第七宫或下降点的行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供敌对关系、法律事务、家庭传承、出生环境和健康议题的占星解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位含义",
+      "生命历程"
+    ],
+    "importance": "medium",
+    "traditional_rulerships": [
+      "open_enemies",
+      "death_portal",
+      "birth_circumstances"
+    ]
+  },
+  "schema_explanation": "添加traditional_rulerships字段列出传统管辖领域"
+}

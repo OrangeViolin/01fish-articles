@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "abc85779-e1ad-46d1-99e7-4ee28083df52",
+    "name": "虚实病机与成因判定",
+    "source_ref": {
+      "chunk_id": "chunk_0024",
+      "book_index": 0,
+      "snippet": "凡邪气产生的病变，有生于阴的内伤，有生于阳的外因。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人体生理状态",
+      "病理变化"
+    ],
+    "prerequisites": [
+      "了解阴阳概念",
+      "能区分外感与内伤"
+    ],
+    "constraints": [
+      "需结合脉象与症状综合判断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (出现实证或虚证症状) THEN 分析其成因与病机"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 区分病变来源：\n   - 生于阳（外因）：受风雨寒暑侵袭。\n   - 生于阴（内伤）：饮食不节、起居失常、情欲过度、喜怒无恒。\n\n2. 实证（Excess）判定：\n   - 外感实证（风雨）：先客于皮肤 -> 传入孙脉 -> 传入络脉 -> 注入大经脉 -> 血气与邪并客于分腠之间。\n     * 症状：脉象坚大，外表坚实充满，不可按之，按之则痛。\n   - 内伤实证（情志）：喜怒不节 -> 阴气上逆 -> 下虚 -> 阳气走之（凑合）。\n     * 症状：称为阴之生实。\n\n3. 虚证（Deficiency）判定：\n   - 外感虚证（寒湿）：寒湿中人 -> 皮肤不收（急聚） -> 肌肉坚紧 -> 荣血泣（凝涩） -> 卫气去（耗散）。\n     * 症状：称为虚。患者聂辟（怯弱恐惧），气不足。按之则气足以温之，故快然而不痛。\n   - 内伤虚证（情志/饮食）：喜恐则气下，悲则气消 -> 脉虚空 -> 寒饮食 -> 寒气熏满 -> 血泣气去。\n     * 症状：称为阴之生虚。",
+    "variables": [
+      {
+        "name": "脉象",
+        "type": "Symptom",
+        "description": "坚大为实，虚空为虚"
+      },
+      {
+        "name": "按压反应",
+        "type": "Symptom",
+        "description": "按之痛为实，按之快然为虚"
+      },
+      {
+        "name": "病因",
+        "type": "Cause",
+        "description": "风雨寒暑为阳，饮食情志为阴"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis",
+    "result_template": "判定为实证（外感/内伤）或虚证（外感/内伤），明确病机路径。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "病因病机",
+      "调经"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "提取了关于虚实成因及不同致病路径的完整逻辑，涵盖了外感六淫与内伤七情的不同表现。"
+}

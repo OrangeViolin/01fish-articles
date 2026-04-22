@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "ba27b3cb-13ad-4f4e-b932-87eab81d7fae",
+    "name": "空亡月亮的定义与判定规则",
+    "source_ref": {
+      "chunk_id": "chunk_0057",
+      "book_index": 0,
+      "snippet": "The Moon is known as ‘void-of-course’ when it is not going to make a major aspect..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "月亮"
+    ],
+    "prerequisites": [
+      "当前的月亮星座位置",
+      "即将进入的下一个星座",
+      "与其他行星的相位关系"
+    ],
+    "constraints": [
+      "仅考虑入相位，不考虑出相位"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (月亮未形成主要相位且即将换座) THEN 判定为空亡月亮"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 定义条件：当月亮不再与其进入下一个星座之前的任何行星形成“主要相位”时，月亮被称为“空亡”。\n2. 主要相位清单：托勒密相位——合相、对分相、四分相、三分相和六分相。\n3. 相位方向：就相位而言，占星家只对对月亮“入相位”的相位感兴趣，因为“出相位”的相位已经发生了。\n4. 扩展定义（争议）：有些占星家进一步将补十二分相和平行相位包括在内，这显著减少了月亮实际处于空亡的时间量。\n5. 发生频率：由于月亮大约每2.5天改变一次星座，因此每2.5天会有一次不定期的空亡期。",
+    "variables": [
+      {
+        "name": "Applying Aspect",
+        "type": "Aspect",
+        "description": "入相位，即正在形成的相位"
+      },
+      {
+        "name": "Ptolemaic Aspects",
+        "type": "List",
+        "description": "托勒密主要相位：合、对、四、三、六"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Status",
+    "result_template": "确定月亮当前是否处于空亡状态"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "技术规则",
+      "月亮状态"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "明确了空亡月亮的技术性定义，强调只看入相位和托勒密相位"
+}

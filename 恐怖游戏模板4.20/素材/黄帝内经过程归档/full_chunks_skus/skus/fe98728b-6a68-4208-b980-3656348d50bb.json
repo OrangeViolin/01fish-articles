@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "fe98728b-6a68-4208-b980-3656348d50bb",
+    "name": "热病饮食禁忌与遗热机理",
+    "source_ref": {
+      "chunk_id": "chunk_0016",
+      "book_index": 0,
+      "snippet": "病热少愈，食肉则复，多食则遗...热甚而强食之，故有所遗也"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "热病恢复期患者",
+      "高热患者"
+    ],
+    "prerequisites": [
+      "热病已发生或初愈"
+    ],
+    "constraints": [
+      "无特殊禁忌证"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (热病发热严重或初愈) THEN (严格控制饮食)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 遗热（余热不清）机理：\n   - 原因：热甚而强食之（发热重时勉强进食）。\n   - 病机：病虽衰而热有所藏，因谷气相薄，两热（病的余热+新食谷气的热）相合，故有所遗。\n2. 饮食禁忌：\n   - 禁食肉类：病热少愈，食肉则复（复发）。\n   - 禁忌多食：多食则遗（导致余热留滞）。\n3. 遗热治疗：\n   - 原则：视其虚实，调其逆从。\n   - 方法：根据病情虚实，分别给以正治和反治。",
+    "variables": [
+      {
+        "name": "饮食类型",
+        "type": "string",
+        "description": "肉类或谷物"
+      },
+      {
+        "name": "进食时机",
+        "type": "string",
+        "description": "热甚时或少愈时"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Alert|Recommendation",
+    "result_template": "指导热病患者及恢复期患者的饮食管理，防止复发或遗热"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "饮食禁忌",
+      "饮食",
+      "热病"
+    ],
+    "importance": "medium",
+    "source_chapter": "热论篇第三十一"
+  },
+  "schema_explanation": "详细阐述了热病期间因饮食不当导致复发（食复）和遗热的机理，以及具体的饮食禁忌和治疗方法。"
+}

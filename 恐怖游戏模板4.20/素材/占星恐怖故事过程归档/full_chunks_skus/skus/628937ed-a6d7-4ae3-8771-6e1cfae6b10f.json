@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "uuid": "628937ed-a6d7-4ae3-8771-6e1cfae6b10f",
+    "name": "凯龙星的象征意义与多重解读",
+    "source_ref": {
+      "chunk_id": "chunk_0061",
+      "book_index": 0,
+      "snippet": "Chiron bridges the realms of Uranus and Saturn... co-significator for immune deficiency."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "凯龙星",
+      "占星学解读",
+      "心理分析",
+      "医疗占星"
+    ],
+    "prerequisites": [
+      "了解天王星（变革）和土星（结构）的基本占星含义",
+      "了解希腊神话中凯龙星的基本背景"
+    ],
+    "constraints": [
+      "不适用于非象征性的物理天文学分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (进行凯龙星的本命盘解读 OR 分析历史时期的社会变革 OR 探讨免疫/健康议题) THEN (应用此象征意义)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **发现背景的象征意义**：\n   - 凯龙星的发现反映了通过“量子飞跃”进行的创新与变革过程。\n   - 象征着意识、信仰、行为和生活方式的潜在变化。\n   - 标志着技术变革的时期。\n\n2. **作为桥梁的连接作用**：\n   - 凯龙星连接了天王星和土星的领域。\n   - **天王星**：代表激进变革、革命和推翻旧的集体结构。\n   - **土星**：代表显化之主和现有形式的守护者。\n   - **综合效应**：将这两种冲动编织成更高的综合，这种综合比任何一颗行星都更独特地个性化。\n   - **个体化结果**：帮助我们在超越集体压力的个体化过程中获得帮助。\n\n3. **要求的代价**：\n   - 这颗小行星似乎要求我们付出的代价是：致力于治愈我们自己、他人和我们的环境。\n\n4. **中毒与神话主题**：\n   - **神话根源**：在希腊神话中，凯龙星被一支浸在海德拉毒血中的箭意外击中，因此“中毒”是凯龙星和人马座周围的一个有趣主题。\n   - **环境现实**：它们（凯龙星和人马座）是在环境有毒破坏的真实程度被揭露的时期被发现的。\n   - **具体表现**：核废料、化学废料和污染物、工业事故和各种有毒泄漏经常出现在新闻中；我们日常生活中充斥着有毒物质（水、空气、大多数人嘴里的牙科材料）。\n\n5. **免疫系统的关联**：\n   - **土星环的保护**：可以说，土星环在象征意义上保护免疫系统。\n   - **凯龙星的穿透**：凯龙星穿透土星轨道可能是过去几十年激增的免疫缺陷疾病的共同征象。",
+    "variables": [
+      {
+        "name": "Uranus",
+        "type": "Symbolic_Entity",
+        "description": "代表激进变革、革命和推翻旧的集体结构"
+      },
+      {
+        "name": "Saturn",
+        "type": "Symbolic_Entity",
+        "description": "代表显化之主和现有形式的守护者"
+      },
+      {
+        "name": "Saturn's_Rings",
+        "type": "Symbolic_Structure",
+        "description": "象征性地保护免疫系统"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "提供关于个人变革（个体化）、治愈责任（环境/自身）以及潜在健康风险（免疫缺陷/中毒）的综合性解读。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "凯龙星",
+      "心理占星",
+      "医疗占星",
+      "神话象征"
+    ],
+    "importance": "high",
+    "symbolic_archetype": "Wounded_Healer"
+  },
+  "schema_explanation": "添加了 'symbolic_archetype' 字段，因为文本核心围绕凯龙星作为'受伤的治愈者'这一原型展开（连接变革与结构，中毒与治愈）。'domain_tags' 细分了心理和医疗两个维度，因为文本明确涵盖了这两个方面。"
+}

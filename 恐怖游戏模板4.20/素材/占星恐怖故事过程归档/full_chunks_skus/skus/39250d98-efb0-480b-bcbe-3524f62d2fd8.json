@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "39250d98-efb0-480b-bcbe-3524f62d2fd8",
+    "name": "土星在双子座",
+    "source_ref": {
+      "chunk_id": "chunk_0163",
+      "book_index": 0,
+      "snippet": "Individuals with this placement will tend to be serious about learning and communication."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中土星位于双子座的人"
+    ],
+    "prerequisites": [
+      "确认土星位于双子座"
+    ],
+    "constraints": [
+      "需结合整体星盘解读，不应孤立看待"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (土星位于双子座) THEN 应用以下性格与生活模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **核心态度**：对学习和沟通相关的事务持严肃态度。\n2. **职业与权威**：可能成为如何正确写作或某知识领域的权威；这是记者、编辑或教育工作者的极佳配置。\n3. **表达障碍与恐惧**：\n   - 可能对自我表达能力感到恐惧。\n   - 不愿在口头或书面形式上做出承诺，源于担心被误解。\n   - 为避免误解而花费过多精力（例如用铅笔写字以便擦除），结果反而导致误解发生。\n   - 难以自发性地沟通；因知道脱口而出的危险而守口如瓶，即使有时恰恰需要口头表达。\n4. **童年与教育背景**（存在多种情景）：\n   - **情景A**：担心自己是慢学习者，对比兄弟姐妹或同学看似优越的学业表现。\n   - **情景B**：接受过最好的教育，父母可能是教师，家庭环境极其健谈、识字率高（如玩拼字游戏）。\n5. **人际关系**：\n   - 兄弟姐妹关系几乎总是备受关注；可能深受年长兄弟姐妹影响，或对年幼者负有责任。\n   - 叔伯阿姨（父母的兄弟姐妹）在生活中可能比平时更突出。\n6. **身体与物理表现**：\n   - 对发音的恐惧可能以身体方式表达，如行走、说话或听力困难。\n   - 手臂先天问题导致无法轻易“用手势说话”。\n   - 可能导致腕管综合征等疾病。",
+    "variables": [
+      {
+        "name": "土星位置",
+        "type": "String",
+        "description": "星盘中土星所在的星座位置"
+      },
+      {
+        "name": "家庭背景",
+        "type": "Context",
+        "description": "兄弟姐妹关系及早期教育环境"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "识别个体在沟通、学习、兄弟姐妹关系及潜在身体表达方面的特征与挑战"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "土星",
+      "双子座",
+      "心理分析"
+    ],
+    "importance": "high",
+    "astrological_theme": "沟通与学习的严肃性"
+  },
+  "schema_explanation": "添加了'astrological_theme'以明确该配置的核心占星学议题"
+}

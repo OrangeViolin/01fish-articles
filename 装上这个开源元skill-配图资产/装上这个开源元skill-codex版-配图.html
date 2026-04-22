@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>配图 - skill-evolve codex版</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background:
+      radial-gradient(circle at top left, rgba(255, 107, 138, 0.16), transparent 24%),
+      radial-gradient(circle at right, rgba(184, 169, 232, 0.18), transparent 26%),
+      linear-gradient(180deg, #fff8f0 0%, #fff2f4 52%, #f6efff 100%);
+    display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: 'Avenir Next', 'PingFang SC', sans-serif; }
+
+  .toolbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,248,240,0.88); backdrop-filter: blur(12px); padding: 12px 20px; display: flex; gap: 12px; z-index: 999; justify-content: center; border-bottom: 1px solid rgba(232,69,107,0.12); }
+  .toolbar button { padding: 8px 20px; border-radius: 999px; border: none; cursor: pointer; font-size: 13px; font-weight: 700; background: linear-gradient(135deg, #ff6b8a, #e8456b); color: #fffaf5; box-shadow: 0 8px 20px rgba(232,69,107,0.20); }
+  .toolbar button:hover { opacity: 0.85; }
+
+  .slide-label { color: rgba(61,32,64,0.55); font-size: 13px; margin: 30px 0 10px; text-align: center; font-weight: 600; }
+  .slide { width: 800px; position: relative; overflow: hidden; border-radius: 24px; margin-bottom: 10px; box-shadow: 0 18px 44px rgba(103,50,115,0.14); border: 1px solid rgba(255,255,255,0.72); }
+
+  .bg-dark { position: absolute; inset: 0; background:
+      radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 22%),
+      linear-gradient(135deg, #3d2040 0%, #6b4570 100%); }
+  .bg-light { position: absolute; inset: 0; background:
+      radial-gradient(circle at top right, rgba(255,184,77,0.30), transparent 20%),
+      linear-gradient(135deg, #fff8f0 0%, #fff0f0 50%, #f8f0ff 100%); }
+
+  /* 品牌角标 */
+  .brand { position: absolute; top: 16px; left: 20px; display: flex; align-items: center; gap: 6px; z-index: 3; }
+  .brand svg { width: 22px; height: 22px; }
+  .brand span { font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  .brand.light span { color: rgba(255,255,255,0.6); }
+  .brand.dark span { color: rgba(61,32,64,0.48); }
+
+  .page-num { position: absolute; bottom: 14px; right: 20px; font-size: 11px; font-weight: 600; z-index: 3; }
+  .page-num.light { color: rgba(255,255,255,0.5); }
+  .page-num.dark { color: rgba(61,32,64,0.4); }
+
+  .content { position: relative; z-index: 2; padding: 50px 40px 40px; }
+
+  .section-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 4px 12px; border-radius: 4px; margin-bottom: 16px; }
+  .section-tag.on-dark { background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.72); }
+  .section-tag.on-light { background: rgba(255,107,138,0.10); color: rgba(107,69,112,0.78); }
+
+  .title-dark { color: #fff8f0; font-weight: 800; margin-bottom: 20px; }
+  .title-light { color: #3d2040; font-weight: 800; margin-bottom: 20px; }
+
+  .red { color: #ff6b8a; }
+
+  /* 流程卡片 */
+  .flow-row { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: nowrap; }
+  .flow-card { width: 120px; padding: 14px 10px; border-radius: 12px; text-align: center; flex-shrink: 0; }
+  .flow-card.dark-card { background: rgba(255,255,255,0.10); border: 1.5px solid rgba(255,255,255,0.14); backdrop-filter: blur(4px); }
+  .flow-card.light-card { background: rgba(255,107,138,0.08); border: 1.5px solid rgba(255,107,138,0.14); }
+  .flow-card .step-num { font-size: 11px; font-weight: 800; margin-bottom: 4px; }
+  .flow-card .step-name { font-size: 14px; font-weight: 800; }
+  .flow-card .step-desc { font-size: 10px; margin-top: 4px; opacity: 0.6; }
+  .flow-arrow { font-size: 20px; padding: 0 6px; flex-shrink: 0; }
+  .flow-arrow.on-dark { color: rgba(255,255,255,0.35); }
+  .flow-arrow.on-light { color: rgba(107,69,112,0.28); }
+
+  /* 三机制卡片 */
+  .mech-grid { display: flex; gap: 16px; margin-top: 10px; }
+  .mech-card { flex: 1; padding: 20px; border-radius: 18px; background: rgba(255,255,255,0.76); border: 1px solid rgba(255,107,138,0.10); box-shadow: 0 10px 24px rgba(232,69,107,0.08); }
+  .mech-card .mech-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #e8456b; margin-bottom: 8px; }
+  .mech-card .mech-name { font-size: 16px; font-weight: 800; color: #3d2040; margin-bottom: 6px; }
+  .mech-card .mech-desc { font-size: 12px; color: rgba(61,32,64,0.72); line-height: 1.6; }
+
+  /* 对比表格 */
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .compare-table th { font-size: 12px; font-weight: 700; padding: 10px 14px; text-align: left; border-bottom: 2px solid rgba(26,51,40,0.15); color: #1A3328; }
+  .compare-table th.col-old { color: #7A8C80; }
+  .compare-table th.col-new { color: #C44536; }
+  .compare-table td { font-size: 12px; padding: 8px 14px; border-bottom: 1px solid rgba(26,51,40,0.08); color: #1A3328; vertical-align: top; }
+  .compare-table td.old { color: #7A8C80; }
+  .compare-table td.new { color: #1A3328; font-weight: 600; }
+
+  /* 文件树 */
+  .file-tree { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; line-height: 2; color: rgba(255,255,255,0.78); }
+  .file-tree .folder { color: #ffb84d; font-weight: 700; }
+  .file-tree .comment { color: rgba(255,255,255,0.45); font-size: 11px; }
+
+  /* 安装卡片 */
+  .install-box { background: rgba(255,255,255,0.10); border-radius: 18px; padding: 20px 24px; margin-top: 12px; border: 1px solid rgba(255,255,255,0.14); }
+  .install-box code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; color: #ffb84d; }
+  .install-box .install-desc { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 8px; }
+
+  .trigger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .trigger-item { background: rgba(255,255,255,0.10); border-radius: 14px; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.14); }
+  .trigger-item .trigger-cmd { font-size: 13px; font-weight: 700; color: #fff8f0; font-family: 'SF Mono', monospace; }
+  .trigger-item .trigger-desc { font-size: 11px; color: rgba(255,255,255,0.62); margin-top: 4px; }
+
+  /* 循环回路装饰 */
+  .loop-back { text-align: center; margin-top: 8px; font-size: 12px; color: rgba(255,255,255,0.46); }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadAll()">全部下载 (ZIP)</button>
+    <button onclick="downloadOne(0)">下载当前</button>
+  </div>
+
+  <!-- 配图 1：五步演进循环（暗底） -->
+  <div class="slide-label">配图 1 · 放在「五步演进循环」标题之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-dark"></div>
+    <div class="brand light">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num light">1/6</div>
+    <div class="content">
+      <div class="section-tag on-dark">EVOLUTION CYCLE</div>
+      <div class="title-dark" style="font-size:26px;">五步演进循环</div>
+      <div class="flow-row">
+        <div class="flow-card dark-card">
+          <div class="step-num red">01</div>
+          <div class="step-name" style="color:#F2EDE3;">冷启动</div>
+          <div class="step-desc" style="color:rgba(255,255,255,0.5);">建立直觉</div>
+        </div>
+        <div class="flow-arrow on-dark">→</div>
+        <div class="flow-card dark-card">
+          <div class="step-num red">02</div>
+          <div class="step-name" style="color:#F2EDE3;">观察</div>
+          <div class="step-desc" style="color:rgba(255,255,255,0.5);">真实 prompt</div>
+        </div>
+        <div class="flow-arrow on-dark">→</div>
+        <div class="flow-card dark-card">
+          <div class="step-num red">03</div>
+          <div class="step-name" style="color:#F2EDE3;">提炼</div>
+          <div class="step-desc" style="color:rgba(255,255,255,0.5);">错误模式表</div>
+        </div>
+        <div class="flow-arrow on-dark">→</div>
+        <div class="flow-card dark-card">
+          <div class="step-num red">04</div>
+          <div class="step-name" style="color:#F2EDE3;">改写</div>
+          <div class="step-desc" style="color:rgba(255,255,255,0.5);">只改一件事</div>
+        </div>
+        <div class="flow-arrow on-dark">→</div>
+        <div class="flow-card dark-card">
+          <div class="step-num red">05</div>
+          <div class="step-name" style="color:#F2EDE3;">验证</div>
+          <div class="step-desc" style="color:rgba(255,255,255,0.5);">判断收敛</div>
+        </div>
+      </div>
+      <div class="loop-back">↻ 收敛前持续循环 · 每轮笔记是下一轮的燃料</div>
+      <div style="text-align:center;margin-top:20px;font-size:14px;font-weight:700;color:#C44536;">不是一次性重写，是从使用中"长"出来</div>
+    </div>
+  </div>
+
+  <!-- 配图 2：三大机制（浅底） -->
+  <div class="slide-label">配图 2 · 放在「方法论从哪来」表格之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-light"></div>
+    <div class="brand dark">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num dark">2/6</div>
+    <div class="content">
+      <div class="section-tag on-light">METHODOLOGY</div>
+      <div class="title-light" style="font-size:24px;">三大核心机制</div>
+      <div style="display:flex;gap:14px;margin-top:10px;">
+        <div style="flex:1;padding:20px;border-radius:14px;background:#1A3328;border:none;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#C44536;margin-bottom:8px;">OTF</div>
+          <div style="font-size:16px;font-weight:800;color:#F2EDE3;margin-bottom:6px;">边做边总结</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;">每跑一个 prompt<br>就记录观察<br>不等全部跑完</div>
+        </div>
+        <div style="flex:1;padding:20px;border-radius:14px;background:#1A3328;border:none;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#C44536;margin-bottom:8px;">JIT</div>
+          <div style="font-size:16px;font-weight:800;color:#F2EDE3;margin-bottom:6px;">小步快跑</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;">每轮只改 1-2 个<br>核心模式<br>快速验证效果</div>
+        </div>
+        <div style="flex:1;padding:20px;border-radius:14px;background:#1A3328;border:none;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#C44536;margin-bottom:8px;">BOOTSTRAP</div>
+          <div style="font-size:16px;font-weight:800;color:#F2EDE3;margin-bottom:6px;">知识自举</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;">每轮笔记<br>是下一轮的燃料<br>知识自我增殖</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:18px;font-size:13px;color:#7A8C80;font-weight:600;">来源：《好东西都是总结出来的》— 演进式知识工作方法论</div>
+    </div>
+  </div>
+
+  <!-- 配图 3：实战对比表（暗底） -->
+  <div class="slide-label">配图 3 · 放在「分析：到底差在哪」表格之后</div>
+  <div class="slide" style="height:480px;">
+    <div class="bg-dark"></div>
+    <div class="brand light">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num light">3/6</div>
+    <div class="content">
+      <div class="section-tag on-dark">CASE STUDY</div>
+      <div class="title-dark" style="font-size:22px;">风格逆向工程：9 篇文章的发现</div>
+      <div style="margin-top:10px;">
+        <table style="width:100%;border-collapse:collapse;">
+          <tr>
+            <th style="font-size:12px;font-weight:700;padding:10px 12px;text-align:left;border-bottom:2px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);width:20%;">维度</th>
+            <th style="font-size:12px;font-weight:700;padding:10px 12px;text-align:left;border-bottom:2px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.3);width:40%;">旧版（别人的风格）</th>
+            <th style="font-size:12px;font-weight:700;padding:10px 12px;text-align:left;border-bottom:2px solid rgba(255,255,255,0.15);color:#C44536;width:40%;">真实风格</th>
+          </tr>
+          <tr><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.7);">段落</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);">2-4 句，≤150 字</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#F2EDE3;font-weight:600;">1-3 句，大量单句成段</td></tr>
+          <tr><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.7);">开头</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);">故事先行，700 字不出论点</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#F2EDE3;font-weight:600;">直接进场景 / 首段亮底牌</td></tr>
+          <tr><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.7);">结构</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);">固定四幕</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#F2EDE3;font-weight:600;">按类型分：线性 / 倒叙 / 环形</td></tr>
+          <tr><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.7);">金句</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);">6 种句式混用</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#F2EDE3;font-weight:600;">核心一个："不是 A，是 B"</td></tr>
+          <tr><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.7);">口语</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);">70% 书面 + 25% 口语</td><td style="font-size:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#F2EDE3;font-weight:600;">60% 口语 + 30% 书面 + 10% 吐槽</td></tr>
+          <tr><td style="font-size:12px;padding:8px 12px;color:rgba(255,255,255,0.7);">过渡</td><td style="font-size:12px;padding:8px 12px;color:rgba(255,255,255,0.35);">每章钩子句衔接</td><td style="font-size:12px;padding:8px 12px;color:#F2EDE3;font-weight:600;">宁可突兀，不要啰嗦</td></tr>
+        </table>
+      </div>
+      <div style="text-align:center;margin-top:16px;font-size:13px;color:#C44536;font-weight:700;">参考风格和真实风格几乎是两个人</div>
+    </div>
+  </div>
+
+  <!-- 配图 4：Bootstrap 文件结构（浅底） -->
+  <div class="slide-label">配图 4 · 放在「落盘：让改进笔记可追溯」代码块之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-light"></div>
+    <div class="brand dark">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num dark">4/6</div>
+    <div class="content">
+      <div class="section-tag on-light">BOOTSTRAP</div>
+      <div class="title-light" style="font-size:24px;">改进笔记 = 下一轮的燃料</div>
+      <div style="display:flex;gap:30px;margin-top:16px;">
+        <div style="flex:1;">
+          <div style="background:#1A3328;border-radius:14px;padding:24px;font-family:'SF Mono','Fira Code',monospace;font-size:13px;line-height:2.2;color:rgba(255,255,255,0.7);">
+            <span style="color:#C44536;font-weight:700;">target-skill/</span><br>
+            &nbsp;&nbsp;├── SKILL.md<br>
+            &nbsp;&nbsp;├── <span style="color:#C44536;font-weight:700;">evolve/</span><br>
+            &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span style="color:#F2EDE3;font-weight:600;">evolution-log.md</span> <span style="color:rgba(255,255,255,0.3);font-size:11px;">← 入口</span><br>
+            &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── round-1/<br>
+            &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── observations.md<br>
+            &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── patterns.md<br>
+            &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── changes.md
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;">
+          <div style="background:rgba(26,51,40,0.08);border-radius:10px;padding:14px 18px;border:1px solid rgba(26,51,40,0.12);">
+            <div style="font-size:13px;font-weight:700;color:#1A3328;">新对话自动接续</div>
+            <div style="font-size:11px;color:#7A8C80;margin-top:4px;">Claude 先读 evolution-log.md<br>从上次停下的地方继续</div>
+          </div>
+          <div style="background:rgba(26,51,40,0.08);border-radius:10px;padding:14px 18px;border:1px solid rgba(26,51,40,0.12);">
+            <div style="font-size:13px;font-weight:700;color:#1A3328;">知识不丢失</div>
+            <div style="font-size:11px;color:#7A8C80;margin-top:4px;">观察、模式、改动全部落盘<br>跨轮次、跨对话可追溯</div>
+          </div>
+          <div style="background:rgba(196,69,54,0.08);border-radius:10px;padding:14px 18px;border:1px solid rgba(196,69,54,0.15);">
+            <div style="font-size:13px;font-weight:700;color:#C44536;">递归压缩</div>
+            <div style="font-size:11px;color:#7A8C80;margin-top:4px;">3 轮后：案例→模式→原则→洞察</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图 5：安装使用（暗底） -->
+  <div class="slide-label">配图 5 · 放在「怎么用」标题之后</div>
+  <div class="slide" style="height:420px;">
+    <div class="bg-dark"></div>
+    <div class="brand light">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num light">5/6</div>
+    <div class="content">
+      <div class="section-tag on-dark">GET STARTED</div>
+      <div class="title-dark" style="font-size:24px;">一行命令安装</div>
+      <div class="install-box">
+        <code>git clone https://github.com/OrangeViolin/skill-evolve.git ~/.claude/skills/skill-evolve</code>
+        <div class="install-desc">只有一个文件 SKILL.md · 无脚本依赖 · 无配置</div>
+      </div>
+      <div class="title-dark" style="font-size:20px;margin-top:24px;">触发方式</div>
+      <div class="trigger-grid">
+        <div class="trigger-item">
+          <div class="trigger-cmd">/evolve</div>
+          <div class="trigger-desc">+ 目标 skill 路径</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-cmd">"改进这个 skill"</div>
+          <div class="trigger-desc">自然语言触发</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-cmd">"skill 效果不好"</div>
+          <div class="trigger-desc">带着痛点来</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-cmd">"这不对"</div>
+          <div class="trigger-desc">+ 具体输出 = 最好的起点</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图 6：skill-creator vs skill-evolve（浅底） -->
+  <div class="slide-label">配图 6 · 放在「和 skill-creator 的关系」表格之后</div>
+  <div class="slide" style="height:380px;">
+    <div class="bg-light"></div>
+    <div class="brand dark">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+      <span>01fish</span>
+    </div>
+    <div class="page-num dark">6/6</div>
+    <div class="content">
+      <div class="section-tag on-light">ECOSYSTEM</div>
+      <div class="title-light" style="font-size:24px;">从 0 到 1，再从 1 到 N</div>
+      <div style="display:flex;gap:20px;margin-top:20px;align-items:stretch;">
+        <div style="flex:1;background:#1A3328;border-radius:14px;padding:24px;display:flex;flex-direction:column;">
+          <div style="font-size:48px;font-weight:900;color:#C44536;line-height:1;">0→1</div>
+          <div style="font-size:18px;font-weight:800;color:#F2EDE3;margin-top:8px;">skill-creator</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:10px;line-height:1.8;">访谈用户意图<br>写初版 SKILL.md<br>跑评测验证<br>优化触发描述</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:32px;color:#C44536;font-weight:900;">→</div>
+        <div style="flex:1;background:#1A3328;border-radius:14px;padding:24px;display:flex;flex-direction:column;">
+          <div style="font-size:48px;font-weight:900;color:#C44536;line-height:1;">1→N</div>
+          <div style="font-size:18px;font-weight:800;color:#F2EDE3;margin-top:8px;">skill-evolve</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:10px;line-height:1.8;">观察真实表现<br>提炼错误模式<br>迭代改写验证<br>知识自举增殖</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:16px;font-size:13px;color:#7A8C80;font-weight:600;">先 /skill-creator 出初版 → 再 /evolve 持续打磨</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    async function downloadOne(i) {
+      const canvas = await html2canvas(slides[i], { scale: 2, useCORS: true, backgroundColor: null });
+      canvas.toBlob(b => saveAs(b, `配图-${i+1}.png`), 'image/png');
+    }
+    async function downloadAll() {
+      const zip = new JSZip();
+      const names = ['五步演进循环','三大核心机制','风格逆向工程','Bootstrap文件结构','安装使用','Creator-vs-Evolve'];
+      for (let i = 0; i < slides.length; i++) {
+        const canvas = await html2canvas(slides[i], { scale: 2, useCORS: true, backgroundColor: null });
+        const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+        zip.file(`配图-${i+1}-${names[i]}.png`, blob);
+      }
+      const content = await zip.generateAsync({ type: 'blob' });
+      saveAs(content, 'skill-evolve-codex版-配图.zip');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "1d3c3eb0-81b6-49da-9266-6c03929a44ee",
+    "name": "水星在摩羯座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "There can be a marked ability to discipline their thoughts, to remove extraneous mental clutter."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在摩羯座的人"
+    ],
+    "prerequisites": [
+      "水星在摩羯座的位置"
+    ],
+    "constraints": [
+      "需综合全盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在摩羯座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在摩羯座的特质：\n1. 思维纪律：\n   - 有显著的纪律思维的能力\n   - 清除无关的心理杂乱\n   - 真正专注于手头的问题\n2. 大脑效率：\n   - 高效和有组织的大脑\n   - 使其成为任何数量的行政任务的绝佳位置\n   - 也适合任何需要心理纪律的活动\n3. 职业适合性：\n   - 许多高尔夫球手有水星在此\n   - 也适合从事牙科和骨科的人\n4. 沟通特点：\n   - 对信息谨慎\n   - 谨慎发言\n   - 不喜欢没有充分理由就开口\n5. 自我期望：\n   - 通常希望自己的想法受到尊重\n   - 不喜欢被认为是愚蠢的\n6. 学习倾向：\n   - 参加演讲课程以便正确说话可能在此象征范围内\n7. 家庭影响：\n   - 可能倾向于受父亲的想法和观点影响\n8. 思维风格：\n   - 肯定倾向于保守思维\n   - 但也有干涩的幽默感",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "摩羯座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在摩羯座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Capricorn"
+  },
+  "schema_explanation": "水星在摩羯座的纪律性思维特征"
+}

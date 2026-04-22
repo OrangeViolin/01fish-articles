@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "5c8c7a62-0408-49ea-80f3-ee756eb0a91a",
+    "name": "冥王星位于第三宫的配置解读",
+    "source_ref": {
+      "chunk_id": "chunk_0123",
+      "book_index": 0,
+      "snippet": "冥王星位于第三宫赋予思想深度，适合研究，常伴随偏执或学习困难。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人星图",
+      "第三宫",
+      "冥王星"
+    ],
+    "prerequisites": [
+      "个体的出生星图中冥王星精确落入第三宫"
+    ],
+    "constraints": [
+      "解读时需综合全盘相位，不应仅凭单一位置下定论"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (星图中冥王星位于第三宫) THEN 应用此性格与生活经历解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **思维深度与质疑精神**：赋予个体极深的思想深度，使其成为绝不轻信表面现象的人。\n2. **职业适配性**：这是从事研究或任何类型调查工作的绝佳配置。\n3. **行为驱动力**：个体表现出强迫性的学习欲望，在试图探究某事真相时会做到“不遗余力”。\n4. **兴趣领域**：通常对心理学或神秘学（玄学）题材感兴趣。\n5. **教育经历与挑战**：\n   - 可能将学校经历描述为惩罚性的体验。\n   - 即使是偏执，也常有被老师、同学、兄弟姐妹或邻居迫害的感觉。\n   - 这些经历可能导致偏执倾向的形成。\n6. **学习与沟通障碍**：\n   - 个体本身可能有早期学习困难。\n   - 或者（更常见的情况）其兄弟姐妹有学习困难或截然不同的沟通方式。\n7. **特殊技能**：某些拥有此配置的人拥有与残障人士（无论是身体还是心理方面）一起工作的技能。",
+    "variables": [
+      {
+        "name": "Pluto",
+        "type": "Planet",
+        "description": "冥王星，代表转化、深度和执念"
+      },
+      {
+        "name": "Third House",
+        "type": "House",
+        "description": "第三宫，代表沟通、学习和早期环境"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "提供关于个体思维模式、职业适应性、早年教育环境及家庭互动模式的心理画像。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "冥王星"
+    ],
+    "importance": "medium",
+    "psychological_theme": "深度调查与早期环境创伤"
+  },
+  "schema_explanation": "增加了'psychological_theme'字段，因为该配置主要描述心理特质和早期环境影响，非量化指标。"
+}

@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "31d626d5-0bbe-4e0f-a332-b7d1efac46e3",
+    "name": "水星在处女座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "An analytical and rather sceptical placement, this is someone who, all else being equal, strives to be objective."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在处女座的人"
+    ],
+    "prerequisites": [
+      "水星在处女座的位置"
+    ],
+    "constraints": [
+      "水星在守护星座（另一守护星座）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在处女座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在处女座的特质：\n1. 思维风格：\n   - 分析性和相当怀疑的位置\n   - 在其他条件相同的情况下，努力保持客观\n2. 信息处理能力：\n   - 经典上，对信息一丝不苟\n   - 天赋于分类和归类信息\n   - 知道如何使信息有用\n3. 细节处理：\n   - 擅长处理细节\n   - 在学习、分析和使用信息方面有处理任何复杂性和精细性的显著能力\n4. 职业适合性：\n   - 适合任何类型的专家\n5. 兴趣领域：\n   - 通常对健康感兴趣\n   - 有谈论或撰写此类问题的冲动\n   - 工作通常是主导思想和讨论的另一个主题领域\n6. 人际特点：\n   - 通常对傻瓜没有容忍度\n   - 但批判能力可以被对生活小荒谬的欣赏和由此产生的幽默感所抵消",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "处女座（守护星座）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在处女座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Virgo"
+  },
+  "schema_explanation": "水星在另一守护星座的解读"
+}

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "f04e4e1c-91ba-46b2-8704-6f9d5350a705",
+    "name": "土星在白羊座的冲突与勇气课题",
+    "source_ref": {
+      "chunk_id": "chunk_0162",
+      "book_index": 0,
+      "snippet": "Saturn is in its fall in Aries... one is trying to drive at full speed with one foot on the brake."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星本命盘",
+      "土星位于白羊座的人"
+    ],
+    "prerequisites": [
+      "确认本命盘中土星落入白羊座"
+    ],
+    "constraints": [
+      "不适用于土星位于其他星座的情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (土星位于白羊座) THEN 分析以下心理机制与行为模式"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心冲突分析（落陷状态）：\n   - 识别白羊座的原始、幼稚、进取特质与土星的文明、约束、成人特质之间的冲突。\n   - 隐喻：体验一种“一只脚踩着刹车全速驾驶”的感觉（类似于火星-土星的组合）。\n   - 表现形式：生活呈现“停停走走”的态势，伴随强烈的挫败感。\n\n2. 生命课题（竞争与勇气）：\n   - 心理矛盾：既存在对“拿第一”的无意识恐惧，也存在对“不拿第一”的恐惧。\n   - 案例解析：例如一位女性申请高强度培训被拒（因非一等学位），实则是无意识地在与母亲竞争（土星对冲月亮）。当意识到真实竞争并选择更现实的课程后，她获得了成功。\n   - 教训：识别竞争对手的真实性（如父母投射），选择符合自身能力的现实路径。\n\n3. 行为抑制与防御机制：\n   - 启动焦虑：对开始新事物、采取主动（说话或做事）持谨慎态度，担心自己显得鲁莽、冲动或强人所难。\n   - 预期心理：倾向于预期计划会遭遇反对。\n   - 防御反应：面对推动自己向前的困难，或者因恐惧被粉碎而采取“独裁风格”来保护自己。\n\n4. 积极潜能与职业转化：\n   - 坚毅品质：该落座能赋予星图“坚毅”和吃苦耐劳的能力。\n   - 原型转化：通过直面恐惧，成为胆识方面的专家，即“斗士”或“特技演员”的签名。\n   - 职业匹配：结合“战斗”（白羊）与“纪律”（土星）的原理，非常适合士兵和从事武术的人。\n   - 自控力：具备遏制、管教并利用更具侵略性和冲动性冲动的能力。",
+    "variables": [
+      {
+        "name": "土星状态",
+        "type": "Status",
+        "description": "落陷状态，暗示属性冲突"
+      },
+      {
+        "name": "内在冲突",
+        "type": "Psychological_State",
+        "description": "进取与克制的矛盾"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "描述个体在行动力、竞争心理及勇气方面的挑战与潜在转化路径"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落座",
+      "心理分析"
+    ],
+    "importance": "high",
+    "planet_sign": "Saturn in Aries"
+  },
+  "schema_explanation": "custom_attributes中添加了planet_sign以明确占星语境下的具体配置"
+}

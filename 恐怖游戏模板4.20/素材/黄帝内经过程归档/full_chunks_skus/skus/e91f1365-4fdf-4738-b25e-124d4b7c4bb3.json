@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "e91f1365-4fdf-4738-b25e-124d4b7c4bb3",
+    "name": "医患标本相得治疗原则",
+    "source_ref": {
+      "chunk_id": "chunk_0008",
+      "book_index": 0,
+      "snippet": "病人是本，医生是标。二者必须相得。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "医生",
+      "患者",
+      "疾病治疗"
+    ],
+    "prerequisites": [
+      "疾病存在",
+      "医患关系建立"
+    ],
+    "constraints": [
+      "当医生固执己见时",
+      "当病情严重至针石不能奏效时"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (进行疾病治疗或分析治疗失败原因) THEN 应用本原则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 定义标本关系：在治疗过程中，病人是“本”（根本），医生是“标”（枝节）。\n2. 确立成功条件：标本二者必须“相得”，即医生与病人必须相互配合、协调一致。\n3. 判定失败模式一（无本）：没有病人的配合，治疗无法成功。\n4. 判定失败模式二（有本无标）：即使有病人的配合（如亲友每天守候），如果没有好的医生（表现为医生固执己见、自以为是），这种情况被称为“标本不相得”。\n5. 推导后果：在“标本不相得”的情况下，病邪无法被驱除，病情无法好转。\n6. 病情背景：疾病初起时病邪轻浅（潜留在皮肤里），若治疗不当发展严重，会导致针石不能奏效、汤药达不到病所。",
+    "variables": [
+      {
+        "name": "本",
+        "type": "Role",
+        "description": "指病人，是治疗的根本基础"
+      },
+      {
+        "name": "标",
+        "type": "Role",
+        "description": "指医生，是治疗的辅助力量"
+      },
+      {
+        "name": "相得",
+        "type": "State",
+        "description": "医患配合、协调的状态"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Assessment",
+    "result_template": "若标本相得则病邪可除；若标本不相得（如医生固执或病人不配合）则病邪不能驱除，病不会好"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "黄帝内经",
+      "治则治法"
+    ],
+    "importance": "high",
+    "source_chapter": "汤液醪醴论"
+  },
+  "schema_explanation": "添加source_chapter字段以定位原文出处；importance设为high因为这是决定治疗效果的核心原则。"
+}

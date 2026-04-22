@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "e8f0d3e3-229b-4e40-95f1-cb6e3b1444a1",
+    "name": "金星-天王星相位模式",
+    "source_ref": {
+      "chunk_id": "chunk_0073",
+      "book_index": 0,
+      "snippet": "This person has to integrate the need for space and freedom with the need for love."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中具有金星-天王星相位的个体"
+    ],
+    "prerequisites": [
+      "金星与天王星形成主要相位（合相、冲相、刑相、三分相、六分相）"
+    ],
+    "constraints": [
+      "相位性质（和谐/紧张）会影响表现强度；命运突变需其他星盘因素重复确认"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (个体出生图中存在金星-天王星相位) THEN 应用此人格与关系模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心整合挑战：\n   - 个体必须整合两种对立需求：对空间和自由的需求 vs 对爱与亲密的需求\n   - 这种张力加上对社会和性兴奋的渴望，导致关系模式呈现'开关式'（on-off relating patterns）\n   - 可能频繁更换伴侣，旁观者无法预测其下一个带回家的人或抛弃的人是谁\n\n2. 关系成功条件：\n   - 必须为个人独立性分配空间\n   - 在关系中保留一定的兴奋感和不可预测性\n\n3. 关系价值观与行为模式：\n   - 重视关系中的诚实，不喜欢玩弄心计游戏\n   - 可能在被拒绝之前先拒绝对方（防御机制）\n   - 对拒绝极度敏感，但常隐藏在'不在乎'的伪装之下\n\n4. 伴侣选择特征：\n   - 倾向于选择非传统的伴侣\n   - 选择伴侣的行为本身可能是叛逆的表现\n\n5. 吸引力动态：\n   - 吸引他人的特质：令人兴奋、原创性、诚实、表面上的独立性\n   - 疏远他人的特质：看似不合作的态度\n\n6. 职业/工作应用：\n   - 此相位适合涉及货币兑换的工作（如外汇兑换处 bureau de change）\n\n7. 命运影响：\n   - 如果星盘其他位置重复此可能性，可能发生命运的突然转变",
+    "variables": [
+      {
+        "name": "相位类型",
+        "type": "categorical",
+        "description": "和谐相位（三分/六分）vs 紧张相位（刑/冲），影响表现强度"
+      },
+      {
+        "name": "星盘其他因素",
+        "type": "conditional",
+        "description": "判断命运突变可能性的辅助条件"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供个体在亲密关系中的行为模式预测、潜在挑战识别及关系调适建议"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "性格分析",
+      "亲密关系",
+      "相位模式"
+    ],
+    "importance": "high",
+    "psychological_theme": "自由与亲密的整合冲突"
+  },
+  "schema_explanation": "添加psychological_theme字段以标识核心心理动力学主题，便于跨相位模式比较分析"
+}

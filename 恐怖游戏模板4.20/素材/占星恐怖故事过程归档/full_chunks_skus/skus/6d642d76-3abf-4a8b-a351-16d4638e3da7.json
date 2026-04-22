@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "6d642d76-3abf-4a8b-a351-16d4638e3da7",
+    "name": "土星落入第四宫",
+    "source_ref": {
+      "chunk_id": "chunk_0124",
+      "book_index": 0,
+      "snippet": "担心无家可归导致渴望拥有房产，祖先可能贫苦，需承担照顾家庭的责任。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人本命星盘"
+    ],
+    "prerequisites": [
+      "土星位于第四宫"
+    ],
+    "constraints": [
+      "无特殊限制"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (土星位于第四宫) THEN 应用以下限制与责任模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 恐惧与渴望：土星在这里可能描述有意识或无意识的无家可归恐惧感，因此通常有强烈的房屋所有权渴望。\n2. 束缚感：或者，个体可能会因为抵押贷款或固定地点的想法而感到被禁锢。\n3. 祖先苦难：有时有努力工作并因贫穷而受苦的祖先。有些人可能失去了家园，正是这一事实支撑了该人在这一领域的模糊恐惧。\n4. 家庭背景：家族通常来自农业或采矿社区。\n5. 父母状况：父母一方——通常是父亲——可能是一种负担或以某种方式生病，拥有此配置的人通常不认为快乐轻松的家庭生活是理所当然的。\n6. 责任承担：承担家庭责任，并不常见地在父母年老时照顾他们，有时也与这种土星配置有关。",
+    "variables": [
+      {
+        "name": "土星",
+        "type": "行星",
+        "description": "代表限制、责任、困难和恐惧"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "解释个体对房产安全的焦虑、家族历史的艰辛感以及对家庭长辈承担的责任重担。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "责任与限制"
+    ],
+    "importance": "high",
+    "schema_explanation": "标准结构"
+  },
+  "schema_explanation": "标准结构"
+}

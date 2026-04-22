@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "8fd3fafe-a961-48f1-85b8-cbc7765b037f",
+    "name": "占星督导的作用与价值",
+    "source_ref": {
+      "chunk_id": "chunk_0069",
+      "book_index": 0,
+      "snippet": "A supervisor is there to enlarge our view, to offer super vision."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星师",
+      "占星从业者"
+    ],
+    "prerequisites": [
+      "拥有经验丰富的占星督导作为后备资源"
+    ],
+    "constraints": [
+      "无特定约束"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (寻求职业成长或回顾占星对话) THEN (利用督导资源)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 持续学习的理念：即使是最有经验的占星师，也能从每一次占星对话中学到东西。\n2. 督导的定义与功能：\n   - 督导是具备艺术实践经验的备用资源。\n   - 督导的作用是提供“超视觉”，即帮助扩大占星师的视野。\n   - 帮助占星师发现原本可能遗漏的细节。\n3. 具体收益：\n   - 帮助从业者从错误中学习。\n   - 帮助从业者获得信心。\n   - 帮助从业者获得更大的自我意识。",
+    "variables": [
+      {
+        "name": "supervisor_availability",
+        "type": "boolean",
+        "description": "是否有经验丰富的督导可用"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Improvement",
+    "result_template": "提升占星师的视野、信心、自我意识及纠错能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "专业发展",
+      "督导",
+      "职业发展"
+    ],
+    "importance": "medium",
+    "development_stage": "continuous"
+  },
+  "schema_explanation": "增加了 'development_stage' 字段，因为该知识单元涉及贯穿职业生涯的持续发展过程，而非单次咨询。"
+}

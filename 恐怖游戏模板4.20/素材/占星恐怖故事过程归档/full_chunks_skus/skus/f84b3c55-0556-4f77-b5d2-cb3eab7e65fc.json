@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "f84b3c55-0556-4f77-b5d2-cb3eab7e65fc",
+    "name": "第七宫核心定义与适用范围",
+    "source_ref": {
+      "chunk_id": "chunk_0137",
+      "book_index": 0,
+      "snippet": "The Seventh House describes one-to-one partnerships, both personal and professional."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘第七宫",
+      "下降点",
+      "任何落入第七宫的行星"
+    ],
+    "prerequisites": [
+      "已确定第七宫宫头位置",
+      "已识别落入第七宫的行星"
+    ],
+    "constraints": [
+      "不适用于群体关系或非契约性关系"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析个人关系模式或合伙事务 THEN 应用第七宫核心定义"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 第七宫核心定义：描述一对一伙伴关系，包括个人关系和职业关系\n2. 关系类型分类：\n   - 婚姻伴侣和重要他人\n   - 商业合伙关系\n   - 所有存在契约的关系（书面或默示契约）\n   - 所有存在镜像作用的关系，包括：\n     a) 治疗师/客户关系\n     b) 律师/客户关系\n3. 第七宫揭示的内容：\n   - 我们如何接近关系\n   - 我们在寻找什么\n   - 我们被什么吸引\n   - 什么特质会'钩住'我们\n   - 我们身上什么特质会'钩住'对方\n4. 双向过程原理：我们看待他人的方式决定了我们如何反应和对待他们——因此称为'镜像'\n5. 作为'非我'之宫：第七宫描述我们将什么投射到任何其他人身上",
+    "variables": [
+      {
+        "name": "第七宫状态",
+        "type": "宫位配置",
+        "description": "落入第七宫的行星及其相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供个人关系模式的深层理解，包括吸引模式、投射机制和关系动态"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "关系分析"
+    ],
+    "importance": "high",
+    "house_number": 7
+  },
+  "schema_explanation": "添加house_number字段标识宫位编号，便于索引"
+}

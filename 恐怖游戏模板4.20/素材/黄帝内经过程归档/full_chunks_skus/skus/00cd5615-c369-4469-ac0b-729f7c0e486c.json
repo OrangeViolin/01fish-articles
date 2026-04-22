@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "00cd5615-c369-4469-ac0b-729f7c0e486c",
+    "name": "阳明经病变症状的病理机制",
+    "source_ref": {
+      "chunk_id": "chunk_0014",
+      "book_index": 0,
+      "snippet": "阳明者胃脉也，胃者土也，故闻木音而惊者，土恶木也。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "足阳明经病变患者"
+    ],
+    "prerequisites": [
+      "患者表现出恶见人、恶火、闻木音惊恐等症状"
+    ],
+    "constraints": [
+      "不适用于非阳明经病变引起的类似症状"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (患者诊断为足阳明经病变 AND 出现特定症状如闻木音惊或恶火) THEN 应用此病理分析"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. **确定病变基础**：确认病变位于足阳明经。阳明经之所以重要，是因为胃受水谷以养五脏六腑，气和则有益，受邪则病重，故需单独解析。\n2. **分析症状“闻木音则惕然而惊”的机理**：\n   - **属性判定**：阳明是胃的经脉，在五行属性中，胃属土。\n   - **五行关系**：土恶木（木克土）。\n   - **结论**：患者听到木音感到惊恐，是因为土恶木的缘故。注：患者对钟鼓之声无反应，唯独对木音惊恐，印证了五行相克的特异性。\n3. **分析症状“恶火”的机理**：\n   - **生理特性**：阳明经脉主宰肌肉，且该经脉多血多气。\n   - **病理过程**：当外邪侵袭阳明经脉（邪客之），会导致发热。\n   - **症状推导**：当热势极盛时（热甚），患者会产生厌恶火的症状（恶火）。",
+    "variables": [
+      {
+        "name": "symptom_type",
+        "type": "String",
+        "description": "症状类型，如'闻木音惊'或'恶火'"
+      },
+      {
+        "name": "five_phase_element",
+        "type": "String",
+        "description": "五行属性，此处为'土'与'木'的关系"
+      },
+      {
+        "name": "pathology_state",
+        "type": "String",
+        "description": "病理状态，如'邪客之'、'热甚'"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnostic_Reasoning",
+    "result_template": "根据症状表现，判断其病理根源为五行相克（土恶木）或邪气化热（热甚则恶火）。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医",
+      "黄帝内经",
+      "经络理论",
+      "阴阳五行"
+    ],
+    "importance": "high",
+    "source_text_reference": "阳明脉解篇第三十"
+  },
+  "schema_explanation": "添加了'domain_tags'以标识中医专业领域，'source_text_reference'用于追溯经典出处，确保知识的可验证性。"
+}

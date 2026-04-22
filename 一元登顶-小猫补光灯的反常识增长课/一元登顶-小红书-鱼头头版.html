@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一元登顶 · 小红书鱼头头版</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    gap: 40px;
+  }
+
+  .toolbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+    background: rgba(20,20,20,0.95);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  .toolbar button {
+    background: linear-gradient(135deg, #FF6B9D 0%, #e55584 100%);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .toolbar button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(255,107,157,0.4);
+  }
+
+  .slide-label {
+    width: 800px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: -30px;
+    padding-left: 8px;
+  }
+
+  .slide {
+    width: 800px;
+    height: 800px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  /* 鱼头头品牌色 - 奶油黄底 */
+  .bg-cream {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #FFF9E6 0%, #FFF0CC 100%);
+  }
+
+  /* 鱼头头品牌色 - 浅灰底 */
+  .bg-light-gray {
+    position: absolute;
+    inset: 0;
+    background: #F5F5F5;
+  }
+
+  /* 鱼头头品牌色 - 深夜蓝底（少用） */
+  .bg-dark-blue {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2D3047 0%, #1a1d2e 100%);
+  }
+
+  .brand {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 3;
+  }
+
+  .brand svg { width: 32px; height: 32px; }
+
+  .brand-text {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-cream .brand-text { color: rgba(157,123,168,0.6); } /* 暮光紫 */
+  .brand-light .brand-text { color: rgba(157,123,168,0.6); }
+  .brand-dark .brand-text { color: rgba(255,107,157,0.8); } /* 桃气粉 */
+
+  .page-num {
+    position: absolute;
+    bottom: 20px;
+    right: 28px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 3;
+  }
+
+  .page-num-cream { color: rgba(157,123,168,0.3); }
+  .page-num-light { color: rgba(107,107,107,0.3); }
+  .page-num-dark { color: rgba(255,107,157,0.3); }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 50px 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 封面页 */
+  .cover-title {
+    font-size: 56px;
+    font-weight: 900;
+    color: #FF6B9D;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .cover-subtitle {
+    font-size: 22px;
+    color: #6B6B6B;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  .cover-highlight {
+    background: linear-gradient(135deg, rgba(255,107,157,0.15) 0%, rgba(255,107,157,0.08) 100%);
+    border: 2.5px solid #FF6B9D;
+    border-radius: 12px;
+    padding: 24px 32px;
+    text-align: center;
+    margin-top: auto;
+  }
+
+  .cover-highlight-num {
+    font-size: 48px;
+    font-weight: 900;
+    color: #FF6B9D;
+    margin-bottom: 12px;
+  }
+
+  .cover-highlight-text {
+    font-size: 18px;
+    color: #6B6B6B;
+    line-height: 1.6;
+  }
+
+  /* 标题 */
+  .title-pink {
+    font-size: 32px;
+    font-weight: 800;
+    color: #FF6B9D;
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+
+  .title-dark {
+    font-size: 32px;
+    font-weight: 800;
+    color: #2D3047;
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+
+  .title-white {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+
+  /* 正文 */
+  .body-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #6B6B6B;
+  }
+
+  .body-text-white {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .body-text strong {
+    color: #FF6B9D;
+    font-weight: 700;
+  }
+
+  /* 列表项 */
+  .list-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .list-num {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: #FF6B9D;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .list-content {
+    flex: 1;
+    padding-top: 4px;
+  }
+
+  .list-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2D3047;
+    margin-bottom: 8px;
+  }
+
+  .list-desc {
+    font-size: 16px;
+    color: #6B6B6B;
+    line-height: 1.6;
+  }
+
+  /* 数据卡片 */
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .data-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    border: 2px solid rgba(255,107,157,0.2);
+  }
+
+  .data-num {
+    font-size: 42px;
+    font-weight: 900;
+    color: #FF6B9D;
+    margin-bottom: 8px;
+  }
+
+  .data-label {
+    font-size: 15px;
+    color: #6B6B6B;
+  }
+
+  /* 流程箭头 */
+  .flow-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .flow-item {
+    background: rgba(255,107,157,0.08);
+    border-left: 4px solid #FF6B9D;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 17px;
+    color: #2D3047;
+    font-weight: 600;
+  }
+
+  .flow-arrow {
+    text-align: center;
+    color: #FF6B9D;
+    font-size: 24px;
+    margin: -8px 0;
+  }
+
+  /* 强调框 */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(255,107,157,0.12) 0%, rgba(255,107,157,0.06) 100%);
+    border: 2px solid #FF6B9D;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 32px;
+  }
+
+  .highlight-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #FF6B9D;
+    margin-bottom: 12px;
+  }
+
+  .highlight-text {
+    font-size: 17px;
+    color: #2D3047;
+    line-height: 1.7;
+  }
+
+  /* CTA */
+  .cta-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: auto;
+    border: 3px solid #FF6B9D;
+  }
+
+  .cta-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #FF6B9D;
+    margin-bottom: 16px;
+  }
+
+  .cta-wechat {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FF6B9D;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .cta-note {
+    font-size: 15px;
+    color: #9D7BA8;
+    margin-bottom: 20px;
+  }
+
+  .cta-link {
+    font-size: 14px;
+    color: #6B6B6B;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadAll()">全部下载 (ZIP)</button>
+    <button onclick="downloadCurrent(0)">下载第1张</button>
+    <button onclick="downloadCurrent(4)">下载第5张</button>
+    <button onclick="downloadCurrent(8)">下载第9张</button>
+  </div>
+
+  <!-- 第1张：封面 -->
+  <div class="slide-label">第 1 张 · 封面（吸引点击）</div>
+  <div class="slide" data-name="封面">
+    <div class="bg-cream"></div>
+
+    <div class="brand brand-cream">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-cream">1/9</div>
+
+    <div class="content">
+      <div class="cover-title">
+        1小时做的App<br>
+        4小时冲榜第一
+      </div>
+      <div class="cover-subtitle">
+        拆解小猫补光灯的反常识增长路径<br>
+        20万用户背后的7个关键决策
+      </div>
+
+      <div class="cover-highlight">
+        <div class="cover-highlight-num">1元</div>
+        <div class="cover-highlight-text">
+          定价1元不是为了赚钱<br>
+          而是冲榜的杠杆
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第2张：震惊开场 -->
+  <div class="slide-label">第 2 张 · 真实分享感开场</div>
+  <div class="slide" data-name="开场">
+    <div class="bg-light-gray"></div>
+
+    <div class="brand brand-light">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-light">2/9</div>
+
+    <div class="content">
+      <div class="title-pink">前几天翻到这个案例<br>我震惊了</div>
+
+      <div class="body-text">
+        为了研究独立开发者怎么冷启动，我仔细拆了小猫补光灯的完整路径。<br><br>
+
+        <strong>这哥们用Cursor花1小时做了个App</strong>，功能超级简单——就是把手机屏幕变成补光灯，11种颜色。<br><br>
+
+        然后：<br>
+        · 4小时冲上AppStore付费榜第一<br>
+        · 1个月获得20万用户<br>
+        · 小红书首篇笔记118万阅读<br><br>
+
+        更震惊的是他做对的每一个决策，都在挑战常规认知。
+      </div>
+    </div>
+  </div>
+
+  <!-- 第3张：核心数据 -->
+  <div class="slide-label">第 3 张 · 核心数据展示</div>
+  <div class="slide" data-name="核心数据">
+    <div class="bg-cream"></div>
+
+    <div class="brand brand-cream">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-cream">3/9</div>
+
+    <div class="content">
+      <div class="title-dark">看看这些数字</div>
+
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="data-num">1小时</div>
+          <div class="data-label">用Cursor开发</div>
+        </div>
+        <div class="data-card">
+          <div class="data-num">4小时</div>
+          <div class="data-label">冲上付费榜第一</div>
+        </div>
+        <div class="data-card">
+          <div class="data-num">118万</div>
+          <div class="data-label">首篇笔记阅读</div>
+        </div>
+        <div class="data-card">
+          <div class="data-num">20万</div>
+          <div class="data-label">1个月用户量</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-title">最反常识的点</div>
+        <div class="highlight-text">
+          产品收入只有14万，但个人品牌带来的咨询、商单、课程，年入接近百万。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第4张：反常识点1 - 产品超简单 -->
+  <div class="slide-label">第 4 张 · 反常识点1</div>
+  <div class="slide" data-name="反常识1">
+    <div class="bg-light-gray"></div>
+
+    <div class="brand brand-light">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-light">4/9</div>
+
+    <div class="content">
+      <div class="title-pink">反常识①<br>产品超级简单</div>
+
+      <div class="body-text">
+        技术含量低到任何人都能复制。上线3天后，安卓市场涌现10+款仿品。<br><br>
+
+        但<strong>所有仿品下载量加起来，都不到正版的零头</strong>。<br><br>
+
+        为什么？<br><br>
+
+        因为他找到的不是"没人做"的需求，而是<strong>"人们已经在用笨方法解决"</strong>的需求。<br><br>
+
+        用户本来要7-8步操作（打开小红书→搜图片→放大→调亮度→切回相机），他把这个变成1步。<br><br>
+
+        市场已经被验证了，用户教育已经完成了，你只需要把繁琐变成简单。
+      </div>
+    </div>
+  </div>
+
+  <!-- 第5张：反常识点2 - 双链路传播 -->
+  <div class="slide-label">第 5 张 · 反常识点2</div>
+  <div class="slide" data-name="反常识2">
+    <div class="bg-cream"></div>
+
+    <div class="brand brand-cream">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-cream">5/9</div>
+
+    <div class="content">
+      <div class="title-dark">反常识②<br>小红书双链路传播</div>
+
+      <div class="body-text">
+        常规做法：选定一个目标受众，all in一个角度。<br><br>
+
+        他的做法：同时发两篇完全不同的笔记——
+      </div>
+
+      <div class="flow-container">
+        <div class="flow-item">
+          链路A：给爱自拍的女生讲补光效果
+        </div>
+        <div class="flow-arrow">+</div>
+        <div class="flow-item">
+          链路B：给科技圈讲"1小时用AI做App"
+        </div>
+      </div>
+
+      <div class="body-text" style="margin-top: 24px;">
+        女性用户不关心Cursor，科技圈不用补光灯。<br><br>
+
+        但当两条链路同时跑通，<strong>小猫补光灯获得了远超产品体量的曝光</strong>——上了36氪、品玩、虎嗅的重点报道。
+      </div>
+    </div>
+  </div>
+
+  <!-- 第6张：反常识点3 - 1元定价 -->
+  <div class="slide-label">第 6 张 · 反常识点3</div>
+  <div class="slide" data-name="反常识3">
+    <div class="bg-light-gray"></div>
+
+    <div class="brand brand-light">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-light">6/9</div>
+
+    <div class="content">
+      <div class="title-pink">反常识③<br>定价1元</div>
+
+      <div class="body-text">
+        20万下载×1元×70%（扣掉苹果分成）= 约14万元。<br><br>
+
+        <strong>但1元定价的真正价值，不是这14万。</strong>
+      </div>
+
+      <div class="list-item" style="margin-top: 32px;">
+        <div class="list-num">1</div>
+        <div class="list-content">
+          <div class="list-title">决策成本趋零</div>
+          <div class="list-desc">1元约等于免费，用户不思考"值不值"，点一下就买</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="list-num">2</div>
+        <div class="list-content">
+          <div class="list-title">榜单杠杆</div>
+          <div class="list-desc">付费榜看下载量不看收入。1元让更多人冲动购买→付费量大→4小时冲榜→榜单免费曝光</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="list-num">3</div>
+        <div class="list-content">
+          <div class="list-title">营销事件</div>
+          <div class="list-desc">"付费总榜第一的1元App"本身就是话题</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第7张：真正的商业模式 -->
+  <div class="slide-label">第 7 张 · 真正的商业模式</div>
+  <div class="slide" data-name="商业模式">
+    <div class="bg-cream"></div>
+
+    <div class="brand brand-cream">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-cream">7/9</div>
+
+    <div class="content">
+      <div class="title-dark">真正的商业模式</div>
+
+      <div class="body-text">
+        产品不是终点，产品是<strong>信誉锚点</strong>。
+      </div>
+
+      <div class="flow-container">
+        <div class="flow-item">产品爆火 → 登上榜单</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-item">获得媒体报道（36氪/品玩/虎嗅）</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-item">建立"独立开发者"个人品牌</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-item">咨询/商单/课程 年入近百万</div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-text">
+          App收入14万（最小一块）<br>
+          企业AI咨询 2-10万/项目（大头）<br>
+          自媒体商单 约15万/年<br>
+          课程/讲师收入
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第8张：7步SOP -->
+  <div class="slide-label">第 8 张 · 可复制的方法</div>
+  <div class="slide" data-name="7步SOP">
+    <div class="bg-light-gray"></div>
+
+    <div class="brand brand-light">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-light">8/9</div>
+
+    <div class="content">
+      <div class="title-pink">我整理了7步SOP</div>
+
+      <div class="list-item">
+        <div class="list-num">1</div>
+        <div class="list-content">
+          <div class="list-title">找对需求（1周）</div>
+          <div class="list-desc">找用户正在用"笨方法"解决的问题</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="list-num">2</div>
+        <div class="list-content">
+          <div class="list-title">极速上线（1-3天）</div>
+          <div class="list-desc">核心功能必须极简，能用一句话说清楚</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="list-num">3</div>
+        <div class="list-content">
+          <div class="list-title">双角度内容</div>
+          <div class="list-desc">用户视角展示效果+开发者视角讲故事</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="list-num">4</div>
+        <div class="list-content">
+          <div class="list-title">人格化运营</div>
+          <div class="list-desc">让用户感觉背后有真实的人在认真做事</div>
+        </div>
+      </div>
+
+      <div class="body-text" style="margin-top: 16px; font-size: 15px;">
+        完整7步在我公众号「01fish」有详细拆解
+      </div>
+    </div>
+  </div>
+
+  <!-- 第9张：CTA -->
+  <div class="slide-label">第 9 张 · 行动召唤</div>
+  <div class="slide" data-name="CTA">
+    <div class="bg-cream"></div>
+
+    <div class="brand brand-cream">
+      <div class="brand-text">鱼头头</div>
+    </div>
+
+    <div class="page-num page-num-cream">9/9</div>
+
+    <div class="content">
+      <div class="title-dark">
+        感兴趣的姐妹<br>
+        可以找我聊聊
+      </div>
+
+      <div class="cta-box">
+        <div class="cta-title">微信号</div>
+        <div class="cta-wechat">18501790646</div>
+        <div class="cta-note">备注：小猫补光灯</div>
+        <div class="cta-link">
+          完整拆解文章在公众号「01fish」<br>
+          关键词回复「一元登顶」获取
+        </div>
+      </div>
+
+      <div class="body-text" style="text-align: center; margin-top: 32px;">
+        做完这个拆解，我发现：<br><br>
+
+        <strong>最大的成本不是时间，而是放弃尝试。</strong><br><br>
+
+        1小时做一款产品，失败了又怎样？<br>
+        30款里有一款成了，就够了。
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const slides = document.querySelectorAll('.slide');
+const SCALE = 2;
+
+async function downloadCurrent(index) {
+  const slide = slides[index];
+  const name = slide.getAttribute('data-name') || `第${index + 1}张`;
+
+  const canvas = await html2canvas(slide, {
+    scale: SCALE,
+    backgroundColor: null,
+    logging: false,
+    useCORS: true
+  });
+
+  canvas.toBlob(blob => {
+    saveAs(blob, `鱼头头-一元登顶-${name}.png`);
+  });
+}
+
+async function downloadAll() {
+  const zip = new JSZip();
+
+  for (let i = 0; i < slides.length; i++) {
+    const slide = slides[i];
+    const name = slide.getAttribute('data-name') || `第${i + 1}张`;
+
+    const canvas = await html2canvas(slide, {
+      scale: SCALE,
+      backgroundColor: null,
+      logging: false,
+      useCORS: true
+    });
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve);
+    });
+
+    zip.file(`${i + 1}-${name}.png`, blob);
+  }
+
+  const content = await zip.generateAsync({ type: 'blob' });
+  saveAs(content, '鱼头头-一元登顶-小红书全套.zip');
+}
+</script>
+</body>
+</html>

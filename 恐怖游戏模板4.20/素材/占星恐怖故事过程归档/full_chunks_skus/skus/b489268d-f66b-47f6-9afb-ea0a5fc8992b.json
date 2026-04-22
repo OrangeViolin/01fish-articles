@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "uuid": "b489268d-f66b-47f6-9afb-ea0a5fc8992b",
+    "name": "火星-天王星相位行为与意外模式",
+    "source_ref": {
+      "chunk_id": "chunk_0050",
+      "book_index": 0,
+      "snippet": "A dislike of any kind of restraint is usually marked..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人星图",
+      "行为分析",
+      "风险评估"
+    ],
+    "prerequisites": [
+      "星图中存在火星与天王星的相位"
+    ],
+    "constraints": [
+      "需结合整体星图背景解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (个人星图中火星与天王星形成相位) THEN 评估其对自由的需求、冲动性及意外风险"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心态度：\n   - 通常不喜欢任何形式的束缚。\n   - 潜在的自由战士、雇佣兵或革命者组合。\n   - 更常见的是描述推动改革和进步的人。\n\n2. 行为特征：\n   - 负面表现：可能表现出最不耐烦、鲁莽、过度活跃和极端主义的行为。\n   - 暴力倾向：突然的暴力爆发（尤其是枪击）；这是与枪伤相关的组合。\n   - 兴奋追求：通常喜欢速度，在兴奋和危险中茁壮成长。\n\n3. 性与表达：\n   - 性实验、变性、性解放。\n   - 个体在这些事情上态度进步，或者只是热衷于兴奋并可能震惊他人。\n   - 与模特行业有关（展示性魅力）。\n\n4. 意外与职业关联：\n   - 与电气火灾、机械事故、纵火犯、消防员、烟花有关。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Alert/Profile",
+    "result_template": "识别个体对自由的极度渴望、潜在的鲁莽行为以及遭遇突发暴力或意外的风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行为",
+      "风险分析"
+    ],
+    "importance": "high",
+    "aspect_type": "Personal"
+  },
+  "schema_explanation": "添加了aspect_type以区分个人心理相位与世俗周期"
+}

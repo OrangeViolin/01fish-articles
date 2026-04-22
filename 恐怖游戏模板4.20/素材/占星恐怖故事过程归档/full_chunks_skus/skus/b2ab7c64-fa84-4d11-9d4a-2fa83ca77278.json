@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "b2ab7c64-fa84-4d11-9d4a-2fa83ca77278",
+    "name": "海王星的天文特征与轨道规律",
+    "source_ref": {
+      "chunk_id": "chunk_0045",
+      "book_index": 0,
+      "snippet": "Neptune is the fourth-largest planet... usually the eighth planet out from the Sun..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Neptune",
+      "Solar System"
+    ],
+    "prerequisites": [
+      "Basic astronomical coordinates",
+      "Understanding of orbital mechanics"
+    ],
+    "constraints": [
+      "Orbital dynamics change when Pluto crosses orbit"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF analyzing Neptune's physical properties or calculating its position THEN apply these parameters"
+  },
+  "core_logic": {
+    "logic_type": "Process|Data_Reference",
+    "execution_body": "1. **轨道位置与动态**:\n   - 通常情况下是距离太阳第8远的行星。\n   - **例外周期**: 每248年，轨道交叉者冥王星会进入海王星轨道内侧约20年（最近一次发生在1979年至1999年之间）。在此期间，海王星成为最外层的行星。\n   - **发现位置**: 1846年9月23日发现于水瓶座26度，与土星在相同度数合相。\n\n2. **物理尺寸与距离**:\n   - 太阳系中第四大行星，但在四颗气态巨行星中最小。\n   - 距离太阳的平均距离: 约27.93亿英里 / 44.96亿公里。\n   - 直径: 约30,775英里 / 49,526公里（大约是地球大小的4倍）。\n\n3. **公转与时间周期**:\n   - 恒星周期（绕日公转的近似时间）: 164.8年。\n   - **星座停留时间**: 这意味着海王星在每个黄道星座停留约14年。\n   - 逆行运动: 每年一次，持续约5个月。\n\n4. **光环系统** (由旅行者2号于1989年发现):\n   - 共有5个光环。\n   - 其中3个以海王星的发现者命名: Galle, Le Verrier, Adams。\n   - Adams是最外层的光环，包含三个名为“自由”、“平等”、“博爱”的弧段。\n\n5. **大气与环境**:\n   - 颜色原因: 云层被认为由冻结的甲烷组成，这被认为是该行星呈现蓝色的原因。\n   - 气候特征: 多风多暴风雨，有季节和温度变化。\n   - 表面特征: 各种特征（如地球大小的大黑斑）已知会消失或变形。\n\n6. **卫星系统** (已知13颗):\n   - **Triton (海卫一)**: 最大的卫星，1846年由William Lassell发现。大小约为地球月球的三分之二。地质活跃（例如喷射冰的间歇泉）。被认为有水环境，甚至可能支持生命。独特之处：它向后移动（逆行）。\n   - **其他卫星**: 均以海神命名，且比Triton小得多。包括Nereid (1949年由Gerard Kuiper发现), Galatea, Despina, Naiad, Larissa, Proteus, Thalassa (1989年由旅行者2号发现)，外加5颗于2002年和2003年发现的尚未命名的非常小的卫星。",
+    "variables": [
+      {
+        "name": "Sidereal Period",
+        "type": "Time",
+        "description": "164.8 years"
+      },
+      {
+        "name": "Orbit Exception",
+        "type": "Interval",
+        "description": "Every 248 years for ~20 years"
+      },
+      {
+        "name": "Diameter",
+        "type": "Distance",
+        "description": "~30,775 miles / ~49,526 km"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value|Description",
+    "result_template": "Provides specific physical metrics, orbital exceptions relative to Pluto, and moon classifications."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "太阳系",
+      "轨道力学"
+    ],
+    "importance": "high",
+    "data_source": "Voyager 2, Historical Records"
+  },
+  "schema_explanation": "The 'data_source' field was added to distinguish between observational data (Voyager 2) and historical calculation records, which is crucial for scientific accuracy."
+}

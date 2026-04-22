@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "36fc6898-0eaf-4060-9a76-aa480e3ce9a7",
+    "name": "月亮交点的占星解读原则与图表呈现",
+    "source_ref": {
+      "chunk_id": "chunk_0058",
+      "book_index": 0,
+      "snippet": "南交点代表释放，北交点代表挑战与发展，图表中不画相位线。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘解读",
+      "人际关系"
+    ],
+    "prerequisites": [
+      "已确定南北交点位置",
+      "已识别相位"
+    ],
+    "constraints": [
+      "除非有紧密硬相位，否则主要为内在体验"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读星盘中月亮交点的含义或绘制星图) THEN (应用核心关键词与绘制规范)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Decision_Tree",
+    "execution_body": "1. 图表呈现规范：\n   - 对于月亮交点和凯龙星：记录相位但不要画出相位线，以保持图表整洁，便于快速定位核心要素。\n   - 如果包含小行星：最好列在图表侧面，而不是绘制在图表内部。\n2. 核心解读关键词：\n   - 词源：'Node' 源于拉丁语 'nodus' (结)，暗示纠缠、连接或结合。\n   - 关键词：连接、纠缠、加入、会议、回忆。\n3. 南交点（龙尾/下降点）解读：\n   - 象征：熟悉的领域、过去的经验（源于家庭、教养、遗传或前世）。\n   - 行为：倾向于依附或固守（舒适区），遇到困难时退回此处。\n   - 建议：代表已消化的经验，应当被释放、排泄或归还。\n   - 属性：下降的、本能的（缺乏感官/眼睛的尾巴）。\n4. 北交点（龙头/上升点）解读：\n   - 象征：未知的领域、潜力和挑战。\n   - 行为：需要更多努力、警觉和意识去应对（'使用头脑'）。\n   - 建议：代表“上升”（物质、社会或精神层面的提升），通向更高发展。\n   - 属性：上升的、有意识的（具有思考和决策能力的头部）。\n5. 内外表现判定：\n   - 默认情况：主要涉及内在体验或精神旅程，世俗层面的含义不明显。\n   - 例外情况：如果存在紧密的硬相位（特别是合相）冲克交点，会产生明显的外部表现，描述与特定个体或群体的互动。",
+    "variables": [
+      {
+        "name": "Aspect_Tightness",
+        "type": "Criteria",
+        "description": "相位是否紧密（特别是合相）"
+      },
+      {
+        "name": "Node_Type",
+        "type": "Enum",
+        "description": "North Node (挑战/未来) vs South Node (舒适/过去)"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "根据南交点指出需释放的旧模式，根据北交点指出成长的挑战方向，并根据相位判断是否涉及外部人际事件"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "凯龙星",
+      "解读技法"
+    ],
+    "importance": "high",
+    "layout_rule": "No aspect lines for Nodes/Chiron"
+  },
+  "schema_explanation": "整合了图表绘制的具体操作规范（如不画线），并详细对比了南北交点的心理学含义和内外表现机制。"
+}

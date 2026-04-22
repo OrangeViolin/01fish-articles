@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "uuid": "f1539bbf-63a8-457b-90e4-90f0bca318e7",
+    "name": "脉象胃气与四时平病死脉判断",
+    "source_ref": {
+      "chunk_id": "chunk_0009",
+      "book_index": 0,
+      "snippet": "春胃微弦曰平，弦多胃少曰肝病，但弦无胃曰死"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "脉诊",
+      "健康评估",
+      "预后评估"
+    ],
+    "prerequisites": [
+      "能够辨别脉象特征及胃气"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (诊脉时) THEN 根据季节判断脉象是否有胃气以定平病死"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 基础标准：\n   - 平人（健康人）：一呼脉再动，一吸脉再动，呼吸定息脉五动（约一息五至）。\n   - 胃气：人无胃气曰逆，逆者死。\n2. 春季脉（肝）：\n   - 平脉：微弦（弦中带有冲和胃气）。\n   - 病脉：弦多胃少（肝病）。\n   - 死脉：但弦无胃。\n   - 预测：胃而有毛（秋脉）曰秋病；毛甚曰今病。\n3. 夏季脉（心）：\n   - 平脉：微钩（钩中带有冲和胃气）。\n   - 病脉：钩多胃少（心病）。\n   - 死脉：但钩无胃。\n   - 预测：胃而有石（冬脉）曰冬病；石甚曰今病。\n4. 长夏脉（脾）：\n   - 平脉：微软弱（软弱带有冲和胃气）。\n   - 病脉：弱多胃少（脾病）。\n   - 死脉：但弱无胃。\n   - 预测：软弱有石（冬脉）曰冬病；石甚曰今病。\n5. 秋季脉（肺）：\n   - 平脉：微毛（毛中带有冲和胃气）。\n   - 病脉：毛多胃少（肺病）。\n   - 死脉：但毛无胃。\n   - 预测：毛而有弦（春脉）曰春病；弦甚曰今病。\n6. 冬季脉（肾）：\n   - 平脉：微石（石中带有冲和胃气）。\n   - 病脉：石多胃少（肾病）。\n   - 死脉：但石无胃。\n   - 预测：石而有钩（夏脉）曰夏病；钩甚曰今病。",
+    "variables": [
+      {
+        "name": "弦",
+        "type": "Pulse",
+        "description": "端直而长，如按琴弦"
+      },
+      {
+        "name": "钩",
+        "type": "Pulse",
+        "description": "脉来洪大，来盛去衰如钩"
+      },
+      {
+        "name": "毛",
+        "type": "Pulse",
+        "description": "脉来轻虚以浮，如风吹毛"
+      },
+      {
+        "name": "石",
+        "type": "Pulse",
+        "description": "脉沉坚，如石沉水"
+      },
+      {
+        "name": "胃气",
+        "type": "Concept",
+        "description": "脉来冲和徐缓，从容不迫"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis|Prognosis",
+    "result_template": "判断脉象属于平脉、病脉或死脉，并预测发病季节"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "脉诊",
+      "胃气",
+      "预后"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "系统地整理了五脏对应四季的脉象诊断标准，明确了“有胃气则生，无胃气则死”的核心逻辑，以及见非时之脉的发病预测。"
+}

@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "72d87576-dcb1-4692-94a0-5329484b7ed7",
+    "name": "颈痈、怒狂与酒风的辨证施治",
+    "source_ref": {
+      "chunk_id": "chunk_0019",
+      "book_index": 0,
+      "snippet": "此同名异等者也...夺其食即已...以泽泻、术各十分，麋衔五分..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "颈痈患者",
+      "怒狂患者",
+      "酒风患者"
+    ],
+    "prerequisites": [
+      "区分痈肿类型",
+      "观察情绪与脉象",
+      "询问饮酒史与症状"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (患有颈痈 OR 怒狂 OR 酒风症状) THEN (根据具体证型实施治疗)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 颈痈同病异治法：\n   - 类型A：痈气之息（气结停聚）。\n     * 治法：宜以针开除去之（针刺开穴，泻去其气）。\n   - 类型B：气盛血聚（脓已成）。\n     * 治法：宜石而泻之（用砭石泻其瘀血）。\n\n2. 怒狂（阳厥）诊治：\n   - 病因：阳气因暴折而难决（突然挫折难以疏解），病名阳厥。\n   - 诊断候：阳明脉常动，巨阳少阳不动；若本不动的脉突然动大疾，是候。\n   - 治法1：夺其食即已（减少膳食）。理由：食入于阴，长气于阳，夺食则阳明气衰。\n   - 治法2：服生铁洛饮。理由：生铁洛是下气疾（能去癫狂）。\n\n3. 酒风（漏风）诊治：\n   - 症状：身热解墯（四肢倦怠），汗出如浴，恶风，少气。\n   - 方剂：泽泻、白术各十分，麋衔五分。\n   - 制法与服法：配合研末，每次服三指撮，为后饭（饭前服下）。",
+    "variables": [
+      {
+        "name": "痈气之息",
+        "type": "Pathology",
+        "description": "气结停聚，未化脓"
+      },
+      {
+        "name": "气盛血聚",
+        "type": "Pathology",
+        "description": "气血瘀积，脓已成"
+      },
+      {
+        "name": "生铁洛",
+        "type": "Herb",
+        "description": "炉冶间锤落之铁屑"
+      },
+      {
+        "name": "麋衔",
+        "type": "Herb",
+        "description": "又名鹿衔草，主治风湿"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Treatment",
+    "result_template": "针对颈痈选择针或石，针对怒狂实施饮食控制与药物，针对酒风使用特定方剂"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医治疗学",
+      "方剂学",
+      "针灸",
+      "情志病"
+    ],
+    "importance": "high",
+    "source_section": "病能论篇第四十六"
+  },
+  "schema_explanation": "详细记录了三种不同疾病的鉴别诊断要点和具体治疗方案，包括药物组成和剂量。"
+}

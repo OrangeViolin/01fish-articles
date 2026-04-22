@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "06439b19-81e4-4021-a9d9-7189f61a045f",
+    "name": "四时逆从与脏器病变",
+    "source_ref": {
+      "chunk_id": "chunk_0004",
+      "book_index": 0,
+      "snippet": "逆春气，则少阳不生，肝气内变。逆夏气，则太阳不长，心气内洞。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人体",
+      "五脏",
+      "少阳/太阳/少阴/太阴之气"
+    ],
+    "prerequisites": [
+      "季节变化",
+      "阴阳四时规律"
+    ],
+    "constraints": [
+      "非圣人（愚者佩之）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (人体行为违背了某季节的阴阳属性) THEN (发生对应脏器的病变)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 判断违逆的季节及对应气机：\n   - 逆春气（生发之气）：少阳之气不能生发，导致肝气内部郁结发生病变。\n   - 逆夏气（长养之气）：太阳之气不能生长，导致心气内部虚洞。\n   - 逆秋气（收敛之气）：少阴之气不能收敛，导致肺气焦燥胀满。\n   - 逆冬气（闭藏之气）：太阴之气不能潜藏，导致肾气衰竭沉沦。\n2. 养生原则（圣人行之）：\n   - 春夏养阳：顺应生长之气，保养心肝。\n   - 秋冬养阴：顺应收藏之气，保养肺肾。\n3. 违逆后果：\n   - 逆其根：伐本坏真，损伤身体。\n   - 顺之则生、治；逆之则死、乱。\n   - 反顺为逆：导致“内格”（关格之病）。",
+    "variables": [
+      {
+        "name": "少阳",
+        "type": "概念",
+        "description": "春季对应的阳气"
+      },
+      {
+        "name": "太阳",
+        "type": "概念",
+        "description": "夏季对应的阳气"
+      },
+      {
+        "name": "内格",
+        "type": "病症",
+        "description": "气血不顺，阴阳格拒"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Health_State",
+    "result_template": "若违逆春气则肝病；违逆夏气则心病；违逆秋气则肺病；违逆冬气则肾病"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "养生",
+      "阴阳五行",
+      "藏象学说"
+    ],
+    "importance": "high",
+    "source_chapter": "生气通天论篇第三"
+  },
+  "schema_explanation": "提取了关于违背四时阴阳规律导致的具体脏器病变规则，以及春夏养阳、秋冬养阴的养生原则。"
+}

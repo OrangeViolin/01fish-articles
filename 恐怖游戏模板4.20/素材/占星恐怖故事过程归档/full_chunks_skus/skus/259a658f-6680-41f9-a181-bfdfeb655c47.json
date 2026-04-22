@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "259a658f-6680-41f9-a181-bfdfeb655c47",
+    "name": "星盘解读的核心原则：中立性与情境化",
+    "source_ref": {
+      "chunk_id": "chunk_0019",
+      "book_index": 0,
+      "snippet": "Arguably, there is no such thing as ‘good’ or ‘bad’ in a horoscope."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Horoscope (本命盘)",
+      "Astrological Symbols (占星符号)",
+      "Interpretation Process (解读过程)"
+    ],
+    "prerequisites": [
+      "待解读的星盘"
+    ],
+    "constraints": [
+      "不适用于道德判断或绝对化的宿命论"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (开始解读星盘 OR 评估星盘配置) THEN 遵循此原则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Ethical_Guideline",
+    "execution_body": "1. 摒弃道德二元对立（好/坏）：\n   - **原则**：星盘中不存在所谓的‘好’或‘坏’。没有好的行星或坏的行星，没有好的星座或坏的星座。\n   - **理由**：人类将道德和对错判断强加于图表之上，但对占星学而言这些术语是没有意义的。\n   - **主观性**：一个人喜欢的特质可能是另一个人厌恶的特质。每个人都有其在整体计划中的位置。\n   - **使用平衡**：每个星象符号都有其目的，但如果过度使用或使用不足，都可能出现困难。\n\n2. 情境化解读（时间、地点、文化）：\n   - **图表本质**：星盘仅仅是一张特定时间的地图，其本身不能说明它指的是什么（无法直接显示是国王、男人还是昆虫）。\n   - **必须输入的背景**：\n     * 文化背景（例如：15世纪的英格兰）。\n     * 个人背景（例如：白人、男性、皇室成员）。\n     * 查看原因（咨询的目的）。\n   - **占星师因素**：占星师从不与星盘分离，被审视的星盘在某种程度上是占星师在那个特定时刻自身成长过程的一部分。\n   - **共时性**：研究图表的时间并非巧合（例如：当时天空中行进的木星刑海王星往往与客户本命盘中该相位的客户来访产生共鸣）。",
+    "variables": [
+      {
+        "name": "Context",
+        "type": "Environmental_Factor",
+        "description": "时间、地点、文化背景及咨询目的"
+      },
+      {
+        "name": "Moral_Judgment",
+        "type": "Bias_Filter",
+        "description": "需在解读中剔除的主观好恶评价"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Guideline",
+    "result_template": "提供一个客观、基于情境的解读，避免对配置进行道德评判，并将星盘符号置于具体的文化和个人背景中理解。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "星盘综合分析",
+      "占星伦理"
+    ],
+    "importance": "high",
+    "interpretation_style": "Non-Judgmental"
+  },
+  "schema_explanation": "添加'interpretation_style'以强调非评判性的核心要求；'importance'为high因为这是解读所有星盘的基础原则。"
+}

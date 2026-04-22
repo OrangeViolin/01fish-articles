@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "uuid": "7484dd2f-3295-4044-8a6e-5133056c1dde",
+    "name": "海王星落入第八宫的征象",
+    "source_ref": {
+      "chunk_id": "chunk_0155",
+      "book_index": 0,
+      "snippet": "Neptune here can describe the seducer or the seduced..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "个人星图"
+    ],
+    "prerequisites": [
+      "海王星位于第八宫"
+    ],
+    "constraints": [
+      "部分征象（如柏拉图式关系）需结合其他星盘因素确认"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (海王星位于第八宫) THEN 应用以下解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **诱惑者角色**：可以描述诱惑者或被诱惑者，此人在性事务和一般亲密关系中可能非常浪漫且滥交。\n2. **融合渴望**：有些人渴望与另一个人融合，结果在此类事务中几乎没有界限。\n3. **逃避现实**：实际上，个体在亲密关系中“不想脚踏实地”。\n4. **牺牲性生活**：对其他人来说，性生活可能必须被牺牲；这种配置下柏拉图式关系并不罕见，特别是如果有其他因素支持。\n5. **灵性敏感**：对伴侣的敏感度甚至与他们的通灵感应，排除了更明确的身体行为。\n6. **幻想偏好**：可能更倾向于幻想性生活。\n7. **财务谨慎**：在考虑动用现金时需要小心。个体需要非常仔细地检查财务合同，因为“一切可能并非表象那样”。\n8. **彩票幻想**：梦想中彩票可能是常态。",
+    "variables": [
+      {
+        "name": "海王星位置",
+        "type": "astrological_placement",
+        "description": "位于第八宫"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别个体在亲密关系界限、性幻想、财务风险及灵性敏感度方面的潜在特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "现代占星",
+      "宫位解读",
+      "海王星"
+    ],
+    "importance": "high",
+    "planet": "Neptune",
+    "house": "8th"
+  },
+  "schema_explanation": "添加了planet和house字段以便于占星系统的结构化查询"
+}

@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "uuid": "009fb859-dc5d-49be-8590-f8f2b51663c7",
+    "name": "赫尔墨斯神话与水星特质对应",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "The story continues but it already highlights key Mercurial traits: those of duplicity, deceit, ingenuity, trickery, resourcefulness. Similarly we tend to take a benign view of youth and overlook some degree of youthful mischief-making."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "赫尔墨斯神话",
+      "青春特质"
+    ],
+    "prerequisites": [
+      "希腊神话背景知识",
+      "理解赫尔墨斯神话"
+    ],
+    "constraints": [
+      "神话解释为象征性，非字面意义",
+      "象征性特质"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读水星的占星意义) THEN 参考神话原型特质；IF (分析青春特质和资源fulness) THEN 参考水星特质"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "赫尔墨斯神话故事揭示的水星特质：\n1. 出生背景：宙斯与宁芙迈亚的一夜情产物，赫拉嫉妒的对象\n2. 出生第一天/前五分钟的行为：\n   - 偷窃阿波罗的牛群\n   - 将巨大的凉鞋倒绑在牛蹄上，制造反向追踪的假象\n   - 自己穿着桃金娘枝和柽柳制成的巨大凉鞋\n3. 狡猾行为：\n   - 偷了50头小母牛\n   - 用两根木棍摩擦生火\n   - 烹煮两头最肥的牛，分成12份与奥林匹斯十二主神分享\n   - 隐藏其余牛群\n4. 面对宙斯审问：\n   - 最初否认一切\n   - 最终承认\n   - 以如此高超的口才脱身，宙斯反而被其机智逗乐\n5. 核心水星特质：\n   - 双重性\n   - 欺骗\n   - 机智\n   - 欺诈\n   - 足智多谋\n   - 谈判能力\n   - 商业能力\n6. 隐藏的牛群代表最早的绑架形式——扣押有价值资产以作为谈判筹码\n\n水星与青春特质的关联：\n1. 赫尔墨斯在众神中的人气：\n   - 尽管顽皮、偷窃和恶作剧\n   - 足智多谋和能够与任何人交谈、去任何地方的能力\n   - 使他成为最有价值的盟友\n2. 解决问题的能力：\n   - 一次又一次帮助众神摆脱各种困境\n   - 正如足智多谋和清晰思维（横向思维）帮助我们摆脱困境\n3. 受欢迎的另一原因：\n   - 不太把自己或生活当真\n   - 轻松、有趣、年轻\n4. 对青春的态度：\n   - 我们倾向于对青春持宽容态度\n   - 忽略一定程度的青春恶作剧",
+    "variables": [
+      {
+        "name": "水星特质",
+        "type": "列表",
+        "description": "从神话中提取的性格特质集合"
+      },
+      {
+        "name": "青春特质",
+        "type": "特质集合",
+        "description": "轻松、有趣、足智多谋、恶作剧"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "神话原型为水星的占星解读提供象征性特质参考，并帮助理解水星代表的青春特质和问题解决能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "神话学",
+      "占星学",
+      "原型心理学",
+      "原型分析"
+    ],
+    "importance": "high",
+    "source_section": "Mercury - Mythology, Youth"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs"
+}

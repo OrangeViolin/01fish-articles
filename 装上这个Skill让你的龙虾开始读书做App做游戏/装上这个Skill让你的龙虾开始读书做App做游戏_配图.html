@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111; display: flex; flex-direction: column; align-items: center;
+    padding: 60px 20px 80px; gap: 12px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(10px);
+    padding: 12px 20px; display: flex; gap: 12px; justify-content: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .toolbar button {
+    padding: 8px 20px; border-radius: 8px; border: none; cursor: pointer;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .toolbar .primary { background: #C44536; color: #fff; }
+  .toolbar .primary:hover { background: #d95545; }
+  .toolbar .secondary { background: rgba(255,255,255,0.1); color: #fff; }
+  .toolbar .secondary:hover { background: rgba(255,255,255,0.2); }
+
+  .slide-label {
+    color: rgba(255,255,255,0.4); font-size: 13px; margin-top: 30px; margin-bottom: 4px;
+    width: 800px; text-align: left;
+  }
+
+  .slide {
+    width: 800px; position: relative; overflow: hidden;
+    border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+
+  /* 暗底 */
+  .bg-dark { position: absolute; inset: 0; background: #1A3328; }
+  /* 浅底 */
+  .bg-light { position: absolute; inset: 0; background: #F2EDE3; }
+
+  .content { position: absolute; inset: 0; z-index: 2; padding: 50px 50px 40px; }
+
+  /* 品牌角标 */
+  .brand { position: absolute; top: 16px; left: 20px; display: flex; align-items: center; gap: 6px; z-index: 20; }
+  .brand svg { width: 18px; height: 18px; }
+  .brand-text { font-size: 10px; font-weight: 600; letter-spacing: 1px; }
+  .brand.light .brand-text { color: rgba(255,255,255,0.35); }
+  .brand.dark .brand-text { color: rgba(26,51,40,0.35); }
+
+  /* 页码 */
+  .page-num {
+    position: absolute; bottom: 14px; right: 20px; font-size: 11px; font-weight: 500; z-index: 20;
+  }
+  .page-num.light { color: rgba(255,255,255,0.2); }
+  .page-num.dark { color: rgba(26,51,40,0.2); }
+
+  /* Section tag */
+  .section-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    padding: 4px 12px; border-radius: 4px; margin-bottom: 16px;
+  }
+  .section-tag.on-dark { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+  .section-tag.on-light { background: rgba(26,51,40,0.08); color: rgba(26,51,40,0.5); }
+
+  /* 通用文字 */
+  .title-dark { color: #F2EDE3; font-weight: 800; }
+  .title-light { color: #1A3328; font-weight: 800; }
+  .text-dark { color: rgba(255,255,255,0.7); }
+  .text-light { color: rgba(26,51,40,0.7); }
+  .red { color: #C44536; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="primary" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="secondary" onclick="downloadOne(0)">下载当前</button>
+</div>
+
+<!-- ============ 配图 1：书→APP 流程图（暗底）============ -->
+<div class="slide-label">配图 1 · 放在「先看结果」表格之后</div>
+<div class="slide" style="height:420px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num light">1/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">PIPELINE</div>
+    <div class="title-dark" style="font-size:22px;margin-bottom:28px;">一本书变成一个APP的完整路径</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-top:10px;">
+      <!-- 书 -->
+      <div style="width:120px;height:140px;border-radius:12px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,0.1);">
+        <div style="font-size:36px;margin-bottom:8px;">📖</div>
+        <div style="font-size:14px;font-weight:700;color:#F2EDE3;">一本书</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">PDF / EPUB</div>
+      </div>
+      <div style="color:rgba(255,255,255,0.25);font-size:24px;padding:0 16px;">→</div>
+      <!-- 知识库 -->
+      <div style="width:140px;height:140px;border-radius:12px;background:rgba(196,69,54,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid rgba(196,69,54,0.3);">
+        <div style="font-size:36px;margin-bottom:8px;">🧠</div>
+        <div style="font-size:14px;font-weight:700;color:#F2EDE3;">知识建模</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">Facts + Skills</div>
+        <div style="font-size:10px;color:#C44536;margin-top:2px;font-weight:600;">Skill 驱动</div>
+      </div>
+      <div style="color:rgba(255,255,255,0.25);font-size:24px;padding:0 16px;">→</div>
+      <!-- APP -->
+      <div style="width:120px;height:140px;border-radius:12px;background:rgba(255,255,255,0.06);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,0.1);">
+        <div style="font-size:36px;margin-bottom:8px;">🎮</div>
+        <div style="font-size:14px;font-weight:700;color:#F2EDE3;">一个APP</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">游戏 / 工具</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;font-size:13px;color:rgba(255,255,255,0.35);">全程龙虾自动执行 · 你只需要复制、粘贴、睡觉</div>
+  </div>
+</div>
+
+<!-- ============ 配图 2：Facts vs Skills（浅底）============ -->
+<div class="slide-label">配图 2 · 放在「Facts/Skills 表格」之后</div>
+<div class="slide" style="height:440px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num dark">2/8</div>
+  <div class="content">
+    <div class="section-tag on-light">KNOWLEDGE MODELING</div>
+    <div class="title-light" style="font-size:22px;margin-bottom:24px;">龙虾把书拆成两类知识</div>
+    <div style="display:flex;gap:20px;">
+      <!-- Facts -->
+      <div style="flex:1;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(26,51,40,0.06);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          <div style="width:32px;height:32px;border-radius:8px;background:rgba(26,51,40,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;">📋</div>
+          <div style="font-size:18px;font-weight:800;color:#1A3328;">Facts 事实</div>
+        </div>
+        <div style="font-size:13px;color:rgba(26,51,40,0.5);margin-bottom:14px;">定义、概念、数据、结论</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="padding:10px 14px;border-radius:8px;background:#F2EDE3;font-size:12px;color:#1A3328;">嘉靖帝：智谋<span style="color:#C44536;font-weight:700;">98</span>，清廉<span style="color:#C44536;font-weight:700;">20</span></div>
+          <div style="padding:10px 14px;border-radius:8px;background:#F2EDE3;font-size:12px;color:#1A3328;">积雨云 Cb，天气预兆：雷暴</div>
+          <div style="padding:10px 14px;border-radius:8px;background:#F2EDE3;font-size:12px;color:#1A3328;">国库收支、沈一石二十年账目</div>
+        </div>
+      </div>
+      <!-- Skills -->
+      <div style="flex:1;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(26,51,40,0.06);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          <div style="width:32px;height:32px;border-radius:8px;background:rgba(196,69,54,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;">⚙️</div>
+          <div style="font-size:18px;font-weight:800;color:#1A3328;">Skills 技能</div>
+        </div>
+        <div style="font-size:13px;color:rgba(26,51,40,0.5);margin-bottom:14px;">方法、流程、策略、操作步骤</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="padding:10px 14px;border-radius:8px;background:#F2EDE3;font-size:12px;color:#1A3328;">谈判四原则评分框架</div>
+          <div style="padding:10px 14px;border-radius:8px;background:#F2EDE3;font-size:12px;color:#1A3328;">鸳鸯阵战术部署方法</div>
+          <div style="padding:10px 14px;border-radius:8px;background:#F2EDE3;font-size:12px;color:#1A3328;">财报风险<span style="color:#C44536;font-weight:700;">23</span>条分析规则</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配图 3：三步流程（暗底）============ -->
+<div class="slide-label">配图 3 · 放在「第三步：去睡觉」之后</div>
+<div class="slide" style="height:380px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num light">3/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">HOW TO USE</div>
+    <div class="title-dark" style="font-size:22px;margin-bottom:30px;">你只需要做三件事</div>
+    <div style="display:flex;align-items:stretch;justify-content:center;gap:0;">
+      <!-- Step 1 -->
+      <div style="width:190px;text-align:center;">
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(196,69,54,0.2);border:2px solid rgba(196,69,54,0.4);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;">📋</div>
+        <div style="font-size:28px;font-weight:900;color:#C44536;margin-bottom:4px;">1</div>
+        <div style="font-size:16px;font-weight:700;color:#F2EDE3;margin-bottom:6px;">复制</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.5;">复制那段prompt<br>（文章里有现成的）</div>
+      </div>
+      <div style="color:rgba(255,255,255,0.15);font-size:28px;display:flex;align-items:center;padding:0 10px;">→</div>
+      <!-- Step 2 -->
+      <div style="width:190px;text-align:center;">
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(196,69,54,0.2);border:2px solid rgba(196,69,54,0.4);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;">🦞</div>
+        <div style="font-size:28px;font-weight:900;color:#C44536;margin-bottom:4px;">2</div>
+        <div style="font-size:16px;font-weight:700;color:#F2EDE3;margin-bottom:6px;">粘贴</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.5;">粘贴给你的龙虾<br>回车发送</div>
+      </div>
+      <div style="color:rgba(255,255,255,0.15);font-size:28px;display:flex;align-items:center;padding:0 10px;">→</div>
+      <!-- Step 3 -->
+      <div style="width:190px;text-align:center;">
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(196,69,54,0.2);border:2px solid rgba(196,69,54,0.4);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;">😴</div>
+        <div style="font-size:28px;font-weight:900;color:#C44536;margin-bottom:4px;">3</div>
+        <div style="font-size:16px;font-weight:700;color:#F2EDE3;margin-bottom:6px;">睡觉</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.5;">醒来打开浏览器<br>APP已经做好了</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配图 4：一博实测数据（浅底）============ -->
+<div class="slide-label">配图 4 · 放在「我们自己跑了一遍」段落之后</div>
+<div class="slide" style="height:400px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num dark">4/8</div>
+  <div class="content">
+    <div class="section-tag on-light">REAL TEST</div>
+    <div class="title-light" style="font-size:22px;margin-bottom:24px;">实测：龙虾全流程跑通</div>
+    <div style="display:flex;gap:16px;margin-bottom:20px;">
+      <div style="flex:1;background:#fff;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(26,51,40,0.05);">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">28</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:600;margin-top:4px;">事实知识</div>
+      </div>
+      <div style="flex:1;background:#fff;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(26,51,40,0.05);">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">5</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:600;margin-top:4px;">程序知识</div>
+      </div>
+      <div style="flex:1;background:#fff;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(26,51,40,0.05);">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">19</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:600;margin-top:4px;">跨领域洞察</div>
+      </div>
+      <div style="flex:1;background:#fff;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(26,51,40,0.05);">
+        <div style="font-size:40px;font-weight:900;color:#C44536;">5</div>
+        <div style="font-size:13px;color:#1A3328;font-weight:600;margin-top:4px;">数据来源</div>
+      </div>
+    </div>
+    <div style="background:#1A3328;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:#4ade80;flex-shrink:0;"></div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.8);">全流程跑通 · SKU提取 → 知识库构建 → APP生成 → xiaer.ai 发帖</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配图 5：6个案例矩阵（暗底）============ -->
+<div class="slide-label">配图 5 · 放在「案例三」和「案例四」之间</div>
+<div class="slide" style="height:480px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num light">5/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">CASES</div>
+    <div class="title-dark" style="font-size:22px;margin-bottom:22px;">6本书，6种完全不同的玩法</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div style="border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:18px;">
+        <div style="font-size:22px;margin-bottom:8px;">⚔️</div>
+        <div style="font-size:13px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">枢纽</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;">42个历史抉择<br>策略游戏</div>
+      </div>
+      <div style="border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:18px;">
+        <div style="font-size:22px;margin-bottom:8px;">🏛️</div>
+        <div style="font-size:13px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">大明王朝</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;">8角色权谋RPG<br>每句台词追溯原著</div>
+      </div>
+      <div style="border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:18px;">
+        <div style="font-size:22px;margin-bottom:8px;">☁️</div>
+        <div style="font-size:13px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">云彩手册</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;">拍照识云APP<br>云朵宝可梦图鉴</div>
+      </div>
+      <div style="border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:18px;">
+        <div style="font-size:22px;margin-bottom:8px;">🤝</div>
+        <div style="font-size:13px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">哈佛谈判术</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;">谈判模拟器<br>4原则实时打分</div>
+      </div>
+      <div style="border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:18px;">
+        <div style="font-size:22px;margin-bottom:8px;">📜</div>
+        <div style="font-size:13px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">韩愈传</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;">沉浸式传记游戏<br>永远不说"你错了"</div>
+      </div>
+      <div style="border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:18px;">
+        <div style="font-size:22px;margin-bottom:8px;">📊</div>
+        <div style="font-size:13px;font-weight:700;color:#F2EDE3;margin-bottom:4px;">读财报</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;">财报分析工具<br>28项指标自动计算</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配图 6：知识库目录结构（浅底）============ -->
+<div class="slide-label">配图 6 · 放在「ontology/ 目录结构」代码块之后</div>
+<div class="slide" style="height:420px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num dark">6/8</div>
+  <div class="content">
+    <div class="section-tag on-light">OUTPUT</div>
+    <div class="title-light" style="font-size:22px;margin-bottom:24px;">龙虾产出的知识库长这样</div>
+    <div style="background:#1A3328;border-radius:14px;padding:28px 32px;font-family:'SF Mono','Menlo','Consolas',monospace;">
+      <div style="font-size:14px;color:rgba(255,255,255,0.3);margin-bottom:16px;">ontology/</div>
+      <div style="margin-left:20px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="font-size:14px;color:rgba(255,255,255,0.25);">├──</div>
+          <div style="font-size:14px;color:#F2EDE3;font-weight:600;">skus/</div>
+        </div>
+        <div style="margin-left:40px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:13px;color:rgba(255,255,255,0.25);">├──</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.7);">facts/</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-left:8px;">← 事实：定义、数据、结论</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:13px;color:rgba(255,255,255,0.25);">└──</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.7);">skills/</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-left:8px;">← 技能：方法、流程、步骤</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="font-size:14px;color:rgba(255,255,255,0.25);">├──</div>
+          <div style="font-size:14px;color:#C44536;font-weight:600;">mapping.md</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-left:8px;">← 知识路由表</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="font-size:14px;color:rgba(255,255,255,0.25);">└──</div>
+          <div style="font-size:14px;color:#C44536;font-weight:600;">eureka.md</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-left:8px;">← 跨领域洞察</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配图 7：Prompt 模板（暗底）============ -->
+<div class="slide-label">配图 7 · 放在「拿走即用」的 prompt 代码块之后</div>
+<div class="slide" style="height:420px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num light">7/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">COPY & PASTE</div>
+    <div class="title-dark" style="font-size:22px;margin-bottom:20px;">复制这段话，粘贴给你的龙虾</div>
+    <div style="background:rgba(0,0,0,0.3);border-radius:14px;padding:24px 28px;border:1px solid rgba(255,255,255,0.08);font-family:'SF Mono','Menlo','Consolas',monospace;">
+      <div style="font-size:13px;color:rgba(255,255,255,0.8);line-height:2;">
+        <span style="color:rgba(255,255,255,0.4);">请访问</span> <span style="color:#C44536;">pdf2skills.memect.cn/skill.md</span> <span style="color:rgba(255,255,255,0.4);">阅读指南，然后：</span><br>
+        <span style="color:#C44536;">1.</span> 在本地选10-15个有意思的文档<br>
+        <span style="color:#C44536;">2.</span> 按指南步骤进行知识建模<br>
+        <span style="color:#C44536;">3.</span> 生成结构化知识库文件夹<br>
+        <span style="color:#C44536;">4.</span> 用结果做个简单网页或web app给我看<br>
+        <span style="color:rgba(255,255,255,0.4);">解析不了的文件跳过。完成后告诉我你做了什么。</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:16px;justify-content:center;">
+      <div style="font-size:12px;color:rgba(255,255,255,0.3);padding:6px 14px;background:rgba(255,255,255,0.05);border-radius:6px;">不需要安装任何软件</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.3);padding:6px 14px;background:rgba(255,255,255,0.05);border-radius:6px;">不需要 API Key</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.3);padding:6px 14px;background:rgba(255,255,255,0.05);border-radius:6px;">不需要写代码</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配图 8：金句终页（浅底）============ -->
+<div class="slide-label">配图 8 · 放在「写在最后」之后</div>
+<div class="slide" style="height:380px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="page-num dark">8/8</div>
+  <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+    <div style="font-size:42px;font-weight:900;color:#1A3328;line-height:1.3;margin-bottom:16px;">烧token不是成就<br><span style="color:#C44536;">产出才是</span></div>
+    <div style="width:60px;height:3px;background:#C44536;border-radius:2px;margin-bottom:16px;"></div>
+    <div style="font-size:15px;color:rgba(26,51,40,0.5);max-width:400px;line-height:1.8;">复制、粘贴、睡觉。<br>让每一个 token 都变成你能用的东西。</div>
+    <div style="margin-top:24px;font-size:12px;color:rgba(26,51,40,0.3);">pdf2skills.memect.cn · xiaer.ai</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const slideNames = [
+  '配图1-书到APP流程图',
+  '配图2-Facts和Skills分类',
+  '配图3-三步搞定',
+  '配图4-实测数据',
+  '配图5-六个案例矩阵',
+  '配图6-知识库目录结构',
+  '配图7-Prompt模板',
+  '配图8-金句终页'
+];
+
+async function downloadOne(index) {
+  const slides = document.querySelectorAll('.slide');
+  const canvas = await html2canvas(slides[index], { scale: 2, useCORS: true, backgroundColor: null });
+  canvas.toBlob(blob => saveAs(blob, slideNames[index] + '.png'));
+}
+
+async function downloadAll() {
+  const slides = document.querySelectorAll('.slide');
+  const zip = new JSZip();
+  for (let i = 0; i < slides.length; i++) {
+    const canvas = await html2canvas(slides[i], { scale: 2, useCORS: true, backgroundColor: null });
+    const blob = await new Promise(r => canvas.toBlob(r));
+    zip.file(slideNames[i] + '.png', blob);
+  }
+  const content = await zip.generateAsync({ type: 'blob' });
+  saveAs(content, '龙虾做游戏-全部配图.zip');
+}
+</script>
+</body>
+</html>

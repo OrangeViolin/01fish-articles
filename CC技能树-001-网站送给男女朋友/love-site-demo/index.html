@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="穆静与瞿桦 · 始于权衡，终于真心">
+<meta property="og:description" content="一个关于等待与信任的爱情故事">
+<title>穆静与瞿桦 · 始于权衡，终于真心</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Noto Serif SC', serif; background: #0a0a0f; color: #e8e0d4; overflow-x: hidden; }
+
+/* ===== 全屏封面 ===== */
+.cover {
+  height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #0a0a1a 0%, #1a1520 50%, #0f0a15 100%);
+}
+.cover::before {
+  content: ''; position: absolute; inset: 0;
+  background: url('photos/real-05-event2.jpg') center 15%/cover; opacity: 0.3;
+}
+.cover-glass {
+  position: absolute; inset: 0;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(10,10,20,0.5) 0%, rgba(15,10,20,0.7) 100%);
+}
+.cover-content { position: relative; z-index: 2; text-align: center; padding: 0 20px; }
+.cover-names {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: clamp(36px, 8vw, 72px);
+  color: #f0e6d8; letter-spacing: 12px; margin-bottom: 16px;
+  text-shadow: 0 0 60px rgba(200,160,120,0.3);
+}
+.cover-names .ampersand { color: #c8917a; font-size: 0.6em; margin: 0 8px; vertical-align: middle; }
+.cover-subtitle {
+  font-size: clamp(14px, 3vw, 20px); color: rgba(200,180,160,0.6);
+  letter-spacing: 6px; margin-bottom: 40px;
+}
+.cover-quote {
+  font-size: clamp(13px, 2.5vw, 16px); color: rgba(200,180,160,0.5);
+  font-style: italic; max-width: 400px; margin: 0 auto 60px; line-height: 1.8;
+}
+.scroll-hint {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  color: rgba(200,180,160,0.4); font-size: 13px; letter-spacing: 3px;
+  animation: float 2s ease-in-out infinite;
+}
+.scroll-hint::after { content: '↓'; display: block; text-align: center; margin-top: 8px; font-size: 18px; }
+@keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+/* ===== 时间轴 ===== */
+.timeline-section {
+  padding: 80px 20px; max-width: 800px; margin: 0 auto;
+  position: relative;
+}
+.section-title {
+  text-align: center; font-size: 14px; letter-spacing: 6px;
+  color: rgba(200,160,120,0.5); margin-bottom: 60px; text-transform: uppercase;
+}
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before {
+  content: ''; position: absolute; left: 12px; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(to bottom, transparent, rgba(200,160,120,0.3), transparent);
+}
+.tl-item { position: relative; margin-bottom: 50px; cursor: pointer; }
+.tl-dot {
+  position: absolute; left: -34px; top: 6px; width: 14px; height: 14px;
+  border-radius: 50%; border: 2px solid rgba(200,160,120,0.4);
+  background: #0a0a0f; transition: all 0.3s;
+}
+.tl-item:hover .tl-dot { background: #c8917a; border-color: #c8917a; box-shadow: 0 0 20px rgba(200,145,122,0.4); }
+.tl-year { font-size: 12px; color: rgba(200,160,120,0.5); letter-spacing: 3px; margin-bottom: 6px; }
+.tl-title { font-size: 18px; color: #f0e6d8; margin-bottom: 8px; font-weight: 700; }
+.tl-desc {
+  font-size: 14px; color: rgba(200,180,160,0.6); line-height: 1.8;
+  max-height: 0; overflow: hidden; transition: max-height 0.5s ease;
+}
+.tl-item.open .tl-desc { max-height: 200px; }
+.tl-item.open .tl-dot { background: #c8917a; border-color: #c8917a; }
+
+/* ===== 照片瀑布流 ===== */
+.gallery-section { padding: 80px 20px; max-width: 1000px; margin: 0 auto; }
+.gallery {
+  columns: 3; column-gap: 16px;
+}
+.gallery img {
+  width: 100%; border-radius: 12px; margin-bottom: 16px;
+  filter: grayscale(20%) contrast(1.05);
+  transition: all 0.4s ease; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.gallery img:hover {
+  filter: grayscale(0%) contrast(1.1);
+  transform: scale(1.03); box-shadow: 0 8px 40px rgba(200,145,122,0.2);
+}
+
+/* ===== 金句终页 ===== */
+.ending {
+  height: 60vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px 20px;
+  background: linear-gradient(to bottom, #0a0a0f, #0f0a15);
+}
+.ending-quote {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: clamp(20px, 5vw, 36px); color: #f0e6d8;
+  line-height: 1.8; max-width: 600px; margin-bottom: 30px;
+}
+.ending-from { font-size: 13px; color: rgba(200,160,120,0.4); letter-spacing: 4px; }
+
+/* ===== 爱心粒子 ===== */
+.hearts-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+/* ===== 音乐控制 ===== */
+.music-btn {
+  position: fixed; bottom: 30px; right: 30px; z-index: 100;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(200,145,122,0.15); border: 1px solid rgba(200,145,122,0.3);
+  color: #c8917a; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px); transition: all 0.3s;
+}
+.music-btn:hover { background: rgba(200,145,122,0.25); }
+.music-btn.playing { animation: spin 3s linear infinite; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .gallery { columns: 2; }
+  .cover-names { letter-spacing: 6px; }
+  .timeline { padding-left: 30px; }
+  .tl-dot { left: -24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 爱心粒子 -->
+<canvas class="hearts-canvas" id="hearts"></canvas>
+
+<!-- 封面 -->
+<section class="cover">
+  <div class="cover-glass"></div>
+  <div class="cover-content">
+    <h1 class="cover-names">穆静<span class="ampersand">&</span>瞿桦</h1>
+    <p class="cover-subtitle">始于权衡，终于真心</p>
+    <p class="cover-quote">"十年前借妍妍之名传递的，全是对方穆静的倾慕。<br>妍妍只是桥梁，而非终点。"</p>
+  </div>
+  <div class="scroll-hint">向下滑动</div>
+</section>
+
+<!-- 时间轴 -->
+<section class="timeline-section">
+  <div class="section-title">· 我们的时间线 ·</div>
+  <div class="timeline">
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">少年时期</div>
+      <div class="tl-title">📖 数学竞赛杂志上的惊鸿一瞥</div>
+      <div class="tl-desc">瞿桦在数学竞赛杂志上看到 15 岁方穆静的照片。从此，这个名字住进了心里。而她毫不知情。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">多年后</div>
+      <div class="tl-title">🚂 火车上的重逢</div>
+      <div class="tl-desc">方穆静去江城看望弟弟后启程回江南。瞿桦在火车上认出了她——不是因为她像谁，而是因为她就是她。她晕倒时，他以白大褂温柔守护。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">第三次见面</div>
+      <div class="tl-title">💍 闪电求婚</div>
+      <div class="tl-desc">瞿桦第三次见面便直白求婚。方穆静面对湖面沉思三小时后答应——她需要改变家庭成分，他需要让奶奶安心。各取所需，不奢望爱情。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">新婚之夜</div>
+      <div class="tl-title">💔 "妍妍终于嫁过来了"</div>
+      <div class="tl-desc">奶奶一句误认，撕裂了方穆静的自尊。她筑起心墙：各取所需，别奢望爱情。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">婚后</div>
+      <div class="tl-title">🔍 冷战中的试探与隐忍</div>
+      <div class="tl-desc">表面相敬如宾的高知夫妻，暗地里一个在试探自己是否只是替身，一个在克制中慢慢动了真心。她藏起粉色丝巾、标记他归国日期、追问"成分不同能否相爱"。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">转折</div>
+      <div class="tl-title">📰 旧杂志里的真相</div>
+      <div class="tl-desc">方穆静发现瞿桦珍藏的旧杂志——她 15 岁竞赛照片旁赫然写着"方穆静"而非"妍妍"。十年暗恋的真相大白：他爱的始终是她。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">分离</div>
+      <div class="tl-title">✈️ 五年等待</div>
+      <div class="tl-desc">瞿桦卖掉妍妍遗物邮票，资助方穆静出国深造。赴美前他哽咽相诺。五年，他坚守等待。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">大结局</div>
+      <div class="tl-title">🌿 归国团圆</div>
+      <div class="tl-desc">她两年拿下博士学位归国。他坦白五年暗恋。她撕毁离婚协议。梧桐树下，夫妻怀抱女儿漫步。她重执科研，他备好夜宵与护手霜。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 戏外时间轴 -->
+<section class="timeline-section">
+  <div class="section-title">· 从荧幕到现实 ·</div>
+  <div class="timeline">
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2023</div>
+      <div class="tl-title">🎬 《人生之路》首次合作</div>
+      <div class="tl-desc">郭晓婷和王天辰在《人生之路》中首次饰演夫妻（高双星×陈秀礼）。两人都是 1993 年生，上海戏剧学院校友。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2026.2.21</div>
+      <div class="tl-title">📺 《纯真年代的爱情》央视开播</div>
+      <div class="tl-desc">二搭合作，饰演方穆静×瞿桦。先婚后爱、替身文学、高知高干——这条副线 CP 被观众评为"年代剧 CP 天花板"。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2026.2.23</div>
+      <div class="tl-title">📸 拍立得合照刷屏</div>
+      <div class="tl-desc">两人以角色身份在微博发布多组拍立得风格合照。低饱和色调 + CCD 胶片质感。评论区集体"嗑到了"。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2026.2.27</div>
+      <div class="tl-title">💒 微博同步官宣结婚</div>
+      <div class="tl-desc">两人发布复古合影配文"我们结婚了"。没有提前预热，直接炸了朋友圈。三次"官宣结婚"——两次剧中，一次现实。从荧幕夫妻变成了真婚证。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2026.3.7</div>
+      <div class="tl-title">📖 GLASS 杂志"绝代方桦"封面</div>
+      <div class="tl-desc">登上《GLASS VISION CHINA》三月刊封面，复古车厢场景，"绝代方桦"主题。内页大片质感拉满。</div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2026.3.17</div>
+      <div class="tl-title">✨ 品牌晚宴同框热搜前三</div>
+      <div class="tl-desc">上海品牌晚宴零剧本互动。王天辰险些帮郭晓婷整理头发后克制收回，被赞"健康营业"。全网请愿三搭《第二十八年春》，话题阅读量破亿。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 照片瀑布流 -->
+<section class="gallery-section">
+  <div class="section-title">· 那些瞬间 ·</div>
+  <div class="gallery">
+    <img src="photos/real-01-polaroid.jpg" alt="拍立得合照" loading="lazy">
+    <img src="photos/09.jpg" alt="剧照" loading="lazy">
+    <img src="photos/new-04-dinner1.jpg" alt="晚宴合照" loading="lazy">
+    <img src="photos/real-07-wedding1.jpg" alt="官宣结婚" loading="lazy">
+    <img src="photos/new-13-drama1.jpg" alt="剧中同框" loading="lazy">
+    <img src="photos/real-02-glass-cover.jpg" alt="GLASS杂志封面" loading="lazy">
+    <img src="photos/new-01-gala1.jpg" alt="晚宴活动" loading="lazy">
+    <img src="photos/12.jpg" alt="剧照" loading="lazy">
+    <img src="photos/new-05-dinner2.jpg" alt="晚宴合照" loading="lazy">
+    <img src="photos/real-08-wedding2.jpg" alt="结婚照" loading="lazy">
+    <img src="photos/new-08-spring1.jpg" alt="春日大使" loading="lazy">
+    <img src="photos/10.jpg" alt="剧照" loading="lazy">
+    <img src="photos/real-03-glass-inside.jpg" alt="杂志内页" loading="lazy">
+    <img src="photos/new-14-drama2.jpg" alt="剧中同框" loading="lazy">
+    <img src="photos/new-06-dinner3.jpg" alt="晚宴合照" loading="lazy">
+    <img src="photos/13.jpg" alt="剧照" loading="lazy">
+    <img src="photos/real-04-event1.jpg" alt="品牌晚宴" loading="lazy">
+    <img src="photos/new-09-spring2.jpg" alt="春日大使" loading="lazy">
+    <img src="photos/new-15-drama3.jpg" alt="剧中同框" loading="lazy">
+    <img src="photos/real-05-event2.jpg" alt="活动同框" loading="lazy">
+    <img src="photos/new-10-wedding3.jpg" alt="结婚照" loading="lazy">
+    <img src="photos/11.jpg" alt="剧照" loading="lazy">
+    <img src="photos/new-12-glass3.jpg" alt="杂志合体" loading="lazy">
+    <img src="photos/real-06-event3.jpg" alt="晚宴互动" loading="lazy">
+    <img src="photos/new-03-gala3.jpg" alt="温馨互动" loading="lazy">
+    <img src="photos/new-16-report1.jpg" alt="报道配图" loading="lazy">
+    <img src="photos/new-07-dinner4.jpg" alt="晚宴合照" loading="lazy">
+    <img src="photos/real-10-interview2.jpg" alt="采访合影" loading="lazy">
+    <img src="photos/new-17-report2.jpg" alt="报道配图" loading="lazy">
+    <img src="photos/new-18-report3.jpg" alt="报道配图" loading="lazy">
+    <img src="photos/new-02-gala2.jpg" alt="签到板合影" loading="lazy">
+    <img src="photos/new-19-sohu1.jpg" alt="搜狐报道" loading="lazy">
+  </div>
+</section>
+
+<!-- 金句终页 -->
+<section class="ending">
+  <div class="ending-quote">始于权衡，终于真心。<br>三次官宣，期盼享受美好。<br><br>最好的爱情不是一见钟情，<br>是日久见人心。</div>
+  <div class="ending-from">—— 郭晓婷 × 王天辰 · 纯真年代的爱情 ——</div>
+</section>
+
+<!-- 音乐控制 -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">♪</button>
+
+<script>
+// 爱心粒子
+const canvas = document.getElementById('hearts');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+const hearts = [];
+for (let i = 0; i < 20; i++) {
+  hearts.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 8 + 4,
+    speed: Math.random() * 0.3 + 0.1,
+    opacity: Math.random() * 0.15 + 0.05,
+    drift: Math.random() * 0.5 - 0.25
+  });
+}
+
+function drawHeart(x, y, size, opacity) {
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.fillStyle = '#c8917a';
+  ctx.beginPath();
+  ctx.moveTo(x, y + size * 0.3);
+  ctx.bezierCurveTo(x, y, x - size, y, x - size, y + size * 0.3);
+  ctx.bezierCurveTo(x - size, y + size * 0.6, x, y + size, x, y + size * 1.2);
+  ctx.bezierCurveTo(x, y + size, x + size, y + size * 0.6, x + size, y + size * 0.3);
+  ctx.bezierCurveTo(x + size, y, x, y, x, y + size * 0.3);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animateHearts() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hearts.forEach(h => {
+    h.y -= h.speed;
+    h.x += h.drift;
+    if (h.y < -20) { h.y = canvas.height + 20; h.x = Math.random() * canvas.width; }
+    drawHeart(h.x, h.y, h.size, h.opacity);
+  });
+  requestAnimationFrame(animateHearts);
+}
+animateHearts();
+
+// 音乐控制（占位）
+let playing = false;
+function toggleMusic() {
+  playing = !playing;
+  document.getElementById('musicBtn').classList.toggle('playing', playing);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "b7a7f21a-7ca8-44af-bfef-e292fd0051c3",
+    "name": "海王星的神话原型与占星象征",
+    "source_ref": {
+      "chunk_id": "chunk_0045",
+      "book_index": 0,
+      "snippet": "The mythology surrounding Poseidon, above all else, symbolizes the sea... Neptune in the horoscope can describe..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Neptune",
+      "Horoscope",
+      "Astrological Interpretation"
+    ],
+    "prerequisites": [
+      "Understanding of astrological aspects (e.g., Square)",
+      "Basic knowledge of Greek Mythology"
+    ],
+    "constraints": [
+      "Symbolic interpretation may vary based on specific chart context"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF interpreting Neptune in a natal chart or mundane astrology THEN apply these symbolic associations"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Interpretative_Framework",
+    "execution_body": "1. **核心神话原型**:\n   - **波塞冬**: 宙斯、哈迪斯和波塞冬三兄弟抽签决定统治权。波塞冬赢得了海洋的统治权，主要领域是海洋，但也统治湖泊和河流。\n   - **领地竞争**: 尽管领土巨大，但他经常与其他神争夺各种城市和土地。就像海洋通常不会深入内陆很久一样，他经常被击败。\n\n2. **心理与情感象征**:\n   - **渴望与不满**: 海王星在星盘中可以描述一个我们感到口渴、永不满足、总是渴望更多的地方。\n   - **情绪失控**: 像大海和我们的情绪一样，波塞冬在愤怒中是不可控的。当事情不顺心时，他会变得报复心强，引发洪水或干旱。\n   - **灾难关联**: 这类似于当海王星在天空中与行星形成相位时，我们有时看到的水灾；例如，2005年卡特里娜飓风发生时，海王星与火星成刑相（square）。\n\n3. **符号象征**:\n   - **三叉戟**: 通常是用于捕鱼的三尖长矛。波塞冬用它来平息水、制造风暴、指挥海怪、产生泉水或制造地震（他是地震之神）。三叉戟也与各种宗教有关，例如与基督教中的三位一体有关联。\n\n4. **神话关系与象征意义**:\n   - **伴侣与后代**: \n     - Amphitrite: 波塞冬最终娶了她，她是海的女神。\n     - Triton: 与Amphitrite所生，半人半鱼。\n     - Pegasus: 与Medusa所生，飞马。\n     - Orion: 与Demeter所生，马。\n   - **生育象征**: 水是伟大的生育元素，波塞冬几乎和宙斯一样有风流韵事，并生育了许多孩子（其中许多是怪物）。\n\n5. **星座守护与共性**:\n   - **双鱼座**: 木星和海王星共同拥有双鱼座的守护权。像神话中的兄弟一样，它们有很多共同之处。\n   - **关联主题**:\n     - 人类对意义的探索的各个方面。\n     - 各种形式的过度。\n     - 马（波塞冬被认为创造了马）。",
+    "variables": [
+      {
+        "name": "Symbol",
+        "type": "Mythological Object",
+        "description": "Trident (Sea control, storms, earthquakes)"
+      },
+      {
+        "name": "Aspect Effect",
+        "type": "Interpretative Rule",
+        "description": "Aspects to planets may correlate with water disasters"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation|Psychological Insight",
+    "result_template": "Interprets Neptune as a symbol of boundless longing, emotional volatility, and connection to the collective unconscious/disasters."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "神话学",
+      "占星学",
+      "心理学"
+    ],
+    "importance": "high",
+    "mythological_root": "Poseidon"
+  },
+  "schema_explanation": "The 'mythological_root' field was added to explicitly link the astrological interpretative logic back to its primary mythological source (Poseidon), reinforcing the derivation of the symbolic meanings."
+}

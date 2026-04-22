@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "32cd1315-44b1-4bd9-84f4-65728c5da44e",
+    "name": "双鱼座行星的能量表现规则",
+    "source_ref": {
+      "chunk_id": "chunk_0010",
+      "book_index": 0,
+      "snippet": "Piscean planets rarely dominate a horoscope and will tend to take on the colouring..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "位于双鱼座的行星"
+    ],
+    "prerequisites": [
+      "已确认行星落入双鱼座",
+      "已分析该行星与其他行星的相位关系"
+    ],
+    "constraints": [
+      "不适用于宫位头解读",
+      "需结合整体命盘综合判断，不可孤立解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星位于双鱼座) THEN (应用该行星在双鱼座的能量表现规则)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **总体影响力评估**：\n   - 双鱼座的行星很少在命盘中占据主导地位。\n   - 这些行星往往会呈现出“其他连接能量的色彩”，即受与其形成相位的其他行星影响显著。\n\n2. **通用能量特征**：\n   - 该星座会降低许多行星的“冲劲/爆发力”。\n   - 同时会增加一种流动感和浪漫主义的氛围。\n\n3. **特定行星差异化解读**：\n   - **受益行星（月亮、金星）**：\n     - 这些行星能从该星座中获益。\n     - 表现出增强的想象力和共鸣能力。\n   - **受损/迷失行星（火星、土星）**：\n     - 这些行星可能会失去部分方向感。\n     - 其原本的行动力或结构感在双鱼座的水元素特质中变得模糊。",
+    "variables": [
+      {
+        "name": "planet_type",
+        "type": "Enum",
+        "description": "行星类型（如月亮、金星、火星、土星等）"
+      },
+      {
+        "name": "aspecting_energies",
+        "type": "List",
+        "description": "与该行星形成相位的其他行星能量"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "该行星在双鱼座表现出[增强的流动性/迷失的方向感]，并受到[其他行星能量]的显著着色。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落座",
+      "双鱼座"
+    ],
+    "importance": "high",
+    "astrological_principle": "Detriment/Exaltation_consideration"
+  },
+  "schema_explanation": "添加了 'astrological_principle' 字段，因为该规则涉及行星在不同星座的旺弱和能量性质变化。"
+}

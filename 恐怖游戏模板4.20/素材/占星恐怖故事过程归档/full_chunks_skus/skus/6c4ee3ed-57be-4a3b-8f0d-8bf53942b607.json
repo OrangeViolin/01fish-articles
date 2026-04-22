@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "6c4ee3ed-57be-4a3b-8f0d-8bf53942b607",
+    "name": "天王星心理主题：拒绝、疏离与蔑视",
+    "source_ref": {
+      "chunk_id": "chunk_0031",
+      "book_index": 0,
+      "snippet": "Rejection, alienation, estrangement and feelings of isolation are major emotional experiences."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "天王星与个人行星的相位",
+      "天王星与轴点的相位",
+      "本命盘解读"
+    ],
+    "prerequisites": [
+      "天王星与个人行星（太阳、月亮、水星、金星、火星）形成相位",
+      "天王星与上升/下降轴、中天/天底轴形成相位"
+    ],
+    "constraints": [
+      "需结合其他因素综合判断，不可仅凭单一相位下结论"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (天王星与个人行星或轴点形成相位) THEN 应用此心理主题解读"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 阉割与切割主题：\n   - 天王星与各种形式的阉割相关联\n   - 包括任何'被切除'或'被切断'的情境\n   - 外科手术（某物被移除）属于此范畴\n   - 实例：一位月亮在金牛座（喉咙）与天王星对冲的女性，其母亲（月亮）切除了甲状腺\n   - 火星（与手术相关的行星）也通过四分相参与其中\n\n2. 情感疏离表现：\n   - 个人'切断'与情感的联结，变得情感抽离\n   - 感觉与家庭或社会疏远是常见的天王星体验\n   - 某些情况下，个人忘记了自己才是拒绝社会或'他者'的一方\n   - 如同Ouranos对待其子女，天王星冲动往往是拒绝\n\n3. 核心情感体验（当天王星与个人行星和轴点形成相位时）：\n   - 拒绝(Rejection)\n   - 异化(Alienation)\n   - 疏远(Estrangement)\n   - 孤立感(Feelings of isolation)\n\n4. 蔑视作为关键天王星情绪：\n   - 小说家Iris Murdoch指出：爱的对立面不是恨，而是蔑视\n   - 蔑视某人 = 看不起他们，认为他们如此低劣以至于有失尊严与他们有任何瓜葛\n   - 蔑视是青少年常见的感受（他们正在努力确立独立性）\n   - 长辈的价值观和品味（金星）被认为特别令人厌恶\n   - Ouranos放逐其子女是蔑视行为的早期范例\n   - 法律语境：'蔑视法庭'——个人不尊重法院或立法机构权威，通过藐视规则被起诉\n\n5. 金星与天王星的关系：\n   - 金星主宰吸引原则（正极与负极相遇）\n   - 天王星主宰排斥原则（同极相遇）\n   - 天王星与电力及所有电气、电子性质的事物相关\n\n6. 独立冲动：\n   - 独立意味着不依赖（通常也不尊重）他人的权威\n   - 不依赖任何人或任何事物生存\n   - 独自站立本身就是对他人的拒绝\n   - 暗示某种优越态度、独立姿态、冷漠立场\n   - 极端情况下，坚持独立不仅反家庭，甚至反社会、反生命",
+    "variables": [
+      {
+        "name": "个人行星",
+        "type": "占星配置",
+        "description": "太阳、月亮、水星、金星、火星"
+      },
+      {
+        "name": "轴点",
+        "type": "占星配置",
+        "description": "上升轴、下降轴、中天、天底"
+      },
+      {
+        "name": "相位类型",
+        "type": "占星关系",
+        "description": "合相、对冲、四分、三分、六分等"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据天王星与个人行星/轴点的相位，识别个体可能经历的拒绝、疏离、蔑视等心理主题的具体表现形式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析",
+      "情感模式"
+    ],
+    "importance": "high",
+    "case_example": "月亮金牛座对冲天王星案例"
+  },
+  "schema_explanation": "添加case_example字段记录文本中的具体案例，增强知识的可应用性"
+}

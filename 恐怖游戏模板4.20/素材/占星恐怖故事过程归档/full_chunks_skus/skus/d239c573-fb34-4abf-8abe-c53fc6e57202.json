@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "d239c573-fb34-4abf-8abe-c53fc6e57202",
+    "name": "水星作为心理交换台",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "It acts as a kind of switchboard in the psyche, delivering messages to different aspects of ourselves."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "心理功能"
+    ],
+    "prerequisites": [
+      "理解水星作为'代理人'的角色"
+    ],
+    "constraints": [
+      "需结合其他行星位置综合理解"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析信息传递机制) THEN 理解水星的交换台功能"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "水星作为心理交换台的运作机制：\n1. 水星是星盘中所有其他行星的'代理人'\n2. 信息传递方向：\n   - 向内：将信息传递给自我的不同层面\n   - 向外：将自我各层面的信息传递给外部世界\n3. 功能维度：\n   - 信息内容描述\n   - 信息传递方式\n   - 信息接收方式\n   - 信息处理方式\n   - 信息消化方式\n4. 解读要点：水星描述我们如何传达其他行星的信息",
+    "variables": [
+      {
+        "name": "其他行星",
+        "type": "行星列表",
+        "description": "星盘中除水星外的所有行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "理解水星在心理信息传递中的核心中介作用"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理学"
+    ],
+    "importance": "high",
+    "source_section": "More on Communicating and Messages"
+  },
+  "schema_explanation": "水星的中介功能是其核心心理学意义"
+}

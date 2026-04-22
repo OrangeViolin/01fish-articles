@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一元登顶 · 文章配图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    gap: 40px;
+  }
+
+  .toolbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+    background: rgba(20,20,20,0.95);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  .toolbar button {
+    background: linear-gradient(135deg, #C44536 0%, #a03628 100%);
+    color: #F2EDE3;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .toolbar button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(196,69,54,0.4);
+  }
+
+  .slide-label {
+    width: 800px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: -30px;
+    padding-left: 8px;
+  }
+
+  .slide {
+    width: 800px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  .bg-dark {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top left, #1e4238 0%, #1A3328 50%, #0F1F18 100%);
+  }
+
+  .bg-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top right, #F2EDE3 0%, #E8E3D8 100%);
+  }
+
+  .texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, transparent 1px, transparent 40px);
+    opacity: 0.3;
+  }
+
+  .brand {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+  }
+
+  .brand svg { width: 28px; height: 28px; }
+
+  .brand-text {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .brand.light .brand-text { color: rgba(255,255,255,0.5); }
+  .brand.dark .brand-text { color: rgba(26,51,40,0.4); }
+
+  .page-num {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 3;
+  }
+
+  .page-num.light { color: rgba(255,255,255,0.2); }
+  .page-num.dark { color: rgba(26,51,40,0.2); }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 50px 40px 40px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .section-tag.on-dark {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+  }
+
+  .section-tag.on-light {
+    background: rgba(26,51,40,0.08);
+    color: rgba(26,51,40,0.5);
+  }
+
+  .title-dark {
+    font-size: 22px;
+    font-weight: 800;
+    color: #F2EDE3;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .title-light {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1A3328;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .timeline-date {
+    width: 80px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #C44536;
+    padding-top: 2px;
+  }
+
+  .timeline-content {
+    flex: 1;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+
+  .timeline-data {
+    font-size: 16px;
+    font-weight: 800;
+    color: #F2EDE3;
+    margin-top: 4px;
+  }
+
+  .dual-path {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .path-box {
+    flex: 1;
+    background: rgba(26,51,40,0.15);
+    border: 2px solid rgba(26,51,40,0.3);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .path-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #C44536;
+    margin-bottom: 12px;
+  }
+
+  .path-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .path-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #1A3328;
+  }
+
+  .path-arrow {
+    color: rgba(26,51,40,0.3);
+    font-size: 16px;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .pricing-card {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .pricing-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: #C44536;
+    margin-bottom: 6px;
+  }
+
+  .pricing-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #F2EDE3;
+    margin-bottom: 8px;
+  }
+
+  .pricing-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  .sop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .sop-item {
+    display: flex;
+    gap: 14px;
+    background: rgba(26,51,40,0.08);
+    border-left: 3px solid #C44536;
+    padding: 14px 16px;
+    border-radius: 6px;
+  }
+
+  .sop-num {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: #C44536;
+    color: #F2EDE3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sop-content {
+    flex: 1;
+  }
+
+  .sop-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1A3328;
+    margin-bottom: 4px;
+  }
+
+  .sop-desc {
+    font-size: 12px;
+    color: rgba(26,51,40,0.6);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadAll()">全部下载 (ZIP)</button>
+    <button onclick="downloadCurrent(0)">下载配图1</button>
+    <button onclick="downloadCurrent(1)">下载配图2</button>
+    <button onclick="downloadCurrent(2)">下载配图3</button>
+    <button onclick="downloadCurrent(3)">下载配图4</button>
+  </div>
+
+  <!-- 配图1：增长时间线 (暗底) -->
+  <div class="slide-label">配图 1 · 放在「序言」之后</div>
+  <div class="slide" style="height: 460px;" data-name="配图1-增长时间线">
+    <div class="bg-dark"></div>
+    <div class="texture"></div>
+
+    <div class="brand light">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="brand-text">01fish</div>
+    </div>
+
+    <div class="page-num light">1/4</div>
+
+    <div class="content">
+      <div class="section-tag on-dark">GROWTH TIMELINE</div>
+      <div class="title-dark">从 0 到 20 万用户的完整路径</div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">11月3日</div>
+          <div class="timeline-content">
+            用 Cursor 1 小时开发完成，提交 App Store 审核
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">11月4日</div>
+          <div class="timeline-content">
+            审核通过，正式上线
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">上线10天</div>
+          <div class="timeline-content">
+            下载量突破 3 万<br>
+            <span class="timeline-data">冲上 App Store 摄影类 Top 20</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">首篇笔记</div>
+          <div class="timeline-content">
+            小红书爆款内容<br>
+            <span class="timeline-data">118 万阅读 / 7.3 万点赞</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">半个月后</div>
+          <div class="timeline-content">
+            推出 Pro 版，定价 1 元
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">上线4小时</div>
+          <div class="timeline-content">
+            Pro 版冲上<br>
+            <span class="timeline-data">App Store 付费总榜第一</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">1个月</div>
+          <div class="timeline-content">
+            两款 App 合计用户接近<br>
+            <span class="timeline-data">20 万人</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图2：双路径传播机制 (浅底) -->
+  <div class="slide-label">配图 2 · 放在「02 冷启动」章节之后</div>
+  <div class="slide" style="height: 420px;" data-name="配图2-双路径传播">
+    <div class="bg-light"></div>
+
+    <div class="brand dark">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="brand-text">01fish</div>
+    </div>
+
+    <div class="page-num dark">2/4</div>
+
+    <div class="content">
+      <div class="section-tag on-light">DUAL-PATH TRANSMISSION</div>
+      <div class="title-light">两条链路同时跑通，叠加放大</div>
+
+      <div class="dual-path">
+        <div class="path-box">
+          <div class="path-label">链路 A · 女性用户</div>
+          <div class="path-steps">
+            <div class="path-step">小红书种草</div>
+            <div class="path-arrow">↓</div>
+            <div class="path-step">补光效果可晒图</div>
+            <div class="path-arrow">↓</div>
+            <div class="path-step">口碑扩散</div>
+            <div class="path-arrow">↓</div>
+            <div class="path-step">App 下载</div>
+          </div>
+        </div>
+
+        <div class="path-box">
+          <div class="path-label">链路 B · 科技/创业圈</div>
+          <div class="path-steps">
+            <div class="path-step">1 小时做出 Top 20</div>
+            <div class="path-arrow">↓</div>
+            <div class="path-step">36氪/品玩/虎嗅报道</div>
+            <div class="path-arrow">↓</div>
+            <div class="path-step">个人品牌建立</div>
+            <div class="path-arrow">↓</div>
+            <div class="path-step">间接引流</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; padding: 14px 18px; background: rgba(196,69,54,0.1); border-radius: 8px; border-left: 3px solid #C44536;">
+        <div style="font-size: 13px; color: #1A3328; line-height: 1.6;">
+          <strong>核心机制：</strong>女性用户不关心 Cursor，科技圈不用补光灯，但当两条链路同时运行，小猫补光灯获得了远超产品体量的曝光。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图3：1元定价心理学 (暗底) -->
+  <div class="slide-label">配图 3 · 放在「03 商业化」章节之后</div>
+  <div class="slide" style="height: 480px;" data-name="配图3-定价心理学">
+    <div class="bg-dark"></div>
+    <div class="texture"></div>
+
+    <div class="brand light">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="brand-text">01fish</div>
+    </div>
+
+    <div class="page-num light">3/4</div>
+
+    <div class="content">
+      <div class="section-tag on-dark">PRICING PSYCHOLOGY</div>
+      <div class="title-dark">1 元定价的四重价值</div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-num">01</div>
+          <div class="pricing-title">决策成本趋零</div>
+          <div class="pricing-desc">1 元约等于免费，用户不需要思考"值不值"，只需要"点一下就买"</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-num">02</div>
+          <div class="pricing-title">品质信号</div>
+          <div class="pricing-desc">免费让人怀疑质量，收费哪怕 1 元也是"认真做产品"的信号</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-num">03</div>
+          <div class="pricing-title">营销事件</div>
+          <div class="pricing-desc">"付费总榜第一的 1 元 App"本身就是话题，收费反而增加下载量</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-num">04</div>
+          <div class="pricing-title">榜单杠杆</div>
+          <div class="pricing-desc">付费榜看下载量不看收入，1 元低价 → 付费量大 → 快速冲榜 → 榜单免费曝光</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; text-align: center; padding: 16px; background: rgba(196,69,54,0.15); border-radius: 8px; border: 1.5px solid rgba(196,69,54,0.3);">
+        <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 6px;">直接收入</div>
+        <div style="font-size: 28px; font-weight: 900; color: #C44536;">14 万元</div>
+        <div style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 6px;">榜单带来的免费曝光价值远超这个数字</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配图4：7步SOP (浅底) -->
+  <div class="slide-label">配图 4 · 放在「04 方法论」章节之后</div>
+  <div class="slide" style="height: 560px;" data-name="配图4-七步SOP">
+    <div class="bg-light"></div>
+
+    <div class="brand dark">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="brand-text">01fish</div>
+    </div>
+
+    <div class="page-num dark">4/4</div>
+
+    <div class="content">
+      <div class="section-tag on-light">ACTIONABLE SOP</div>
+      <div class="title-light">可复制的 7 步冷启动方法</div>
+
+      <div class="sop-list">
+        <div class="sop-item">
+          <div class="sop-num">1</div>
+          <div class="sop-content">
+            <div class="sop-title">找对需求（1周）</div>
+            <div class="sop-desc">在目标渠道找用户正在用"笨方法"解决的问题</div>
+          </div>
+        </div>
+
+        <div class="sop-item">
+          <div class="sop-num">2</div>
+          <div class="sop-content">
+            <div class="sop-title">极速上线（1-3天）</div>
+            <div class="sop-desc">核心功能必须极简，能用一句话说清楚</div>
+          </div>
+        </div>
+
+        <div class="sop-item">
+          <div class="sop-num">3</div>
+          <div class="sop-content">
+            <div class="sop-title">小红书双角度内容（第1周）</div>
+            <div class="sop-desc">用户视角展示效果 + 开发者视角讲故事</div>
+          </div>
+        </div>
+
+        <div class="sop-item">
+          <div class="sop-num">4</div>
+          <div class="sop-content">
+            <div class="sop-title">人格化运营（持续）</div>
+            <div class="sop-desc">让用户感觉背后有真实的人在认真做事</div>
+          </div>
+        </div>
+
+        <div class="sop-item">
+          <div class="sop-num">5</div>
+          <div class="sop-content">
+            <div class="sop-title">推出付费版（2-3周）</div>
+            <div class="sop-desc">定价 ¥1-6 买断，最大化付费用户数冲榜</div>
+          </div>
+        </div>
+
+        <div class="sop-item">
+          <div class="sop-num">6</div>
+          <div class="sop-content">
+            <div class="sop-title">热点绑定（持续）</div>
+            <div class="sop-desc">把产品和外部热点建立关联，借势传播</div>
+          </div>
+        </div>
+
+        <div class="sop-item">
+          <div class="sop-num">7</div>
+          <div class="sop-content">
+            <div class="sop-title">建立个人品牌飞轮（持续）</div>
+            <div class="sop-desc">App 口碑 → 个人品牌 → 咨询/商单/课程</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const slides = document.querySelectorAll('.slide');
+const SCALE = 2;
+
+async function downloadCurrent(index) {
+  const slide = slides[index];
+  const name = slide.getAttribute('data-name') || `配图${index + 1}`;
+
+  const canvas = await html2canvas(slide, {
+    scale: SCALE,
+    backgroundColor: null,
+    logging: false,
+    useCORS: true
+  });
+
+  canvas.toBlob(blob => {
+    saveAs(blob, `01fish-一元登顶-${name}.png`);
+  });
+}
+
+async function downloadAll() {
+  const zip = new JSZip();
+
+  for (let i = 0; i < slides.length; i++) {
+    const slide = slides[i];
+    const name = slide.getAttribute('data-name') || `配图${i + 1}`;
+
+    const canvas = await html2canvas(slide, {
+      scale: SCALE,
+      backgroundColor: null,
+      logging: false,
+      useCORS: true
+    });
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve);
+    });
+
+    zip.file(`${i + 1}-${name}.png`, blob);
+  }
+
+  const content = await zip.generateAsync({ type: 'blob' });
+  saveAs(content, '01fish-一元登顶-配图全套.zip');
+}
+</script>
+</body>
+</html>

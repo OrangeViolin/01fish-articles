@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>配图 - 试为韩愈</title>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#333; display:flex; flex-direction:column; align-items:center; padding:70px 20px 60px; font-family:'LXGW WenKai','Noto Serif SC','Songti SC',serif; gap:12px; }
+
+  .toolbar { position:fixed; top:0; left:0; right:0; background:rgba(0,0,0,0.9); padding:12px 24px; display:flex; gap:12px; z-index:100; align-items:center; }
+  .toolbar button { padding:8px 20px; border:none; border-radius:6px; cursor:pointer; font-size:14px; font-weight:600; }
+  .toolbar .dl-all { background:#c23b22; color:white; }
+  .toolbar .dl-one { background:#555; color:white; }
+  .toolbar span { color:#888; font-size:13px; margin-left:auto; }
+
+  .slide-label { color:#888; font-size:13px; margin-top:20px; text-align:center; }
+
+  .slide { width:800px; position:relative; overflow:hidden; border-radius:4px; }
+
+  /* 宣纸浅底 */
+  .bg-paper { position:absolute; inset:0; background:linear-gradient(135deg,#f5f0e8 0%,#ebe5d8 50%,#e8dcc8 100%); }
+  .bg-paper::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 40%,rgba(200,190,170,0.2) 0%,transparent 60%); }
+
+  /* 水墨暗底 */
+  .bg-ink { position:absolute; inset:0; background:linear-gradient(135deg,#2d2820 0%,#1a1a1a 40%,#252018 100%); }
+  .bg-ink::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 30%,rgba(60,50,35,0.4) 0%,transparent 50%); }
+
+  /* 细边框 */
+  .frame { position:absolute; inset:10px; border:1px solid rgba(26,26,26,0.1); pointer-events:none; z-index:5; }
+  .frame-light { border-color:rgba(255,255,255,0.08); }
+
+  /* 品牌角标 */
+  .brand { position:absolute; top:16px; left:16px; display:flex; align-items:center; gap:5px; z-index:6; }
+  .brand svg { width:18px; height:18px; }
+  .brand span { font-size:10px; letter-spacing:1px; font-weight:600; }
+  .brand.dark span { color:rgba(26,51,40,0.3); }
+  .brand.light span { color:rgba(255,255,255,0.3); }
+  .brand.light svg circle, .brand.light svg ellipse, .brand.light svg line, .brand.light svg path { stroke:rgba(255,255,255,0.3) !important; }
+
+  /* 页码 */
+  .page-num { position:absolute; bottom:14px; right:18px; font-size:12px; z-index:6; letter-spacing:2px; }
+  .page-num.dark { color:rgba(26,26,26,0.2); }
+  .page-num.light { color:rgba(255,255,255,0.15); }
+
+  /* Section tag */
+  .section-tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:3px; padding:4px 12px; border-radius:3px; margin-bottom:14px; text-transform:uppercase; }
+  .section-tag.on-paper { background:rgba(26,26,26,0.06); color:rgba(26,26,26,0.35); }
+  .section-tag.on-ink { background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.35); }
+
+  .content { position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; padding:40px 50px; }
+
+  /* 截图容器 */
+  .screenshot-wrap { width:100%; display:flex; justify-content:center; }
+  .screenshot-wrap img { max-width:100%; border-radius:4px; box-shadow:0 4px 24px rgba(0,0,0,0.15); }
+  .screenshot-caption { font-size:12px; color:rgba(26,26,26,0.4); margin-top:10px; text-align:center; letter-spacing:2px; }
+  .screenshot-caption.light { color:rgba(255,255,255,0.3); }
+
+  /* 大数字 */
+  .big-num { font-size:56px; font-weight:700; color:#c23b22; line-height:1; }
+  .big-label { font-size:18px; font-weight:700; color:#1a1a1a; margin-top:4px; }
+  .big-label.light { color:#f5f0e8; }
+
+  /* 信息行 */
+  .info-row { display:flex; align-items:flex-start; gap:12px; margin-bottom:16px; width:100%; }
+  .info-dot { width:6px; height:6px; border-radius:50%; background:#c23b22; flex-shrink:0; margin-top:7px; }
+  .info-text { font-size:14px; color:#2d2d2d; line-height:1.8; }
+  .info-text.light { color:rgba(255,255,255,0.75); }
+
+  /* 金句 */
+  .gold-quote { font-size:18px; color:#c5a55a; letter-spacing:3px; text-align:center; line-height:1.8; margin:10px 0; }
+  .gold-quote.on-ink { text-shadow:0 1px 8px rgba(197,165,90,0.3); }
+
+  /* 三栏统计 */
+  .stats-row { display:flex; gap:30px; justify-content:center; margin:20px 0; }
+  .stat { text-align:center; }
+  .stat-num { font-size:36px; font-weight:700; color:#c23b22; line-height:1; }
+  .stat-label { font-size:12px; color:rgba(26,26,26,0.45); margin-top:6px; letter-spacing:2px; }
+  .stat-label.light { color:rgba(255,255,255,0.35); }
+
+  /* 表格 */
+  .ink-table { width:100%; border-collapse:collapse; margin:10px 0; }
+  .ink-table th { font-size:12px; color:rgba(255,255,255,0.4); text-align:left; padding:8px 12px; border-bottom:1px solid rgba(255,255,255,0.08); letter-spacing:2px; }
+  .ink-table td { font-size:13px; color:rgba(255,255,255,0.7); padding:8px 12px; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .ink-table td.accent { color:#c5a55a; font-weight:700; }
+
+  /* 朱砂印章 */
+  .mini-seal { width:32px; height:32px; border:2px solid #c23b22; border-radius:3px; display:flex; align-items:center; justify-content:center; transform:rotate(-3deg); margin-bottom:12px; }
+  .mini-seal span { font-size:12px; font-weight:700; color:#c23b22; writing-mode:vertical-rl; }
+
+  /* 对比卡片 */
+  .compare-row { display:flex; gap:20px; width:100%; margin:12px 0; }
+  .compare-card { flex:1; padding:16px; border-radius:6px; }
+  .compare-card.left { background:rgba(26,26,26,0.06); }
+  .compare-card.right { background:rgba(196,69,54,0.08); border:1px solid rgba(196,69,54,0.15); }
+  .compare-title { font-size:13px; font-weight:700; color:#5a5a5a; margin-bottom:8px; letter-spacing:2px; }
+  .compare-title.accent { color:#c23b22; }
+  .compare-text { font-size:13px; color:#2d2d2d; line-height:1.7; }
+
+  /* 朱砂分隔线 */
+  .vermilion-line { width:40px; height:3px; background:#c23b22; margin:12px 0; border-radius:2px; }
+
+  /* 竖排引用 */
+  .side-deco { position:absolute; writing-mode:vertical-rl; font-size:11px; color:rgba(26,26,26,0.08); letter-spacing:6px; z-index:1; }
+  .side-deco.on-ink { color:rgba(255,255,255,0.05); }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="dl-all" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="dl-one" onclick="downloadCurrent()">下载当前</button>
+  <span>共 8 张配图 · 古风水墨风格</span>
+</div>
+
+<!-- ========== 配图 1：游戏标题界面 ========== -->
+<div class="slide-label">配图 1 · 放在序言「活成韩愈」之后</div>
+<div class="slide" style="height:480px;" data-name="配图1-游戏标题界面">
+  <div class="bg-paper"></div>
+  <div class="frame"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#f5f0e8"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">1/8</div>
+  <div class="content">
+    <div class="section-tag on-paper">GAME INTERFACE</div>
+    <div class="screenshot-wrap">
+      <img src="file:///Users/mac/Desktop/1.png" style="max-height:360px;">
+    </div>
+    <div class="screenshot-caption">游戏标题界面 · 宣纸底色 + 霞鹜文楷 + 开始/继续存档</div>
+  </div>
+</div>
+
+<!-- ========== 配图 2：章节过渡 ========== -->
+<div class="slide-label">配图 2 · 放在「9章，857行JSON」之后</div>
+<div class="slide" style="height:520px;" data-name="配图2-章节过渡界面">
+  <div class="bg-ink"></div>
+  <div class="frame frame-light"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1a1a1a"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">2/8</div>
+  <div class="side-deco on-ink" style="right:18px;top:50%;transform:translateY(-50%);">师者所以传道受业解惑也</div>
+  <div class="content">
+    <div class="section-tag on-ink">CHAPTER TRANSITION</div>
+    <div class="screenshot-wrap">
+      <img src="file:///Users/mac/Desktop/2.png" style="max-height:400px; border-radius:6px; box-shadow:0 6px 30px rgba(0,0,0,0.4);">
+    </div>
+    <div class="screenshot-caption light">第一章「少年求学」· 水墨背景 + 章节名 + 副标题 + 年代</div>
+  </div>
+</div>
+
+<!-- ========== 配图 3：对话系统 ========== -->
+<div class="slide-label">配图 3 · 放在「聊天气泡式对话」说明之后</div>
+<div class="slide" style="height:460px;" data-name="配图3-对话系统">
+  <div class="bg-paper"></div>
+  <div class="frame"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#f5f0e8"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">3/8</div>
+  <div class="content">
+    <div class="section-tag on-paper">DIALOGUE SYSTEM</div>
+    <div class="screenshot-wrap">
+      <img src="file:///Users/mac/Desktop/3.png" style="max-height:340px;">
+    </div>
+    <div class="screenshot-caption">嫂子郑氏送别韩愈 · 聊天气泡式对话 · NPC左侧 + 玩家右侧</div>
+  </div>
+</div>
+
+<!-- ========== 配图 4：对话 + 选择 ========== -->
+<div class="slide-label">配图 4 · 放在「对话设计原则」之后</div>
+<div class="slide" style="height:460px;" data-name="配图4-对话与选择">
+  <div class="bg-ink"></div>
+  <div class="frame frame-light"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1a1a1a"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">4/8</div>
+  <div class="content">
+    <div class="section-tag on-ink">INTERACTION</div>
+    <div class="screenshot-wrap">
+      <img src="file:///Users/mac/Desktop/4.png" style="max-height:200px; border-radius:4px; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+    </div>
+    <div class="screenshot-caption light" style="margin-bottom:16px;">同窗质疑「拜李博士为师？不怕被人笑话吗？」· 韩愈坚持师道</div>
+    <div class="vermilion-line" style="margin:8px auto;"></div>
+    <div style="display:flex;gap:20px;width:100%;margin-top:8px;">
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:#c5a55a;">12</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;margin-top:4px;">段 NPC 对话</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:#c5a55a;">2</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;margin-top:4px;">个回复选项</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:#c5a55a;">0</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;margin-top:4px;">分 · 对话不计分</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 配图 5：决策反馈 ========== -->
+<div class="slide-label">配图 5 · 放在「永远不说你错了」之后</div>
+<div class="slide" style="height:460px;" data-name="配图5-决策反馈">
+  <div class="bg-paper"></div>
+  <div class="frame"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#f5f0e8"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">5/8</div>
+  <div class="side-deco" style="left:18px;top:50%;transform:translateY(-50%);">道之所存师之所存也</div>
+  <div class="content">
+    <div class="section-tag on-paper">DECISION FEEDBACK</div>
+    <div class="screenshot-wrap">
+      <img src="file:///Users/mac/Desktop/5.png" style="max-height:240px;">
+    </div>
+    <div class="screenshot-caption" style="margin-bottom:14px;">决策反馈 · 你选择了韩愈之道 · 朱砂红左侧标记</div>
+    <div class="compare-row">
+      <div class="compare-card left">
+        <div class="compare-title">常规游戏</div>
+        <div class="compare-text">「回答正确！+10分」</div>
+      </div>
+      <div class="compare-card right">
+        <div class="compare-title accent">试为韩愈</div>
+        <div class="compare-text">「你选择了另一条路，韩愈选了这条——你觉得他太偏激了吗？」</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 配图 6：CG 场景 ========== -->
+<div class="slide-label">配图 6 · 放在「CG 场景是游戏的视觉高潮」之后</div>
+<div class="slide" style="height:480px;" data-name="配图6-CG场景师说">
+  <div class="bg-ink"></div>
+  <div class="frame frame-light"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1a1a1a"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">6/8</div>
+  <div class="content">
+    <div class="section-tag on-ink">CG SCENE</div>
+    <div class="screenshot-wrap">
+      <img src="file:///Users/mac/Desktop/6.png" style="max-height:320px; border-radius:6px; box-shadow:0 6px 30px rgba(0,0,0,0.5);">
+    </div>
+    <div class="screenshot-caption light" style="margin-bottom:10px;">CG 场景「师说」· AI 水墨画 + 金色诗句逐行浮现 + 朱砂印章</div>
+    <div class="gold-quote on-ink" style="font-size:14px;">「古之学者必有师 · 师者所以传道受业解惑也」</div>
+  </div>
+</div>
+
+<!-- ========== 配图 7：项目数据总览 ========== -->
+<div class="slide-label">配图 7 · 放在「3400 多行代码」之后</div>
+<div class="slide" style="height:480px;" data-name="配图7-项目数据总览">
+  <div class="bg-paper"></div>
+  <div class="frame"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#f5f0e8"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">7/8</div>
+  <div class="content">
+    <div class="section-tag on-paper">PROJECT DATA</div>
+    <div class="mini-seal"><span>韩愈</span></div>
+    <div style="font-size:20px;font-weight:700;color:#1a1a1a;letter-spacing:4px;margin-bottom:24px;">「试为韩愈」全景数据</div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">9</div>
+        <div class="stat-label dark">章 剧 情</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label dark">个 决 策</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">35+</div>
+        <div class="stat-label dark">张 水 墨 画</div>
+      </div>
+    </div>
+
+    <div class="vermilion-line" style="margin:4px auto 16px;"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;">
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div class="info-text"><strong>857</strong> 行剧情 JSON</div>
+      </div>
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div class="info-text"><strong>12</strong> 段 NPC 对话</div>
+      </div>
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div class="info-text"><strong>7</strong> 个 CG 场景</div>
+      </div>
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div class="info-text"><strong>8</strong> 个成就徽章</div>
+      </div>
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div class="info-text"><strong>3471</strong> 行代码</div>
+      </div>
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div class="info-text"><strong>0</strong> 个 JS 框架</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 配图 8：设计哲学 ========== -->
+<div class="slide-label">配图 8 · 放在「苏轼评韩愈」段落之后（结尾配图）</div>
+<div class="slide" style="height:440px;" data-name="配图8-设计哲学">
+  <div class="bg-ink"></div>
+  <div class="frame frame-light"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1a1a1a"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">8/8</div>
+  <div class="side-deco on-ink" style="left:18px;top:50%;transform:translateY(-50%);">文起八代之衰</div>
+  <div class="side-deco on-ink" style="right:18px;top:50%;transform:translateY(-50%);">道济天下之溺</div>
+  <div class="content" style="justify-content:center;height:100%;">
+    <div class="mini-seal"><span>韩愈</span></div>
+    <div class="gold-quote on-ink" style="font-size:20px;margin-bottom:24px;">
+      文起八代之衰<br>而道济天下之溺<br>忠犯人主之怒<br>而勇夺三军之帅
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,0.3);letter-spacing:3px;margin-bottom:20px;">—— 苏轼 评 韩愈</div>
+    <div class="vermilion-line" style="margin:0 auto 16px;"></div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-align:center;line-height:1.8;">
+      不是在背诵韩愈的生平年表<br>
+      而是在活成韩愈——<br>
+      在他人生中最艰难的十字路口<br>
+      <span style="color:#c5a55a;">替他做决定</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SCALE = 2;
+
+async function renderSlide(slide) {
+  return html2canvas(slide, { scale: SCALE, useCORS: true, allowTaint: true, backgroundColor: null });
+}
+
+async function downloadAll() {
+  const slides = document.querySelectorAll('.slide');
+  const zip = new JSZip();
+  for (let i = 0; i < slides.length; i++) {
+    const name = slides[i].dataset.name || `配图${i+1}`;
+    const canvas = await renderSlide(slides[i]);
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    zip.file(`${name}.png`, blob);
+  }
+  const content = await zip.generateAsync({ type: 'blob' });
+  saveAs(content, '试为韩愈-配图.zip');
+}
+
+async function downloadCurrent() {
+  const slides = document.querySelectorAll('.slide');
+  // Find the slide most in view
+  let best = slides[0], bestDist = Infinity;
+  const viewMid = window.scrollY + window.innerHeight / 2;
+  slides.forEach(s => {
+    const mid = s.offsetTop + s.offsetHeight / 2;
+    if (Math.abs(mid - viewMid) < bestDist) { bestDist = Math.abs(mid - viewMid); best = s; }
+  });
+  const name = best.dataset.name || '配图';
+  const canvas = await renderSlide(best);
+  canvas.toBlob(b => saveAs(b, `${name}.png`), 'image/png');
+}
+</script>
+</body>
+</html>

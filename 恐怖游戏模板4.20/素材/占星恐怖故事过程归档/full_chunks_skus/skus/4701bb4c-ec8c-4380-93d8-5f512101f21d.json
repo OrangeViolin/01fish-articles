@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "4701bb4c-ec8c-4380-93d8-5f512101f21d",
+    "name": "星座与行星的层级关系及处女座特例",
+    "source_ref": {
+      "chunk_id": "chunk_0034",
+      "book_index": 0,
+      "snippet": "Concentrating on the signs is analogous to waxing lyrical about the paper..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星学理论",
+      "星盘解读",
+      "黄道十二宫",
+      "小行星"
+    ],
+    "prerequisites": [
+      "对占星学基本构成要素（行星、星座）的初步了解"
+    ],
+    "constraints": [
+      "不适用于仅关注现代流行太阳星座运势的语境"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析星盘结构 OR 解释占星学核心要素 OR 讨论处女座本质) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Conceptual_Framework",
+    "execution_body": "1. **星座对极性分析**：\n   - 处女座：特质为“谦卑的仆人”。\n   - 双鱼座：特质并非服务，而是“臣服/投降”。\n\n2. **小行星与处女座的关系**：\n   - 主要小行星（谷神星 Ceres、灶神星 Vesta、雅典娜 Pallas 及许癸厄亚 Hygeia）与处女座有亲缘关系。\n   - 这些小行星甚至可能是处女座的真正守护星。\n\n3. **行星与星座的重要性层级**：\n   - **公众误区**：受小报影响，大众误以为占星学主要关注星座。\n   - **包装纸比喻**：专注于星座就像赞美礼物的包装纸，礼物（行星）本身比包装更重要。\n   - **实践原则**：\n     - 完全可以在不参考任何星座的情况下，进行有意义且准确的占星实践。\n     - 星座的意义通常可以从其他地方推导出来。\n     - 星盘中唯一不可省略的因素是行星及其相互关系、行星与相位的关系。\n\n4. **章节命名逻辑**：\n   - 原标题可能仅为“行星”，现改为“行星及其他重要天体”。\n   - 原因：冥王星被降级为矮行星；太阳实际上是恒星；月球是地球的卫星。",
+    "variables": [
+      {
+        "name": "Signs",
+        "type": "Symbolic_Context",
+        "description": "黄道十二星座，被视为环境的包装或背景"
+      },
+      {
+        "name": "Planets",
+        "type": "Core_Energy",
+        "description": "星盘的核心驱动力，不可省略的要素"
+      },
+      {
+        "name": "Asteroids",
+        "type": "Celestial_Body",
+        "description": "可能与处女座有特定守护关系的小行星（Ceres, Vesta, Pallas, Hygeia）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Conceptual_Understanding",
+    "result_template": "确立以行星为核心、星座为背景的解读框架，并识别处女座与小行星的潜在联系"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学基础",
+      "天体层级",
+      "处女座"
+    ],
+    "importance": "high",
+    "source_section": "Introduction & The Planets and Other Essential Bodies"
+  },
+  "schema_explanation": "添加了 'domain_tags' 以区分理论框架与具体天体解读；'importance' 设为 high 因为这涉及占星学的核心世界观。"
+}

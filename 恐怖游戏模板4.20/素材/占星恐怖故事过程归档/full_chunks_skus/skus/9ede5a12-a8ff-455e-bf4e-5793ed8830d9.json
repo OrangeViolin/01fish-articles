@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "9ede5a12-a8ff-455e-bf4e-5793ed8830d9",
+    "name": "水星与兄弟姐妹",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury...accurately describes our brothers and sisters."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "第三宫",
+      "双子座",
+      "兄弟姐妹"
+    ],
+    "prerequisites": [
+      "星盘数据"
+    ],
+    "constraints": [
+      "需综合水星复合体分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析兄弟姐妹关系) THEN 考察水星复合体"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星描述兄弟姐妹的维度：\n1. 主要指标：\n   - 水星\n   - 第三宫内的行星\n   - 第三宫的守护星\n   - 双子座内的行星（次要）\n2. 描述内容：\n   - 是否有兄弟姐妹\n   - 年龄关系（年长/年幼）\n   - 性别（男性/女性）\n   - 关系质量（争吵/抚养/被抚养）\n   - 情感态度（爱慕/憎恨）\n   - 兄弟姐妹竞争和嫉妒\n   - 其他可能的情况\n3. 兄弟姐妹的详细信息：\n   - 工作\n   - 健康\n   - 其他所有细节\n4. 象征意义：\n   - 赫尔墨斯是太阳（父亲）和月亮（母亲）之间的信使\n   - 水星常在受孕和分娩时活跃\n   - 兄弟姐妹常在父母之间传递信息\n   - 兄弟姐妹作为中介，传递困难信息如'告诉妈妈我今晚不回家'",
+    "variables": [
+      {
+        "name": "兄弟姐妹数量",
+        "type": "数量",
+        "description": "兄弟姐妹的人数"
+      },
+      {
+        "name": "关系质量",
+        "type": "评估",
+        "description": "与兄弟姐妹的关系质量"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述兄弟姐妹的数量、特征及关系质量"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "家庭分析"
+    ],
+    "importance": "medium",
+    "source_section": "Siblings"
+  },
+  "schema_explanation": "兄弟姐妹分析是第三宫/水星的重要功能"
+}

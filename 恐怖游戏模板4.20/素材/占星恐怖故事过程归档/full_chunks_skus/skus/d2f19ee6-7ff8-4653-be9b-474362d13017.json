@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "d2f19ee6-7ff8-4653-be9b-474362d13017",
+    "name": "水星物理与轨道参数",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Diameter: approximately 3030 miles/4878 kilometres. Sidereal period: 88 days."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星"
+    ],
+    "prerequisites": [
+      "天文学观测数据"
+    ],
+    "constraints": [
+      "科学测量值，可能随观测技术更新"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要水星的天文学基础数据) THEN 提供这些参数"
+  },
+  "core_logic": {
+    "logic_type": "Formula",
+    "execution_body": "水星基本参数：\n1. 与太阳的平均距离：约3600万英里/5790万公里\n2. 轨道偏心率极高，实际距离范围：\n   - 最近：2800万英里/4500万公里\n   - 最远：4300万英里/6900万公里\n3. 直径：约3030英里/4878公里\n4. 大小排名：仅次于冥王星，太阳系最小的行星\n5. 恒星周期（绕太阳公转时间）：88天\n6. 逆行时间：每次20-24天，约每四个月发生一次\n7. 卫星：无\n8. 大气层：无\n9. 成分：约70%金属",
+    "variables": [
+      {
+        "name": "平均距离",
+        "type": "距离",
+        "description": "与太阳的平均距离"
+      },
+      {
+        "name": "直径",
+        "type": "距离",
+        "description": "水星直径"
+      },
+      {
+        "name": "恒星周期",
+        "type": "时间",
+        "description": "公转周期88天"
+      },
+      {
+        "name": "逆行时长",
+        "type": "时间",
+        "description": "20-24天"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供水星的完整天文学参数数据集"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "行星科学"
+    ],
+    "importance": "medium",
+    "source_section": "Mercury - Astronomy"
+  },
+  "schema_explanation": "记录水星的基础天文学数据"
+}

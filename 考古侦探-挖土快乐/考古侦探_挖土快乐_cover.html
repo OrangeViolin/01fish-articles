@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赛博考古 - 头图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+    display: flex; gap: 12px; padding: 12px 20px; justify-content: center;
+  }
+  .toolbar button {
+    padding: 8px 20px; border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1); color: #fff; border-radius: 6px;
+    cursor: pointer; font-size: 14px; transition: all 0.2s;
+  }
+  .toolbar button:hover { background: rgba(255,255,255,0.2); }
+
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden;
+    border-radius: 8px;
+  }
+
+  /* 左侧背景 - 油灯和木墙 */
+  .bg-left {
+    position: absolute;
+    top: 0; left: 0;
+    width: 55%; height: 100%;
+    background: url('考古侦探-images/00-游戏标题页-full.jpg') left top / auto 100% no-repeat;
+    background-position: 0% 0%;
+  }
+
+  /* 右侧背景 - 书本羽毛笔木墙 */
+  .bg-right {
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: url('考古侦探-images/00-游戏标题页-full.jpg') right top / auto 100% no-repeat;
+    background-position: 100% 0%;
+  }
+
+  /* 中央渐变遮罩 - 从两侧向中央加深，完全盖住原文字 */
+  .overlay-center {
+    position: absolute; inset: 0;
+    background: radial-gradient(
+      ellipse 45% 70% at 50% 45%,
+      rgba(18,12,6,0.95) 0%,
+      rgba(18,12,6,0.88) 40%,
+      rgba(18,12,6,0.5) 70%,
+      rgba(18,12,6,0.1) 100%
+    );
+  }
+
+  /* 顶部底部压暗 */
+  .overlay-edges {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(12,8,3,0.6) 0%, transparent 25%, transparent 80%, rgba(12,8,3,0.5) 100%);
+  }
+
+  /* 油灯暖光效果 */
+  .glow-lamp {
+    position: absolute;
+    top: 5%; left: 18%;
+    width: 300px; height: 250px;
+    background: radial-gradient(ellipse, rgba(200,150,70,0.08) 0%, transparent 70%);
+    z-index: 1;
+  }
+
+  /* 内容层 */
+  .content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 2; padding: 20px 60px;
+  }
+
+  /* 品牌角标 */
+  .brand {
+    position: absolute; top: 20px; left: 24px;
+    display: flex; align-items: center; gap: 8px;
+    z-index: 3;
+  }
+  .brand svg { width: 24px; height: 24px; }
+  .brand span {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: rgba(212,168,68,0.5);
+  }
+
+  /* 顶部小标签 */
+  .tag {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 4px;
+    color: rgba(212,168,68,0.5);
+    margin-bottom: 12px;
+  }
+
+  /* 主标题 */
+  .title {
+    font-size: 96px; font-weight: 900;
+    color: #D4A844;
+    line-height: 1.1;
+    text-align: center;
+    letter-spacing: 12px;
+    text-shadow:
+      0 0 60px rgba(212,168,68,0.3),
+      0 0 120px rgba(212,168,68,0.1),
+      0 2px 4px rgba(0,0,0,0.6);
+  }
+
+  /* 分割线 */
+  .divider {
+    width: 80px; height: 1.5px;
+    background: linear-gradient(to right, transparent, rgba(212,168,68,0.5), transparent);
+    margin: 14px 0;
+  }
+
+  /* 副标题 */
+  .subtitle {
+    font-size: 24px; font-weight: 400;
+    color: rgba(212,168,68,0.6);
+    text-align: center;
+    letter-spacing: 6px;
+    text-shadow: 0 0 30px rgba(212,168,68,0.1);
+  }
+
+  /* 底部数据条 */
+  .bottom-bar {
+    position: absolute; bottom: 16px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 20px;
+    z-index: 3;
+  }
+  .bottom-bar .stat { text-align: center; }
+  .bottom-bar .stat-num {
+    font-size: 16px; font-weight: 800;
+    color: rgba(212,168,68,0.6);
+  }
+  .bottom-bar .stat-label {
+    font-size: 9px;
+    color: rgba(212,168,68,0.3);
+    letter-spacing: 1px;
+  }
+  .bottom-bar .dot {
+    color: rgba(212,168,68,0.15);
+    font-size: 14px; align-self: center;
+  }
+
+  .secondary-preview {
+    margin-top: 40px; text-align: center;
+  }
+  .secondary-preview h3 {
+    color: rgba(255,255,255,0.4);
+    font-size: 14px; margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="downloadCover('main')">下载头图 (900x383)</button>
+    <button onclick="downloadCover('secondary')">下载次图 (200x200)</button>
+  </div>
+
+  <div class="cover" id="cover-main">
+    <!-- 左右两侧用截图的边缘部分 -->
+    <div class="bg-left"></div>
+    <div class="bg-right"></div>
+    <!-- 中央椭圆遮罩盖住原图文字 -->
+    <div class="overlay-center"></div>
+    <div class="overlay-edges"></div>
+    <div class="glow-lamp"></div>
+
+    <!-- 品牌角标 -->
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(212,168,68,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(212,168,68,0.25)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="rgba(212,168,68,0.6)"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="rgba(212,168,68,0.6)"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="rgba(212,168,68,0.8)"/>
+      </svg>
+      <span>01fish</span>
+    </div>
+
+    <!-- 内容 -->
+    <div class="content">
+      <div class="tag">ARCHAEOLOGY × AI</div>
+      <div class="title">赛博考古</div>
+      <div class="divider"></div>
+      <div class="subtitle">AI 在线挖殷墟车马坑</div>
+    </div>
+
+    <!-- 底部数据条 -->
+    <div class="bottom-bar">
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">遗址</div></div>
+      <div class="dot">·</div>
+      <div class="stat"><div class="stat-num">14</div><div class="stat-label">工具</div></div>
+      <div class="dot">·</div>
+      <div class="stat"><div class="stat-num">18</div><div class="stat-label">队员</div></div>
+      <div class="dot">·</div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">推理</div></div>
+    </div>
+  </div>
+
+  <div class="secondary-preview">
+    <h3>次图预览 (200×200)</h3>
+    <div style="width:200px;height:200px;border:1px dashed rgba(255,255,255,0.2);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:12px;">从主图中心裁切</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function downloadCover(type) {
+      const cover = document.getElementById('cover-main');
+      const canvas = await html2canvas(cover, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: null });
+      if (type === 'main') {
+        canvas.toBlob(blob => saveAs(blob, '赛博考古_头图_900x383.png'));
+      } else {
+        const sec = document.createElement('canvas');
+        sec.width = 400; sec.height = 400;
+        const ctx = sec.getContext('2d');
+        const sx = (canvas.width - 400) / 2;
+        const sy = (canvas.height - 400) / 2;
+        ctx.drawImage(canvas, sx, sy, 400, 400, 0, 0, 400, 400);
+        sec.toBlob(blob => saveAs(blob, '赛博考古_次图_200x200.png'));
+      }
+    }
+  </script>
+</body>
+</html>

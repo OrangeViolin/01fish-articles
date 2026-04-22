@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "c38fe087-cc8b-4682-8be6-feb94602fc10",
+    "name": "金星落入第四宫",
+    "source_ref": {
+      "chunk_id": "chunk_0124",
+      "book_index": 0,
+      "snippet": "需要一个和谐且体现良好品味的家，艺术根基，父母关系亲密，晚年舒适。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人本命星盘"
+    ],
+    "prerequisites": [
+      "金星位于第四宫"
+    ],
+    "constraints": [
+      "需结合其他星盘因素确认晚年生活"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (金星位于第四宫) THEN 应用以下审美与家庭关系模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 家居标准：拥有一个和谐的家通常很重要，家应体现良好的品味，是一个没有不和的环境。\n2. 艺术根源：个体的出身根源通常具有某种艺术性。\n3. 亲子关系：许多拥有此配置的人会深爱父母中的一方或双方。\n4. 父母职业：父母中的一方可能从事艺术、外交部门或美容行业。\n5. 家庭经济：家族中通常有财富，即使没有，父母中也至少有一人通常有自我放纵的倾向。\n6. 晚年生活：如果其他星盘因素相符，退休岁月可能会舒适安逸。\n7. 社交娱乐：在家待客的倾向可能发展得很好，剩余的资源通常用于促进这一过程以及美化家居。",
+    "variables": [
+      {
+        "name": "金星",
+        "type": "行星",
+        "description": "代表价值观、审美、爱情和和谐"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "判断个体对家庭美学的追求、家庭经济状况以及与父母的情感质量。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "审美与价值观"
+    ],
+    "importance": "medium",
+    "schema_explanation": "标准结构"
+  },
+  "schema_explanation": "标准结构"
+}

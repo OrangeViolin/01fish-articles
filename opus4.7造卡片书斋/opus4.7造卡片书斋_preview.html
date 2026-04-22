@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01fish · 公众号预览</title>
+<style>
+  body { margin:0; padding:0; background:#E8E2D2; }
+  * { box-sizing:border-box; }
+  section.wx-root p:first-child { margin-top:0; }
+  section.wx-root h1:first-child { margin-top:0; }
+</style>
+</head>
+<body>
+<section class="wx-root" style="max-width:680px;margin:32px auto;padding:40px 28px;background:#F2EDE3;font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;color:#1A3328;line-height:1.8;font-size:15px;box-shadow:0 4px 24px rgba(26,51,40,.08);border-radius:8px;">
+<section style="display:block;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid #D4DDD7;"><span style="font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;font-size:16px;font-weight:700;color:#1A3328;letter-spacing:2px;">01fish</span><span style="margin-left:10px;font-size:12px;color:#7A8C80;letter-spacing:1px;">AI · 内容 · 产品</span></section>
+<h1 style="margin:28px 0 18px;font-size:22px;font-weight:700;color:#1A3328;line-height:1.45;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;border-bottom:2px solid #1A3328;padding-bottom:10px;">opus4.7 太猛，10min造一个app，以造读书卡片神器为例拆解过程</h1>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">opus4.7 发布了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">据官方说，最关键的三点变化：</p>
+<ol style="margin:14px 0;padding-left:22px;color:#1A3328;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;color:#1A3328;"><strong style="color:#C44536;font-weight:700;">编码能力大跳</strong>——真实代码任务上比 opus4.6 提升 13%，解得动以前 opus / Sonnet 都啃不下来的复杂任务</li>
+<li style="margin:6px 0;color:#1A3328;"><strong style="color:#C44536;font-weight:700;">Agent 能力大跳</strong>——多步任务的指令遵循、角色一致性、工具调用全面增强，整体提升 14%，工具调用错误大幅下降</li>
+<li style="margin:6px 0;color:#1A3328;"><strong style="color:#C44536;font-weight:700;">同价不降质还更省</strong>——定价和 opus4.6 一样（$5 / $25 per M token），同样的钱跑出更好的结果</li>
+</ol>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">是骡子是马，拉出来溜溜。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我直接上了 opus4.7，让它给我搞一个 App 出来，看看干活效率和质量如何。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">先说直接体感</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">一、快。</strong> 同一类需求比 opus4.6 快一半以上。快的不是 token 速度，是它不反复自我确认。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">请看截图，选一个过程当中的截图</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">二、降智感消失。</strong> 最近一直被吐槽的 opus4.6 降智感消失了，智商回来了，体现在对目标的理解和任务的规划上，我基本上只做了简单的需求表述。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">三、主观哇塞感，是 opus4.6 初见时的 5 倍。</strong> 一边看执行一边感叹，回到了第一次用上 opus4.6的哇塞之感，乘以5 </p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">以造读书卡片神器为例，拆解使用过程</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">先说需求。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我想用读卡片的方法来读书——把每本想读的书拆成一个卡片集：术语、人名、金句、行动、技巧、反常识。点开能翻、能搜、还能看关联。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我用的方法有一点取巧——<strong style="color:#C44536;font-weight:700;">抄作业为先</strong>。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">要捣鼓一样东西，直接让 AI 从零捣鼓前端后端架构，慢、容易翻车。更好的做法是先拿一个「骨架」放在那里：UI 的样子、数据怎么存、路由怎么走，然后让 opus4.7 在骨架上堆需求。每一次堆一个需求，堆完四五次，一个完整 App 就能跑了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这是我等麻瓜最不容易踩坑的路哈哈。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我的骨架是这款手账app，导入书抽出打卡的习惯，这不正是我要导入书变为卡片的模式吗，可以直接抄，另外，这个的风格很漂亮，也免去了自己搞前端的token消耗。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">请先看结果。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">fish点评，这里放效果截图。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我是如何做的——从立项到跑通，我对 opus4.7 说了 11 句话。都是原话，原封不动列出来。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:08　第 1 句：「我想把这个仓库的代码下载下来 https://github.com/AnselKocen/pls_collect_my_task，用这个框架做一个非常可爱的读书 App，上传任意一本书的 skill 包，可以变成卡片浏览的方式……保留这个仓库大部分的设计，比如切换主题风格，但是里面的壳子变为一个读书的壳子。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">立项。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它当场 clone 代码、改项目名、把"保留主题，换掉壳子"的方案列出来。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">fish点评，这里放手账 app 原貌 + clone 后截图</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:13　第 2 句：「1 赞同。2 按照你的建议做。3 卡片书斋。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">项目叫「卡片书斋」，拍板。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:24　第 3 句：「你现在乱码了，我看不清楚。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它输出里混了 <code style="padding:2px 6px;background:rgba(196,69,54,.08);color:#C44536;border-radius:3px;font-size:.92em;font-family:"SF Mono",Consolas,Menlo,monospace;">\u5fc3\u6d41</code> 这种 ASCII 转义。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它解释：显示问题，API 返回的是正常 UTF-8。继续往下跑。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:26　第 4 句：「http://localhost:3013 拒绝访问了。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">测试完后端被干掉了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它一条命令重启：<code style="padding:2px 6px;background:rgba(196,69,54,.08);color:#C44536;border-radius:3px;font-size:.92em;font-family:"SF Mono",Consolas,Menlo,monospace;">MEMO_ELECTRON=1 node server.js</code>。通。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:30　第 5 句：「我能给你的，就是一个 zip 包，你能否自己完成后续的解析和调取。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">划界——我只负责交 zip，剩下都你的事。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">紧接着补一句：<strong style="color:#C44536;font-weight:700;">「你可以根据这个 zip 包，调用 skill 来生成你所需的素材，变为卡片。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它列出三档方案：纯渲染 / 半自动 / 全自动。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:35　第 6 句：「先半自动模式吧。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它写 <code style="padding:2px 6px;background:rgba(196,69,54,.08);color:#C44536;border-radius:3px;font-size:.92em;font-family:"SF Mono",Consolas,Menlo,monospace;">/api/books/generate</code> 端点 + 异步 job 轮询，把 CLI 和 book-cards skill 串起来。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">55 秒后，书架上冒出一本新书，37 张卡已经摊开了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我坐直了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">fish点评，这里放 37 张卡摊开的截图</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:45　第 7 句：「增加一个需求：每本书的卡片 30 张以上做一下拆解。而且提供增加按钮，点击增加可以再增加卡片数量，不断解析提升数量。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">每本 30 张起步，加可持续补卡按钮。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">第一次跑翻车——CC 返回的 JSON 炸了，字段里塞了字面量双引号，第 1747 字符解析失败。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它没来问我怎么办。自己写了个三层降级的 <code style="padding:2px 6px;background:rgba(196,69,54,.08);color:#C44536;border-radius:3px;font-size:.92em;font-family:"SF Mono",Consolas,Menlo,monospace;">safeJsonParse</code>：正常解析 → 失败去尾逗号再试 → 再失败就转义中文引号。同时在 prompt 尾巴加了一句"字段值别用英文双引号，要引用用「」"。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">再跑：37 张 → 45 张。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">17:50　第 8 句：「再增加一个需求：之前手账 App 里面有一个任务生成图谱的功能，我希望卡片也能生成图谱关联的效果。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它想了两秒，说这个前端能做，不必调 AI。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">独立页面：d3.js 力导向，同源卡片连粗边，关键词重叠 ≥2 次连细边，点节点跳回卡片并高亮。350 行 HTML，CDN 自带，一次成型。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">fish点评，这里放卡片关联图谱截图</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">18:01　第 9 句：「书架目前太乱了，而且每本书不拥有封面图，但设计这块你想办法解决一下。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它没问我要素材图。它说："程序化封面。"</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">一套东西当场写出来：书名哈希取色板、YIQ 公式判断文字色、SVG dots 肌理、渐变背景、作者首字徽章、衬线字体。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">刷新——5 本书 5 种配色，像一间小图书馆。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">fish点评，这里放 5 本书的书架截图</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">18:27　第 10 句：「我点击补卡的时候给我反馈了这个：❌ no_source — 这本书没有保留源材料（直传导入的书不支持补卡）。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我正开心地去测补卡，对一本老书点下去——红字报错。我把错截图甩给它。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它说："对，老书没存 source.txt。我加个『补源材料』的流程，让老书也能补卡。"</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">后端加一个新接口收 zip/md/txt，前端一旦收到 no_source，自动弹文件选择器，上传完用原参数重试 extend。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">18:34　第 11 句：「我上传了 zip 包，但显示这个：❌ Unexpected token '&lt;', "&lt;!DOCTYPE "... is not valid JSON。」</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我重新上传 zip，报新错。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它 <code style="padding:2px 6px;background:rgba(196,69,54,.08);color:#C44536;border-radius:3px;font-size:.92em;font-family:"SF Mono",Consolas,Menlo,monospace;">ps aux</code> 扫了一眼：后端进程是 02:04 启动的，新接口是 02:31 写的——老进程没加载新路由，Express 404 返回了 HTML，前端 JSON.parse 炸了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">一句话定诊："后端没重启。"</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">kill 重启，curl 验证返回 JSON。通了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">fish点评，这里放补卡成功、书架完整的截图</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">等我合上电脑，不到两小时。每个需求 10 分钟级，堆完就是一个能跑的 App。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我一行代码没写。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">你可以用这种方法去复刻任何 App。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">找个骨架——别人的开源项目、自己以前的半成品、甚至是一个看着顺眼的 UI 截图都行——把需求一条一条喂给 opus4.7，让它在骨架上堆。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">抄作业是最快的路径，而 opus4.7 是抄得最好的。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">想一起玩 Claude Code / pdf2skill / 卡片书斋的，加我微信 <strong style="color:#C44536;font-weight:700;">18501790646</strong>，备注 opus4.7。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">调研 &amp; 撰写</strong>：AI（Claude Opus 4.7）<br />
+<strong style="color:#C44536;font-weight:700;">主导 &amp; 审校</strong>：鱼头头（01fish）<br />
+<strong style="color:#C44536;font-weight:700;">创作说明</strong>：2 小时做产品 + 30 分钟写稿。文中所有过程、报错、修复步骤都是真实对话记录。</p>
+<section style="margin-top:40px;padding-top:20px;border-top:1px solid #D4DDD7;text-align:center;color:#7A8C80;font-size:12px;letter-spacing:1px;">— 01fish · 感谢阅读 —</section>
+</section>
+</body>
+</html>

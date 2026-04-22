@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ToB 的困局与转向</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --page-bg: #f6f4f2;
+    --slide-bg: #ffffff;
+    --panel-bg: #f3f3f3;
+    --panel-bg-2: #fafafa;
+    --accent: #900000;
+    --accent-2: #c00000;
+    --text: #1f1f1f;
+    --muted: #666666;
+    --line: #d9d9d9;
+    --soft-red: rgba(144, 0, 0, 0.08);
+    --soft-gold: #efe7df;
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 34px;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity .45s ease, transform .45s ease;
+    pointer-events: none;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .slide-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--slide-bg);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    padding: 34px 38px 30px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cover-shell {
+    background:
+      linear-gradient(135deg, rgba(144,0,0,0.09), rgba(255,255,255,0) 48%),
+      linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0)),
+      var(--slide-bg);
+  }
+
+  .slide-number {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+
+  .top-rule {
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), rgba(144, 0, 0, 0));
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--text);
+  }
+
+  h1 {
+    font-size: 3.2rem;
+    line-height: 1.18;
+    font-weight: 900;
+  }
+
+  h2 {
+    font-size: 2.12rem;
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  p, li, td, th {
+    font-size: 1.02rem;
+    line-height: 1.78;
+  }
+
+  .subtitle {
+    max-width: 880px;
+    color: var(--muted);
+    font-size: 1.14rem;
+    line-height: 1.75;
+  }
+
+  .cover-grid {
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: 1.5fr .95fr;
+    gap: 26px;
+    align-items: end;
+  }
+
+  .cover-main p {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1.2rem;
+  }
+
+  .cover-meta {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.86);
+    padding: 18px 20px;
+  }
+
+  .cover-meta .meta-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .cover-meta .meta-value {
+    font-size: 1.02rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .agenda {
+    margin-top: 18px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .agenda-item {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--panel-bg-2);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .agenda-index {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .claim-box {
+    margin-top: 12px;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--soft-red), rgba(255,255,255,0)), var(--panel-bg-2);
+  }
+
+  .claim-box .claim {
+    font-size: 2rem;
+    line-height: 1.45;
+    font-weight: 900;
+  }
+
+  .claim-box .claim span {
+    color: var(--accent);
+  }
+
+  .claim-box .desc {
+    margin-top: 12px;
+    color: var(--muted);
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .stat-grid,
+  .steps {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4, .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .card, .stat, .step, .compare-col, .summary-card {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel-bg-2);
+    padding: 18px 18px 16px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card-index {
+    color: var(--accent);
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--soft-gold);
+    color: var(--accent);
+  }
+
+  .card h4, .compare-col h4, .step h4, .summary-card h4 {
+    font-size: 1.02rem;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .card p, .compare-col p, .step p, .summary-card p {
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .red-left {
+    border-left: 4px solid var(--accent);
+  }
+
+  .gray-left {
+    border-left: 4px solid #778495;
+  }
+
+  .stat {
+    background: linear-gradient(180deg, var(--soft-red), rgba(255,255,255,0)), var(--panel-bg-2);
+  }
+
+  .stat-number {
+    font-size: 2.3rem;
+    line-height: 1;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .note-box, .warning-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--panel-bg);
+  }
+
+  .warning-box {
+    border-left: 4px solid var(--accent);
+    background: linear-gradient(180deg, rgba(144,0,0,0.08), rgba(255,255,255,0)), var(--panel-bg);
+  }
+
+  .note-box p, .warning-box p {
+    color: var(--text);
+    font-size: 0.98rem;
+  }
+
+  .compare-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .compare-col.highlighted {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, rgba(144,0,0,0.06), rgba(255,255,255,0)), #fffdfd;
+  }
+
+  .compare-col ul {
+    list-style: none;
+    margin-top: 8px;
+  }
+
+  .compare-col li {
+    position: relative;
+    padding-left: 18px;
+    margin: 9px 0;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+
+  .compare-col li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .table-wrap {
+    margin-top: 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    background: var(--accent);
+    color: #fff;
+    text-align: left;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 14px 16px;
+  }
+
+  td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    background: #fff;
+  }
+
+  .summary-list {
+    list-style: none;
+    margin-top: 18px;
+  }
+
+  .summary-list li {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .summary-list li:last-child { border-bottom: none; }
+
+  .summary-index {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-top: 3px;
+  }
+
+  .summary-list span:last-child {
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+
+  .footer-note {
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  .progress-bar {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width .35s ease;
+    z-index: 20;
+  }
+
+  .nav-hint {
+    position: fixed;
+    right: 22px;
+    bottom: 16px;
+    color: var(--muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    z-index: 20;
+  }
+
+  @media (max-width: 980px) {
+    .slide { padding: 16px; }
+    .slide-shell { padding: 24px 20px; border-radius: 20px; }
+    h1 { font-size: 2.3rem; }
+    h2 { font-size: 1.62rem; }
+    .claim-box .claim { font-size: 1.5rem; }
+    .cover-grid,
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .stat-grid,
+    .steps,
+    .compare-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <div class="slide active" data-slide="0">
+    <div class="slide-shell cover-shell">
+      <div class="slide-number">00 / 10</div>
+      <div class="cover-grid">
+        <div class="cover-main">
+          <div class="eyebrow">专题汇报</div>
+          <h1>AI ToB 的困局与转向</h1>
+          <p>从国内项目制，到海外产品化</p>
+        </div>
+        <div class="cover-meta">
+          <div class="meta-label">汇报信息</div>
+          <div class="meta-value">
+            给两位老师的汇报<br>
+            时间：2026年3月28日<br>
+            时长：15-20 分钟
+          </div>
+          <div class="agenda">
+            <div class="agenda-item"><span class="agenda-index">1</span><span>为什么我们正在从国内 ToB 转向海外 ToC</span></div>
+            <div class="agenda-item"><span class="agenda-index">2</span><span>国内 ToB 现场到底卡在哪里</span></div>
+            <div class="agenda-item"><span class="agenda-index">3</span><span>友商生态与企业 AI 化的路径判断</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">本次汇报聚焦一线观察、结构判断与转型路径，不展开技术细节。</div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="1">
+    <div class="slide-shell">
+      <div class="slide-number">01 / 10</div>
+      <div class="top-rule"></div>
+      <h3>核心判断</h3>
+      <h2>我们正在从国内 ToB 走向海外 ToC</h2>
+      <div class="claim-box">
+        <div class="claim">不是因为我们不懂 <span>ToB</span>，而是因为我们做 ToB 足够久，已经看清它的结构性约束。</div>
+        <p class="desc">AI 确实在全面进入企业，但中国 ToB 不自动等于健康商业模式。对产品团队来说，真正稀缺的是可复用产品和足够快的反馈回路。</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-number">2类</div>
+          <div class="stat-label">当前最稀缺的资源，不是需求本身，而是产品复用率和反馈速度。</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">2个方向</div>
+          <div class="stat-label">我们的转型同时发生在客户类型和市场区域两个层面。</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1个结论</div>
+          <div class="stat-label">ToB 到 ToC、国内到海外，本质上是在重选增长机制。</div>
+        </div>
+      </div>
+      <div class="warning-box">
+        <p>所以这次变化，不只是“换市场”，而是从项目增长逻辑切换到产品增长逻辑。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="2">
+    <div class="slide-shell">
+      <div class="slide-number">02 / 10</div>
+      <div class="top-rule"></div>
+      <h3>判断出发点</h3>
+      <h2>我们是从长期金融 ToB 交付现场看这个行业</h2>
+      <p class="subtitle">这些判断不是站在外部评论行业，而是在持续交付中一点点被逼出来的。</p>
+      <div class="grid-3">
+        <div class="card red-left">
+          <div class="card-header">
+            <span class="card-index">01 / 服务对象</span>
+            <span class="tag">金融机构</span>
+          </div>
+          <h4>长期服务交易所、银行间及头部银行</h4>
+          <p>包括上交所、深交所、北交所、银行间，以及招行、平安银行、宁波银行等金融机构。</p>
+        </div>
+        <div class="card red-left">
+          <div class="card-header">
+            <span class="card-index">02 / 能力重心</span>
+            <span class="tag">真实需求</span>
+          </div>
+          <h4>文档审核、知识管理、流程智能</h4>
+          <p>NLP、AI、LLM 驱动的文档审核、知识管理、流程智能，这些都不是 PPT 里的伪需求，而是能落到业务现场的硬需求。</p>
+        </div>
+        <div class="card gray-left">
+          <div class="card-header">
+            <span class="card-index">03 / 一线结论</span>
+            <span class="tag">结构判断</span>
+          </div>
+          <h4>真实需求与结构天花板同时存在</h4>
+          <p>我们既看到了需求密度，也看到了更深的天花板。很多问题不是技术做不到，而是生态、采购和组织方式不支持。</p>
+        </div>
+      </div>
+      <div class="note-box">
+        <p>因此，后面的判断应理解为“在 ToB 里面做过很多年之后的反思”，而不是“站在外面做抽象批评”。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="3">
+    <div class="slide-shell">
+      <div class="slide-number">03 / 10</div>
+      <div class="top-rule"></div>
+      <h3>现实现场</h3>
+      <h2>国内 ToB 的问题，不是缺需求，而是体系很乱</h2>
+      <div class="grid-4">
+        <div class="card red-left">
+          <h4>采购逻辑</h4>
+          <p>技术采购经常不是按产品来买，而是按驻场、工时、交付周期来买。人力外包逻辑强于产品复用逻辑。</p>
+        </div>
+        <div class="card red-left">
+          <h4>交付逻辑</h4>
+          <p>一旦进入项目制，需求容易越做越散。项目可以做完，但产品未必真的长出来。</p>
+        </div>
+        <div class="card red-left">
+          <h4>模型逻辑</h4>
+          <p>内部模型部署限制极大，最好模型进不去，能进去的模型往往又不够强，资源申请也慢。</p>
+        </div>
+        <div class="card gray-left">
+          <h4>组织逻辑</h4>
+          <p>项目里消耗最大的常常不是技术，而是协调、权限、政治、合规以及跨部门组织问题。</p>
+        </div>
+      </div>
+      <div class="warning-box">
+        <p><strong>核心感受：</strong>很多时候，处理组织问题的时间，比处理技术问题的时间还要长。这套运行方式会把大量价值直接消耗掉。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="4">
+    <div class="slide-shell">
+      <div class="slide-number">04 / 10</div>
+      <div class="top-rule"></div>
+      <h3>结构冲突</h3>
+      <h2>AI 产品成立的条件，和国内 ToB 的运行方式正面冲突</h2>
+      <div class="compare-row">
+        <div class="compare-col">
+          <h4>AI 产品真正需要的条件</h4>
+          <ul>
+            <li>持续接入最强模型，能力随模型升级而升级</li>
+            <li>快速试错，反馈周期按天或按周计算</li>
+            <li>工作流可以标准化，并在多个客户之间复用</li>
+            <li>价值由真实使用频次和效果来验证</li>
+          </ul>
+        </div>
+        <div class="compare-col highlighted">
+          <h4>国内 ToB 的典型现实</h4>
+          <ul>
+            <li>模型准入最慢，最好模型常常无法直接用</li>
+            <li>反馈链条很长，需求被层层转译</li>
+            <li>方案大量依赖定制交付，产品化困难</li>
+            <li>价值常由预算和关系定义，而不是用户行为定义</li>
+          </ul>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>产品逻辑</th>
+              <th>项目逻辑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>能力来源</td>
+              <td>模型能力持续升级</td>
+              <td>人力交付与定制开发</td>
+            </tr>
+            <tr>
+              <td>增长方式</td>
+              <td>复用、续费、行为反馈</td>
+              <td>立项、招投标、驻场交付</td>
+            </tr>
+            <tr>
+              <td>核心瓶颈</td>
+              <td>产品迭代速度</td>
+              <td>组织协调与交付消耗</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="5">
+    <div class="slide-shell">
+      <div class="slide-number">05 / 10</div>
+      <div class="top-rule"></div>
+      <h3>转向原因</h3>
+      <h2>我们转向海外 ToC，本质上是在重选反馈系统</h2>
+      <div class="compare-row">
+        <div class="compare-col">
+          <h4>继续深耕国内 ToB</h4>
+          <p>优点是预算更大、需求真实、行业门槛高；但反馈慢、定制重、模型受限、组织成本高，产品往往难以按产品方式生长。</p>
+        </div>
+        <div class="compare-col highlighted">
+          <h4>转向海外 ToC</h4>
+          <p>单客付费未必更高，但用户反馈直接，最好模型可用，全球市场更大，而且产品可以靠真实使用数据长出来，而不是靠项目关系长出来。</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>保留 ToB 能力</h4>
+          <p>保留对复杂业务、文档和知识工程的理解。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>压缩成产品</h4>
+          <p>把原来靠项目交付的能力，做成用户可自助使用的产品。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>进入海外市场</h4>
+          <p>用更大的市场和更快的反馈验证共性需求。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>形成闭环</h4>
+          <p>让产品增长由用户行为驱动，而不是由交付关系驱动。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="6">
+    <div class="slide-shell">
+      <div class="slide-number">06 / 10</div>
+      <div class="top-rule"></div>
+      <h3>生态观察</h3>
+      <h2>友商大致分成四类，最难的是“通用平台”</h2>
+      <p class="subtitle">这一页只基于有限认知做非完整地图，因此刻意保持保守判断。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类型</th>
+              <th>典型做法</th>
+              <th>我看到的特点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>算力与基础设施</td>
+              <td>卖显卡、租算力、云资源</td>
+              <td>商业最直接，现金流最清楚，但离具体业务价值最远。</td>
+            </tr>
+            <tr>
+              <td>数据与知识工程</td>
+              <td>文档解析、知识库、数据治理、后处理</td>
+              <td>离真实场景最近，但很容易重新掉回项目制和人力密集交付。</td>
+            </tr>
+            <tr>
+              <td>垂直场景应用</td>
+              <td>医药知识服务、营销匹配、金融文档工具</td>
+              <td>可以做出小而美的公司，但规模化往往卡在复用率和续费逻辑。</td>
+            </tr>
+            <tr>
+              <td>通用平台与智能体平台</td>
+              <td>工作流平台、agent 平台、统一入口</td>
+              <td>叙事最大，但落地最难，因为客户真正缺的不是一个平台，而是可执行的具体工作流。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warning-box">
+        <p><strong>粗判断：</strong>平台最容易讲故事，垂直工作流最有机会真正交付价值。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="7">
+    <div class="slide-shell">
+      <div class="slide-number">07 / 10</div>
+      <div class="top-rule"></div>
+      <h3>企业 AI 化的前提</h3>
+      <h2>企业先变成文档，AI 才能变成劳动力</h2>
+      <div class="claim-box">
+        <div class="claim">真正的 AI 转型，不是先买一个模型，而是先把流程、规则、模板和判断写成可执行的<span>文档体系</span>。</div>
+        <p class="desc">企业里真正可被 AI 接住的部分，不是口号，不是战略，而是那些已经写清楚的流程、边界、规则和决策框架。</p>
+      </div>
+      <div class="grid-3">
+        <div class="summary-card red-left">
+          <h4>人负责 why</h4>
+          <p>负责人做判断、承担后果、处理模糊问题和价值取舍。</p>
+        </div>
+        <div class="summary-card red-left">
+          <h4>文档负责 how</h4>
+          <p>把 SOP、模板、规则、异常处理和边界条件写成机器可读的规则系统。</p>
+        </div>
+        <div class="summary-card gray-left">
+          <h4>Agent 负责 do</h4>
+          <p>读取文档、调用工具、执行工作流，承担那些可复制的部分。</p>
+        </div>
+      </div>
+      <div class="note-box">
+        <p>如果企业没有把知识和流程写下来，那么 AI 进去以后也只能接到一团混乱。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="8">
+    <div class="slide-shell">
+      <div class="slide-number">08 / 10</div>
+      <div class="top-rule"></div>
+      <h3>路径建议</h3>
+      <h2>企业的 AI 化转型，应该先从内部真实流程生发出来</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>先建试验田</h4>
+          <p>先找一块能接触最好模型、能快速试错的内部场景。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>优先选流程</h4>
+          <p>优先做文档重、后处理重、重复度高的工作流。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>先文档化</h4>
+          <p>把规则、模板、判断条件和异常处理写下来。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>再 agent 化</h4>
+          <p>先做助理，再做执行者，不要一上来就追求全自动。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>不建议</th>
+              <th>更建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>先做一个大而全的平台</td>
+              <td>先拿一个高频流程打穿，做出真实效率收益</td>
+            </tr>
+            <tr>
+              <td>先谈全面 AI 化</td>
+              <td>先证明一个团队、一条流程能稳定跑通</td>
+            </tr>
+            <tr>
+              <td>先买模型，再想怎么用</td>
+              <td>先明确哪类知识和流程值得被文档化与 agent 化</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="9">
+    <div class="slide-shell">
+      <div class="slide-number">09 / 10</div>
+      <div class="top-rule"></div>
+      <h3>对我们的启发</h3>
+      <h2>ToB 经验不是包袱，前提是把它压缩成产品，而不是继续扩成项目</h2>
+      <div class="grid-3">
+        <div class="card red-left">
+          <h4>我们保留什么</h4>
+          <p>复杂行业理解、文档处理能力、知识工程经验，以及对企业真实痛点的判断。</p>
+        </div>
+        <div class="card red-left">
+          <h4>我们主动放弃什么</h4>
+          <p>纯项目制定制、围绕组织关系的长期消耗，以及只能靠驻场和人头扩张的模式。</p>
+        </div>
+        <div class="card gray-left">
+          <h4>我们正在下注什么</h4>
+          <p>海外市场、ToC 产品、自助式工作流，以及让用户自己完成大部分价值实现。</p>
+        </div>
+      </div>
+      <div class="warning-box">
+        <p>这不是对 ToB 的否定，而是把多年 ToB 沉淀下来的深需求，翻译成全球用户愿意直接购买的产品形态。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="10">
+    <div class="slide-shell">
+      <div class="slide-number">10 / 10</div>
+      <div class="top-rule"></div>
+      <h3>汇报结论</h3>
+      <h2>三个总结判断</h2>
+      <ul class="summary-list">
+        <li><span class="summary-index">1</span><span><strong>中国 AI ToB 有大量真实需求</strong>，但不自动等于健康的商业模式。</span></li>
+        <li><span class="summary-index">2</span><span><strong>我们从国内 ToB 转向海外 ToC</strong>，本质上是在重新选择反馈速度、模型能力和产品复用率。</span></li>
+        <li><span class="summary-index">3</span><span><strong>企业真正的 AI 化会从内部生发</strong>，顺序是先文档化，再工作流化，再 agent 化。</span></li>
+      </ul>
+      <div class="claim-box" style="margin-top:18px;">
+        <div class="claim">未来比的不是谁先“采购了 AI”，而是谁先把自己的知识和流程，写成机器可以执行的<span>系统</span>。</div>
+        <p class="desc">以上判断请老师批评指正。</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="nav-hint">← → 翻页 | F 全屏</div>
+
+<script>
+(function () {
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  function go(next) {
+    if (next < 0 || next >= total || next === current) return;
+    slides[current].classList.remove('active');
+    current = next;
+    slides[current].classList.add('active');
+    document.getElementById('progressBar').style.width = ((current / (total - 1)) * 100) + '%';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      go(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      go(total - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

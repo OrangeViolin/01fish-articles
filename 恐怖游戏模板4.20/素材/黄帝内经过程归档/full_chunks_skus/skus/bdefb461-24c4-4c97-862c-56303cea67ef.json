@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "uuid": "bdefb461-24c4-4c97-862c-56303cea67ef",
+    "name": "用药饮食远避原则（四畏）",
+    "source_ref": {
+      "chunk_id": "chunk_0030",
+      "book_index": 0,
+      "snippet": "用热远热，用寒远寒，用温远温，用凉远凉，食宜同法"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "药物治疗",
+      "饮食调理"
+    ],
+    "prerequisites": [
+      "确定当前主气、客气及司天在泉之气"
+    ],
+    "constraints": [
+      "除非遇到“假者”（反常气候）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 施行治疗或饮食调理 THEN 必须遵循远避原则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **核心原则（四畏）**：\n   - 司气以热，用热无犯（气候热时不用热药）。\n   - 司气以寒，用寒无犯（气候寒时不用寒药）。\n   - 司气以凉，用凉无犯（气候凉时不用凉药）。\n   - 司气以温，用温无犯（气候温时不用温药）。\n2. **间气应用**：\n   - 间气与主气相同：无犯（不可触犯）。\n   - 间气与主气不同：小犯之（可以稍有违逆）。\n3. **特殊情况（有假者反之）**：\n   - 若天气反时（客气与主气不合，或天气反常），可依时及胜其主则可犯。\n   - 以平为期，而不可过（目的是达到平衡，不可过度）。\n4. **警示**：\n   - 从者和，逆者病（顺从则和，违逆则病）。\n   - 反是者病之阶也（违反这些原则是生病的阶梯）。",
+    "variables": [
+      {
+        "name": "司气",
+        "type": "Qi_Type",
+        "description": "司天在泉之气或当令之气"
+      },
+      {
+        "name": "间气",
+        "type": "Qi_Type",
+        "description": "加临之客气"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action_Guideline",
+    "result_template": "根据当前气运性质，选择相反或顺应的药食性质，但在反常气候下可灵活调整"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "治则治法",
+      "饮食禁忌"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "提取了中医五运六气中关于药食五味运用的核心禁忌规则及其例外情况。"
+}

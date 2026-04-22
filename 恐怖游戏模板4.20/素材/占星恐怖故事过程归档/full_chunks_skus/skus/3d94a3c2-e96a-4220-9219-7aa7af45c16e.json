@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "3d94a3c2-e96a-4220-9219-7aa7af45c16e",
+    "name": "汞金属与健康影响",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury...is actually a heavy, silvery, odour-free and highly toxic substance."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "汞金属",
+      "健康"
+    ],
+    "prerequisites": [
+      "理解金属汞的物理化学性质"
+    ],
+    "constraints": [
+      "医学科学知识"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析汞金属的健康影响) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "汞金属的性质与健康影响：\n1. 物理性质：\n   - 又称水银\n   - 重金属，银色，无味\n   - 高度有毒\n   - 热时快速蒸发，室温下变为液体\n   - 原子量比铅重，密度大到最重的物体也能在其中漂浮\n2. 历史应用与危害：\n   - '疯如帽匠'一词来自帽匠将硝酸汞擦入布料以保存它的时代\n   - 长期吸入导致：\n     - 人格改变\n     - 震颤（称为'帽匠震颤'）\n     - 神经紧张\n     - 有时痴呆\n3. 占星关联：\n   - 水星符号看起来有点像戴帽子的人\n   - 赫尔墨斯戴着宽边旅行帽\n   - 帽子保护我们免受太阳热量\n   - 两颗行星在天空中永远不会相距太远\n   - 作者观察到：帽子佩戴者通常有这两颗行星紧密合相\n   - 如果合相紧密且在白羊座（与头部相关的星座），几乎肯定会戴帽子\n4. 牙科用汞：\n   - 大多数人牙齿中的'银'填充物由金属合金组成\n   - 通常50%是汞（其余为银、锡和其他金属）\n   - 考虑到它可能是目前已知毒性最大的非放射性金属\n   - 其使用的安全性引起关注\n   - 一些国家已禁止其使用\n5. 与汞中毒相关的疾病：\n   - 多发性硬化症\n   - 阿尔茨海默病\n   - 帕金森病\n   - 慢性疲劳综合征\n   - （无论正确与否）\n6. 神经毒素：\n   - 影响神经系统\n   - 神经系统是与水星密切相关的身体网络\n   - 一些疾病与所谓的疯帽匠病相似\n   - 例如帕金森病患者有类似的震颤",
+    "variables": [
+      {
+        "name": "汞毒性",
+        "type": "健康风险",
+        "description": "汞金属的毒性等级和健康影响"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "理解汞金属的健康风险和占星关联"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "医学",
+      "金属学"
+    ],
+    "importance": "high",
+    "source_section": "Metal"
+  },
+  "schema_explanation": "金属与行星的对应是占星学的重要传统"
+}

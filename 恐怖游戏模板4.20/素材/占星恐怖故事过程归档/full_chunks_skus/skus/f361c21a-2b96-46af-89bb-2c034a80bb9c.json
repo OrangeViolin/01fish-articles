@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "uuid": "f361c21a-2b96-46af-89bb-2c034a80bb9c",
+    "name": "冥王星的核心原型原则——禁忌、压制与曝光机制",
+    "source_ref": {
+      "chunk_id": "chunk_0100",
+      "book_index": 0,
+      "snippet": "Perhaps the most appropriate keyword for Pluto was initially posed by the astrologer Richard Ideman; that of taboo."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "冥王星（占星学行星）",
+      "占星学解读框架"
+    ],
+    "prerequisites": [
+      "占星学基础知识",
+      "对原型心理学的理解"
+    ],
+    "constraints": [
+      "不适用于非占星学语境",
+      "需结合具体星盘情境"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析冥王星的占星学核心意义或运作机制) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Conceptual Framework",
+    "execution_body": "1. 核心关键词定义：\n   - 冥王星最核心的关键词是「禁忌」(taboo)，由占星师Richard Ideman提出\n   - 「禁忌」一词可作为冥王星所涉及一切事物的总结\n\n2. 「禁忌」的四重定义（源自Webster's Revised Unabridged Dictionary, 1996）：\n   a) 被禁止或不被认可的；置于社会禁令或禁止之下\n   b) 被标记为同时神圣且被禁止的（在波利尼西亚和其他南太平洋岛屿）\n   c) 源于社会或其他惯例的任何禁止\n   d) 仪式性的限制或禁止，尤其是针对被认为神圣或不洁的事物\n\n3. 词源：18世纪来自汤加语「tapu」\n\n4. 压制机制与后果：\n   - 当某事物被禁止时，其压制通常会导致冥王星活动中更困难的方面\n   - 案例：美国禁酒令时期（1920-1933）\n     * 酒精销售和消费被抛入地下世界\n     * 仅纽约一地估计曾有至少100,000家非法酒吧(speakeasies)\n     * 有组织犯罪（本身是非常冥王星式的活动）大幅增加\n     * 黑帮为争夺酒精销售和其他非法活动（如卖淫和赌博）的控制权而变得更加暴力和富有\n     * 私酒和警察腐败以前所未有的规模增长\n   - 核心原理：所有类型的滥用通常源于对早期滥用的压制\n\n5. 压制与曝光的循环：\n   - 冥王星的负面源于能量的压制\n   - 冥王星的正面源于相反的过程——将事物带到表面\n   - 冥王星确保令人震惊的事物被带到光天化日之下\n   - 这种曝光使一代人变得精明，可以防止进一步的损害发生\n   - 冥王星确保社会清理其行为\n\n6. 不可逆性原则：\n   - 冥王星似乎最关心那些无法撤销或废除的情况\n   - 这些情况无法恢复、不可逆转且不可改变\n   - 类比：钚元素(Plutonium)本身也是如此，某些同位素需要超过24,000年才能衰变\n   - 社会最可怕的暴行（如广岛原子弹爆炸）无法被抹去\n   - 哈迪斯被称为没有怜悯的神，因为凡人一旦进入他的冥界就毫无离开的希望，他对所有赦免请求充耳不闻",
+    "variables": [
+      {
+        "name": "Pluto",
+        "type": "Celestial_Body",
+        "description": "占星学中的冥王星"
+      },
+      {
+        "name": "Taboo",
+        "type": "Concept",
+        "description": "冥王星的核心关键词——禁忌"
+      },
+      {
+        "name": "Suppression",
+        "type": "Mechanism",
+        "description": "冥王星的运作机制——压制"
+      },
+      {
+        "name": "Exposure",
+        "type": "Mechanism",
+        "description": "冥王星的转化机制——曝光"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Conceptual Understanding",
+    "result_template": "理解冥王星的核心原型（禁忌、压制、曝光、不可逆性）有助于解读其在星盘中的表现和社会事件中的运作模式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "原型心理学",
+      "社会学"
+    ],
+    "importance": "high",
+    "source_attribution": "Richard Ideman（关键词）, Webster's Dictionary（定义）",
+    "key_principle": "压制导致地下活动，曝光带来转化"
+  },
+  "schema_explanation": "添加source_attribution和key_principle字段以追溯知识来源并突出核心原理"
+}

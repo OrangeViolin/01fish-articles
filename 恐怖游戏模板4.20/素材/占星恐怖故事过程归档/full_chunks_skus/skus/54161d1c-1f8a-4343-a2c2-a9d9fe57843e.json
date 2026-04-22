@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "uuid": "54161d1c-1f8a-4343-a2c2-a9d9fe57843e",
+    "name": "风元素特征与社交互动解读",
+    "source_ref": {
+      "chunk_id": "chunk_0091",
+      "book_index": 0,
+      "snippet": "Air ensures no empty space... strong need to communicate and feel communicated with."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星图",
+      "双子座",
+      "天秤座",
+      "水瓶座"
+    ],
+    "prerequisites": [
+      "星图中有风元素强调"
+    ],
+    "constraints": [
+      "过度发展会导致脱离现实、过分理论化或焦虑"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析风元素双子座、天秤座或水瓶座) OR (评估沟通、理性及人际关系模式) THEN 应用此描述"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心特质分析：\n   - 无定形，左右移动（象征平稳性情），无处不在。\n   - 填补空间，声音（言语/音乐）依赖于空气振动产生。\n\n2. 功能与任务：\n   - 传播信息：火构想，土生产，风负责告知所有人。\n   - 考虑含义，决定事物在整体格局中的位置。\n\n3. 社交与心理需求：\n   - 核心需求：沟通并获得反馈，因此人际关系至关重要。\n   - 社交技能：理解付出与回报，不易被激怒或无故冒犯。\n   - 理性：保持客观、比例和长远视角。\n   - 文明性：风象星座无动物象征，暗示其高度文明。\n\n4. 最佳状态：\n   - 优雅、仁慈、有礼貌，意识到他人权利和公平感。\n\n5. 过度发展 的表现：\n   - 不切实际，过度理性，“头脑发热”，理论化。\n   - 倾向于将生活视为模式和公式，并将经验强制纳入公式。\n   - 脱离现实世界和个人需求，成为理论和原则的奴隶。\n   - 可能表现出优柔寡断、焦虑和分散。",
+    "variables": [
+      {
+        "name": "Social_Engagement",
+        "type": "Behavioral",
+        "description": "个体在沟通和关系建立中的活跃程度"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Profile",
+    "result_template": "描述个体的沟通风格、社交需求、理性思维模式及脱离现实的潜在风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "元素分析",
+      "沟通"
+    ],
+    "importance": "high",
+    "element_type": "Air"
+  },
+  "schema_explanation": "element_type标识风元素，侧重于思维和互动的知识提取。"
+}

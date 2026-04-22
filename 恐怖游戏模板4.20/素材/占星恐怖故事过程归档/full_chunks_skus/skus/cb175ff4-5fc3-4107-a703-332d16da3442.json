@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "cb175ff4-5fc3-4107-a703-332d16da3442",
+    "name": "水星在狮子座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Expressing their opinions with confidence, or at least with the appearance of confidence."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在狮子座的人"
+    ],
+    "prerequisites": [
+      "水星在狮子座的位置"
+    ],
+    "constraints": [
+      "需结合太阳位置分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在狮子座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在狮子座的特质：\n1. 表达特点：\n   - 自信地表达观点，或至少表现出自信\n   - 可能擅长虚张声势\n2. 学习障碍：\n   - 自尊可能是学习的最大障碍\n   - 因为很难承认自己的无知\n   - 学习通常需要从头开始\n   - 这对这种潜在的'万事通'类型来说可能不容易\n3. 太阳位置的调节：\n   - 如果太阳在处女座或巨蟹座，这些困难可能不是问题\n4. 表达能力：\n   - 能够以色彩和戏剧性表达信息\n   - 观众可以激发演说家和餐后演讲者（如果星盘其他部分倾向于此）\n5. 职业适合性：\n   - 商业行星在银行星座\n   - 使其成为银行或类似行业工作者的绝佳位置\n6. 人际特点：\n   - 观点相当主观\n   - 但通常非常忠诚\n   - 不是会说朋友坏话的人",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "狮子座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在狮子座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Leo"
+  },
+  "schema_explanation": "水星在狮子座的戏剧性表达特征"
+}

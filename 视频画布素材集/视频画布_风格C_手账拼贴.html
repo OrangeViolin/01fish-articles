@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风格C：手账拼贴风</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #F2EDE3;
+            /* 方格纸纹理 */
+            background-image:
+                linear-gradient(rgba(26,51,40,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26,51,40,0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            height: 100vh;
+            cursor: grab;
+            user-select: none;
+        }
+        body:active { cursor: grabbing; }
+
+        .canvas {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 30px 80px;
+            height: 100vh;
+            width: max-content;
+        }
+
+        /* ===== 手账基础 ===== */
+
+        .card {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        /* 胶带装饰 */
+        .tape {
+            position: absolute;
+            width: 100px;
+            height: 28px;
+            background: rgba(26,51,40,0.08);
+            z-index: 10;
+        }
+
+        .tape-tl { top: -14px; left: 30px; transform: rotate(-5deg); }
+        .tape-tr { top: -14px; right: 30px; transform: rotate(3deg); }
+        .tape-bl { bottom: -14px; left: 40px; transform: rotate(4deg); }
+        .tape-br { bottom: -14px; right: 30px; transform: rotate(-3deg); }
+
+        .tape-red { background: rgba(196,69,54,0.12); }
+        .tape-green { background: rgba(26,51,40,0.1); }
+
+        /* 回形针 */
+        .paperclip {
+            position: absolute;
+            width: 24px;
+            height: 48px;
+            z-index: 10;
+        }
+
+        /* 便签纸 */
+        .sticky-note {
+            position: absolute;
+            padding: 12px 14px;
+            font-family: 'Caveat', cursive;
+            font-size: 16px;
+            line-height: 1.5;
+            z-index: 10;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .sticky-yellow {
+            background: #FFF8DC;
+            color: #1A3328;
+            transform: rotate(-3deg);
+        }
+
+        .sticky-green {
+            background: #E8EDEA;
+            color: #1A3328;
+            transform: rotate(2deg);
+        }
+
+        .sticky-pink {
+            background: #FFE4E1;
+            color: #C44536;
+            transform: rotate(-1deg);
+        }
+
+        /* ===== 标题卡 ===== */
+        .card-title {
+            width: 560px;
+            height: 520px;
+            background: #1A3328;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(-1deg);
+            box-shadow: 6px 6px 0 rgba(26,51,40,0.15);
+        }
+
+        .card-title .logo {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: #7A8C80;
+            margin-bottom: 20px;
+        }
+
+        .card-title h1 {
+            font-size: 46px;
+            color: #F2EDE3;
+            line-height: 1.35;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .card-title h1 span {
+            display: inline-block;
+            background: #C44536;
+            padding: 2px 12px;
+            transform: rotate(-1deg);
+        }
+
+        .card-title .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: #7A8C80;
+        }
+
+        /* ===== 数据卡 ===== */
+        .card-impact {
+            width: 420px;
+            height: 520px;
+            background: white;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(0.8deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+        }
+
+        .scrapbook-num {
+            font-family: 'Caveat', cursive;
+            font-size: 130px;
+            font-weight: 700;
+            color: #C44536;
+            line-height: 1;
+        }
+
+        .scrapbook-label {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .scrapbook-detail {
+            font-size: 15px;
+            color: #7A8C80;
+            line-height: 2;
+        }
+
+        .scrapbook-stamp {
+            margin-top: 20px;
+            padding: 8px 20px;
+            border: 2px solid #C44536;
+            border-radius: 4px;
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: #C44536;
+            transform: rotate(-4deg);
+            display: inline-block;
+        }
+
+        /* ===== 痛点卡 ===== */
+        .card-pain {
+            width: 500px;
+            height: 520px;
+            background: white;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(-0.5deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+        }
+
+        .card-pain h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .pain-strip {
+            background: #FFE4E1;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-left: 4px solid #C44536;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+            transform: rotate(-0.3deg);
+        }
+
+        .pain-strip:nth-child(odd) { transform: rotate(0.3deg); }
+
+        .pain-bottom {
+            margin-top: 20px;
+            padding: 18px;
+            background: #1A3328;
+            color: #F2EDE3;
+            border-radius: 4px;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.6;
+            text-align: center;
+            transform: rotate(0.5deg);
+        }
+
+        .pain-bottom span { color: #C44536; }
+
+        /* ===== 三步卡 ===== */
+        .card-steps {
+            width: 520px;
+            height: 520px;
+            background: #1A3328;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(0.6deg);
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.2);
+        }
+
+        .card-steps h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 36px;
+            color: #F2EDE3;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        .step-ticket {
+            background: white;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            border-left: 5px solid #C44536;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transform: rotate(-0.3deg);
+        }
+
+        .step-ticket:nth-child(even) { transform: rotate(0.3deg); }
+
+        .step-ticket-num {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            font-weight: 700;
+            color: #C44536;
+            line-height: 1;
+            min-width: 32px;
+        }
+
+        .step-ticket-body h3 {
+            font-size: 18px;
+            color: #1A3328;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .step-ticket-body p {
+            font-size: 13px;
+            color: #7A8C80;
+            line-height: 1.5;
+        }
+
+        .step-footer {
+            text-align: center;
+            color: #7A8C80;
+            font-size: 15px;
+            margin-top: 16px;
+        }
+
+        /* ===== 架构卡 ===== */
+        .card-arch {
+            width: 560px;
+            height: 520px;
+            background: white;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(-0.4deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+        }
+
+        .card-arch h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .arch-tape-card {
+            background: #F2EDE3;
+            border: 1.5px solid #1A3328;
+            padding: 18px 22px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .arch-tape-card h3 {
+            font-size: 17px;
+            color: #1A3328;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .arch-tape-card p {
+            font-size: 13px;
+            color: #7A8C80;
+            line-height: 1.6;
+        }
+
+        .arch-tape-card .mini-tape {
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 64px;
+            height: 18px;
+            transform: rotate(2deg);
+        }
+
+        .arch-tape-card .mini-tape.red { background: rgba(196,69,54,0.15); }
+        .arch-tape-card .mini-tape.green { background: rgba(26,51,40,0.1); }
+
+        .arch-connect {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: #7A8C80;
+            padding: 2px 0;
+        }
+
+        /* ===== 成本卡 ===== */
+        .card-cost {
+            width: 440px;
+            height: 520px;
+            background: white;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(0.4deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+        }
+
+        .card-cost h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .cost-receipt {
+            background: #F2EDE3;
+            padding: 20px;
+            border: 1px dashed rgba(26,51,40,0.3);
+            font-family: monospace;
+        }
+
+        .cost-receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 15px;
+            color: #333;
+            border-bottom: 1px dotted rgba(26,51,40,0.15);
+        }
+
+        .cost-receipt-row .val {
+            font-weight: 700;
+            color: #1A3328;
+        }
+
+        .cost-receipt-row .val.red { color: #C44536; }
+
+        .cost-receipt-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #C44536;
+        }
+
+        .cost-footnote {
+            margin-top: 16px;
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+            color: #7A8C80;
+            text-align: center;
+            transform: rotate(-1deg);
+        }
+
+        /* ===== 金句卡 ===== */
+        .card-quote {
+            width: 500px;
+            height: 520px;
+            background: #1A3328;
+            padding: 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(-0.6deg);
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.2);
+        }
+
+        .quote-scotch {
+            font-family: 'Caveat', cursive;
+            font-size: 80px;
+            color: #C44536;
+            line-height: 0.5;
+            margin-bottom: 24px;
+        }
+
+        .quote-main {
+            font-size: 32px;
+            color: #F2EDE3;
+            font-weight: 900;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .quote-main span {
+            display: inline-block;
+            background: #C44536;
+            padding: 2px 10px;
+        }
+
+        .quote-explain {
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: #7A8C80;
+            line-height: 1.8;
+        }
+
+        /* ===== 闭环卡 ===== */
+        .card-loop {
+            width: 580px;
+            height: 520px;
+            background: white;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(0.3deg);
+            border: 2px solid #1A3328;
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.1);
+        }
+
+        .card-loop h2 {
+            font-size: 28px;
+            color: #1A3328;
+            font-weight: 900;
+            margin-bottom: 28px;
+        }
+
+        .loop-track {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .loop-tag {
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 2px solid #1A3328;
+            background: white;
+            color: #1A3328;
+        }
+
+        .loop-tag.hot {
+            background: #C44536;
+            border-color: #C44536;
+            color: white;
+            transform: rotate(-1deg);
+        }
+
+        .loop-tag.emoji { font-size: 18px; padding: 8px 12px; }
+
+        .loop-arr {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: #7A8C80;
+        }
+
+        .loop-note {
+            margin-top: 24px;
+            font-size: 16px;
+            color: #7A8C80;
+            line-height: 1.8;
+        }
+
+        /* ===== 收尾卡 ===== */
+        .card-end {
+            width: 400px;
+            height: 520px;
+            background: #1A3328;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(-0.5deg);
+            box-shadow: 5px 5px 0 rgba(26,51,40,0.2);
+        }
+
+        .end-sticker {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .end-brand {
+            font-family: 'Caveat', cursive;
+            font-size: 44px;
+            color: #F2EDE3;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .end-slogan {
+            font-size: 16px;
+            color: #7A8C80;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .end-button {
+            display: inline-block;
+            background: #C44536;
+            color: white;
+            padding: 14px 36px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 4px;
+            transform: rotate(-1.5deg);
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+        }
+
+        /* 手绘连接 */
+        .arrow-scrap {
+            flex-shrink: 0;
+            margin: 0 -16px;
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            color: #7A8C80;
+            opacity: 0.3;
+        }
+
+        /* 摄像头 */
+        .webcam-wrap {
+            position: fixed; bottom: 32px; right: 32px;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #1A3328;
+            box-shadow: 4px 4px 0 rgba(26,51,40,0.15);
+            z-index: 200; background: #1A3328;
+            transform: rotate(-2deg);
+        }
+        .webcam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .webcam-wrap.hidden { display: none; }
+
+        .rec-controls {
+            position: fixed; top: 20px; left: 24px;
+            display: flex; gap: 8px; z-index: 200;
+        }
+        .rec-btn {
+            background: rgba(26,51,40,0.85); color: #F2EDE3; border: none;
+            padding: 8px 16px; border-radius: 20px; font-size: 13px; cursor: pointer;
+        }
+        .rec-btn:hover { background: #1A3328; }
+        .rec-btn.active { background: #C44536; }
+
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: #C44536; z-index: 100; transition: width 0.1s; }
+        .page-indicator {
+            position: fixed; top: 20px; right: 32px;
+            font-family: 'Caveat', cursive; font-size: 20px; color: #7A8C80; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="page-indicator" id="pageIndicator">1 / 9</div>
+
+    <div class="webcam-wrap" id="webcamWrap"><video id="webcamVideo" autoplay playsinline muted></video></div>
+    <div class="rec-controls">
+        <button class="rec-btn" id="toggleCam">📷 摄像头</button>
+        <button class="rec-btn" id="toggleSize">大/小</button>
+    </div>
+
+    <div class="canvas" id="canvas">
+
+        <!-- 1. 标题 -->
+        <div class="card card-title">
+            <div class="tape tape-tl tape-green"></div>
+            <div class="tape tape-tr tape-red"></div>
+            <div class="logo">01fish · #001</div>
+            <h1>春节七天<br>我造了一座<br><span>AI 印书厂</span></h1>
+            <div class="subtitle">120 本书 · 20 亿 Token · 一个春节</div>
+            <!-- 便签 -->
+            <div class="sticky-note sticky-yellow" style="bottom:-20px;right:-10px;transform:rotate(4deg);">
+                真的，不是标题党 →
+            </div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 2. 数据 -->
+        <div class="card card-impact">
+            <div class="tape tape-tl"></div>
+            <div class="tape tape-br tape-red"></div>
+            <div class="scrapbook-num">120</div>
+            <div class="scrapbook-label">本书</div>
+            <div class="scrapbook-detail">
+                7 天 · 全自动<br>每本 10–16 万字<br>目录+章节+公式+代码
+            </div>
+            <div class="scrapbook-stamp">20 亿 TOKEN</div>
+            <div class="sticky-note sticky-pink" style="bottom:-15px;left:-10px;font-size:14px;transform:rotate(-3deg);">
+                ≈ 一整套《二十四史》
+            </div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 3. 痛点 -->
+        <div class="card card-pain">
+            <div class="tape tape-tl tape-red"></div>
+            <div class="tape tape-tr"></div>
+            <h2>为什么要造这个？</h2>
+            <div class="pain-strip">✗ 想学 Verilog 时序分析，教材一半讲布尔代数</div>
+            <div class="pain-strip">✗ 想系统学大模型，书要么太浅要么太旧</div>
+            <div class="pain-strip">✗ 垂直领域硬核教程，要么过时要么没人写</div>
+            <div class="pain-bottom">
+                不是书不够多<br>是 <span>「恰好适合我」</span> 的不够
+            </div>
+            <div class="sticky-note sticky-green" style="bottom:-12px;right:-5px;font-size:14px;">
+                所以自己印！💡
+            </div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 4. 三步 -->
+        <div class="card card-steps">
+            <div class="tape tape-tl tape-green" style="background:rgba(242,237,227,0.1);"></div>
+            <h2>怎么用？☕ 三步</h2>
+            <div class="step-ticket">
+                <span class="step-ticket-num">1</span>
+                <div class="step-ticket-body">
+                    <h3>跟龙虾说一句话</h3>
+                    <p>"帮我写一本 Verilog 相关的书"</p>
+                </div>
+            </div>
+            <div class="step-ticket">
+                <span class="step-ticket-num">2</span>
+                <div class="step-ticket-body">
+                    <h3>去泡杯咖啡</h3>
+                    <p>自动拆大纲 → 逐章生成 → 排版导出</p>
+                </div>
+            </div>
+            <div class="step-ticket">
+                <span class="step-ticket-num">3</span>
+                <div class="step-ticket-body">
+                    <h3>回来拿 PDF</h3>
+                    <p>12 章 · 6 万字 · 公式代码全齐</p>
+                </div>
+            </div>
+            <div class="step-footer" style="color:#7A8C80;">一杯咖啡 = 一本书</div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 5. 架构 -->
+        <div class="card card-arch">
+            <div class="tape tape-tl"></div>
+            <div class="tape tape-br tape-red"></div>
+            <h2>怎么做到的？</h2>
+            <div class="arch-tape-card">
+                <div class="mini-tape red"></div>
+                <h3>① 大纲生成</h3>
+                <p>输入主题 → AI 拆解章节。Prompt 约束=书的质量。</p>
+            </div>
+            <div class="arch-connect">↓</div>
+            <div class="arch-tape-card">
+                <div class="mini-tape green"></div>
+                <h3>② 逐章流式生成</h3>
+                <p>带摘要写不会忘。断点续写，断了自动接。</p>
+            </div>
+            <div class="arch-connect">↓</div>
+            <div class="arch-tape-card">
+                <div class="mini-tape red"></div>
+                <h3>③ 渲染 & 导出 PDF</h3>
+                <p>LaTeX + Mermaid + 代码高亮 → 精美 PDF</p>
+            </div>
+            <div class="sticky-note sticky-yellow" style="bottom:-16px;right:-8px;font-size:13px;transform:rotate(3deg);">
+                CSS 改了十几版 😅
+            </div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 6. 成本 -->
+        <div class="card card-cost">
+            <div class="tape tape-tl tape-red"></div>
+            <h2>算一笔账 🧾</h2>
+            <div class="cost-receipt">
+                <div class="cost-receipt-row"><span>总消耗</span><span class="val red">20 亿 Token</span></div>
+                <div class="cost-receipt-row"><span>GLM-5 写书</span><span class="val">10 亿</span></div>
+                <div class="cost-receipt-row"><span>Claude+GPT 造系统</span><span class="val">~7 亿</span></div>
+                <div class="cost-receipt-row"><span>总输出</span><span class="val red">1500 万字</span></div>
+                <div class="cost-receipt-total"><span>TOTAL</span><span>一套《二十四史》</span></div>
+            </div>
+            <div class="cost-footnote">
+                ☝️ 大部分花在「造印书厂」不是「印书」
+            </div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 7. 金句 -->
+        <div class="card card-quote">
+            <div class="tape tape-tl" style="background:rgba(242,237,227,0.08);"></div>
+            <div class="tape tape-br" style="background:rgba(196,69,54,0.1);"></div>
+            <div class="quote-scotch">"</div>
+            <div class="quote-main">书只是产品<br><span>流水线才是资产</span></div>
+            <div class="quote-explain">
+                福特不是手工造了一辆车<br>
+                而是先造了流水线<br>
+                再让流水线去造车
+            </div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 8. 闭环 -->
+        <div class="card card-loop">
+            <div class="tape tape-tl"></div>
+            <div class="tape tape-tr tape-red"></div>
+            <h2>闭环搓通了 🔄</h2>
+            <div class="loop-track">
+                <div class="loop-tag emoji">💡</div>
+                <span class="loop-arr">→</span>
+                <div class="loop-tag hot">Auto Writer</div>
+                <span class="loop-arr">→</span>
+                <div class="loop-tag">📖 一本书</div>
+            </div>
+            <div class="loop-track">
+                <div class="loop-tag emoji">📖</div>
+                <span class="loop-arr">→</span>
+                <div class="loop-tag hot">pdf2skills</div>
+                <span class="loop-arr">→</span>
+                <div class="loop-tag">🤖 AI 技能</div>
+            </div>
+            <div class="loop-track">
+                <div class="loop-tag emoji">🤖</div>
+                <span class="loop-arr">→</span>
+                <div class="loop-tag hot">📱 手机</div>
+                <span class="loop-arr">→</span>
+                <div class="loop-tag">🎯 随时调用</div>
+            </div>
+            <div class="loop-note">念头 → 书 → 知识助手，全链路打通</div>
+        </div>
+
+        <div class="arrow-scrap">→→</div>
+
+        <!-- 9. 收尾 -->
+        <div class="card card-end">
+            <div class="tape tape-tl" style="background:rgba(242,237,227,0.08);"></div>
+            <div class="tape tape-br" style="background:rgba(196,69,54,0.1);"></div>
+            <div class="end-sticker">🐟</div>
+            <div class="end-brand">01fish</div>
+            <div class="end-slogan">造东西的人<br>记录造东西的故事</div>
+            <div class="end-button">关注 01fish</div>
+            <div class="sticky-note sticky-yellow" style="bottom:-16px;left:-10px;font-size:14px;transform:rotate(-4deg);">
+                下期：一句话 14000 行代码
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const body = document.body;
+        let isDown = false, startX, scrollLeft;
+        body.addEventListener('mousedown', e => { isDown = true; startX = e.pageX; scrollLeft = window.scrollX; });
+        body.addEventListener('mouseup', () => isDown = false);
+        body.addEventListener('mouseleave', () => isDown = false);
+        body.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); window.scrollTo(scrollLeft - (e.pageX - startX) * 1.5, 0); });
+
+        const cards = document.querySelectorAll('.card');
+        const progressBar = document.getElementById('progressBar');
+        const pageIndicator = document.getElementById('pageIndicator');
+        function updateProgress() {
+            const max = document.documentElement.scrollWidth - window.innerWidth;
+            progressBar.style.width = (max > 0 ? window.scrollX / max * 100 : 0) + '%';
+            const center = window.scrollX + window.innerWidth / 2;
+            let cur = 1;
+            cards.forEach((c, i) => { if (center >= window.scrollX + c.getBoundingClientRect().left) cur = i + 1; });
+            pageIndicator.textContent = cur + ' / ' + cards.length;
+        }
+        window.addEventListener('scroll', updateProgress);
+        updateProgress();
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') window.scrollBy({ left: 600, behavior: 'smooth' });
+            if (e.key === 'ArrowLeft') window.scrollBy({ left: -600, behavior: 'smooth' });
+        });
+
+        const webcamWrap = document.getElementById('webcamWrap');
+        const webcamVideo = document.getElementById('webcamVideo');
+        const toggleCam = document.getElementById('toggleCam');
+        const toggleSize = document.getElementById('toggleSize');
+        let camOn = false, camBig = false;
+        async function startCam() {
+            try { webcamVideo.srcObject = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); camOn = true; toggleCam.classList.add('active'); webcamWrap.classList.remove('hidden'); }
+            catch(e) { webcamWrap.classList.add('hidden'); }
+        }
+        function stopCam() { if (webcamVideo.srcObject) webcamVideo.srcObject.getTracks().forEach(t => t.stop()); camOn = false; toggleCam.classList.remove('active'); webcamWrap.classList.add('hidden'); }
+        toggleCam.addEventListener('click', () => camOn ? stopCam() : startCam());
+        toggleSize.addEventListener('click', () => { camBig = !camBig; webcamWrap.style.width = camBig ? '280px' : '180px'; webcamWrap.style.height = camBig ? '280px' : '180px'; });
+        startCam();
+    </script>
+</body>
+</html>

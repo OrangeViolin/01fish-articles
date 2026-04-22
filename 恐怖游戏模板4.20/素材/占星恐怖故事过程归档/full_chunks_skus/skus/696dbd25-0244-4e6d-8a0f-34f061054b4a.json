@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "696dbd25-0244-4e6d-8a0f-34f061054b4a",
+    "name": "水瓶座社交动态与关系模式",
+    "source_ref": {
+      "chunk_id": "chunk_0169",
+      "book_index": 0,
+      "snippet": "Aquarius is probably the friendliest sign of the zodiac..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水瓶座人际关系分析",
+      "水瓶座友谊模式解读"
+    ],
+    "prerequisites": [
+      "水瓶座基本特质理解"
+    ],
+    "constraints": [
+      "需区分理想型与普通太阳水瓶座"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析水瓶座社交行为或关系模式) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 超然态度的双重影响：\n   - 对关系者既是好消息也是坏消息\n   - 人们常希望朋友或爱人表现出偏袒\n   - 水瓶座倾向于站在「真理」一边（如其所见）\n   - 善于看到每个人的观点\n   - 若认为你的立场不完全真实，可能不会全力支持你\n\n2. 责任观与原则：\n   - 刻板印象中不相信责任或「血浓于水」\n   - 相信原则，有强烈的社会良知\n   - 用自由选择和个体间合作的理念替代责任\n   - 可能会像旧苏联强制共产主义那样，将合作原则强加给不感兴趣和不愿意的人\n\n3. 真诚性表现：\n   - 关注真理导致直率、坦率和真诚概念\n   - 真诚性(authenticity)意味着「独立行动者」\n   - 倾向于说什么就是什么，至少在当下如此\n   - 具有信念感的星座\n   - 常被标签为冷漠疏离，但实际更关乎真诚渴望\n\n4. 友谊模式核心特征：\n   - 可能是十二星座中最友好的星座\n   - 对人和人性整体非常感兴趣\n   - 可投入任何社交场合，表现友好、开放、看似有兴趣\n   - 但可能不会在个人层面喜欢很多人\n   - 只愿与少数人交往\n   - 被认为冷漠的人可能只是被拒绝了\n   - 不会假装喜欢你，不会开始不想追求的关系\n\n5. 关系需求结构：\n   - 作为风象星座需要人\n   - 家庭：否；朋友：是\n   - 陪伴和友谊（伙伴和好友）对典型水瓶座至关重要\n   - 有时被指控任人唯亲(cronyism)——源自希腊语chronios，原意为「老朋友」\n\n6. 宽容与不宽容的悖论：\n   - 可能是最宽容也是最不宽容的星座\n   - 知识层面：100%支持每个生命\n   - 情感层面：拒绝大部分人类\n   - 拒绝原因：不真诚、势利、琐碎对话、被解读为狭隘思想",
+    "variables": [
+      {
+        "name": "关系类型",
+        "type": "enum",
+        "description": "友谊/家庭/恋爱/社交"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供水瓶座在社交和关系中的行为模式预测"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "人际关系",
+      "水瓶座"
+    ],
+    "importance": "high",
+    "relationship_category": "social_dynamics"
+  },
+  "schema_explanation": "添加relationship_category字段以分类关系动态知识"
+}

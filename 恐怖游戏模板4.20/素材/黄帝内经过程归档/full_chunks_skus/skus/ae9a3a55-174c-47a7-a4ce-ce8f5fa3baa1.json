@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "ae9a3a55-174c-47a7-a4ce-ce8f5fa3baa1",
+    "name": "泻必用方与补必用员",
+    "source_ref": {
+      "chunk_id": "chunk_0012",
+      "book_index": 0,
+      "snippet": "泻必用方，方者，以气方盛也...补必用员，员者行也，行者移也..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "针刺补泻操作"
+    ],
+    "prerequisites": [
+      "确定患者虚实状态",
+      "符合天时条件"
+    ],
+    "constraints": [
+      "需配合呼吸节奏"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要进行针刺补泻) THEN (根据虚实分别运用方或员的手法)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 泻法（必用方）：\n   - 适用条件（方）：气方盛、月方满、日方温、身方定。\n   - 操作步骤：\n     a. 息方吸而内针（吸气时进针）。\n     b. 复候其方吸而转针（再等到吸气时转针）。\n     c. 复候其方呼而徐引针（再等到呼气时慢慢拔针）。\n   - 目的：引出邪气，正气流畅。\n2. 补法（必用员）：\n   - 定义（员）：行也，行者移也（使气通行，导移其气至病所）。\n   - 操作步骤：\n     a. 刺必中其荣（针刺必须达到荣分/血脉）。\n     b. 复以吸排针（在病人吸气时推移其针）。\n   - 目的：行气移气。\n3. 养神要求：\n   - 必知形之肥瘦，荣卫血气之盛衰。\n   - 血气者，人之神，不可不谨养。",
+    "variables": [
+      {
+        "name": "方",
+        "type": "Concept",
+        "description": "指气盛、月满、天温、身定之时"
+      },
+      {
+        "name": "员",
+        "type": "Concept",
+        "description": "指行气、移气"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "通过方员手法实现邪去正复。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸",
+      "补泻",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "source_chapter": "八正神明论篇第二十六"
+  },
+  "schema_explanation": "定义了'方'和'员'的具体含义和操作流程，这是补泻的核心技术。"
+}

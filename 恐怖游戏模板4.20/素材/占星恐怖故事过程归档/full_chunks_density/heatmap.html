@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Density Heatmap</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 20px; color: #00d9ff; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; }
+        .stat { text-align: center; padding: 15px 25px; background: #16213e; border-radius: 10px; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #00d9ff; }
+        .stat-label { font-size: 12px; color: #888; margin-top: 5px; }
+        .weights { text-align: center; margin-bottom: 30px; color: #888; font-size: 14px; }
+        .chart-container {
+            background: #16213e; border-radius: 10px; padding: 20px;
+            margin: 0 auto; max-width: 1200px;
+        }
+        .chart-title { text-align: center; margin-bottom: 15px; color: #888; font-size: 14px; }
+        .chart {
+            display: flex; align-items: flex-end; justify-content: center;
+            height: 300px; gap: 2px; padding: 10px 0;
+            border-bottom: 2px solid #333;
+        }
+        .bar {
+            flex: 1; max-width: 25px; min-width: 8px;
+            border-radius: 3px 3px 0 0;
+            cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+            position: relative;
+        }
+        .bar:hover { opacity: 0.8; transform: scaleY(1.02); }
+        .x-axis {
+            display: flex; justify-content: space-between;
+            padding: 10px 0; color: #666; font-size: 11px;
+        }
+        .y-axis {
+            position: absolute; left: 10px; top: 50%;
+            transform: rotate(-90deg) translateX(-50%);
+            color: #666; font-size: 12px;
+        }
+        .tooltip {
+            position: fixed; max-width: 350px; padding: 15px;
+            background: #0f0f23; border: 1px solid #00d9ff;
+            border-radius: 8px; display: none; z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .tooltip h3 { color: #00d9ff; margin-bottom: 10px; font-size: 14px; }
+        .tooltip p { margin: 5px 0; font-size: 12px; }
+        .legend {
+            display: flex; justify-content: center; align-items: center;
+            gap: 10px; margin-top: 30px;
+        }
+        .gradient-bar {
+            width: 200px; height: 20px; border-radius: 4px;
+            background: linear-gradient(to right, rgb(0,100,255), rgb(255,200,0), rgb(255,50,50));
+        }
+        .legend-label { color: #888; font-size: 12px; }
+        .mean-line {
+            position: absolute; left: 0; right: 0;
+            border-top: 2px dashed rgba(0, 217, 255, 0.5);
+            z-index: 10;
+        }
+        .mean-label {
+            position: absolute; right: -45px; top: -8px;
+            color: #00d9ff; font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Knowledge Density Heatmap</h1>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-value">132</div>
+            <div class="stat-label">Total Chunks</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">13.0</div>
+            <div class="stat-label">Mean Score</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">22.2</div>
+            <div class="stat-label">Max Score</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">0.8</div>
+            <div class="stat-label">Min Score</div>
+        </div>
+    </div>
+
+    <div class="weights">
+        Weights: Logic=0.48,
+        Entity=0.40,
+        Struct=0.12
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title">Density Score Throughout the Book (Left = Beginning, Right = End)</div>
+        <div class="chart" style="position: relative;">
+
+            <div class="mean-line" style="bottom: 57.09165059636808%;">
+                <span class="mean-label">Mean: 13.0</span>
+            </div>
+
+            <div class="bar"
+                 style="height: 57.09009423740068%; background: rgb(255, 178, 7);"
+                 data-index="0"
+                 data-id="chunk_0010"
+                 data-title="Contents (Part 4)"
+                 data-score="13.0"
+                 data-logic="23.2"
+                 data-entity="4.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Planets in Pisces  As stated earlier, Piscean planets rarely dominate a horoscope and will tend to t...">
+            </div>
+
+            <div class="bar"
+                 style="height: 61.061705836788185%; background: rgb(255, 166, 11);"
+                 data-index="1"
+                 data-id="chunk_0012"
+                 data-title="The Outer Planets (Part 2)"
+                 data-score="13.9"
+                 data-logic="21.6"
+                 data-entity="8.1"
+                 data-struct="2.7"
+                 data-gold="N/A"
+                 data-preview="### Uranus Through The Signs  Uranus in Aries –  Most recent transit: 1927/8 to 1934/5. Next transit...">
+            </div>
+
+            <div class="bar"
+                 style="height: 63.968137816037526%; background: rgb(255, 158, 13);"
+                 data-index="2"
+                 data-id="chunk_0016"
+                 data-title="The Importance of House Rulership (Part 1)"
+                 data-score="14.5"
+                 data-logic="21.5"
+                 data-entity="9.0"
+                 data-struct="5.0"
+                 data-gold="N/A"
+                 data-preview="### The Importance of House Rulership  There is always a relationship between the house in which a p...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.16457977724567%; background: rgb(255, 181, 6);"
+                 data-index="3"
+                 data-id="chunk_0018"
+                 data-title="The Importance of House Rulership (Part 3)"
+                 data-score="12.8"
+                 data-logic="22.3"
+                 data-entity="5.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Pluto Connection  Chiron may have a role in enabling us to integrate the powerful experiences si...">
+            </div>
+
+            <div class="bar"
+                 style="height: 74.65997136328095%; background: rgb(255, 126, 24);"
+                 data-index="4"
+                 data-id="chunk_0019"
+                 data-title="The Importance of House Rulership (Part 4)"
+                 data-score="16.8"
+                 data-logic="22.1"
+                 data-entity="15.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Part Three: Asteroids  The asteroid belt is found in the 20 million miles/32 million kilometres of s...">
+            </div>
+
+            <div class="bar"
+                 style="height: 48.13522972981438%; background: rgb(245, 196, 9);"
+                 data-index="5"
+                 data-id="chunk_0023"
+                 data-title="More on the Signs: the Six Pairs (Part 3)"
+                 data-score="11.1"
+                 data-logic="22.3"
+                 data-entity="0.6"
+                 data-struct="1.8"
+                 data-gold="N/A"
+                 data-preview="### Mercury  ‘Better to remain silent and be thought a fool than to speak out and remove all doubt.’...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.172026040298746%; background: rgb(255, 184, 5);"
+                 data-index="6"
+                 data-id="chunk_0025"
+                 data-title="Part Two: Aspect Patterns (Part 1)"
+                 data-score="12.6"
+                 data-logic="23.3"
+                 data-entity="2.8"
+                 data-struct="3.3"
+                 data-gold="N/A"
+                 data-preview="### Part Two: Aspect Patterns  Planets in multiple aspect form pictures or patterns in the horoscope...">
+            </div>
+
+            <div class="bar"
+                 style="height: 73.06778853947303%; background: rgb(255, 130, 23);"
+                 data-index="7"
+                 data-id="chunk_0029"
+                 data-title="The Outer Planets (Part 1) (Part 1)"
+                 data-score="16.5"
+                 data-logic="22.3"
+                 data-entity="7.3"
+                 data-struct="23.5"
+                 data-gold="N/A"
+                 data-preview="### The Outer Planets  Visible to the naked eye, the previous seven planets (including the Sun and M...">
+            </div>
+
+            <div class="bar"
+                 style="height: 65.65948290343349%; background: rgb(255, 153, 15);"
+                 data-index="8"
+                 data-id="chunk_0030"
+                 data-title="The Outer Planets (Part 1) (Part 2)"
+                 data-score="14.9"
+                 data-logic="22.4"
+                 data-entity="10.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Astronomy  Mean distance from the Sun:1.78 billion miles/2.87 billion kilometres.  Diameter:32,300 m...">
+            </div>
+
+            <div class="bar"
+                 style="height: 53.50768288383287%; background: rgb(255, 189, 3);"
+                 data-index="9"
+                 data-id="chunk_0031"
+                 data-title="The Outer Planets (Part 1) (Part 3)"
+                 data-score="12.3"
+                 data-logic="22.2"
+                 data-entity="4.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Rebellion  Both in collective and personal terms, Uranus challenges all that has become stuck, steri...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.90899253447651%; background: rgb(255, 182, 5);"
+                 data-index="10"
+                 data-id="chunk_0032"
+                 data-title="The Outer Planets (Part 1) (Part 4)"
+                 data-score="12.8"
+                 data-logic="22.6"
+                 data-entity="5.0"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Body  Physically, all kinds of mutations and deformities (where an individual may deviate from t...">
+            </div>
+
+            <div class="bar"
+                 style="height: 61.11570969864834%; background: rgb(255, 166, 11);"
+                 data-index="11"
+                 data-id="chunk_0033"
+                 data-title="More on the Signs: the Six Pairs (Part 1) (Part 1)"
+                 data-score="13.9"
+                 data-logic="22.8"
+                 data-entity="5.2"
+                 data-struct="7.4"
+                 data-gold="N/A"
+                 data-preview="### More on the Signs: the Six Pairs  Arguably there are not so much twelve zodiacal signs as six pa...">
+            </div>
+
+            <div class="bar"
+                 style="height: 61.72651199830798%; background: rgb(255, 164, 11);"
+                 data-index="12"
+                 data-id="chunk_0034"
+                 data-title="More on the Signs: the Six Pairs (Part 1) (Part 2)"
+                 data-score="14.0"
+                 data-logic="22.7"
+                 data-entity="6.8"
+                 data-struct="3.8"
+                 data-gold="N/A"
+                 data-preview="Virgo may be the humble servant but Pisces doesn’t so much serve as surrender.  [* Note: Some of the...">
+            </div>
+
+            <div class="bar"
+                 style="height: 51.99464365068209%; background: rgb(255, 194, 1);"
+                 data-index="13"
+                 data-id="chunk_0035"
+                 data-title="More on the Signs: the Six Pairs (Part 1) (Part 3)"
+                 data-score="11.9"
+                 data-logic="21.9"
+                 data-entity="3.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Sun in a chart describes how and where we want to be recognized and, in being recognized, our id...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.21625843191879%; background: rgb(255, 178, 7);"
+                 data-index="14"
+                 data-id="chunk_0036"
+                 data-title="More on the Signs: the Six Pairs (Part 1) (Part 4)"
+                 data-score="13.1"
+                 data-logic="21.7"
+                 data-entity="6.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Sun also undoubtedly contributes to our overall vitality. And, more esoterically perhaps, it is ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.14875105911425%; background: rgb(255, 181, 6);"
+                 data-index="15"
+                 data-id="chunk_0038"
+                 data-title="Contents (Part 1) (Part 2)"
+                 data-score="12.8"
+                 data-logic="21.9"
+                 data-entity="6.0"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The principle of gender, which states that all things have a yin and yang (or masculine and feminine...">
+            </div>
+
+            <div class="bar"
+                 style="height: 52.545855482082246%; background: rgb(255, 192, 2);"
+                 data-index="16"
+                 data-id="chunk_0039"
+                 data-title="Contents (Part 1) (Part 3)"
+                 data-score="12.0"
+                 data-logic="22.7"
+                 data-entity="3.0"
+                 data-struct="0.0"
+                 data-gold="38"
+                 data-preview="The observant astrologer will be able to find yet more Cancerian imagery on this front page, should ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 43.969483558050285%; background: rgb(224, 187, 30);"
+                 data-index="17"
+                 data-id="chunk_0040"
+                 data-title="Contents (Part 1) (Part 4)"
+                 data-score="10.2"
+                 data-logic="21.4"
+                 data-entity="0.0"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The point is that the astrologer’s job is, in my view, to discover the inner truth of a situation, i...">
+            </div>
+
+            <div class="bar"
+                 style="height: 76.66044200477293%; background: rgb(255, 120, 26);"
+                 data-index="18"
+                 data-id="chunk_0041"
+                 data-title="Contents (Part 1) (Part 1) (Part 1)"
+                 data-score="17.2"
+                 data-logic="21.3"
+                 data-entity="16.1"
+                 data-struct="5.3"
+                 data-gold="N/A"
+                 data-preview="The Contemporary  Astrologer’s  Handbook  an in-depth guide to interpreting your horoscope  Sue Tomp...">
+            </div>
+
+            <div class="bar"
+                 style="height: 68.16414477246464%; background: rgb(255, 145, 18);"
+                 data-index="19"
+                 data-id="chunk_0042"
+                 data-title="Contents (Part 1) (Part 1) (Part 2)"
+                 data-score="15.4"
+                 data-logic="21.8"
+                 data-entity="12.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Chapter 1 First Things First – Philosophical Underpinnings](chapter0005.html)  [Chapter 2 Elements a...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.03049867818248%; background: rgb(255, 184, 5);"
+                 data-index="20"
+                 data-id="chunk_0043"
+                 data-title="Contents (Part 1) (Part 1) (Part 3)"
+                 data-score="12.6"
+                 data-logic="23.5"
+                 data-entity="3.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Hermetic Doctrine  Alchemy is often known as hermetic philosophy after Hermes Trismegistus, who,...">
+            </div>
+
+            <div class="bar"
+                 style="height: 5%; background: rgb(0, 100, 254);"
+                 data-index="21"
+                 data-id="chunk_0044"
+                 data-title="Contents (Part 1) (Part 1) (Part 4)"
+                 data-score="0.8"
+                 data-logic="1.6"
+                 data-entity="0.0"
+                 data-struct="0.0"
+                 data-gold="5"
+                 data-preview="vii)...">
+            </div>
+
+            <div class="bar"
+                 style="height: 71.82476861562299%; background: rgb(255, 134, 21);"
+                 data-index="22"
+                 data-id="chunk_0045"
+                 data-title="The Outer Planets (Part 3) (Part 1)"
+                 data-score="16.2"
+                 data-logic="21.4"
+                 data-entity="13.5"
+                 data-struct="4.9"
+                 data-gold="N/A"
+                 data-preview="### Neptune  ‘As Arthur C. Clarke has observed: “How inappropriate to call this planet Earth, when c...">
+            </div>
+
+            <div class="bar"
+                 style="height: 51.713451128582676%; background: rgb(255, 194, 1);"
+                 data-index="23"
+                 data-id="chunk_0046"
+                 data-title="The Outer Planets (Part 3) (Part 2)"
+                 data-score="11.9"
+                 data-logic="22.3"
+                 data-entity="3.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="ng under-estimated.  Erosion of Boundaries  Both Uranus and Neptune challenge the boundaried world-v...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.82519598396597%; background: rgb(255, 179, 6);"
+                 data-index="24"
+                 data-id="chunk_0047"
+                 data-title="The Outer Planets (Part 3) (Part 3)"
+                 data-score="13.0"
+                 data-logic="22.9"
+                 data-entity="3.5"
+                 data-struct="5.1"
+                 data-gold="35"
+                 data-preview="The Media and Advertising  The world of newspapers and publishing utilizes other planetary energies ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.69810323386066%; background: rgb(255, 176, 7);"
+                 data-index="25"
+                 data-id="chunk_0048"
+                 data-title="The Outer Planets (Part 3) (Part 4)"
+                 data-score="13.2"
+                 data-logic="21.1"
+                 data-entity="7.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Neptune in Leo –  Most recent transit: 1914/6 to 1928/9.  This is potentially a wonderful time for d...">
+            </div>
+
+            <div class="bar"
+                 style="height: 47.04304817874614%; background: rgb(239, 194, 15);"
+                 data-index="26"
+                 data-id="chunk_0050"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 2)"
+                 data-score="10.9"
+                 data-logic="21.7"
+                 data-entity="1.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Venus-Pluto  This type may be attracted to the deep, dark and unfathomable or may attract others by ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.54679676506622%; background: rgb(255, 180, 6);"
+                 data-index="27"
+                 data-id="chunk_0051"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 3)"
+                 data-score="12.9"
+                 data-logic="22.0"
+                 data-entity="6.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Outer Planet Cycles  Cycles involving the outer planets are very slow, last for years and thus will ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 73.08128950493807%; background: rgb(255, 130, 23);"
+                 data-index="28"
+                 data-id="chunk_0052"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 4)"
+                 data-score="16.5"
+                 data-logic="22.7"
+                 data-entity="14.1"
+                 data-struct="0.0"
+                 data-gold="66"
+                 data-preview="Notes – Chapter 5: Aspects and Planetary Combinations  1\. Tierney, Bil, The Dynamics of Aspect Anal...">
+            </div>
+
+            <div class="bar"
+                 style="height: 66.2563186870948%; background: rgb(255, 151, 16);"
+                 data-index="29"
+                 data-id="chunk_0053"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 5)"
+                 data-score="15.0"
+                 data-logic="23.4"
+                 data-entity="9.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Interpretation and the Houses  While it is possible to dispense with houses and signs altogether, an...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.419238464427636%; background: rgb(255, 177, 7);"
+                 data-index="30"
+                 data-id="chunk_0055"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 2)"
+                 data-score="13.1"
+                 data-logic="21.9"
+                 data-entity="4.8"
+                 data-struct="6.1"
+                 data-gold="N/A"
+                 data-preview="The Moon is the only significator in the birth chart of food and eating habits, although certain sig...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.37826492654053%; background: rgb(255, 183, 5);"
+                 data-index="31"
+                 data-id="chunk_0057"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 4)"
+                 data-score="12.7"
+                 data-logic="23.1"
+                 data-entity="4.1"
+                 data-struct="0.0"
+                 data-gold="53"
+                 data-preview="Moon in Pisces –  Behaviour  Any planet in Pisces is particularly prone to being contaminated by oth...">
+            </div>
+
+            <div class="bar"
+                 style="height: 59.255369767672775%; background: rgb(255, 172, 9);"
+                 data-index="32"
+                 data-id="chunk_0058"
+                 data-title="The Importance of House Rulership (Part 2) (Part 1)"
+                 data-score="13.5"
+                 data-logic="22.5"
+                 data-entity="6.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="the Moon’s Nodes and Chiron, although various asteroids are also often included by astrologers in ma...">
+            </div>
+
+            <div class="bar"
+                 style="height: 69.26936173846462%; background: rgb(255, 142, 19);"
+                 data-index="33"
+                 data-id="chunk_0059"
+                 data-title="The Importance of House Rulership (Part 2) (Part 2)"
+                 data-score="15.6"
+                 data-logic="22.5"
+                 data-entity="12.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="the Moon’s Nodes will often encapsulate or summarize much of the essence of the chart as a whole. Wh...">
+            </div>
+
+            <div class="bar"
+                 style="height: 69.34850532912175%; background: rgb(255, 141, 19);"
+                 data-index="34"
+                 data-id="chunk_0060"
+                 data-title="The Importance of House Rulership (Part 2) (Part 3)"
+                 data-score="15.7"
+                 data-logic="21.8"
+                 data-entity="13.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="and this was the first time in recorded history that the divide between astrology and astronomy had ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 53.79120315859868%; background: rgb(255, 188, 3);"
+                 data-index="35"
+                 data-id="chunk_0061"
+                 data-title="The Importance of House Rulership (Part 2) (Part 4)"
+                 data-score="12.3"
+                 data-logic="20.4"
+                 data-entity="6.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="is a steep 7 degrees.  Symbolism of Discovery  Chiron’s discovery at this pivotal time in our histor...">
+            </div>
+
+            <div class="bar"
+                 style="height: 77.19582511804167%; background: rgb(255, 118, 27);"
+                 data-index="36"
+                 data-id="chunk_0062"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 1)"
+                 data-score="17.3"
+                 data-logic="22.3"
+                 data-entity="15.1"
+                 data-struct="5.4"
+                 data-gold="N/A"
+                 data-preview="### The Moon  ‘They fuck you up, your mum and dad,  They may not mean to, but they do.  They fill yo...">
+            </div>
+
+            <div class="bar"
+                 style="height: 51.39780786702076%; background: rgb(255, 195, 1);"
+                 data-index="37"
+                 data-id="chunk_0063"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 2)"
+                 data-score="11.8"
+                 data-logic="21.9"
+                 data-entity="3.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="and thus Hecate was often viewed as a frightening creature and something of a witch. Hecate’s wisdom...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.92901120740742%; background: rgb(255, 182, 5);"
+                 data-index="38"
+                 data-id="chunk_0064"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 3)"
+                 data-score="12.8"
+                 data-logic="23.1"
+                 data-entity="4.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="are thus almost instinctive.  Needs, Safety and Protection  The Moon has much to say about what we n...">
+            </div>
+
+            <div class="bar"
+                 style="height: 54.745581751816864%; background: rgb(255, 185, 4);"
+                 data-index="39"
+                 data-id="chunk_0065"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 1) (Part 4)"
+                 data-score="12.5"
+                 data-logic="22.2"
+                 data-entity="4.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="and perhaps personally sensitive to feeling rejected.  The Past and Attachment  Along with the IC an...">
+            </div>
+
+            <div class="bar"
+                 style="height: 54.98347807432149%; background: rgb(255, 185, 4);"
+                 data-index="40"
+                 data-id="chunk_0066"
+                 data-title="The Importance of House Rulership (Part 5) (Part 1)"
+                 data-score="12.6"
+                 data-logic="23.0"
+                 data-entity="4.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Remember the Three-Legged Stool Rule  There are themes in every chart which will describe the person...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.95832816360711%; background: rgb(255, 197, 0);"
+                 data-index="41"
+                 data-id="chunk_0067"
+                 data-title="The Importance of House Rulership (Part 5) (Part 2)"
+                 data-score="11.7"
+                 data-logic="22.9"
+                 data-entity="2.0"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Is any planet at the Sun/Moon midpoint or, if the birth time can be relied upon, at the Ascendant/MC...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.10823288984301%; background: rgb(255, 199, 0);"
+                 data-index="42"
+                 data-id="chunk_0068"
+                 data-title="The Importance of House Rulership (Part 5) (Part 3)"
+                 data-score="11.5"
+                 data-logic="23.3"
+                 data-entity="1.1"
+                 data-struct="0.0"
+                 data-gold="25"
+                 data-preview="Family Inheritance or the Pull of the Soul or Spirit?  A major subject of psychological debate is th...">
+            </div>
+
+            <div class="bar"
+                 style="height: 47.62824519907554%; background: rgb(242, 195, 12);"
+                 data-index="43"
+                 data-id="chunk_0069"
+                 data-title="The Importance of House Rulership (Part 5) (Part 4)"
+                 data-score="11.0"
+                 data-logic="21.9"
+                 data-entity="1.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Your Client is More Important than Their Chart  The word ‘interpret’ means to explain, to translate,...">
+            </div>
+
+            <div class="bar"
+                 style="height: 52.013265672013176%; background: rgb(255, 193, 2);"
+                 data-index="44"
+                 data-id="chunk_0070"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 1) (Part 1)"
+                 data-score="11.9"
+                 data-logic="21.7"
+                 data-entity="2.4"
+                 data-struct="5.4"
+                 data-gold="45"
+                 data-preview="### Part Three: Planetary Combinations  How to Use the Following Section  These notes are brief and ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 46.814928417440335%; background: rgb(238, 193, 16);"
+                 data-index="45"
+                 data-id="chunk_0071"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 1) (Part 2)"
+                 data-score="10.8"
+                 data-logic="21.9"
+                 data-entity="0.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Sun-Pluto  This aspect is usually descriptive of a very driven, single-minded, purposeful and even r...">
+            </div>
+
+            <div class="bar"
+                 style="height: 46.11241266272509%; background: rgb(235, 192, 19);"
+                 data-index="46"
+                 data-id="chunk_0072"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 1) (Part 3)"
+                 data-score="10.7"
+                 data-logic="21.5"
+                 data-entity="1.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Mercury-Venus  With this aspect, communication is an art form, resulting potentially in beautiful ha...">
+            </div>
+
+            <div class="bar"
+                 style="height: 47.732994069062904%; background: rgb(243, 195, 11);"
+                 data-index="47"
+                 data-id="chunk_0073"
+                 data-title="Part Two: Aspect Patterns (Part 2) (Part 1) (Part 4)"
+                 data-score="11.0"
+                 data-logic="22.5"
+                 data-entity="0.7"
+                 data-struct="0.0"
+                 data-gold="40"
+                 data-preview="Venus-Uranus  This person has to integrate the need for space and freedom with the need for love. Th...">
+            </div>
+
+            <div class="bar"
+                 style="height: 79.36156619884704%; background: rgb(255, 111, 29);"
+                 data-index="48"
+                 data-id="chunk_0075"
+                 data-title="Contents (Part 2) (Part 2)"
+                 data-score="17.8"
+                 data-logic="22.4"
+                 data-entity="3.3"
+                 data-struct="47.5"
+                 data-gold="65"
+                 data-preview="### The Modes (or Qualities or Quadruplicities)  As well as being divided into the four elements, th...">
+            </div>
+
+            <div class="bar"
+                 style="height: 38.806062593473236%; background: rgb(197, 177, 57);"
+                 data-index="49"
+                 data-id="chunk_0076"
+                 data-title="Contents (Part 2) (Part 3)"
+                 data-score="9.1"
+                 data-logic="6.2"
+                 data-entity="0.0"
+                 data-struct="50.0"
+                 data-gold="N/A"
+                 data-preview="| • Scattered. Anxious | • Narrow...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.319127281417565%; background: rgb(255, 199, 0);"
+                 data-index="50"
+                 data-id="chunk_0077"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 1)"
+                 data-score="11.6"
+                 data-logic="22.5"
+                 data-entity="2.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Moon in Aries –  Behaviour  Typically, those with their Moon here respond quickly, strongly and spon...">
+            </div>
+
+            <div class="bar"
+                 style="height: 48.318656639925585%; background: rgb(246, 196, 8);"
+                 data-index="51"
+                 data-id="chunk_0078"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 2)"
+                 data-score="11.1"
+                 data-logic="21.8"
+                 data-entity="1.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Moon in Gemini –  Behaviour  Fluctuating moods and feelings are to be expected from those with this ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 52.4490209711606%; background: rgb(255, 192, 2);"
+                 data-index="52"
+                 data-id="chunk_0079"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 3)"
+                 data-score="12.0"
+                 data-logic="22.6"
+                 data-entity="3.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Moon in Leo –  Behaviour  Typically, the Moon in Leo person has a tendency to dramatize their feelin...">
+            </div>
+
+            <div class="bar"
+                 style="height: 49.9941730091901%; background: rgb(254, 199, 0);"
+                 data-index="53"
+                 data-id="chunk_0080"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 4)"
+                 data-score="11.5"
+                 data-logic="22.8"
+                 data-entity="1.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Moon in Libra –  Behaviour  Disliking all that is crass or crude, this placement suggests grace, soc...">
+            </div>
+
+            <div class="bar"
+                 style="height: 48.68457935908143%; background: rgb(248, 197, 6);"
+                 data-index="54"
+                 data-id="chunk_0081"
+                 data-title="More on the Signs: the Six Pairs (Part 2) (Part 3) (Part 5)"
+                 data-score="11.2"
+                 data-logic="22.2"
+                 data-entity="1.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Moon in Sagittarius –  Behaviour  Warm, buoyant but fairly casual behaviour is to be expected. The t...">
+            </div>
+
+            <div class="bar"
+                 style="height: 65.2227965032195%; background: rgb(255, 154, 15);"
+                 data-index="55"
+                 data-id="chunk_0083"
+                 data-title="The Outer Planets (Part 4) (Part 2)"
+                 data-score="14.8"
+                 data-logic="20.9"
+                 data-entity="11.0"
+                 data-struct="3.3"
+                 data-gold="N/A"
+                 data-preview="Pluto and Comedy  Pluto is often very prominent in the charts of comedians (it might be conjunct an ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 70.21349821995072%; background: rgb(255, 139, 20);"
+                 data-index="56"
+                 data-id="chunk_0084"
+                 data-title="The Outer Planets (Part 4) (Part 3)"
+                 data-score="15.8"
+                 data-logic="23.0"
+                 data-entity="6.7"
+                 data-struct="18.2"
+                 data-gold="N/A"
+                 data-preview="Pluto in Capricorn –  Next transit: 2008 to 2023/4.  Previous periods with Pluto in Capricorn: 1515/...">
+            </div>
+
+            <div class="bar"
+                 style="height: 95.07436224748469%; background: rgb(255, 64, 45);"
+                 data-index="57"
+                 data-id="chunk_0085"
+                 data-title="The Outer Planets (Part 4) (Part 4)"
+                 data-score="21.2"
+                 data-logic="17.0"
+                 data-entity="32.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Mutual Reception  The circumstance where two planets fall in each other’s sign – an example would be...">
+            </div>
+
+            <div class="bar"
+                 style="height: 51.6599128172558%; background: rgb(255, 195, 1);"
+                 data-index="58"
+                 data-id="chunk_0088"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 3)"
+                 data-score="11.9"
+                 data-logic="21.5"
+                 data-entity="2.8"
+                 data-struct="3.9"
+                 data-gold="N/A"
+                 data-preview="### The Fifth House  Traditionally associated with children, romance, speculation, playing, hobbies ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.87639126975033%; background: rgb(255, 197, 0);"
+                 data-index="59"
+                 data-id="chunk_0089"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 4)"
+                 data-score="11.7"
+                 data-logic="21.8"
+                 data-entity="2.1"
+                 data-struct="3.8"
+                 data-gold="N/A"
+                 data-preview="### The Sixth House  Traditionally associated with work, health, servants, employees, clothing and s...">
+            </div>
+
+            <div class="bar"
+                 style="height: 72.22281432157497%; background: rgb(255, 133, 22);"
+                 data-index="60"
+                 data-id="chunk_0090"
+                 data-title="Contents (Part 2) (Part 1) (Part 1)"
+                 data-score="16.3"
+                 data-logic="23.5"
+                 data-entity="10.7"
+                 data-struct="6.2"
+                 data-gold="40"
+                 data-preview="Notes – Chapter 1: First Things First – Philosophical Underpinnings  1\. The reader wishing to know ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 47.4964943981581%; background: rgb(242, 194, 12);"
+                 data-index="61"
+                 data-id="chunk_0091"
+                 data-title="Contents (Part 2) (Part 1) (Part 2)"
+                 data-score="11.0"
+                 data-logic="22.2"
+                 data-entity="1.0"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="elve signs. Individuals and all horoscopes are made up of all the elements and qualities but some bi...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.406666054549795%; background: rgb(255, 180, 6);"
+                 data-index="62"
+                 data-id="chunk_0092"
+                 data-title="Contents (Part 2) (Part 1) (Part 3)"
+                 data-score="12.9"
+                 data-logic="23.4"
+                 data-entity="4.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="instance. After all, Pluto may be in a sign for thirty years and Uranus and Neptune are each in a si...">
+            </div>
+
+            <div class="bar"
+                 style="height: 49.153854296624814%; background: rgb(250, 198, 4);"
+                 data-index="63"
+                 data-id="chunk_0093"
+                 data-title="Contents (Part 2) (Part 1) (Part 4)"
+                 data-score="11.3"
+                 data-logic="22.8"
+                 data-entity="1.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="and fun situations are also ideal as the ability to ‘let go’ can be elusive for some with the fire s...">
+            </div>
+
+            <div class="bar"
+                 style="height: 61.55658605366181%; background: rgb(255, 165, 11);"
+                 data-index="64"
+                 data-id="chunk_0097"
+                 data-title="and an Illustration of T-Squares (Part 4)"
+                 data-score="14.0"
+                 data-logic="21.7"
+                 data-entity="8.2"
+                 data-struct="2.9"
+                 data-gold="N/A"
+                 data-preview="### Profile: On Integration: the Case of ‘Amanda’  When studying a chart, students of astrology are ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 66.43462454133996%; background: rgb(255, 150, 16);"
+                 data-index="65"
+                 data-id="chunk_0098"
+                 data-title="The Outer Planets (Part 4) (Part 1) (Part 1)"
+                 data-score="15.0"
+                 data-logic="22.1"
+                 data-entity="10.0"
+                 data-struct="4.3"
+                 data-gold="N/A"
+                 data-preview="### Pluto  ‘It takes two to corrupt – the corrupter and the corrupted.’  Marshal Mobutu Sese Seko  D...">
+            </div>
+
+            <div class="bar"
+                 style="height: 47.32656845351194%; background: rgb(241, 194, 13);"
+                 data-index="66"
+                 data-id="chunk_0099"
+                 data-title="The Outer Planets (Part 4) (Part 1) (Part 2)"
+                 data-score="10.9"
+                 data-logic="21.9"
+                 data-entity="1.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Pluto and Nature  The role of Pluto seems to be to remind us of nature’s laws; in particular, the la...">
+            </div>
+
+            <div class="bar"
+                 style="height: 52.313545765976954%; background: rgb(255, 193, 2);"
+                 data-index="67"
+                 data-id="chunk_0100"
+                 data-title="The Outer Planets (Part 4) (Part 1) (Part 3)"
+                 data-score="12.0"
+                 data-logic="22.1"
+                 data-entity="3.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Pluto and Justice  Justice is not usually a word that comes in the same sentence as Pluto, which oft...">
+            </div>
+
+            <div class="bar"
+                 style="height: 54.68087022769134%; background: rgb(255, 185, 4);"
+                 data-index="68"
+                 data-id="chunk_0101"
+                 data-title="The Outer Planets (Part 4) (Part 1) (Part 4)"
+                 data-score="12.5"
+                 data-logic="21.6"
+                 data-entity="5.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Pluto and Dogs  During the year in which Pluto was discovered (1930), Walt Disney’s Mickey Mouse cha...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.78329898145037%; background: rgb(255, 176, 7);"
+                 data-index="69"
+                 data-id="chunk_0102"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 1) (Part 1)"
+                 data-score="13.2"
+                 data-logic="23.2"
+                 data-entity="2.6"
+                 data-struct="8.8"
+                 data-gold="N/A"
+                 data-preview="### The First House and the Ascendant  As with all other factors in the horoscope, interpreting the ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 73.38203514943513%; background: rgb(255, 129, 23);"
+                 data-index="70"
+                 data-id="chunk_0103"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 1) (Part 2)"
+                 data-score="16.5"
+                 data-logic="23.8"
+                 data-entity="4.2"
+                 data-struct="28.6"
+                 data-gold="N/A"
+                 data-preview="### The Second House  The Second House describes our money, our attitude to money, how we earn it, h...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.172013312901974%; background: rgb(255, 199, 0);"
+                 data-index="71"
+                 data-id="chunk_0104"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 1) (Part 3)"
+                 data-score="11.5"
+                 data-logic="22.6"
+                 data-entity="1.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Sun in the Second House  The individual’s self-esteem and confidence are often linked to their earni...">
+            </div>
+
+            <div class="bar"
+                 style="height: 51.31680207423054%; background: rgb(255, 196, 1);"
+                 data-index="72"
+                 data-id="chunk_0105"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 1) (Part 4)"
+                 data-score="11.8"
+                 data-logic="22.5"
+                 data-entity="2.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Second House  The house placement of Pluto can often describe where we project the devi...">
+            </div>
+
+            <div class="bar"
+                 style="height: 69.26610288473168%; background: rgb(255, 142, 19);"
+                 data-index="73"
+                 data-id="chunk_0106"
+                 data-title="and an Illustration of T-Squares (Part 1) (Part 1)"
+                 data-score="15.6"
+                 data-logic="22.3"
+                 data-entity="10.2"
+                 data-struct="7.4"
+                 data-gold="N/A"
+                 data-preview="### and an Illustration of T-Squares  As discussed in Chapter 5, tight conjunctions and tight hard a...">
+            </div>
+
+            <div class="bar"
+                 style="height: 58.308905533520296%; background: rgb(255, 175, 8);"
+                 data-index="74"
+                 data-id="chunk_0107"
+                 data-title="and an Illustration of T-Squares (Part 1) (Part 2)"
+                 data-score="13.3"
+                 data-logic="22.1"
+                 data-entity="6.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The T-square is consistent with Henry’s obsession with having children but also goes some way to acc...">
+            </div>
+
+            <div class="bar"
+                 style="height: 68.08593228287407%; background: rgb(255, 145, 18);"
+                 data-index="75"
+                 data-id="chunk_0108"
+                 data-title="and an Illustration of T-Squares (Part 1) (Part 3)"
+                 data-score="15.4"
+                 data-logic="23.6"
+                 data-entity="10.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Henry VIII: 28 June 1491, 8.45 a.m. LMT, Greenwich, England (51N29, 0W00)  Henry VIII’s mother, Eliz...">
+            </div>
+
+            <div class="bar"
+                 style="height: 52.152465281463044%; background: rgb(255, 193, 2);"
+                 data-index="76"
+                 data-id="chunk_0110"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 2)"
+                 data-score="12.0"
+                 data-logic="21.6"
+                 data-entity="2.9"
+                 data-struct="4.1"
+                 data-gold="60"
+                 data-preview="### Jupiter Through The Signs  Jupiter in Aries –  If strongly placed (e.g. rising), Jupiter here ca...">
+            </div>
+
+            <div class="bar"
+                 style="height: 46.57842874653553%; background: rgb(237, 193, 17);"
+                 data-index="77"
+                 data-id="chunk_0112"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 4)"
+                 data-score="10.8"
+                 data-logic="20.9"
+                 data-entity="2.0"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Saturn in Pisces –  This is a gentle Saturn placement with not very many boundaries. This individual...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.175284894031684%; background: rgb(255, 184, 5);"
+                 data-index="78"
+                 data-id="chunk_0113"
+                 data-title="The Outer Planets (Part 5) (Part 1)"
+                 data-score="12.6"
+                 data-logic="22.5"
+                 data-entity="4.1"
+                 data-struct="2.1"
+                 data-gold="N/A"
+                 data-preview="### Part One: The Aspects  The word ‘aspect’ literally means ‘the way a thing may be looked at’. In ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.73814057972248%; background: rgb(255, 176, 7);"
+                 data-index="79"
+                 data-id="chunk_0114"
+                 data-title="The Outer Planets (Part 5) (Part 2)"
+                 data-score="13.2"
+                 data-logic="23.5"
+                 data-entity="4.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Sextile  Number of signs apart: 2  Degrees of separation: 60  Suggested orb: this is a matter of...">
+            </div>
+
+            <div class="bar"
+                 style="height: 62.75910308111673%; background: rgb(255, 161, 12);"
+                 data-index="80"
+                 data-id="chunk_0115"
+                 data-title="The Outer Planets (Part 5) (Part 3)"
+                 data-score="14.2"
+                 data-logic="21.7"
+                 data-entity="9.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Quintile  Degrees of separation: 72  Division of the circle by: 5 (360 divided by 72 = 5). Note ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 49.04770877503762%; background: rgb(250, 198, 4);"
+                 data-index="81"
+                 data-id="chunk_0116"
+                 data-title="The Outer Planets (Part 5) (Part 4)"
+                 data-score="11.3"
+                 data-logic="22.2"
+                 data-entity="1.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Charts without Aspects  Looking at a chart is an exercise in observation; the astrologer, like the a...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.224638341517775%; background: rgb(255, 178, 7);"
+                 data-index="82"
+                 data-id="chunk_0117"
+                 data-title="Contents (Part 3) (Part 1)"
+                 data-score="13.1"
+                 data-logic="23.0"
+                 data-entity="4.5"
+                 data-struct="2.4"
+                 data-gold="N/A"
+                 data-preview="Notes – Chapter 2: Elements and Modes  1\. Suggested further reading: Astrology, Psychology and the ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 51.806095684704836%; background: rgb(255, 194, 1);"
+                 data-index="83"
+                 data-id="chunk_0122"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 2) (Part 1)"
+                 data-score="11.9"
+                 data-logic="21.6"
+                 data-entity="2.5"
+                 data-struct="4.7"
+                 data-gold="N/A"
+                 data-preview="### The Third House  This house is traditionally associated with all manner of communication – speec...">
+            </div>
+
+            <div class="bar"
+                 style="height: 60.10406838983705%; background: rgb(255, 169, 10);"
+                 data-index="84"
+                 data-id="chunk_0123"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 2) (Part 2)"
+                 data-score="13.7"
+                 data-logic="21.3"
+                 data-entity="4.7"
+                 data-struct="13.3"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Third House  This placement can give tremendous depth of thought and can be the hallmar...">
+            </div>
+
+            <div class="bar"
+                 style="height: 49.82797146881015%; background: rgb(254, 199, 0);"
+                 data-index="85"
+                 data-id="chunk_0124"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 2) (Part 3)"
+                 data-score="11.5"
+                 data-logic="21.4"
+                 data-entity="3.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Sun in the Fourth House  It is important for those with this placement to have a home of which they ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 47.98159805383291%; background: rgb(244, 195, 10);"
+                 data-index="86"
+                 data-id="chunk_0125"
+                 data-title="Part Two: Aspect Patterns (Part 3) (Part 2) (Part 4)"
+                 data-score="11.1"
+                 data-logic="21.2"
+                 data-entity="2.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Uranus in the Fourth House  The individual is often cut off from their roots (e.g. the identity of a...">
+            </div>
+
+            <div class="bar"
+                 style="height: 58.31216438725324%; background: rgb(255, 175, 8);"
+                 data-index="87"
+                 data-id="chunk_0126"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 1) (Part 1)"
+                 data-score="13.3"
+                 data-logic="22.0"
+                 data-entity="6.2"
+                 data-struct="2.6"
+                 data-gold="N/A"
+                 data-preview="### Jupiter  ‘A positive attitude may not solve all your problems, but it will annoy enough people t...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.24419146391541%; background: rgb(255, 178, 7);"
+                 data-index="88"
+                 data-id="chunk_0127"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 1) (Part 2)"
+                 data-score="13.1"
+                 data-logic="22.1"
+                 data-entity="6.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="the straight and narrow through the exertion of control, discipline and everyday ‘oughts’ and ‘shoul...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.087766484734296%; background: rgb(255, 178, 7);"
+                 data-index="89"
+                 data-id="chunk_0128"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 1) (Part 3)"
+                 data-score="13.0"
+                 data-logic="22.1"
+                 data-entity="6.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The more common negative trait to associate with Jupiter revolves around its penchant for extravagan...">
+            </div>
+
+            <div class="bar"
+                 style="height: 69.61154138042335%; background: rgb(255, 141, 19);"
+                 data-index="90"
+                 data-id="chunk_0129"
+                 data-title="and an Illustration of T-Squares (Part 2) (Part 1)"
+                 data-score="15.7"
+                 data-logic="22.6"
+                 data-entity="11.4"
+                 data-struct="3.1"
+                 data-gold="N/A"
+                 data-preview="### Profile: Kelly Holmes and an Illustration of the Sun/Moon Midpoint  Kelly Holmes⁴ is famous for ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 61.872229315223734%; background: rgb(255, 164, 11);"
+                 data-index="91"
+                 data-id="chunk_0130"
+                 data-title="and an Illustration of T-Squares (Part 2) (Part 2)"
+                 data-score="14.1"
+                 data-logic="22.3"
+                 data-entity="8.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Kelly’s Sun in Aries in her Tenth House describes her as being ambitious to win, to compete, to come...">
+            </div>
+
+            <div class="bar"
+                 style="height: 99.9998868895571%; background: rgb(255, 50, 49);"
+                 data-index="92"
+                 data-id="chunk_0131"
+                 data-title="and an Illustration of T-Squares (Part 2) (Part 3)"
+                 data-score="22.2"
+                 data-logic="23.2"
+                 data-entity="24.1"
+                 data-struct="12.5"
+                 data-gold="N/A"
+                 data-preview="What is a Midpoint?  A midpoint is the halfway point between any two factors in the horoscope, measu...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.287953214043476%; background: rgb(255, 178, 7);"
+                 data-index="93"
+                 data-id="chunk_0132"
+                 data-title="and an Illustration of T-Squares (Part 2) (Part 4)"
+                 data-score="13.1"
+                 data-logic="22.6"
+                 data-entity="5.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="What Does the Sun/Moon Midpoint Describe?  The Sun and Moon are two extremely important points in an...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.57100284731729%; background: rgb(255, 183, 5);"
+                 data-index="94"
+                 data-id="chunk_0133"
+                 data-title="Contents (Part 3) (Part 2) (Part 1)"
+                 data-score="12.7"
+                 data-logic="22.7"
+                 data-entity="2.9"
+                 data-struct="5.7"
+                 data-gold="N/A"
+                 data-preview="Planets in Aries  Planets here are usually speeded up and operate in a more impulsive, adventurous, ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 53.14595011947652%; background: rgb(255, 190, 3);"
+                 data-index="95"
+                 data-id="chunk_0134"
+                 data-title="Contents (Part 3) (Part 2) (Part 2)"
+                 data-score="12.2"
+                 data-logic="21.9"
+                 data-entity="4.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The vulnerability of some with Taurus emphasized in their chart can lie in the tendency to be addict...">
+            </div>
+
+            <div class="bar"
+                 style="height: 59.051458634097386%; background: rgb(255, 172, 9);"
+                 data-index="96"
+                 data-id="chunk_0135"
+                 data-title="Contents (Part 3) (Part 2) (Part 3)"
+                 data-score="13.4"
+                 data-logic="22.2"
+                 data-entity="5.1"
+                 data-struct="6.9"
+                 data-gold="45"
+                 data-preview="Taurus on a House Cusp  In this house, one might want value for money. For example, one woman with T...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.034223082448705%; background: rgb(255, 184, 5);"
+                 data-index="97"
+                 data-id="chunk_0136"
+                 data-title="Contents (Part 3) (Part 2) (Part 4)"
+                 data-score="12.6"
+                 data-logic="21.2"
+                 data-entity="6.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="At best though, strongly Geminian types are skilful and versatile and able to turn their hand to any...">
+            </div>
+
+            <div class="bar"
+                 style="height: 53.85405248059109%; background: rgb(255, 188, 3);"
+                 data-index="98"
+                 data-id="chunk_0137"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 1)"
+                 data-score="12.3"
+                 data-logic="22.4"
+                 data-entity="2.9"
+                 data-struct="4.3"
+                 data-gold="N/A"
+                 data-preview="### The Seventh House and the Descendant  The Seventh House describes one-to-one partnerships, both ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.42806610620442%; background: rgb(255, 198, 0);"
+                 data-index="99"
+                 data-id="chunk_0139"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 3)"
+                 data-score="11.6"
+                 data-logic="21.2"
+                 data-entity="2.5"
+                 data-struct="3.8"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Eighth House  There can be suspicion of the corporate world with this placement and som...">
+            </div>
+
+            <div class="bar"
+                 style="height: 52.459263082892704%; background: rgb(255, 192, 2);"
+                 data-index="100"
+                 data-id="chunk_0140"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 4)"
+                 data-score="12.0"
+                 data-logic="22.0"
+                 data-entity="2.7"
+                 data-struct="3.9"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Ninth House  The issues of survival and God often go together with this placement. For ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 54.95880389605781%; background: rgb(255, 185, 4);"
+                 data-index="101"
+                 data-id="chunk_0142"
+                 data-title="Contents (Part 3) (Part 3) (Part 1)"
+                 data-score="12.6"
+                 data-logic="21.8"
+                 data-entity="4.0"
+                 data-struct="4.4"
+                 data-gold="N/A"
+                 data-preview="Planets in Gemini  Gemini lightens up – seems to almost add air – to any planet found in the sign. T...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.12919539123725%; background: rgb(255, 184, 5);"
+                 data-index="102"
+                 data-id="chunk_0143"
+                 data-title="Contents (Part 3) (Part 3) (Part 2)"
+                 data-score="12.6"
+                 data-logic="22.0"
+                 data-entity="3.8"
+                 data-struct="4.9"
+                 data-gold="46"
+                 data-preview="The Body  The stomach, gall bladder, digestive organs (but not the bowels) generally, or at least pa...">
+            </div>
+
+            <div class="bar"
+                 style="height: 62.19066587998531%; background: rgb(255, 163, 12);"
+                 data-index="103"
+                 data-id="chunk_0144"
+                 data-title="Contents (Part 3) (Part 3) (Part 3)"
+                 data-score="14.1"
+                 data-logic="23.6"
+                 data-entity="7.1"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Wider World  In the animal kingdom, Leo is most obviously reminiscent of the large wild cats (es...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.42806610620442%; background: rgb(255, 198, 0);"
+                 data-index="104"
+                 data-id="chunk_0146"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 2)"
+                 data-score="11.6"
+                 data-logic="22.2"
+                 data-entity="2.6"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Saturn in Cancer can also be associated with crustaceans, reptiles and amphibians with hard skins, e...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.83728502495506%; background: rgb(255, 197, 0);"
+                 data-index="105"
+                 data-id="chunk_0147"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 3)"
+                 data-score="11.7"
+                 data-logic="21.7"
+                 data-entity="3.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Saturn in Sagittarius can provide a gift for long-term planning and, where humour is also suggested ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 48.67573389894917%; background: rgb(248, 197, 6);"
+                 data-index="106"
+                 data-id="chunk_0148"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 4)"
+                 data-score="11.2"
+                 data-logic="21.9"
+                 data-entity="1.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Saturn in Aquarius can suggest a strong sense of social responsibility and, while there can be a dis...">
+            </div>
+
+            <div class="bar"
+                 style="height: 67.69859423918747%; background: rgb(255, 146, 17);"
+                 data-index="107"
+                 data-id="chunk_0149"
+                 data-title="and an Illustration of T-Squares (Part 3) (Part 1)"
+                 data-score="15.3"
+                 data-logic="22.3"
+                 data-entity="9.4"
+                 data-struct="7.4"
+                 data-gold="N/A"
+                 data-preview="### Profile: Agatha Christie  ‘Agatha Christie has given more pleasure in bed than any other woman.’...">
+            </div>
+
+            <div class="bar"
+                 style="height: 59.383861714857275%; background: rgb(255, 171, 9);"
+                 data-index="108"
+                 data-id="chunk_0150"
+                 data-title="and an Illustration of T-Squares (Part 3) (Part 2)"
+                 data-score="13.5"
+                 data-logic="22.7"
+                 data-entity="6.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The same significators that have described Agatha’s fiction will also be descriptive of other aspect...">
+            </div>
+
+            <div class="bar"
+                 style="height: 60.76049464175786%; background: rgb(255, 167, 10);"
+                 data-index="109"
+                 data-id="chunk_0151"
+                 data-title="and an Illustration of T-Squares (Part 3) (Part 3)"
+                 data-score="13.8"
+                 data-logic="22.5"
+                 data-entity="7.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="To pursue this last point further, let’s consider Agatha’s childhood and parents. Charts yield many ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 70.24981116154633%; background: rgb(255, 139, 20);"
+                 data-index="110"
+                 data-id="chunk_0152"
+                 data-title="and an Illustration of T-Squares (Part 3) (Part 4)"
+                 data-score="15.9"
+                 data-logic="21.2"
+                 data-entity="14.4"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Agatha’s first husband is shown by her Mars in Sagittarius (his name was Archie!) square her Sun. He...">
+            </div>
+
+            <div class="bar"
+                 style="height: 60.46766335632652%; background: rgb(255, 168, 10);"
+                 data-index="111"
+                 data-id="chunk_0153"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 2) (Part 1)"
+                 data-score="13.8"
+                 data-logic="22.7"
+                 data-entity="3.3"
+                 data-struct="13.3"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Seventh House  Permanent one-to-one relationships can hold a certain amount of terror f...">
+            </div>
+
+            <div class="bar"
+                 style="height: 48.44249308177731%; background: rgb(247, 196, 7);"
+                 data-index="112"
+                 data-id="chunk_0154"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 2) (Part 2)"
+                 data-score="11.2"
+                 data-logic="21.5"
+                 data-entity="2.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The Eighth is also associated with occult matters. The word ‘occult’ simply means hidden. So planets...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.8731324160174%; background: rgb(255, 197, 0);"
+                 data-index="113"
+                 data-id="chunk_0155"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 2) (Part 3)"
+                 data-score="11.7"
+                 data-logic="23.5"
+                 data-entity="1.2"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Uranus in the Eighth House  Unexpected changes of fortune are suggested with this placement. If Uran...">
+            </div>
+
+            <div class="bar"
+                 style="height: 60.175297621428456%; background: rgb(255, 169, 10);"
+                 data-index="114"
+                 data-id="chunk_0156"
+                 data-title="Contents (Part 3) (Part 4) (Part 1)"
+                 data-score="13.7"
+                 data-logic="22.7"
+                 data-entity="5.7"
+                 data-struct="4.7"
+                 data-gold="N/A"
+                 data-preview="Planets in Leo  With the possible exception of Saturn, planets expressed through Leo usually want to...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.42808137908054%; background: rgb(255, 180, 6);"
+                 data-index="115"
+                 data-id="chunk_0157"
+                 data-title="Contents (Part 3) (Part 4) (Part 2)"
+                 data-score="12.9"
+                 data-logic="22.8"
+                 data-entity="4.0"
+                 data-struct="3.3"
+                 data-gold="N/A"
+                 data-preview="The Body  Traditionally, Virgo is associated with the small intestine (and therefore embraces the du...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.15434021099293%; background: rgb(255, 178, 7);"
+                 data-index="116"
+                 data-id="chunk_0158"
+                 data-title="Contents (Part 3) (Part 4) (Part 3)"
+                 data-score="13.0"
+                 data-logic="22.1"
+                 data-entity="5.0"
+                 data-struct="4.1"
+                 data-gold="N/A"
+                 data-preview="Planets in Libra  Libra adds a quality of refinement to any planet. Seeking some kind of balance wil...">
+            </div>
+
+            <div class="bar"
+                 style="height: 54.41271312052369%; background: rgb(255, 186, 4);"
+                 data-index="117"
+                 data-id="chunk_0159"
+                 data-title="Contents (Part 3) (Part 4) (Part 4)"
+                 data-score="12.5"
+                 data-logic="21.5"
+                 data-entity="4.4"
+                 data-struct="3.5"
+                 data-gold="N/A"
+                 data-preview="The Body  Scorpio governs the reproductive and excretory organs: the genitals, rectum and bladder. T...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.39130288695164%; background: rgb(255, 180, 6);"
+                 data-index="118"
+                 data-id="chunk_0160"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 1)"
+                 data-score="12.9"
+                 data-logic="22.8"
+                 data-entity="4.2"
+                 data-struct="2.5"
+                 data-gold="N/A"
+                 data-preview="### Saturn  ‘I guess I just prefer to see the dark side of things. The glass is half-empty.  And cra...">
+            </div>
+
+            <div class="bar"
+                 style="height: 67.40902180748908%; background: rgb(255, 147, 17);"
+                 data-index="119"
+                 data-id="chunk_0161"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 2)"
+                 data-score="15.2"
+                 data-logic="23.6"
+                 data-entity="5.2"
+                 data-struct="15.4"
+                 data-gold="N/A"
+                 data-preview="the ageing process. Age imposes the greatest restraint on our activities. If too young, we are unequ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 57.10406075339899%; background: rgb(255, 178, 7);"
+                 data-index="120"
+                 data-id="chunk_0162"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 3)"
+                 data-score="13.0"
+                 data-logic="23.4"
+                 data-entity="4.7"
+                 data-struct="0.0"
+                 data-gold="60"
+                 data-preview="Saturn in Aries –  Saturn is in its fall in Aries, perhaps because of the potential clash between th...">
+            </div>
+
+            <div class="bar"
+                 style="height: 49.771174303750335%; background: rgb(253, 199, 1);"
+                 data-index="121"
+                 data-id="chunk_0163"
+                 data-title="More on the Signs: the Six Pairs (Part 4) (Part 3) (Part 1) (Part 4)"
+                 data-score="11.5"
+                 data-logic="21.7"
+                 data-entity="2.7"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Saturn in Gemini –  Individuals with this placement will tend to be serious about matters to do with...">
+            </div>
+
+            <div class="bar"
+                 style="height: 53.50395847956666%; background: rgb(255, 189, 3);"
+                 data-index="122"
+                 data-id="chunk_0164"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 5) (Part 1)"
+                 data-score="12.3"
+                 data-logic="22.0"
+                 data-entity="3.3"
+                 data-struct="3.8"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Tenth House  Careers in refuse, sewage, psychology, undertaking, medicine, nuclear powe...">
+            </div>
+
+            <div class="bar"
+                 style="height: 45.62405015331735%; background: rgb(232, 191, 22);"
+                 data-index="123"
+                 data-id="chunk_0166"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 5) (Part 3)"
+                 data-score="10.6"
+                 data-logic="20.6"
+                 data-entity="1.9"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Twelfth House  Some with Pluto in the Twelfth will be very attuned to all the pain and ...">
+            </div>
+
+            <div class="bar"
+                 style="height: 60.15760670116392%; background: rgb(255, 169, 10);"
+                 data-index="124"
+                 data-id="chunk_0167"
+                 data-title="Contents (Part 3) (Part 5) (Part 1)"
+                 data-score="13.7"
+                 data-logic="23.0"
+                 data-entity="6.8"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Planets in Sagittarius  At best, any planets in Sagittarius are infected with joy, enthusiasm and ge...">
+            </div>
+
+            <div class="bar"
+                 style="height: 56.02025911192975%; background: rgb(255, 181, 6);"
+                 data-index="125"
+                 data-id="chunk_0168"
+                 data-title="Contents (Part 3) (Part 5) (Part 2)"
+                 data-score="12.8"
+                 data-logic="21.6"
+                 data-entity="4.9"
+                 data-struct="4.3"
+                 data-gold="N/A"
+                 data-preview="### Capricorn  Element: Earth  Mode: Cardinal  Ruler: Saturn  The Symbol and Glyph  The word Caprico...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.71672016423304%; background: rgb(255, 182, 5);"
+                 data-index="126"
+                 data-id="chunk_0169"
+                 data-title="Contents (Part 3) (Part 5) (Part 3)"
+                 data-score="12.7"
+                 data-logic="22.3"
+                 data-entity="4.0"
+                 data-struct="4.1"
+                 data-gold="N/A"
+                 data-preview="### Aquarius  Element: Air  Mode: Fixed  Ruler: Uranus (modern ruler) and Saturn (traditional ruler)...">
+            </div>
+
+            <div class="bar"
+                 style="height: 55.298655785350135%; background: rgb(255, 184, 5);"
+                 data-index="127"
+                 data-id="chunk_0170"
+                 data-title="Contents (Part 3) (Part 5) (Part 4)"
+                 data-score="12.6"
+                 data-logic="22.2"
+                 data-entity="3.6"
+                 data-struct="4.9"
+                 data-gold="N/A"
+                 data-preview="### Pisces  Element: Water  Mode: Mutable  Ruler: Neptune (modern ruler) and Jupiter (traditional ru...">
+            </div>
+
+            <div class="bar"
+                 style="height: 60.46114564886064%; background: rgb(255, 168, 10);"
+                 data-index="128"
+                 data-id="chunk_0171"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 1)"
+                 data-score="13.7"
+                 data-logic="22.5"
+                 data-entity="3.5"
+                 data-struct="13.3"
+                 data-gold="N/A"
+                 data-preview="Pluto in the Eleventh House  Some people with Pluto in the Eleventh may feel uncomfortable in a grou...">
+            </div>
+
+            <div class="bar"
+                 style="height: 51.38151359835605%; background: rgb(255, 195, 1);"
+                 data-index="129"
+                 data-id="chunk_0172"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 2)"
+                 data-score="11.8"
+                 data-logic="21.8"
+                 data-entity="3.5"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="The house embraces institutions where the individual is rendered powerless and removed from the mael...">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.02722709705277%; background: rgb(255, 199, 0);"
+                 data-index="130"
+                 data-id="chunk_0173"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 3)"
+                 data-score="11.5"
+                 data-logic="22.2"
+                 data-entity="2.3"
+                 data-struct="0.0"
+                 data-gold="N/A"
+                 data-preview="Sun in the Twelfth House  The giving of the self to the collective is the theme with this placement....">
+            </div>
+
+            <div class="bar"
+                 style="height: 50.68505000057342%; background: rgb(255, 197, 0);"
+                 data-index="131"
+                 data-id="chunk_0174"
+                 data-title="Part Two: Aspect Patterns (Part 4) (Part 5) (Part 2) (Part 4)"
+                 data-score="11.7"
+                 data-logic="22.4"
+                 data-entity="2.4"
+                 data-struct="0.0"
+                 data-gold="40"
+                 data-preview="Mercury in the Twelfth House  Often this individual is happy researching in libraries and archives. ...">
+            </div>
+
+        </div>
+        <div class="x-axis">
+            <span>Chapter 1</span>
+            <span>→ Book Progress →</span>
+            <span>Chapter 26</span>
+        </div>
+    </div>
+
+    <div class="legend">
+        <span class="legend-label">Low (0.8)</span>
+        <div class="gradient-bar"></div>
+        <span class="legend-label">High (22.2)</span>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        const tooltip = document.getElementById('tooltip');
+        document.querySelectorAll('.bar').forEach(bar => {
+            bar.addEventListener('mouseenter', (e) => {
+                const rect = bar.getBoundingClientRect();
+                tooltip.innerHTML = `
+                    <h3>#${parseInt(bar.dataset.index) + 1}: ${bar.dataset.title}</h3>
+                    <p><strong>Score:</strong> ${bar.dataset.score}</p>
+                    <p><strong>Logic:</strong> ${bar.dataset.logic} | <strong>Entity:</strong> ${bar.dataset.entity} | <strong>Struct:</strong> ${bar.dataset.struct}</p>
+                    <p><strong>Gold:</strong> ${bar.dataset.gold}</p>
+                    <p style="color: #888; margin-top: 8px;">${bar.dataset.preview}</p>
+                `;
+                tooltip.style.display = 'block';
+                tooltip.style.left = Math.min(rect.left, window.innerWidth - 370) + 'px';
+                tooltip.style.top = (rect.top - tooltip.offsetHeight - 10) + 'px';
+                if (parseInt(tooltip.style.top) < 10) {
+                    tooltip.style.top = (rect.bottom + 10) + 'px';
+                }
+            });
+            bar.addEventListener('mouseleave', () => {
+                tooltip.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

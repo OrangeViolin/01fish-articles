@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "732301ce-8b2d-4d84-821f-d2e04deab5c3",
+    "name": "太阳-月亮-上升点区分框架",
+    "source_ref": {
+      "chunk_id": "chunk_0102",
+      "book_index": 0,
+      "snippet": "Sun in the First House: The driver | Moon: The passenger or baggage | Ascendant: The vehicle"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "太阳",
+      "月亮",
+      "上升点",
+      "星盘核心三角"
+    ],
+    "prerequisites": [
+      "识别星盘中太阳、月亮、上升点的位置"
+    ],
+    "constraints": [
+      "三者需综合解读，不可孤立看待"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 需要区分太阳、月亮、上升点的不同功能 THEN 应用此对比框架"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "太阳、月亮、上升点在星盘中代表不同层面，通过以下维度进行区分：\n\n**旅程隐喻维度**：\n- 太阳：驾驶员\n- 月亮：乘客或行李\n- 上升点：车辆/旅程本身\n\n**方向性维度**：\n- 太阳：我需要去的地方\n- 月亮：我来自哪里\n- 上升点：我前进的方式\n\n**时间维度**：\n- 太阳：未来\n- 月亮：过去\n- 上升点：现在/过去交界\n\n**欲望/需求维度**：\n- 太阳：我想要的\n- 月亮：我需要的\n- 上升点：我期待的\n\n**本质定义维度**：\n- 太阳：性格/核心/本质\n- 月亮：个性/行为/本能行为/我如何自动表现\n- 上升点：人格面具/个性/我展示的/习得行为/我如何接近生活/我的入口点\n\n**成长方向维度**：\n- 太阳：我努力体现的品质/我努力成为的样子\n- 月亮：我本能使用的品质\n- 上升点：我被告诉我是或应该是的样子\n\n**认知维度**：\n- 太阳：我想知道的\n- 月亮：我已经知道的\n- 上升点：我看世界的窗口\n\n**追求目标维度**：\n- 太阳：认可/英雄主义/荣耀\n- 月亮：舒适/安全\n- 上升点：（无特定追求，是存在方式）",
+    "variables": [
+      {
+        "name": "太阳",
+        "type": "Planet",
+        "description": "代表核心自我、驱动力、未来方向"
+      },
+      {
+        "name": "月亮",
+        "type": "Planet",
+        "description": "代表情感需求、过去、本能反应"
+      },
+      {
+        "name": "上升点",
+        "type": "Chart_Point",
+        "description": "代表外在表现、人生入口、与世界互动方式"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "通过八个维度清晰区分太阳（核心驱动）、月亮（情感根基）、上升点（外在表现）的不同功能"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "太阳",
+      "月亮",
+      "上升点",
+      "核心三角"
+    ],
+    "importance": "high",
+    "framework_type": "对比矩阵"
+  },
+  "schema_explanation": "添加framework_type字段标识这是一个多维度对比框架"
+}

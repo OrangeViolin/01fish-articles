@@ -1,0 +1,9 @@
+{
+  "rules": {
+    "block-no-empty": true,
+    "color-no-invalid-hex": true,
+    "function-calc-no-unspaced-operator": true,
+    "no-duplicate-selectors": null,
+    "no-invalid-double-slash-comments": true
+  }
+}

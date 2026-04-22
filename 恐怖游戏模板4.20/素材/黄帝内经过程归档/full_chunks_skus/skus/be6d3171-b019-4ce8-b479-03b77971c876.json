@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "uuid": "be6d3171-b019-4ce8-b479-03b77971c876",
+    "name": "针刺患者状态禁忌",
+    "source_ref": {
+      "chunk_id": "chunk_0020",
+      "book_index": 0,
+      "snippet": "无刺大醉，令人气乱。无刺大怒，令人气逆..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "患者"
+    ],
+    "prerequisites": [
+      "针刺治疗前评估"
+    ],
+    "constraints": [
+      "患者处于特定生理或极端情绪状态时"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (患者处于以下任一状态) THEN (禁止针刺)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "禁止针刺的患者状态及后果：\n1. 大醉：针刺会令人气乱。\n2. 大怒：针刺会令人气逆。\n3. 大劳人（极度疲劳）：不可刺。\n4. 新饱人（刚刚吃饱）：不可刺。\n5. 大饥人（过于饥饿）：不可刺。\n6. 大渴人（极度口渴）：不可刺。\n7. 大惊人（受了极大惊吓）：不可刺。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "暂停针刺，待患者状态恢复或平稳后再行治疗"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "针灸禁忌"
+    ],
+    "importance": "high",
+    "source_chapter": "刺禁论篇第五十二"
+  },
+  "schema_explanation": "归纳了七种绝对禁止针刺的患者生理和情绪状态，强调了针刺前对患者状态的评估要求。"
+}

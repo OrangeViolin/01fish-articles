@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI录音卡横评 - 头图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .toolbar {
+    display: flex; gap: 12px; position: fixed; top: 20px; z-index: 100;
+  }
+  .toolbar button {
+    padding: 12px 20px; border: none; border-radius: 8px;
+    background: #4A90E2; color: white; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .toolbar button:hover { background: #357ABD; transform: translateY(-1px); }
+
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden; border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  /* === 多层背景 === */
+  .bg-base {
+    position: absolute; inset: 0;
+    background: linear-gradient(145deg, #1A3328 0%, #1F3B30 30%, #162D23 60%, #0F1F18 100%);
+  }
+
+  /* 光晕层 */
+  .bg-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 400px 350px at 12% 25%, rgba(196,69,54,0.14) 0%, transparent 70%),
+      radial-gradient(ellipse 350px 300px at 88% 75%, rgba(196,69,54,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 300px 250px at 50% 5%, rgba(242,237,227,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 200px 200px at 75% 20%, rgba(196,69,54,0.06) 0%, transparent 60%);
+  }
+
+  /* 点阵纹理 */
+  .bg-dots {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: radial-gradient(circle, #F2EDE3 0.8px, transparent 0.8px);
+    background-size: 24px 24px;
+  }
+
+  /* === 内容层 === */
+  .content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 5; text-align: center;
+  }
+
+  /* === 品牌角标 === */
+  .brand-corner {
+    position: absolute; top: 20px; left: 24px;
+    display: flex; align-items: center; gap: 8px; z-index: 6;
+  }
+  .brand-icon { width: 26px; height: 26px; }
+  .brand-text {
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* === 标签胶囊 === */
+  .pill-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .pill {
+    padding: 5px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.3px;
+    backdrop-filter: blur(4px);
+  }
+  .pill-accent {
+    background: rgba(196,69,54,0.2); border: 1.5px solid rgba(196,69,54,0.45);
+    color: #E8876E;
+  }
+  .pill-ghost {
+    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* === 标题 === */
+  .title-1 {
+    font-size: 46px; font-weight: 900; color: #F2EDE3;
+    line-height: 1.1; letter-spacing: -0.5px;
+  }
+  .title-2 {
+    font-size: 46px; font-weight: 900; color: #C44536;
+    line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 16px;
+    text-shadow: 0 0 40px rgba(196,69,54,0.3);
+  }
+
+  /* === 副标题信息点 === */
+  .info-dots { display: flex; align-items: center; gap: 14px; }
+  .info-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 500;
+  }
+  .info-dot { width: 5px; height: 5px; border-radius: 50%; background: #C44536; }
+  .info-sep { width: 1px; height: 12px; background: rgba(255,255,255,0.12); }
+
+  /* === 右上角徽章 === */
+  .badge {
+    position: absolute; top: 18px; right: 24px; z-index: 6;
+    display: flex; align-items: center; gap: 7px;
+    padding: 7px 16px; border-radius: 22px;
+    background: rgba(196,69,54,0.15);
+    border: 1.5px solid rgba(196,69,54,0.3);
+    backdrop-filter: blur(4px);
+  }
+  .badge-num { font-size: 24px; font-weight: 900; color: #C44536; }
+  .badge-label { font-size: 11px; color: rgba(255,255,255,0.45); font-weight: 600; line-height: 1.2; }
+
+  /* === 底部 === */
+  .bottom-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px; z-index: 6;
+    background: linear-gradient(90deg, transparent 5%, #C44536 25%, #C44536 75%, transparent 95%);
+  }
+  .bottom-tags {
+    position: absolute; bottom: 14px; right: 24px;
+    display: flex; gap: 8px; z-index: 6;
+  }
+  .btag {
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.25);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="dlMain()">下载头图 (900×383)</button>
+  <button onclick="dlSq()">下载次图 (200×200)</button>
+</div>
+
+<div class="cover" id="cover">
+
+  <!-- 背景层 -->
+  <div class="bg-base"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-dots"></div>
+
+  <!-- ========== 装饰层 ========== -->
+
+  <!-- 声波条（左下） -->
+  <svg style="position:absolute;bottom:45px;left:30px;z-index:2;opacity:0.07;" width="140" height="70" viewBox="0 0 140 70">
+    <rect x="0"   y="18" width="6" height="34" rx="3" fill="#F2EDE3"/>
+    <rect x="14"  y="6"  width="6" height="58" rx="3" fill="#C44536"/>
+    <rect x="28"  y="24" width="6" height="22" rx="3" fill="#F2EDE3"/>
+    <rect x="42"  y="10" width="6" height="50" rx="3" fill="#F2EDE3"/>
+    <rect x="56"  y="20" width="6" height="30" rx="3" fill="#C44536"/>
+    <rect x="70"  y="2"  width="6" height="66" rx="3" fill="#F2EDE3"/>
+    <rect x="84"  y="16" width="6" height="38" rx="3" fill="#F2EDE3"/>
+    <rect x="98"  y="26" width="6" height="18" rx="3" fill="#C44536"/>
+    <rect x="112" y="12" width="6" height="46" rx="3" fill="#F2EDE3"/>
+    <rect x="126" y="22" width="6" height="26" rx="3" fill="#F2EDE3"/>
+  </svg>
+
+  <!-- 声波条（右上） -->
+  <svg style="position:absolute;top:30px;right:100px;z-index:2;opacity:0.05;transform:rotate(180deg);" width="100" height="50" viewBox="0 0 100 50">
+    <rect x="0"  y="12" width="5" height="26" rx="2.5" fill="#F2EDE3"/>
+    <rect x="12" y="4"  width="5" height="42" rx="2.5" fill="#C44536"/>
+    <rect x="24" y="16" width="5" height="18" rx="2.5" fill="#F2EDE3"/>
+    <rect x="36" y="8"  width="5" height="34" rx="2.5" fill="#F2EDE3"/>
+    <rect x="48" y="14" width="5" height="22" rx="2.5" fill="#C44536"/>
+    <rect x="60" y="2"  width="5" height="46" rx="2.5" fill="#F2EDE3"/>
+    <rect x="72" y="10" width="5" height="30" rx="2.5" fill="#F2EDE3"/>
+    <rect x="84" y="18" width="5" height="14" rx="2.5" fill="#F2EDE3"/>
+  </svg>
+
+  <!-- 几何装饰 -->
+  <svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 900 383">
+    <!-- 圆环 -->
+    <circle cx="95"  cy="70"  r="35"  stroke="rgba(242,237,227,0.05)" stroke-width="1.2" fill="none"/>
+    <circle cx="95"  cy="70"  r="20"  stroke="rgba(196,69,54,0.06)" stroke-width="0.8" fill="none"/>
+    <circle cx="810" cy="310" r="28"  stroke="rgba(242,237,227,0.04)" stroke-width="1" fill="none"/>
+    <circle cx="810" cy="310" r="14"  stroke="rgba(196,69,54,0.05)" stroke-width="0.8" fill="none"/>
+
+    <!-- 对角线 -->
+    <line x1="0" y1="383" x2="180" y2="280" stroke="rgba(196,69,54,0.04)" stroke-width="0.8"/>
+    <line x1="900" y1="0" x2="720" y2="100" stroke="rgba(196,69,54,0.04)" stroke-width="0.8"/>
+
+    <!-- 菱形 -->
+    <polygon points="820,55 840,75 820,95 800,75" stroke="rgba(242,237,227,0.04)" stroke-width="0.8" fill="none"/>
+
+    <!-- 十字 -->
+    <line x1="165" y1="310" x2="165" y2="340" stroke="rgba(242,237,227,0.06)" stroke-width="0.8"/>
+    <line x1="150" y1="325" x2="180" y2="325" stroke="rgba(242,237,227,0.06)" stroke-width="0.8"/>
+
+    <!-- 小方块 -->
+    <rect x="55" y="200" width="16" height="16" rx="2" stroke="rgba(196,69,54,0.05)" stroke-width="0.8" fill="none" transform="rotate(25 63 208)"/>
+    <rect x="830" y="180" width="14" height="14" rx="2" stroke="rgba(242,237,227,0.04)" stroke-width="0.8" fill="none" transform="rotate(-15 837 187)"/>
+
+    <!-- 圆点群 -->
+    <circle cx="750" cy="50"  r="2" fill="rgba(196,69,54,0.08)"/>
+    <circle cx="762" cy="42"  r="1.5" fill="rgba(242,237,227,0.06)"/>
+    <circle cx="770" cy="56"  r="1" fill="rgba(196,69,54,0.06)"/>
+    <circle cx="140" cy="260" r="2" fill="rgba(196,69,54,0.07)"/>
+    <circle cx="128" cy="268" r="1.5" fill="rgba(242,237,227,0.05)"/>
+    <circle cx="152" cy="272" r="1" fill="rgba(196,69,54,0.05)"/>
+  </svg>
+
+  <!-- 散落 emoji (更小更淡，点缀感) -->
+  <div style="position:absolute;left:42px;top:110px;font-size:20px;opacity:0.1;transform:rotate(-8deg);z-index:2;">🎙️</div>
+  <div style="position:absolute;right:45px;top:140px;font-size:18px;opacity:0.08;transform:rotate(12deg);z-index:2;">🧠</div>
+  <div style="position:absolute;left:190px;bottom:40px;font-size:16px;opacity:0.08;transform:rotate(20deg);z-index:2;">📚</div>
+  <div style="position:absolute;right:180px;top:25px;font-size:16px;opacity:0.07;transform:rotate(-15deg);z-index:2;">💡</div>
+
+  <!-- ========== 品牌角标 ========== -->
+  <div class="brand-corner">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+
+  <!-- ========== 右上角徽章 ========== -->
+  <div class="badge">
+    <div class="badge-num">5</div>
+    <div class="badge-label">款<br>横评</div>
+  </div>
+
+  <!-- ========== 主内容 ========== -->
+  <div class="content">
+    <div class="pill-row">
+      <div class="pill pill-accent">24h录音</div>
+      <div class="pill pill-accent">无限AI分析</div>
+      <div class="pill pill-ghost">知识库关联</div>
+    </div>
+
+    <div class="title-1">AI录音卡横评</div>
+    <div class="title-2">谁是性价比之王？</div>
+
+    <div class="info-dots">
+      <div class="info-item"><div class="info-dot"></div>京东实价</div>
+      <div class="info-sep"></div>
+      <div class="info-item"><div class="info-dot"></div>会员算账</div>
+      <div class="info-sep"></div>
+      <div class="info-item"><div class="info-dot"></div>真实场景</div>
+    </div>
+  </div>
+
+  <!-- ========== 底部 ========== -->
+  <div class="bottom-bar"></div>
+  <div class="bottom-tags">
+    <div class="btag">2026.04</div>
+    <div class="btag">AI硬件</div>
+    <div class="btag">深度横评</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+function dlMain() {
+  html2canvas(document.getElementById('cover'), {
+    scale: 2, backgroundColor: null, useCORS: true, allowTaint: true
+  }).then(c => c.toBlob(b => saveAs(b, 'AI录音卡横评-头图-900x383.png')));
+}
+function dlSq() {
+  html2canvas(document.getElementById('cover'), {
+    scale: 2, backgroundColor: null, useCORS: true, allowTaint: true
+  }).then(canvas => {
+    const c2 = document.createElement('canvas');
+    const ctx = c2.getContext('2d');
+    c2.width = 400; c2.height = 400;
+    const sx = (canvas.width - 400) / 2, sy = (canvas.height - 400) / 2;
+    ctx.drawImage(canvas, sx, sy, 400, 400, 0, 0, 400, 400);
+    c2.toBlob(b => saveAs(b, 'AI录音卡横评-次图-200x200.png'));
+  });
+}
+</script>
+</body>
+</html>

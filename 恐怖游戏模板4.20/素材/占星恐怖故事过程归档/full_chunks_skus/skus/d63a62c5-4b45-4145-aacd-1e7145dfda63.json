@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "d63a62c5-4b45-4145-aacd-1e7145dfda63",
+    "name": "水星与谈判交易",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury in the horoscope will show how skilled an individual may be at negotiating and making deals."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "商业活动"
+    ],
+    "prerequisites": [
+      "水星位置及相位"
+    ],
+    "constraints": [
+      "商业成功还涉及其他因素"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析谈判和交易能力) THEN 考察水星位置"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星与谈判交易的关系：\n1. 神话依据：\n   - 赫尔墨斯被委托制定条约\n   - 赫尔墨斯的第二项工作是促进商业\n   - 赫尔墨斯是利润之神（无论合法或非法——水星功能完全是非道德的）\n   - 雄辩之神\n   - 博彩之神\n2. 现实应用：\n   - 我们一直在制定条约——与任何人达成任何协议\n   - 成功的条约/交易：所有方都满意\n3. 水星涉及的领域：\n   - 任何类型的交易\n   - 任何交换\n   - 任何涉及代理人或中间人的情况\n   - 旅行社、文学代理人等\n4. 零售贸易中的代理人：\n   - 批发商：生产者与顾客之间的中介\n   - 店主：制造商与消费者之间的中间人\n5. 买卖涉及：\n   - 大量人际网络\n   - 大量讨论\n6. 商人的艺术：用微妙而有说服力的言语克服买家的犹豫\n7. 赫尔墨斯是雄辩之神，Logos之神",
+    "variables": [
+      {
+        "name": "谈判能力",
+        "type": "技能评估",
+        "description": "个体谈判和达成交易的能力水平"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "评估个体的谈判技能和商业能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "商业分析"
+    ],
+    "importance": "high",
+    "source_section": "Negotiation, Deals and Trading"
+  },
+  "schema_explanation": "商业能力是水星的重要世俗功能"
+}

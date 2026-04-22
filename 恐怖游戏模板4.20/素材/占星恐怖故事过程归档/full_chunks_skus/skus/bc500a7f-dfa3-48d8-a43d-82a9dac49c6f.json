@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "bc500a7f-dfa3-48d8-a43d-82a9dac49c6f",
+    "name": "冥王星落入第七宫的心理与行为模式",
+    "source_ref": {
+      "chunk_id": "chunk_0153",
+      "book_index": 0,
+      "snippet": "此落位意味着激烈的关系而非平淡乏味的类型，个体可能恐惧亲密关系或无意识地破坏关系。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "拥有冥王星位于第七宫星盘配置的个体"
+    ],
+    "prerequisites": [
+      "确认冥王星位置",
+      "确认第七宫宫头及宫内行星"
+    ],
+    "constraints": [
+      "不考虑冥王星与其他行星形成的相位（仅针对落位本身）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (冥王星位于第七宫) THEN 分析个体在亲密关系中的深层心理机制和行为模式"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 评估对亲密关系的恐惧与回避：\n   - 永久的一对一关系可能对个体带来某种程度的恐惧。\n   - 个体可能会完全回避亲密关系。\n\n2. 识别潜在的自我破坏机制：\n   - 个体可能进入关系，但一旦关系形成，会产生一种无意识的强迫去破坏这段关系。\n\n3. 分析助人者/拯救者角色：\n   - 个体可能发现自己处于帮助伴侣度过抑郁、创伤、精神疾病甚至死亡的情况中。\n\n4. 解读关系的宿命感：\n   - 无论情况如何，个体卷入的关系通常带有强烈的宿命感。\n   - 仿佛有一种强迫力迫使个体与特定伴侣卷入，且别无选择。\n\n5. 确认关系的本质：\n   - 此落位意味着关系是激烈的，而不是那种平淡乏味的类型。\n\n6. 观察伴侣的职业特征（冥王星特质）：\n   - 个体可能通过体现冥王星特质来选择伴侣。\n   - 伴侣的职业可能具有冥王星性质，例如：警察服务、垃圾或污水处理工作、殡仪员或病理学家。",
+    "variables": [
+      {
+        "name": "Partner_Occupation",
+        "type": "String",
+        "description": "伴侣的职业类型，特别是涉及生死、危机或地下的职业"
+      },
+      {
+        "name": "Relationship_Dynamic",
+        "type": "Enum",
+        "description": "关系的主要动态模式：回避、破坏、拯救或宿命"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Psychological_Profile",
+    "result_template": "个体在亲密关系中可能表现出[恐惧/破坏/拯救]的倾向，且关系具有激烈和宿命的特征，伴侣可能从事[具体职业类型]。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理占星",
+      "冥王星",
+      "第七宫"
+    ],
+    "importance": "high",
+    "astrological_theme": "Transformation_in_Relationships"
+  },
+  "schema_explanation": "添加了astrological_theme字段以明确该知识单元在占星学核心主题（关系中的转化）中的定位。"
+}

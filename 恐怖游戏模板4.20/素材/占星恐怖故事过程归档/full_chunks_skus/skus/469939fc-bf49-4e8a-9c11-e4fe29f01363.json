@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "469939fc-bf49-4e8a-9c11-e4fe29f01363",
+    "name": "紧密相位格局的权重与统计",
+    "source_ref": {
+      "chunk_id": "chunk_0106",
+      "book_index": 0,
+      "snippet": "tight conjunctions and tight hard aspects always need to be weighted heavily"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星图",
+      "相位格局"
+    ],
+    "prerequisites": [
+      "已计算行星相位",
+      "确定容许度"
+    ],
+    "constraints": [
+      "不适用于松散相位"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (存在紧密合相或紧密硬相位) OR (行星接收两个或更多紧密硬相位) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 确定紧密相位的重要性：紧密合相和紧密硬相位在星图解释中必须被赋予极高权重，因为它们不仅描述性格和动机，还指示主要的人生故事。\n2. 识别多重受克行星：如果一个行星接收两个或更多的紧密硬相位（如T-Square和大十字的情况），则涉及的行星值得加倍关注。\n3. 统计参考数据：\n   - 根据使用的容许度或对相位格局的定义，大约40%的星图至少有一个T-Square。\n   - 大约5%的星图拥有大十字。\n4. 统计背景：虽然拥有两个T-Square的统计可能性未知，但亨利八世是一个拥有两个T-Square的案例。",
+    "variables": [
+      {
+        "name": "tight_aspect",
+        "type": "Aspect",
+        "description": "容许度较小的紧密相位"
+      },
+      {
+        "name": "hard_aspect",
+        "type": "Aspect",
+        "description": "硬相位（如刑、冲）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation_Priority",
+    "result_template": "标记该相位格局为星图解读的核心重点，需优先分析其性格描述及人生事件指示"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "相位分析",
+      "统计概率"
+    ],
+    "importance": "high",
+    "astrological_pattern": "T-Square, Grand Cross"
+  },
+  "schema_explanation": "添加了统计概率字段，因为原文提供了具体的百分比数据，这对于评估格局的普遍性至关重要。"
+}

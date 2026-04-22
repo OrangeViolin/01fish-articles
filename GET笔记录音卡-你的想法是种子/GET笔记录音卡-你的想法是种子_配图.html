@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AI录音卡横评 - 配图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 30px 20px 80px;
+    padding-top: 70px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px; display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+  }
+  .toolbar .btn {
+    background: #1A3328; color: #F2EDE3; border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 600; cursor: pointer;
+  }
+  .toolbar .btn.accent { background: #C44536; }
+
+  .slide-label {
+    font-size: 12px; color: #888; margin-bottom: 8px;
+    text-align: center; letter-spacing: 1px;
+  }
+
+  .slide {
+    width: 800px; 
+    position: relative; overflow: hidden;
+    border-radius: 8px; margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  .bg-dark {
+    position: absolute; inset: 0; background: #1A3328;
+  }
+  .bg-dark::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 15%, rgba(255,255,255,0.03) 0%, transparent 50%),
+      radial-gradient(circle at 20% 85%, rgba(0,0,0,0.08) 0%, transparent 50%);
+  }
+
+  .bg-light { 
+    position: absolute; inset: 0; background: #F2EDE3; 
+  }
+
+  .content {
+    position: absolute; inset: 0; padding: 32px;
+    display: flex; flex-direction: column; z-index: 2;
+  }
+
+  .brand {
+    position: absolute; top: 16px; left: 20px;
+    display: flex; align-items: center; gap: 6px; z-index: 3;
+  }
+  .brand-icon { width: 20px; height: 20px; }
+  .brand.dark .brand-text { color: rgba(26,51,40,0.4); }
+  .brand.light .brand-text { color: rgba(255,255,255,0.5); }
+  .brand-text { font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+
+  .page-num {
+    position: absolute; bottom: 16px; right: 20px; z-index: 3;
+    font-size: 10px; font-weight: 600; opacity: 0.4;
+  }
+  .page-num.dark { color: rgba(26,51,40,0.6); }
+  .page-num.light { color: rgba(255,255,255,0.6); }
+
+  .section-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; padding: 3px 10px; border-radius: 4px;
+    margin-bottom: 16px; text-transform: uppercase;
+  }
+  .section-tag.on-dark {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+  }
+  .section-tag.on-light {
+    background: rgba(26,51,40,0.08);
+    color: rgba(26,51,40,0.5);
+  }
+
+  .title-dark {
+    font-weight: 800; color: #F2EDE3; margin-bottom: 20px;
+  }
+  .title-light {
+    font-weight: 800; color: #1A3328; margin-bottom: 20px;
+  }
+
+  .info-row {
+    display: flex; align-items: center; padding: 10px 14px;
+    border-radius: 6px; margin-bottom: 6px;
+  }
+  .info-row.dark {
+    background: rgba(255,255,255,0.06);
+  }
+  .info-row.light {
+    background: rgba(26,51,40,0.06);
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .comparison-card {
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .comparison-card.getseed {
+    background: rgba(196,69,54,0.15);
+    border: 2px solid rgba(196,69,54,0.3);
+  }
+
+  .comparison-card.others {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .big-number {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .big-number.accent { color: #C44536; }
+  .big-number.light { color: #F2EDE3; }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(196,69,54,0.2);
+    border: 2px solid rgba(196,69,54,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .feature-card {
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    text-align: center;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 11px;
+  }
+
+  table th {
+    background: rgba(196,69,54,0.2);
+    color: #F2EDE3;
+    padding: 8px 4px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  table td {
+    padding: 6px 4px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    color: rgba(255,255,255,0.8);
+  }
+
+  .highlight-cell {
+    background: rgba(196,69,54,0.15) !important;
+    color: #C44536 !important;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- 工具栏 -->
+<div class="toolbar">
+  <button class="btn accent" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn" onclick="downloadOne()">下载当前</button>
+  <span class="progress" id="progress"></span>
+</div>
+
+<!-- 配图 1 · 5款主流AI录音设备对比 -->
+<div class="slide-label">配图 1 · 放在「横评：2026 年 AI 录音设备」之后</div>
+<div class="slide" style="height:480px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num light">1/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">AI HARDWARE</div>
+    <div class="title-dark" style="font-size:32px;">5款主流AI录音设备</div>
+    
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 24px;">
+      <div style="text-align: center; padding: 16px; border-radius: 10px; background: rgba(196,69,54,0.15); border: 2px solid rgba(196,69,54,0.3);">
+        <div style="font-size: 24px; margin-bottom: 8px;">🎯</div>
+        <div style="font-size: 13px; font-weight: 700; color: #C44536; margin-bottom: 4px;">GetSeed</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">888元</div>
+        <div style="font-size: 9px; color: rgba(255,255,255,0.4);">无限AI+知识库</div>
+      </div>
+      
+      <div style="text-align: center; padding: 16px; border-radius: 10px; background: rgba(255,255,255,0.08);">
+        <div style="font-size: 24px; margin-bottom: 8px;">🗣️</div>
+        <div style="font-size: 13px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">讯飞Pokee</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">494元</div>
+        <div style="font-size: 9px; color: rgba(255,255,255,0.4);">预算首选</div>
+      </div>
+      
+      <div style="text-align: center; padding: 16px; border-radius: 10px; background: rgba(255,255,255,0.08);">
+        <div style="font-size: 24px; margin-bottom: 8px;">💼</div>
+        <div style="font-size: 13px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">DingTalk A1</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">799元</div>
+        <div style="font-size: 9px; color: rgba(255,255,255,0.4);">钉钉用户</div>
+      </div>
+      
+      <div style="text-align: center; padding: 16px; border-radius: 10px; background: rgba(255,255,255,0.08);">
+        <div style="font-size: 24px; margin-bottom: 8px;">🪶</div>
+        <div style="font-size: 13px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">安克录音豆</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">899元</div>
+        <div style="font-size: 9px; color: rgba(255,255,255,0.4);">10g便携</div>
+      </div>
+      
+      <div style="text-align: center; padding: 16px; border-radius: 10px; background: rgba(255,255,255,0.08);">
+        <div style="font-size: 24px; margin-bottom: 8px;">🌟</div>
+        <div style="font-size: 13px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">PLAUD Note Pro</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">1299元</div>
+        <div style="font-size: 9px; color: rgba(255,255,255,0.4);">8000+模板</div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 24px; padding: 16px; border-radius: 8px; background: rgba(255,255,255,0.04);">
+      <div style="font-size: 14px; color: rgba(255,255,255,0.7);">价格来源：京东商品页实际截图（2026年4月11日）</div>
+    </div>
+  </div>
+</div>
+
+<!-- 配图 2 · GetSeed VS 竞品核心差异 -->
+<div class="slide-label">配图 2 · 放在「软件和转写——真正的分水岭」之后</div>
+<div class="slide" style="height:520px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num dark">2/8</div>
+  <div class="content">
+    <div class="section-tag on-light">CORE DIFFERENCE</div>
+    <div class="title-light" style="font-size:28px;">GetSeed 独有功能</div>
+    
+    <div class="comparison-grid">
+      <div style="padding: 24px; border-radius: 16px; background: rgba(196,69,54,0.1); border: 2px solid rgba(196,69,54,0.2);">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div style="font-size: 36px; margin-bottom: 8px;">🌱</div>
+          <div style="font-size: 18px; font-weight: 800; color: #C44536; margin-bottom: 4px;">GetSeed</div>
+        </div>
+        
+        <div style="font-size: 13px; color: #1A3328; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #C44536;"></div>
+            <span style="font-weight: 600;">✅ 知识库关联</span>
+          </div>
+          <div style="font-size: 11px; color: #666; margin-left: 14px;">得到10万本书</div>
+        </div>
+        
+        <div style="font-size: 13px; color: #1A3328; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #C44536;"></div>
+            <span style="font-weight: 600;">✅ 发芽报告</span>
+          </div>
+          <div style="font-size: 11px; color: #666; margin-left: 14px;">每天5次智能关联</div>
+        </div>
+        
+        <div style="font-size: 13px; color: #1A3328; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #C44536;"></div>
+            <span style="font-weight: 600;">✅ AI柳比歇夫</span>
+          </div>
+          <div style="font-size: 11px; color: #666; margin-left: 14px;">自动生成时间日记</div>
+        </div>
+      </div>
+      
+      <div style="padding: 24px; border-radius: 16px; background: rgba(26,51,40,0.08); border: 1px solid rgba(26,51,40,0.15);">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div style="font-size: 36px; margin-bottom: 8px;">🎙️</div>
+          <div style="font-size: 18px; font-weight: 800; color: #1A3328; margin-bottom: 4px;">其他4款</div>
+        </div>
+        
+        <div style="font-size: 13px; color: #666; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #ccc;"></div>
+            <span style="font-weight: 600;">❌ 无知识库</span>
+          </div>
+          <div style="font-size: 11px; color: #999; margin-left: 14px;">仅录音+转写</div>
+        </div>
+        
+        <div style="font-size: 13px; color: #666; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #ccc;"></div>
+            <span style="font-weight: 600;">❌ 无智能关联</span>
+          </div>
+          <div style="font-size: 11px; color: #999; margin-left: 14px;">关键词搜索而已</div>
+        </div>
+        
+        <div style="font-size: 13px; color: #666; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #ccc;"></div>
+            <span style="font-weight: 600;">❌ 无自动日记</span>
+          </div>
+          <div style="font-size: 11px; color: #999; margin-left: 14px;">需手动整理</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 20px; padding: 12px; border-radius: 8px; background: rgba(196,69,54,0.1);">
+      <div style="font-size: 14px; font-weight: 600; color: #C44536;">GetSeed = 录音卡 + AI外脑 + 知识网络</div>
+    </div>
+  </div>
+</div>
+
+<!-- 配图 3 · 第一年无限转写成本对比 -->
+<div class="slide-label">配图 3 · 放在「最后算一笔账」之后</div>
+<div class="slide" style="height:500px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num light">3/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">COST COMPARISON</div>
+    <div class="title-dark" style="font-size:28px;">第一年无限转写总成本</div>
+    
+    <!-- SVG 条形图 -->
+    <svg viewBox="0 0 680 300" style="width: 100%; height: 300px; margin-top: 20px;">
+      <!-- GetSeed -->
+      <rect x="50" y="50" width="120" height="40" fill="rgba(196,69,54,0.8)" rx="4"/>
+      <text x="110" y="75" text-anchor="middle" fill="#F2EDE3" font-size="14" font-weight="700">1047元</text>
+      <text x="110" y="110" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="12">GetSeed</text>
+      
+      <!-- PLAUD Note Pro -->
+      <rect x="50" y="140" width="200" height="30" fill="rgba(255,255,255,0.15)" rx="4"/>
+      <text x="150" y="160" text-anchor="middle" fill="#F2EDE3" font-size="12" font-weight="600">2398元</text>
+      <text x="150" y="180" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">PLAUD Note Pro</text>
+      
+      <!-- DingTalk A1 -->
+      <rect x="50" y="200" width="185" height="30" fill="rgba(255,255,255,0.15)" rx="4"/>
+      <text x="142" y="220" text-anchor="middle" fill="#F2EDE3" font-size="12" font-weight="600">2198元</text>
+      <text x="142" y="240" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">DingTalk A1</text>
+      
+      <!-- 讯飞 Pokee -->
+      <rect x="50" y="260" width="183" height="30" fill="rgba(255,255,255,0.15)" rx="4"/>
+      <text x="141" y="280" text-anchor="middle" fill="#F2EDE3" font-size="12" font-weight="600">2182元</text>
+      <text x="141" y="300" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">讯飞 Pokee</text>
+      
+      <!-- 价格对比箭头 -->
+      <path d="M 280 70 Q 320 70 320 100 Q 320 130 350 130" stroke="#C44536" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+      <text x="360" y="135" fill="#C44536" font-size="14" font-weight="700">便宜一半</text>
+      
+      <!-- 箭头标记定义 -->
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#C44536" />
+        </marker>
+      </defs>
+    </svg>
+    
+    <div style="margin-top: 20px; text-align: center; padding: 16px; border-radius: 8px; background: rgba(196,69,54,0.1); border: 1px solid rgba(196,69,54,0.3);">
+      <div style="font-size: 16px; font-weight: 700; color: #C44536; margin-bottom: 8px;">GetSeed 性价比优势</div>
+      <div style="font-size: 13px; color: rgba(255,255,255,0.8);">第一年 2.9元/天 · 第二年 0.43元/天 · 一杯蜜雪冰城的价格</div>
+    </div>
+  </div>
+</div>
+
+<!-- 配图 4 · 发芽功能详解 -->
+<div class="slide-label">配图 4 · 放在「发芽：GetSeed 和其他录音设备不是一个物种」之后</div>
+<div class="slide" style="height:520px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num dark">4/8</div>
+  <div class="content">
+    <div class="section-tag on-light">BREAKTHROUGH FEATURE</div>
+    <div class="title-light" style="font-size:28px;">发芽：从种子到知识树</div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin: 24px 0;">
+      <div style="text-align: center; padding: 20px; border-radius: 12px; background: rgba(196,69,54,0.1); border: 2px solid rgba(196,69,54,0.2); width: 160px;">
+        <div style="font-size: 28px; margin-bottom: 8px;">🎙️</div>
+        <div style="font-size: 14px; font-weight: 700; color: #1A3328; margin-bottom: 4px;">你的录音</div>
+        <div style="font-size: 11px; color: #666;">随口说几句感想</div>
+      </div>
+      
+      <div style="color: #C44536; font-size: 24px; font-weight: 700;">→</div>
+      
+      <div style="text-align: center; padding: 20px; border-radius: 12px; background: rgba(196,69,54,0.1); border: 2px solid rgba(196,69,54,0.2); width: 160px;">
+        <div style="font-size: 28px; margin-bottom: 8px;">🧠</div>
+        <div style="font-size: 14px; font-weight: 700; color: #1A3328; margin-bottom: 4px;">思想内核</div>
+        <div style="font-size: 11px; color: #666;">AI提取核心概念</div>
+      </div>
+      
+      <div style="color: #C44536; font-size: 24px; font-weight: 700;">→</div>
+      
+      <div style="text-align: center; padding: 20px; border-radius: 12px; background: rgba(196,69,54,0.15); border: 2px solid rgba(196,69,54,0.3); width: 160px;">
+        <div style="font-size: 28px; margin-bottom: 8px;">🌳</div>
+        <div style="font-size: 14px; font-weight: 700; color: #C44536; margin-bottom: 4px;">知识关联</div>
+        <div style="font-size: 11px; color: #666;">10万本书智能匹配</div>
+      </div>
+    </div>
+    
+    <div style="margin: 24px 0; padding: 20px; border-radius: 12px; background: rgba(26,51,40,0.06);">
+      <div style="font-size: 16px; font-weight: 700; color: #1A3328; margin-bottom: 12px;">🔥 真实案例</div>
+      <div style="font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 10px;">
+        快刀青衣录了一段《文明之旅》感想，提到<strong style="color: #C44536;">北宋文彦博92岁还能复出</strong>
+      </div>
+      <div style="color: #C44536; font-size: 20px; text-align: center; margin: 8px 0;">↓ 发芽报告 ↓</div>
+      <div style="font-size: 13px; color: #666; line-height: 1.6;">
+        关联到：人类学家对<strong style="color: #C44536;">坦桑尼亚原始部落的研究</strong> — 60岁以上女性帮助儿童存活率提高了25%
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 16px; padding: 12px; border-radius: 8px; background: rgba(196,69,54,0.1);">
+      <div style="font-size: 14px; font-weight: 600; color: #C44536;">从宋朝老丞相到非洲部落人类学 — 这就是发芽的魅力</div>
+    </div>
+  </div>
+</div>
+
+<!-- 配图 5 · AI柳比歇夫功能 -->
+<div class="slide-label">配图 5 · 放在「AI 柳比歇夫——自动帮你写日记」之后</div>
+<div class="slide" style="height:480px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num light">5/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">TIME TRACKING</div>
+    <div class="title-dark" style="font-size:28px;">AI柳比歇夫：让时间看得见</div>
+    
+    <div style="margin: 20px 0; padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.06);">
+      <div style="font-size: 16px; font-weight: 700; color: #F2EDE3; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+        <span>📊</span>
+        <span>苏联昆虫学家的时间哲学</span>
+      </div>
+      <div style="font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6;">
+        柳比歇夫用分钟记录时间消耗，坚持56年。完成的工作量是正常学者的好几倍。<br>
+        <strong style="color: #C44536;">关键发现：记录本身改变行为</strong>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 60px 1fr; gap: 16px; margin: 24px 0; align-items: center;">
+      <!-- 传统方式 -->
+      <div style="padding: 20px; border-radius: 12px; background: rgba(255,255,255,0.04); text-align: center;">
+        <div style="font-size: 24px; margin-bottom: 8px;">😤</div>
+        <div style="font-size: 14px; font-weight: 700; color: #F2EDE3; margin-bottom: 8px;">传统方式</div>
+        <div style="font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.5;">
+          ❌ 手动记录<br>
+          ❌ 容易遗忘<br>
+          ❌ 难以坚持
+        </div>
+      </div>
+      
+      <!-- 箭头 -->
+      <div style="text-align: center;">
+        <div style="color: #C44536; font-size: 20px; font-weight: 700;">→</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 4px;">AI革命</div>
+      </div>
+      
+      <!-- GetSeed方式 -->
+      <div style="padding: 20px; border-radius: 12px; background: rgba(196,69,54,0.15); border: 2px solid rgba(196,69,54,0.3); text-align: center;">
+        <div style="font-size: 24px; margin-bottom: 8px;">🤖</div>
+        <div style="font-size: 14px; font-weight: 700; color: #C44536; margin-bottom: 8px;">GetSeed AI</div>
+        <div style="font-size: 11px; color: rgba(255,255,255,0.7); line-height: 1.5;">
+          ✅ 自动记录<br>
+          ✅ 智能分析<br>
+          ✅ 晚上生成日志
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin: 20px 0; padding: 16px; border-radius: 8px; background: rgba(196,69,54,0.1); border-left: 4px solid #C44536;">
+      <div style="font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6; font-style: italic;">
+        "假如你刷了4个小时抖音，日记里写着'下午3点到7点，刷了4个小时抖音'。不用任何评价。<br>
+        <strong style="color: #C44536;">第二天你就会不自觉地少刷一点。</strong>"
+      </div>
+      <div style="font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 8px; text-align: right;">— 快刀青衣</div>
+    </div>
+  </div>
+</div>
+
+<!-- 配图 6 · 五个真实使用场景 -->
+<div class="slide-label">配图 6 · 放在「五个真实使用场景」之后</div>
+<div class="slide" style="height:520px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num dark">6/8</div>
+  <div class="content">
+    <div class="section-tag on-light">REAL USE CASES</div>
+    <div class="title-light" style="font-size:28px;">五个真实使用场景</div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;">
+      <!-- 场景1 -->
+      <div style="padding: 18px; border-radius: 12px; background: rgba(26,51,40,0.06); border: 1px solid rgba(26,51,40,0.15);">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <div style="font-size: 20px;">👩‍🏫</div>
+          <div style="font-size: 14px; font-weight: 700; color: #1A3328;">老师崔佳</div>
+        </div>
+        <div style="font-size: 12px; color: #666; line-height: 1.5;">
+          <strong style="color: #C44536;">教学闭环</strong><br>
+          备课→上课→复盘全程录音，AI从学生视角分析讲课节奏
+        </div>
+      </div>
+      
+      <!-- 场景2 -->
+      <div style="padding: 18px; border-radius: 12px; background: rgba(26,51,40,0.06); border: 1px solid rgba(26,51,40,0.15);">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <div style="font-size: 20px;">🎓</div>
+          <div style="font-size: 14px; font-weight: 700; color: #1A3328;">大四学生</div>
+        </div>
+        <div style="font-size: 12px; color: #666; line-height: 1.5;">
+          <strong style="color: #C44536;">毕设记录</strong><br>
+          导师指导全程录音，6281字笔记自动生成，一字不漏
+        </div>
+      </div>
+      
+      <!-- 场景3 -->
+      <div style="padding: 18px; border-radius: 12px; background: rgba(26,51,40,0.06); border: 1px solid rgba(26,51,40,0.15);">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <div style="font-size: 20px;">🤝</div>
+          <div style="font-size: 14px; font-weight: 700; color: #1A3328;">HR面试</div>
+        </div>
+        <div style="font-size: 12px; color: #666; line-height: 1.5;">
+          <strong style="color: #C44536;">数据驱动</strong><br>
+          全程录面试，AI对比分析候选人回答，告别直觉判断
+        </div>
+      </div>
+      
+      <!-- 场景4 -->
+      <div style="padding: 18px; border-radius: 12px; background: rgba(26,51,40,0.06); border: 1px solid rgba(26,51,40,0.15);">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <div style="font-size: 20px;">👶</div>
+          <div style="font-size: 14px; font-weight: 700; color: #1A3328;">家长复盘</div>
+        </div>
+        <div style="font-size: 12px; color: #666; line-height: 1.5;">
+          <strong style="color: #C44536;">教养优化</strong><br>
+          录下亲子对话，AI分析教养方式，发现无意识模式
+        </div>
+      </div>
+    </div>
+    
+    <!-- 场景5 特殊处理 -->
+    <div style="margin-top: 16px; padding: 20px; border-radius: 12px; background: rgba(196,69,54,0.1); border: 2px solid rgba(196,69,54,0.2);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <div style="font-size: 24px;">📚</div>
+        <div style="font-size: 16px; font-weight: 700; color: #C44536;">读书人的语音笔记</div>
+      </div>
+      <div style="font-size: 13px; color: #1A3328; line-height: 1.6;">
+        看完一章书，对着录音卡说两分钟感想。AI去掉口水词，整理成结构化笔记，<br>
+        <strong style="color: #C44536;">再用发芽关联其他书</strong> — 读了就忘的问题，用嘴巴解决了
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 配图 7 · 选购决策树 -->
+<div class="slide-label">配图 7 · 放在「一句话选购指南」之后</div>
+<div class="slide" style="height:500px;">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num light">7/8</div>
+  <div class="content">
+    <div class="section-tag on-dark">BUYING GUIDE</div>
+    <div class="title-dark" style="font-size:28px;">选购决策树</div>
+    
+    <div style="margin-top: 24px;">
+      <!-- 分支1 -->
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+        <div style="width: 180px; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.08); text-align: center;">
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 4px;">你的需求</div>
+          <div style="font-size: 13px; font-weight: 600; color: #F2EDE3;">预算最低</div>
+        </div>
+        <div style="color: #C44536; font-size: 16px;">→</div>
+        <div style="padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.06); flex: 1;">
+          <div style="font-size: 14px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">讯飞 Pokee</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.6);">494元 · 只要能录能转</div>
+        </div>
+      </div>
+      
+      <!-- 分支2 -->
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+        <div style="width: 180px; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.08); text-align: center;">
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 4px;">你的需求</div>
+          <div style="font-size: 13px; font-weight: 600; color: #F2EDE3;">极致便携</div>
+        </div>
+        <div style="color: #C44536; font-size: 16px;">→</div>
+        <div style="padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.06); flex: 1;">
+          <div style="font-size: 14px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">安克录音豆</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.6);">899元 · 10g随身佩戴</div>
+        </div>
+      </div>
+      
+      <!-- 分支3 -->
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+        <div style="width: 180px; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.08); text-align: center;">
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 4px;">你的需求</div>
+          <div style="font-size: 13px; font-weight: 600; color: #F2EDE3;">钉钉重度用户</div>
+        </div>
+        <div style="color: #C44536; font-size: 16px;">→</div>
+        <div style="padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.06); flex: 1;">
+          <div style="font-size: 14px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">DingTalk A1</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.6);">799元 · 45h续航</div>
+        </div>
+      </div>
+      
+      <!-- 分支4 -->
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+        <div style="width: 180px; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.08); text-align: center;">
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 4px;">你的需求</div>
+          <div style="font-size: 13px; font-weight: 600; color: #F2EDE3;">跨国业务</div>
+        </div>
+        <div style="color: #C44536; font-size: 16px;">→</div>
+        <div style="padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.06); flex: 1;">
+          <div style="font-size: 14px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px;">PLAUD Note Pro</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.6);">1299元 · 8000+模板</div>
+        </div>
+      </div>
+      
+      <!-- 分支5 - 重点 -->
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+        <div style="width: 180px; padding: 12px; border-radius: 8px; background: rgba(196,69,54,0.15); border: 2px solid rgba(196,69,54,0.3); text-align: center;">
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 4px;">你的需求</div>
+          <div style="font-size: 13px; font-weight: 600; color: #C44536;">24h无限录+AI外脑</div>
+        </div>
+        <div style="color: #C44536; font-size: 16px;">→</div>
+        <div style="padding: 12px; border-radius: 8px; background: rgba(196,69,54,0.15); border: 2px solid rgba(196,69,54,0.3); flex: 1;">
+          <div style="font-size: 14px; font-weight: 700; color: #C44536; margin-bottom: 4px;">GetSeed</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.7);">1047元 · 独此一家</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 20px; padding: 12px; border-radius: 8px; background: rgba(196,69,54,0.1);">
+      <div style="font-size: 14px; font-weight: 600; color: #C44536;">1047块第一年全包无限 · 159块续一年</div>
+    </div>
+  </div>
+</div>
+
+<!-- 配图 8 · 总结金句 -->
+<div class="slide-label">配图 8 · 放在文末</div>
+<div class="slide" style="height:480px;">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+  <div class="page-num dark">8/8</div>
+  <div class="content">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
+      
+      <div style="font-size: 48px; margin-bottom: 20px;">🌱</div>
+      
+      <div style="font-size: 32px; font-weight: 900; color: #C44536; margin-bottom: 16px; line-height: 1.2;">
+        你的想法是种子
+      </div>
+      
+      <div style="font-size: 18px; color: #1A3328; margin-bottom: 32px; line-height: 1.4;">
+        1047块，买一年的土壤<br>
+        159块，续一年的阳光
+      </div>
+      
+      <div style="margin: 32px 0; padding: 24px; border-radius: 16px; background: rgba(196,69,54,0.1); border: 2px solid rgba(196,69,54,0.2);">
+        <div style="font-size: 16px; font-weight: 700; color: #C44536; margin-bottom: 12px;">GetSeed = 录音卡 + AI外脑 + 知识网络</div>
+        <div style="font-size: 14px; color: #1A3328; line-height: 1.5;">
+          24小时无限录音 · 无限转写<br>
+          每天5次知识发芽 · AI柳比歇夫日记<br>
+          10万本书的知识关联
+        </div>
+      </div>
+      
+      <div style="font-size: 14px; color: #666; font-style: italic;">
+        —— 佘姗
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SCALE = 2;
+async function renderSlide(s) {
+  return html2canvas(s, { scale: SCALE, useCORS: true, backgroundColor: null, width: 800, height: s.offsetHeight, logging: false });
+}
+function canvasToBlob(c) { return new Promise(r => c.toBlob(r, 'image/png')); }
+
+async function downloadAll() {
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const zip = new JSZip();
+  for (let i = 0; i < slides.length; i++) {
+    progress.textContent = `渲染第 ${i+1}/${slides.length} 张...`;
+    const canvas = await renderSlide(slides[i]);
+    zip.file(`配图-${String(i+1).padStart(2,'0')}-GET笔记录音卡.png`, await canvasToBlob(canvas));
+  }
+  progress.textContent = '打包中...';
+  saveAs(await zip.generateAsync({type:'blob'}), 'GET笔记录音卡-配图全集.zip');
+  progress.textContent = `${slides.length} 张已下载`;
+}
+
+async function downloadOne() {
+  const slides = document.querySelectorAll('.slide');
+  const vc = window.innerHeight / 2;
+  let idx = 0, min = Infinity;
+  slides.forEach((s,i) => {
+    const d = Math.abs(s.getBoundingClientRect().top + s.offsetHeight/2 - vc);
+    if (d < min) { min = d; idx = i; }
+  });
+  const canvas = await renderSlide(slides[idx]);
+  saveAs(await canvasToBlob(canvas), `配图-${String(idx+1).padStart(2,'0')}-GET笔记录音卡.png`);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "8dd42e23-8a71-47a3-b48d-d0931a932aa4",
+    "name": "海王星在射手座过境解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Most recent transit: 1970 to 1984. Segments of society may yearn to go far, far away..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "文化趋势分析",
+      "教育改革研究"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "射手座象征意义理解（旅行、探索、宗教、高等教育、自由）"
+    ],
+    "constraints": [
+      "注意天王星同时进入射手座的影响（1981年起）",
+      "理想化可能导致不切实际"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境射手座（约14年周期） THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 社会群体渴望远行\n   - 探索梦想\n\n2. 电影与文化表现：\n   - 反映探索梦想的电影：《E.T.》《星球大战》《第三类接触》\n   - 外太空成为真实新闻焦点：众多太空探测器和登月\n\n3. 旅行与探索：\n   - 长途旅行成为许多人的梦想\n   - 人们开始更大规模地旅行和探索世界\n\n4. 时尚与文化潮流：\n   - 快速、夸张、新奇、堂吉诃德式、异国情调的事物流行\n   - 案例：性手枪乐队、The Clash和朋克运动\n   - 外国事物可能受到庆祝\n\n5. 社会政治倾向：\n   - 渴望更自由、随意、无忧无虑的社会\n   - 伴随对权威、规则和限制性做法的厌恶\n   - 戈尔巴乔夫开始改革苏联，政治、经济和社会更加自由\n\n6. 宗教与精神：\n   - 渴望生命有更大意义和目的\n   - 更开放地以自己的方式信仰宗教（或不信仰）\n   - 1970年代各种宗教邪教和教派兴起\n   - 音乐剧《Godspell》和《耶稣基督超级巨星》风靡\n\n7. 教育变革：\n   - 高等教育的文化转变\n   - 英国开放大学诞生：对所有开放的教育机构，无论之前教育背景和生活境况",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：探索、自由、宗教、教育"
+      },
+      {
+        "name": "uranus_concurrent",
+        "type": "boolean",
+        "description": "天王星是否同时过境"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供该过境期间的探索热潮、宗教开放、教育改革、自由渴望的综合解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "探索",
+      "宗教",
+      "教育"
+    ],
+    "importance": "high",
+    "recent_transit": "1970-1984",
+    "element": "Fire",
+    "uranus_entry": "1981"
+  },
+  "schema_explanation": "添加uranus_entry字段记录天王星1981年进入射手座的重要天文事件"
+}

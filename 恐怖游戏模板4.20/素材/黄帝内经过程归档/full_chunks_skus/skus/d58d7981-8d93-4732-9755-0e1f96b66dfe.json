@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "uuid": "d58d7981-8d93-4732-9755-0e1f96b66dfe",
+    "name": "痹证的病因与五体分类",
+    "source_ref": {
+      "chunk_id": "chunk_0018",
+      "book_index": 0,
+      "snippet": "风寒湿三气杂至，合而为痹也...以冬遇此者为骨痹"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "痹证患者"
+    ],
+    "prerequisites": [
+      "判断致病邪气性质",
+      "判断发病季节"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (风寒湿三气杂至合而为痹) THEN (根据邪气偏胜和发病季节进行分类)"
+  },
+  "core_logic": {
+    "logic_type": "Classification|Decision_Tree",
+    "execution_body": "1. 痹证成因：\n   - 风寒湿三气杂至，合而为痹。\n2. 按邪气偏胜分类：\n   - 行痹（风痹）：风气胜者。表现为肢节疼痛，游走不定。\n   - 痛痹（寒痹）：寒气胜者。表现为疼痛较重，得暖则缓，遇冷加剧。\n   - 著痹（湿痹）：湿气胜者。表现为疼痛重著，固定不移，或麻木不仁。\n3. 按季节（五体）分类：\n   - 骨痹：以冬遇此者。表现为骨痛，身重，四肢沉重难举。\n   - 筋痹：以春遇此者。表现为筋脉拘急，关节疼痛，难以屈伸。\n   - 脉痹：以夏遇此者。表现为不规则发热，肌肤灼热，疼痛，或见红斑。\n   - 肌痹：以至阴（季夏）遇此者。表现为肌肉麻木，酸痛无力，困倦汗出。\n   - 皮痹：以秋遇此者。表现为皮肤枯槁麻木，微觉疼痒。\n4. 痹证内传脏腑规律：\n   - 病久不去，内舍于其合（五脏与体表内外相应）。\n   - 骨痹不已，复感于邪，内舍于肾。\n   - 筋痹不已，复感于邪，内舍于肝。\n   - 脉痹不已，复感于邪，内舍于心。\n   - 肌痹不已，复感于邪，内舍于脾。\n   - 皮痹不已，复感于邪，内舍于肺。\n   - 所谓痹者，各以其时重感于风寒湿之气。",
+    "variables": [
+      {
+        "name": "邪气性质",
+        "type": "String",
+        "description": "风、寒、湿何者偏胜"
+      },
+      {
+        "name": "发病季节",
+        "type": "String",
+        "description": "冬、春、夏、季夏、秋"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis",
+    "result_template": "诊断为具体的痹证类型（如行痹、骨痹等），并判断是否内传脏腑"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "病因病机",
+      "分类",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "source_chapter": "痹论篇"
+  },
+  "schema_explanation": "custom_attributes中添加了source_chapter以标识原文出处"
+}

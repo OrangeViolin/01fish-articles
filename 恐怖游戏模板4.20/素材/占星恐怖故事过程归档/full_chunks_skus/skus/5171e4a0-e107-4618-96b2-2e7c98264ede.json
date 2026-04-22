@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "5171e4a0-e107-4618-96b2-2e7c98264ede",
+    "name": "冥王星在第九宫的解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0140",
+      "book_index": 0,
+      "snippet": "Pluto in the Ninth can be indicative of the deepest religious beliefs"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘中冥王星落入第九宫的个体"
+    ],
+    "prerequisites": [
+      "已确认冥王星在第九宫的宫位位置"
+    ],
+    "constraints": [
+      "需结合整体星盘综合分析，单一位置不足以完全定义"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 本命盘中冥王星位于第九宫 THEN 应用此解读框架"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：生存议题与上帝/信仰议题常常交织在一起\n   - 对某些人而言，冥王星在第九宫代表最深刻的宗教信仰\n   - 对另一些人，则可能描述一种信念：为了在世界上理智地生存，必须消除'所有关于上帝的东西'（某客户的原话）\n\n2. 道德态度分析：\n   - 大多数此位置的人厌恶虚伪\n   - 有一种必须根除虚伪的感觉和冲动\n\n3. 高等教育倾向判断：\n   - 若进入或参与高等教育领域，常被吸引至：\n     * 考古学\n     * 其他围绕史前历史的学科\n\n4. 职业适应性评估：\n   - 此位置非常适合从事以下领域的人：\n     * 心理学\n     * 研究\n     * 任何具有调查性质的工作\n\n5. 旅行模式解读：\n   - 旅行目的地可能是过去经历过创伤的地方\n   - 具体例子：核辐射 fallout 区域或火山爆发地点\n\n6. 信念与迫害风险：\n   - 此位置的人常持有强烈信念\n   - 部分人可能因信仰而遭受迫害\n   - 历史案例：1950年代美国麦卡锡主义的受害者\n   - 迫害也可能因文化背景而发生\n\n7. 种族议题关联：\n   - 冥王星在第九宫的人可能 firsthand 了解种族主义",
+    "variables": [
+      {
+        "name": "信仰取向",
+        "type": "Binary",
+        "description": "深刻信仰 vs 拒绝信仰两种极端"
+      },
+      {
+        "name": "职业类型",
+        "type": "Category",
+        "description": "考古/心理/研究/调查等"
+      },
+      {
+        "name": "旅行目的地特征",
+        "type": "Descriptor",
+        "description": "创伤历史地点"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供关于个体信仰体系、教育倾向、职业方向、旅行模式和潜在迫害经历的综合性解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "宫位解读",
+      "冥王星",
+      "第九宫"
+    ],
+    "importance": "high",
+    "interpretation_depth": "多层次：涵盖信仰、教育、职业、旅行、社会议题"
+  },
+  "schema_explanation": "添加interpretation_depth字段以说明此解读的多维度特性"
+}

@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "009fb859-dc5d-49be-8590-f8f2b51663c7",
+    "name": "赫尔墨斯神话与水星特质对应",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "The story continues but it already highlights key Mercurial traits: those of duplicity, deceit, ingenuity, trickery, resourcefulness."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "赫尔墨斯神话"
+    ],
+    "prerequisites": [
+      "希腊神话背景知识"
+    ],
+    "constraints": [
+      "神话解释为象征性，非字面意义"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读水星的占星意义) THEN 参考神话原型特质"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "赫尔墨斯神话故事揭示的水星特质：\n1. 出生背景：宙斯与宁芙迈亚的一夜情产物，赫拉嫉妒的对象\n2. 出生第一天/前五分钟的行为：\n   - 偷窃阿波罗的牛群\n   - 将巨大的凉鞋倒绑在牛蹄上，制造反向追踪的假象\n   - 自己穿着桃金娘枝和柽柳制成的巨大凉鞋\n3. 狡猾行为：\n   - 偷了50头小母牛\n   - 用两根木棍摩擦生火\n   - 烹煮两头最肥的牛，分成12份与奥林匹斯十二主神分享\n   - 隐藏其余牛群\n4. 面对宙斯审问：\n   - 最初否认一切\n   - 最终承认\n   - 以如此高超的口才脱身，宙斯反而被其机智逗乐\n5. 核心水星特质：\n   - 双重性\n   - 欺骗\n   - 机智\n   - 欺诈\n   - 足智多谋\n   - 谈判能力\n   - 商业能力\n6. 隐藏的牛群代表最早的绑架形式——扣押有价值资产以作为谈判筹码",
+    "variables": [
+      {
+        "name": "水星特质",
+        "type": "列表",
+        "description": "从神话中提取的性格特质集合"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "神话原型为水星的占星解读提供象征性特质参考"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "神话学",
+      "占星学",
+      "原型心理学"
+    ],
+    "importance": "high",
+    "source_section": "Mercury - Mythology"
+  },
+  "schema_explanation": "神话原型是占星学解读的重要基础"
+}

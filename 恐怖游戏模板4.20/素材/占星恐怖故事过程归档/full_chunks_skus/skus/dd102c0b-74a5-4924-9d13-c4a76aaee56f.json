@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "uuid": "dd102c0b-74a5-4924-9d13-c4a76aaee56f",
+    "name": "土星-冥王星33年周期与社会生存模式",
+    "source_ref": {
+      "chunk_id": "chunk_0050",
+      "book_index": 0,
+      "snippet": "This 33-year cycle can mark a time of paranoia and harshness..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "世俗占星",
+      "社会趋势",
+      "历史分析"
+    ],
+    "prerequisites": [
+      "分析土星与冥王星的周期性合相"
+    ],
+    "constraints": [
+      "周期影响具有宏观性"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析土星-冥王星33年周期) THEN 评估社会氛围、生存压力及重建需求"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 周期基本特征：\n   - 周期长度：33年。\n   - 社会氛围：标志着社会偏执和严酷的时期，以及收缩、硬化和拆除。\n\n2. 核心行动与主题：\n   - 通常是削减、修剪和“回归根本”的时期。\n   - 民众中的一些成员通常被迫发现生存所需的最低要求。\n   - 预示着在社会某种悲剧或毁灭的后果之后必须重新开始的时期。\n   - 与生存的教训有关，以及防御的毁灭和新防御的建立。\n\n3. 具体关联：\n   - 与铁路有关。\n   - 与印度、巴基斯坦和以色列有关（都在1948年行星合相期间独立）。\n\n4. 个人层面影响：\n   - 在个人星图中，常见无力感。\n   - 具有创造坚不可摧防御的驱动力。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Analysis",
+    "result_template": "识别社会面临的生存压力、结构性拆除与重建的需求，以及个人防御机制的形成"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "世俗占星",
+      "社会学",
+      "历史"
+    ],
+    "importance": "high",
+    "aspect_type": "Mundane"
+  },
+  "schema_explanation": "添加了aspect_type以区分个人心理相位与世俗周期"
+}

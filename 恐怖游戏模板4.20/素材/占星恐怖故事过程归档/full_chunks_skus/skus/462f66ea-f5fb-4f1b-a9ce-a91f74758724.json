@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "462f66ea-f5fb-4f1b-a9ce-a91f74758724",
+    "name": "六分相（Sextile）的定义与解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0114",
+      "book_index": 0,
+      "snippet": "Sextile aspects are less passive than trines...more useful simply because they are less passive."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "行星组合",
+      "星盘中的六分相相位"
+    ],
+    "prerequisites": [
+      "两行星相距约60度",
+      "位于相隔2个星座的位置"
+    ],
+    "constraints": [
+      "不适用于其他相位类型",
+      "容许度存在争议需灵活处理"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 两行星之间的角度约为60度（容许度3-5度内）THEN 应用六分相解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 技术规格确认：\n   - 相隔星座数：2个\n   - 分离角度：60度\n   - 建议容许度：存在争议\n     * 许多占星师允许最多5度\n     * 3度可能是更现实的最大容许度\n\n2. 元素关系识别：\n   - 六分相发生在不同但兼容的元素之间\n   - 水象六分土象（水和土彼此需要）\n   - 火象六分风象（火和风彼此需要）\n\n3. 核心解读原则：\n   - 比三分相（另一个所谓的柔和相位）更少被动性\n   - 实际上可能更有用，正是因为它们更少被动性\n   - 关键词：「coax」（哄劝/诱导）——Bil Tierney提出\n   - 每个天体可以哄劝另一个采取行动\n   - 存在某种天赋，但必须加以利用\n   - 与三分相不同：不是运气的问题，更多是机会的问题\n   - 相关天体可以高效协作\n   - 能力存在，但需要付出努力",
+    "variables": [
+      {
+        "name": "行星A",
+        "type": "天体",
+        "description": "六分相中的第一个行星"
+      },
+      {
+        "name": "行星B",
+        "type": "天体",
+        "description": "六分相中的第二个行星"
+      },
+      {
+        "name": "容许度",
+        "type": "角度",
+        "description": "允许的度数偏差，建议3-5度"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "输出六分相的解读：识别元素兼容性，强调机会而非运气，指出需要主动努力才能实现的天赋能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "相位解读",
+      "柔和相位"
+    ],
+    "importance": "medium",
+    "aspect_type": "柔和相位",
+    "key_keyword": "coax（哄劝）"
+  },
+  "schema_explanation": "添加aspect_type和key_keyword字段以标注相位类型和核心关键词，便于分类检索"
+}

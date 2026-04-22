@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01fish #pdf2game - 一本推理笔记变为AI无限推理游戏</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #E8E3D9; cursor: grab; }
+body.dragging { cursor: grabbing; }
+body.dragging .world { transition: none !important; }
+
+/* 方格纸底 */
+.world {
+    position: absolute; width: 2700px; height: 800px;
+    background: #F2EDE3;
+    background-image:
+        linear-gradient(rgba(26,51,40,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,51,40,0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    transform-origin: 0 0;
+    transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+    will-change: transform;
+}
+
+/* 卡片通用 */
+.card {
+    position: absolute; cursor: pointer;
+    transition: box-shadow 0.3s, filter 0.3s;
+}
+.card:hover { filter: brightness(1.02); box-shadow: 8px 8px 0 rgba(26,51,40,0.15) !important; }
+.card.active { z-index: 50 !important; }
+
+/* 胶带 */
+.tape { position: absolute; height: 26px; z-index: 10; pointer-events: none; }
+.tape-tl { top: -13px; left: 28px; transform: rotate(-4deg); }
+.tape-tr { top: -13px; right: 28px; transform: rotate(3deg); }
+.tape-bl { bottom: -13px; left: 36px; transform: rotate(3deg); }
+.tape-br { bottom: -13px; right: 28px; transform: rotate(-2deg); }
+.tape-w80 { width: 80px; } .tape-w100 { width: 100px; }
+.tape-red { background: rgba(196,69,54,0.13); }
+.tape-green { background: rgba(26,51,40,0.09); }
+
+/* 便签 */
+.sticky {
+    position: absolute; padding: 10px 14px; font-family: 'Caveat', cursive; font-size: 16px;
+    line-height: 1.4; z-index: 10; box-shadow: 2px 2px 5px rgba(0,0,0,0.07); pointer-events: none;
+}
+.sticky-y { background: #FFF8DC; color: #1A3328; }
+.sticky-p { background: #FFE4E1; color: #C44536; }
+.sticky-g { background: #E8EDEA; color: #1A3328; }
+
+/* 连线 */
+.connector { position: absolute; pointer-events: none; z-index: 5; }
+.connector path { fill: none; stroke: #1A3328; stroke-width: 2; stroke-dasharray: 8 6; opacity: 0.2; }
+
+/* === c1: 标题卡（墨绿底） === */
+.c1 { left:60px;top:220px;width:500px;height:460px;background:#1A3328;padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-1.2deg);box-shadow:6px 6px 0 rgba(26,51,40,0.15);z-index:10; }
+.c1 .logo { font-family:'Caveat',cursive;font-size:22px;color:#7A8C80;margin-bottom:20px; }
+.c1 h1 { font-size:44px;color:#F2EDE3;line-height:1.35;font-weight:900;margin-bottom:16px; }
+.c1 h1 em { font-style:normal;display:inline-block;background:#C44536;padding:2px 10px;transform:rotate(-1deg); }
+.c1 .sub { font-family:'Caveat',cursive;font-size:22px;color:#7A8C80; }
+
+/* === c2: 三步法（墨绿底+ticket） === */
+.c2 { left:620px;top:40px;width:460px;height:460px;background:#1A3328;padding:40px;display:flex;flex-direction:column;justify-content:center;transform:rotate(0.7deg);box-shadow:5px 5px 0 rgba(26,51,40,0.2);z-index:10; }
+.c2 h2 { font-family:'Caveat',cursive;font-size:34px;color:#F2EDE3;font-weight:700;margin-bottom:24px; }
+.c2 .ticket { background:white;padding:16px 20px;margin-bottom:12px;border-left:5px solid #C44536;display:flex;align-items:flex-start;gap:14px; }
+.c2 .ticket:nth-child(odd) { transform:rotate(-0.3deg); }
+.c2 .ticket:nth-child(even) { transform:rotate(0.4deg); }
+.c2 .tnum { font-family:'Caveat',cursive;font-size:30px;font-weight:700;color:#C44536;min-width:28px;line-height:1; }
+.c2 .tbody h3 { font-size:17px;color:#1A3328;font-weight:700;margin-bottom:2px; }
+.c2 .tbody p { font-size:12px;color:#7A8C80;line-height:1.4; }
+.c2 .foot { text-align:center;color:#7A8C80;font-size:14px;margin-top:12px; }
+
+/* === c3: 谎言系统（白底+小票） === */
+.c3 { left:1140px;top:250px;width:400px;height:440px;background:white;padding:36px;display:flex;flex-direction:column;justify-content:center;transform:rotate(0.5deg);border:2px solid #1A3328;box-shadow:5px 5px 0 rgba(26,51,40,0.1);z-index:10; }
+.c3 h2 { font-size:26px;color:#1A3328;font-weight:900;margin-bottom:20px; }
+.c3 .receipt { background:#F2EDE3;padding:18px;border:1px dashed rgba(26,51,40,0.3);font-family:monospace; }
+.c3 .rrow { display:flex;justify-content:space-between;padding:7px 0;font-size:14px;color:#333;border-bottom:1px dotted rgba(26,51,40,0.15); }
+.c3 .rrow .v { font-weight:700;color:#1A3328; } .c3 .rrow .v.r { color:#C44536; }
+.c3 .rtotal { display:flex;justify-content:space-between;padding:10px 0 0;font-size:16px;font-weight:800;color:#C44536; }
+.c3 .fnote { margin-top:14px;font-family:'Caveat',cursive;font-size:17px;color:#7A8C80;text-align:center;transform:rotate(-1deg); }
+
+/* === c4: 上瘾引擎（白底+要点） === */
+.c4 { left:1600px;top:30px;width:440px;height:440px;background:white;padding:36px;display:flex;flex-direction:column;justify-content:center;transform:rotate(-0.5deg);border:2px solid #1A3328;box-shadow:5px 5px 0 rgba(26,51,40,0.1);z-index:10; }
+.c4 h2 { font-size:26px;color:#1A3328;font-weight:900;margin-bottom:20px; }
+.c4 .pt { display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;font-size:15px;color:#333;line-height:1.6; }
+.c4 .pt .icon { font-size:20px;flex-shrink:0; }
+.c4 .pt .arrow { color:#C44536;font-weight:700; }
+.c4 .punchline { margin-top:16px;padding:14px;background:#1A3328;color:#F2EDE3;border-radius:3px;font-size:17px;font-weight:700;text-align:center;transform:rotate(0.5deg); }
+
+/* === c5: 结尾CTA（墨绿底+信息） === */
+.c5 { left:2100px;top:230px;width:420px;height:420px;background:#1A3328;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(0.5deg);box-shadow:5px 5px 0 rgba(26,51,40,0.2);z-index:10; }
+.c5 .fish { font-size:44px;margin-bottom:8px; }
+.c5 .brand { font-family:'Caveat',cursive;font-size:34px;color:#F2EDE3;font-weight:700;margin-bottom:10px; }
+.c5 .msg { font-size:16px;color:#F2EDE3;line-height:1.8;margin-bottom:10px;font-weight:500; }
+.c5 .flow { font-family:'Caveat',cursive;font-size:22px;color:#C44536;margin-bottom:14px; }
+.c5 .cta { display:inline-block;background:#C44536;color:white;padding:10px 28px;font-size:15px;font-weight:700;border-radius:3px;transform:rotate(-1deg);box-shadow:3px 3px 0 rgba(0,0,0,0.12); }
+.c5 .note { font-size:13px;color:#7A8C80;margin-top:10px; }
+
+/* === 导航栏 === */
+.nav-bar {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 300;
+    background: rgba(26,51,40,0.9); padding: 8px 16px; border-radius: 28px;
+    backdrop-filter: blur(12px);
+}
+.nav-dot {
+    width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(242,237,227,0.3);
+    background: transparent; color: #F2EDE3; font-family: 'Caveat', cursive;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+}
+.nav-dot:hover { border-color: #F2EDE3; background: rgba(242,237,227,0.1); }
+.nav-dot.active { background: #C44536; border-color: #C44536; }
+.nav-overview {
+    width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(242,237,227,0.3);
+    background: transparent; color: #F2EDE3; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s; margin-right: 8px;
+}
+.nav-overview:hover { border-color: #F2EDE3; }
+.nav-overview.active { background: rgba(242,237,227,0.15); border-color: #F2EDE3; }
+
+/* === 摄像头（可拖拽） === */
+.webcam-wrap {
+    position: fixed; bottom: 80px; right: 32px; width: 160px; height: 160px;
+    border-radius: 50%; overflow: hidden; border: 3px solid #1A3328;
+    box-shadow: 4px 4px 0 rgba(26,51,40,0.15); z-index: 200; background: #1A3328; transform: rotate(-2deg);
+    cursor: grab; user-select: none;
+}
+.webcam-wrap.dragging { cursor: grabbing; }
+.webcam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.webcam-wrap.off { display: none; }
+
+/* === 工具栏（左下角） === */
+.toolbar {
+    position: fixed; bottom: 24px; left: 24px;
+    display: flex; gap: 6px; z-index: 300;
+    background: rgba(255,255,255,0.95); padding: 6px 10px; border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1); border: 1px solid rgba(26,51,40,0.1);
+}
+.tb-btn {
+    width: 44px; height: 44px; border-radius: 10px; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    background: transparent; transition: all 0.2s;
+}
+.tb-btn:hover { background: rgba(26,51,40,0.06); }
+.tb-btn.active { background: #1A3328; color: white; }
+.tb-rec {
+    background: #C44536 !important; color: white; font-size: 14px; font-weight: 700;
+    width: auto; padding: 0 18px; gap: 6px; border-radius: 22px;
+}
+.tb-rec:hover { background: #a33828 !important; }
+.tb-rec .dot { width: 10px; height: 10px; border-radius: 50%; background: white; }
+
+/* === 录制状态：隐藏所有 UI，只留内容 === */
+body.recording .hint,
+body.recording .cam-toggle,
+body.recording .toolbar,
+body.recording .nav-bar,
+body.recording .page-num { display: none !important; }
+
+.rec-indicator {
+    position: fixed; top: 20px; left: 20px; z-index: 400;
+    display: none; align-items: center; gap: 8px;
+    background: rgba(196,69,54,0.9); color: white;
+    padding: 8px 18px; border-radius: 24px; font-size: 14px; font-weight: 700;
+    cursor: pointer; backdrop-filter: blur(8px);
+    animation: rec-pulse 1.5s ease-in-out infinite;
+}
+.rec-indicator .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: white; }
+body.recording .rec-indicator { display: flex; }
+@keyframes rec-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+.rec-timer { font-family: 'Caveat', cursive; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+/* 页码 / 提示 */
+.page-num { position: fixed; top: 20px; right: 28px; font-family: 'Caveat', cursive; font-size: 22px; color: #7A8C80; z-index: 300; }
+.hint { position: fixed; top: 20px; left: 28px; font-size: 13px; color: #7A8C80; z-index: 300; transition: opacity 0.5s; }
+.hint.hide { opacity: 0; pointer-events: none; }
+.cam-toggle {
+    position: fixed; bottom: 80px; right: 200px;
+    background: rgba(26,51,40,0.85); color: #F2EDE3; border: none;
+    padding: 8px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; z-index: 200;
+}
+.cam-toggle:hover { background: #1A3328; }
+.cam-toggle.on { background: #C44536; }
+
+/* === 设置面板 === */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 500; display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+}
+.modal-overlay.show { display: flex; }
+.modal {
+    background: white; border-radius: 16px; padding: 32px;
+    width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    position: relative;
+}
+.modal h2 { font-size: 24px; font-weight: 900; color: #1A3328; margin-bottom: 24px; }
+.modal .close-btn {
+    position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+    border-radius: 50%; border: none; background: #f0f0f0; cursor: pointer;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+}
+.modal .close-btn:hover { background: #e0e0e0; }
+.modal .section-label { font-size: 13px; color: #999; margin-bottom: 12px; }
+.modal .start-rec-btn {
+    width: 100%; padding: 14px; border-radius: 12px; border: none;
+    background: #C44536; color: white; font-size: 16px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.modal .start-rec-btn:hover { background: #a33828; }
+.modal .info-box {
+    background: #f8f8f8; border-radius: 10px; padding: 14px 16px;
+    margin-bottom: 20px; font-size: 13px; color: #666; line-height: 1.6;
+}
+.modal .info-box strong { color: #1A3328; }
+
+/* === 美颜面板 === */
+.beauty-panel {
+    position: fixed; bottom: 80px; left: 24px;
+    background: rgba(255,255,255,0.97); border-radius: 14px;
+    padding: 16px 20px; z-index: 350; width: 220px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12); border: 1px solid rgba(26,51,40,0.1);
+    display: none;
+}
+.beauty-panel.show { display: block; }
+.bp-title { font-size: 14px; font-weight: 700; color: #1A3328; margin-bottom: 12px; }
+.bp-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.bp-row:last-child { margin-bottom: 0; }
+.bp-label { font-size: 12px; color: #666; min-width: 32px; }
+.bp-row input[type=range] { flex: 1; accent-color: #1A3328; }
+body.recording .beauty-panel { display: none !important; }
+
+/* === 网站演示层（iframe 预加载） === */
+.web-layer {
+    position: fixed; inset: 0; z-index: 100;
+    display: none; flex-direction: column;
+    background: #E8E3D9;
+}
+.web-layer.show { display: flex; }
+.web-bar {
+    height: 40px; background: rgba(26,51,40,0.95); display: flex; align-items: center;
+    padding: 0 12px; gap: 8px; flex-shrink: 0;
+}
+body.recording .web-bar { display: none; }
+.web-bar-url {
+    flex: 1; font-size: 13px; color: #F2EDE3; font-family: monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.web-bar-btn {
+    background: none; border: 1px solid rgba(242,237,227,0.3); color: #F2EDE3;
+    border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+}
+.web-bar-btn:hover { background: rgba(242,237,227,0.1); }
+.web-frames { position: relative; flex: 1; }
+.web-frames iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: white;
+    display: none;
+}
+.web-frames iframe.active { display: block; }
+
+/* 网站管理弹窗 */
+.web-modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 500; display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+}
+.web-modal-overlay.show { display: flex; }
+.web-modal {
+    background: white; border-radius: 16px; padding: 32px;
+    width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    position: relative; max-height: 80vh; display: flex; flex-direction: column;
+}
+.web-modal h2 { font-size: 24px; font-weight: 900; color: #1A3328; margin-bottom: 20px; }
+.web-modal .close-btn {
+    position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+    border-radius: 50%; border: none; background: #f0f0f0; cursor: pointer;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+}
+.web-modal .close-btn:hover { background: #e0e0e0; }
+.web-url-input-row {
+    display: flex; gap: 8px; margin-bottom: 16px;
+}
+.web-url-input {
+    flex: 1; padding: 10px 14px; border: 2px solid #ddd; border-radius: 10px;
+    font-size: 14px; outline: none;
+}
+.web-url-input:focus { border-color: #1A3328; }
+.web-url-add-btn {
+    padding: 10px 20px; border-radius: 10px; border: none;
+    background: #1A3328; color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+}
+.web-url-add-btn:hover { background: #2a4a3a; }
+.web-url-list {
+    flex: 1; overflow-y: auto; min-height: 60px;
+}
+.web-url-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border-radius: 8px; margin-bottom: 6px; background: #f8f8f8;
+}
+.web-url-item:hover { background: #f0f0f0; }
+.web-url-item .idx {
+    width: 24px; height: 24px; border-radius: 50%; background: #1A3328; color: white;
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.web-url-item .url-text {
+    flex: 1; font-size: 13px; color: #333; word-break: break-all;
+}
+.web-url-item .go-btn {
+    padding: 4px 12px; border-radius: 6px; border: 1px solid #1A3328;
+    background: white; color: #1A3328; font-size: 12px; cursor: pointer;
+}
+.web-url-item .go-btn:hover { background: #1A3328; color: white; }
+.web-url-item .del-btn {
+    padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd;
+    background: white; color: #999; font-size: 12px; cursor: pointer;
+}
+.web-url-item .del-btn:hover { background: #C44536; color: white; border-color: #C44536; }
+.web-url-empty {
+    text-align: center; color: #999; font-size: 13px; padding: 24px 0;
+}
+
+/* 导航栏网站分隔 + 网站导航点 */
+.nav-web-sep {
+    width: 1px; height: 20px; background: rgba(242,237,227,0.2);
+    margin: 6px 4px; display: none;
+}
+.nav-web-sep.show { display: block; }
+.nav-dot-web {
+    width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(242,237,227,0.3);
+    background: transparent; color: #F2EDE3; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+}
+.nav-dot-web:hover { border-color: #F2EDE3; background: rgba(242,237,227,0.1); }
+.nav-dot-web.active { background: #C44536; border-color: #C44536; }
+
+/* === 实时字幕 === */
+.subtitle-bar {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+    z-index: 250; pointer-events: none;
+    max-width: 70vw; text-align: center;
+    display: none;
+}
+.subtitle-bar.show { display: block; }
+.subtitle-text {
+    display: inline-block; background: rgba(0,0,0,0.7); color: white;
+    padding: 10px 24px; border-radius: 8px; font-size: 22px; font-weight: 600;
+    line-height: 1.6; backdrop-filter: blur(4px);
+    max-width: 100%; word-break: break-word;
+}
+.subtitle-text:empty { display: none; }
+    </style>
+</head>
+<body>
+    <div class="page-num" id="pageNum">全景</div>
+    <div class="hint" id="hint">点击卡片放大 · ← → 翻页 · ESC 回全景</div>
+
+    <!-- 摄像头 -->
+    <div class="webcam-wrap off" id="webcam"><video id="camVideo" autoplay playsinline muted></video></div>
+    <button class="cam-toggle" id="camBtn">📷</button>
+
+    <!-- 录制指示器 -->
+    <div class="rec-indicator" id="recIndicator" title="点击停止录制">
+        <div class="rec-dot"></div>
+        <span>REC</span>
+        <span class="rec-timer" id="recTimer">00:00</span>
+    </div>
+
+    <!-- 实时字幕 -->
+    <div class="subtitle-bar" id="subtitleBar">
+        <span class="subtitle-text" id="subtitleText"></span>
+    </div>
+
+    <!-- 网站演示层（iframe 预加载） -->
+    <div class="web-layer" id="webLayer">
+        <div class="web-bar">
+            <span class="web-bar-url" id="webBarUrl">—</span>
+            <button class="web-bar-btn" id="webBarBack" title="返回画布">✕ 退出</button>
+        </div>
+        <div class="web-frames" id="webFrames">
+            <!-- 预加载的 iframe 由 JS 动态生成 -->
+        </div>
+    </div>
+
+    <!-- 网站管理弹窗 -->
+    <div class="web-modal-overlay" id="webModal">
+        <div class="web-modal">
+            <button class="close-btn" id="closeWebModal">&times;</button>
+            <h2>网站演示</h2>
+            <div class="web-url-input-row">
+                <input class="web-url-input" id="webUrlInput" type="url" placeholder="输入网址，如 https://example.com">
+                <button class="web-url-add-btn" id="webUrlAddBtn">添加</button>
+            </div>
+            <div class="web-url-list" id="webUrlList">
+                <div class="web-url-empty">还没有添加网站</div>
+            </div>
+            <button id="webPreloadBtn" style="width:100%;margin-top:12px;padding:12px;border-radius:10px;border:2px solid #1A3328;background:white;color:#1A3328;font-size:14px;font-weight:700;cursor:pointer;">🚀 预加载全部（新标签页打开）</button>
+        </div>
+    </div>
+
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <button class="tb-btn" id="btnTeleprompter" title="提词器">📋</button>
+        <button class="tb-btn" id="btnCamToggle" title="摄像头开关">📷</button>
+        <button class="tb-btn" id="btnBeauty" title="美颜">✨</button>
+        <button class="tb-btn" id="btnSubtitle" title="实时字幕">💬</button>
+        <button class="tb-btn" id="btnWebsite" title="网站演示">🌐</button>
+        <button class="tb-btn tb-rec" id="btnRecord" title="开始录制">
+            <div class="dot"></div>
+            <span>录制</span>
+        </button>
+    </div>
+
+    <!-- 美颜面板 -->
+    <div class="beauty-panel" id="beautyPanel">
+        <div class="bp-title">美颜</div>
+        <div class="bp-row"><span class="bp-label">美白</span><input type="range" min="0" max="100" value="25" id="sliderWhiten"></div>
+        <div class="bp-row"><span class="bp-label">瘦脸</span><input type="range" min="0" max="100" value="12" id="sliderSlim"></div>
+        <div class="bp-row"><span class="bp-label">美牙</span><input type="range" min="0" max="100" value="20" id="sliderTeeth"></div>
+        <div class="bp-row"><span class="bp-label">磨皮</span><input type="range" min="0" max="100" value="10" id="sliderSmooth"></div>
+    </div>
+
+    <!-- 录制确认面板（16:9 固定） -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <button class="close-btn" id="closeSettings">&times;</button>
+            <h2>开始录制</h2>
+            <div class="info-box">
+                <strong>屏幕录制</strong><br>
+                点击开始后选择要录制的屏幕。切换标签页、操作网站都会被录进去。<br>
+                注意：提词器画中画窗口也会被录入，建议拖到屏幕外或录制前关闭。录完自动下载 MP4。
+            </div>
+            <button class="start-rec-btn" id="startRecBtn">
+                <div style="width:10px;height:10px;border-radius:50%;background:white;"></div>
+                开始录制
+            </button>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav-bar">
+        <button class="nav-overview active" id="navOverview" title="全景">⊞</button>
+        <button class="nav-dot" data-idx="0">1</button>
+        <button class="nav-dot" data-idx="1">2</button>
+        <button class="nav-dot" data-idx="2">3</button>
+        <button class="nav-dot" data-idx="3">4</button>
+        <button class="nav-dot" data-idx="4">5</button>
+        <div class="nav-web-sep" id="navWebSep"></div>
+        <!-- 动态网站导航点由 JS 插入此处 -->
+    </div>
+
+    <!-- 画布 -->
+    <div class="world" id="world">
+        <!-- 连接线（5卡片间4条，锯齿走向） -->
+        <div class="connector" style="left:555px;top:280px;"><svg width="70" height="180"><path d="M10,170 C25,90 45,90 60,10"/></svg></div>
+        <div class="connector" style="left:1075px;top:270px;"><svg width="70" height="200"><path d="M10,10 C25,80 45,120 60,190"/></svg></div>
+        <div class="connector" style="left:1535px;top:260px;"><svg width="70" height="210"><path d="M10,200 C25,100 45,110 60,10"/></svg></div>
+        <div class="connector" style="left:2035px;top:250px;"><svg width="70" height="200"><path d="M10,10 C25,80 45,120 60,190"/></svg></div>
+
+        <!-- ========== 5 张卡片 ========== -->
+
+        <!-- c1: 标题卡 — hook 引出主题 -->
+        <div class="card c1" data-idx="0">
+            <div class="tape tape-tl tape-w100 tape-green"></div>
+            <div class="tape tape-tr tape-w80 tape-red"></div>
+            <div class="logo">01fish · #pdf2game</div>
+            <h1>一本推理笔记<br>变成AI无限<br><em>推理游戏</em></h1>
+            <div class="sub">821条诡计 · 9大分类 · 24张技能卡</div>
+            <div class="sticky sticky-y" style="bottom:-18px;right:-8px;transform:rotate(4deg);font-size:15px;">江户川乱步 →</div>
+        </div>
+
+        <!-- c2: 三步法 — 怎么做的 -->
+        <div class="card c2" data-idx="1">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div>
+            <h2>三步做出推理游戏</h2>
+            <div class="ticket"><span class="tnum">1</span><div class="tbody"><h3>PDF → Skills</h3><p>821条诡计拆成24张结构化技能卡</p></div></div>
+            <div class="ticket"><span class="tnum">2</span><div class="tbody"><h3>设计游戏框架</h3><p>谎言体系 + 红鲱鱼 + 上帝视角Schema</p></div></div>
+            <div class="ticket"><span class="tnum">3</span><div class="tbody"><h3>AI 写代码</h3><p>Claude Code 一天跑出可玩Demo</p></div></div>
+            <div class="foot" style="color:#7A8C80;">不用会编程 · 会说需求就行</div>
+            <div class="sticky sticky-y" style="bottom:-16px;right:-6px;font-size:13px;transform:rotate(3deg);">一天出Demo!</div>
+        </div>
+
+        <!-- c3: 谎言系统 — 核心设计亮点 -->
+        <div class="card c3" data-idx="2">
+            <div class="tape tape-tl tape-w80 tape-red"></div>
+            <h2>谎言系统 🧾</h2>
+            <div class="receipt">
+                <div class="rrow"><span>隐藏犯罪</span><span class="v r">凶手核心谎言</span></div>
+                <div class="rrow"><span>包庇他人</span><span class="v">制造干扰</span></div>
+                <div class="rrow"><span>不想惹麻烦</span><span class="v">轻度混淆</span></div>
+                <div class="rrow"><span>记忆偏差</span><span class="v">增加不确定性</span></div>
+                <div class="rtotal"><span>3次质疑机会</span><span>说谎≠凶手</span></div>
+            </div>
+            <div class="fnote">凶手一定说谎，但说谎的不一定是凶手</div>
+            <div class="sticky sticky-g" style="bottom:-12px;right:-6px;font-size:13px;transform:rotate(3deg);">每步都得选!</div>
+        </div>
+
+        <!-- c4: 上瘾引擎 — 为什么玩不完 -->
+        <div class="card c4" data-idx="3">
+            <div class="tape tape-tl tape-w100 tape-green"></div>
+            <div class="tape tape-br tape-w80 tape-red"></div>
+            <h2>为什么玩不完</h2>
+            <div class="pt"><span class="icon">🎲</span><span>821条诡计随机组合 <span class="arrow">→</span> 每局案件不同</span></div>
+            <div class="pt"><span class="icon">🔄</span><span>Roguelike侦探状态 <span class="arrow">→</span> 同案不同体验</span></div>
+            <div class="pt"><span class="icon">🛡</span><span>双路径AI降级 <span class="arrow">→</span> 稳定不崩溃</span></div>
+            <div class="punchline">知识 × 设计 × AI = 无限游戏</div>
+            <div class="sticky sticky-y" style="bottom:-14px;right:-6px;font-size:12px;transform:rotate(3deg);">每局不同!</div>
+        </div>
+
+        <!-- c5: 结尾CTA — 你也能做 -->
+        <div class="card c5" data-idx="4">
+            <div class="tape tape-tl tape-w80" style="background:rgba(242,237,227,0.08);"></div>
+            <div class="tape tape-br tape-w80 tape-red"></div>
+            <div class="fish">🐟</div>
+            <div class="brand">01fish</div>
+            <div class="msg">你手边有本书、有份资料<br>也能变成产品</div>
+            <div class="flow">PDF → Skills → App</div>
+            <div class="cta">关注 01fish</div>
+            <div class="note">链接在评论区 · 下期拆你的PDF</div>
+        </div>
+    </div>
+
+    <script>
+// ========================
+// 提词器脚本
+// ========================
+const DEFAULT_SCRIPTS = [
+    `江户川乱步，70年前写了821条推理诡计。我用AI把它变成了一个永远玩不完的推理游戏。直接给你看。\n\n[切到网站演示]`,
+    `怎么做的？三步。PDF变Skills，把书的知识结构化。设计游戏框架——谎言体系加红鲱鱼。交给AI写代码，一天出Demo。不用会编程。\n\n[节奏清晰]`,
+    `最有意思的是谎言系统。凶手会说谎，但包庇朋友的、不想惹麻烦的也会说谎。3次质疑机会，从矛盾里找真相。每步都得选。\n\n[稍慢]`,
+    `821条诡计随机组合，每局案件不同。加上Roguelike侦探状态，同案件不同体验。知识乘设计乘AI，等于无限游戏。\n\n[轻快]`,
+    `你手边有本书、有份资料，也能变成产品。PDF到Skills到App，链接在评论区。关注01fish，下期拆你的PDF。\n\n[看镜头，干脆收]`
+];
+// 从 localStorage 恢复，没有则用默认值
+const SCRIPTS = JSON.parse(localStorage.getItem('scripts') || 'null') || [...DEFAULT_SCRIPTS];
+
+// ========================
+// 画布导航
+// ========================
+const world = document.getElementById('world');
+const cards = document.querySelectorAll('.card');
+const dots = document.querySelectorAll('.nav-dot');
+const navOverview = document.getElementById('navOverview');
+const pageNum = document.getElementById('pageNum');
+const hint = document.getElementById('hint');
+
+let currentIdx = -1;
+
+// 全景开场脚本
+const DEFAULT_OVERVIEW = `你有没有想过，一本书也能变成一个产品？今天拆一个真实案例，而且你也能做。\n\n[看镜头，点卡片1]`;
+// 版本号：改脚本默认值后 +1，强制刷新缓存
+const SCRIPT_VERSION = 2;
+const _savedVer = parseInt(localStorage.getItem('scriptVersion') || '0');
+if (_savedVer < SCRIPT_VERSION) {
+    localStorage.removeItem('overviewScript');
+    localStorage.removeItem('scripts');
+    localStorage.removeItem('webScripts');
+    localStorage.setItem('scriptVersion', String(SCRIPT_VERSION));
+}
+let OVERVIEW_SCRIPT = localStorage.getItem('overviewScript') || DEFAULT_OVERVIEW;
+
+// 网站演示脚本（与 WEB_URLS 一一对应）
+const DEFAULT_WEB_SCRIPTS = [
+    `这就是那个游戏，全程AI做的。每次打开案件都不一样。\n\n[点开始游戏]\n\n5个场景只能搜3个，3次质疑机会，嫌疑人会说谎。每步都得选，这就是上瘾的原因。\n\n[演示点一下，展示界面]`,
+    `这是把PDF变成Skills的工具。上传一本书，AI自动拆解成结构化技能卡。刚才那个游戏的821条诡计就是这么来的。\n\n[展示界面]\n\n接下来看看怎么一步步做出来的。\n\n[切回画布，卡片2]`
+];
+const WEB_SCRIPTS = JSON.parse(localStorage.getItem('webScripts') || 'null') || [...DEFAULT_WEB_SCRIPTS];
+
+// 网站演示状态（提前声明避免 TDZ）
+let webMode = false;
+let currentWebIdx = -1;
+const WEB_URLS = JSON.parse(localStorage.getItem('webUrls') || '[]');
+const webLayer = document.getElementById('webLayer');
+const webFrames = document.getElementById('webFrames');
+const webBarUrl = document.getElementById('webBarUrl');
+const webModal = document.getElementById('webModal');
+const webUrlInput = document.getElementById('webUrlInput');
+const webUrlList = document.getElementById('webUrlList');
+const navWebSep = document.getElementById('navWebSep');
+const navBar = document.querySelector('.nav-bar');
+
+// 提前声明（避免 TDZ 错误）
+let prompterWin = null;
+let prompterDoc = null;
+let prompterScrolling = false;
+let prompterScrollTimer = null;
+
+const vw = window.innerWidth, vh = window.innerHeight;
+const worldW = 2600, worldH = 760;
+const overviewScale = Math.min(vw / worldW, vh / worldH) * 0.92;
+const overviewX = (vw - worldW * overviewScale) / 2;
+const overviewY = (vh - worldH * overviewScale) / 2;
+
+let worldTx = overviewX, worldTy = overviewY, worldScale = overviewScale;
+
+function setWorldTransform(tx, ty, s, animate) {
+    worldTx = tx; worldTy = ty; worldScale = s;
+    if (animate) world.style.transition = 'transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1)';
+    world.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+}
+
+function goOverview() {
+    if (webMode) exitWebMode(true);
+    currentIdx = -1;
+    setWorldTransform(overviewX, overviewY, overviewScale, true);
+    cards.forEach(c => c.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    clearWebNavActive();
+    navOverview.classList.add('active');
+    pageNum.textContent = '全景';
+    updateTeleprompter();
+}
+
+function goCard(idx) {
+    if (idx < 0 || idx >= cards.length) return;
+    if (webMode) exitWebMode(true);
+    currentIdx = idx;
+    const card = cards[idx];
+    const cl = parseFloat(card.style.left || card.offsetLeft);
+    const ct = parseFloat(card.style.top || card.offsetTop);
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    const scale = Math.min(vw * 0.55 / cw, vh * 0.55 / ch);
+    const tx = vw / 2 - (cl + cw / 2) * scale;
+    const ty = vh / 2 - (ct + ch / 2) * scale;
+    setWorldTransform(tx, ty, scale, true);
+    cards.forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    dots.forEach(d => d.classList.remove('active'));
+    clearWebNavActive();
+    dots[idx].classList.add('active');
+    navOverview.classList.remove('active');
+    pageNum.textContent = (idx + 1) + ' / ' + cards.length;
+    updateTeleprompter();
+}
+
+cards.forEach(card => {
+    card.addEventListener('click', () => {
+        const idx = parseInt(card.dataset.idx);
+        currentIdx === idx ? goOverview() : goCard(idx);
+    });
+});
+dots.forEach(dot => dot.addEventListener('click', () => goCard(parseInt(dot.dataset.idx))));
+navOverview.addEventListener('click', goOverview);
+
+goOverview();
+
+// 导航流: 全景 → c1 → 🌐网站1 → 🌐网站2 → c2 → c3 → c4 → c5 → 全景
+const WEB_INSERT_AFTER = 0; // 网站演示插在卡片0之后
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { goOverview(); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (webMode) {
+            // 网站模式：下一个网站，或回卡片流（接 WEB_INSERT_AFTER+1）
+            if (currentWebIdx < WEB_URLS.length - 1) goWebsite(currentWebIdx + 1);
+            else goCard(WEB_INSERT_AFTER + 1);
+        } else if (currentIdx === WEB_INSERT_AFTER && WEB_URLS.length > 0) {
+            // 卡片1 → 进网站演示
+            goWebsite(0);
+        } else {
+            currentIdx < cards.length - 1 ? goCard(currentIdx + 1) : goOverview();
+        }
+    }
+    if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (webMode) {
+            // 网站模式向左：上一个网站，或回卡片1
+            if (currentWebIdx > 0) goWebsite(currentWebIdx - 1);
+            else goCard(WEB_INSERT_AFTER);
+        } else if (currentIdx === WEB_INSERT_AFTER + 1 && WEB_URLS.length > 0) {
+            // 卡片2 向左 → 回最后一个网站
+            goWebsite(WEB_URLS.length - 1);
+        } else {
+            currentIdx > 0 ? goCard(currentIdx - 1) : currentIdx === 0 ? goOverview() : goCard(cards.length - 1);
+        }
+    }
+});
+
+setTimeout(() => hint.classList.add('hide'), 5000);
+
+// ========================
+// 画布拖拽
+// ========================
+let isDragging = false, dragStartX, dragStartY, dragStartTx, dragStartTy;
+let dragMoved = false;
+
+document.addEventListener('mousedown', e => {
+    if (e.target.closest('.card, .toolbar, .nav-bar, .nav-dot, .nav-overview, .modal-overlay, .web-modal-overlay, .beauty-panel, .webcam-wrap, .cam-toggle, .rec-indicator, .web-layer, button')) return;
+    isDragging = true;
+    dragMoved = false;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragStartTx = worldTx;
+    dragStartTy = worldTy;
+    document.body.classList.add('dragging');
+    e.preventDefault();
+});
+
+document.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+    worldTx = dragStartTx + dx;
+    worldTy = dragStartTy + dy;
+    world.style.transform = `translate(${worldTx}px, ${worldTy}px) scale(${worldScale})`;
+});
+
+document.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    document.body.classList.remove('dragging');
+});
+
+// ========================
+// 摄像头
+// ========================
+const webcam = document.getElementById('webcam');
+const camVideo = document.getElementById('camVideo');
+const camBtn = document.getElementById('camBtn');
+const btnCamToggle = document.getElementById('btnCamToggle');
+let camOn = false;
+
+async function startCam() {
+    try {
+        camVideo.srcObject = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        camOn = true; camBtn.classList.add('on'); camBtn.textContent = '📷 ON';
+        btnCamToggle.classList.add('active');
+        webcam.classList.remove('off');
+    } catch(e) { webcam.classList.add('off'); }
+}
+function stopCam() {
+    if (camVideo.srcObject) camVideo.srcObject.getTracks().forEach(t => t.stop());
+    camOn = false; camBtn.classList.remove('on'); camBtn.textContent = '📷';
+    btnCamToggle.classList.remove('active');
+    webcam.classList.add('off');
+}
+camBtn.addEventListener('click', () => camOn ? stopCam() : startCam());
+btnCamToggle.addEventListener('click', () => camOn ? stopCam() : startCam());
+
+startCam();
+
+// 摄像头拖拽
+(function initWebcamDrag() {
+    let dragging = false, offsetX, offsetY;
+    webcam.addEventListener('mousedown', e => {
+        dragging = true;
+        const rect = webcam.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        webcam.classList.add('dragging');
+        e.preventDefault();
+        e.stopPropagation();
+    });
+    document.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        webcam.style.left = (e.clientX - offsetX) + 'px';
+        webcam.style.top = (e.clientY - offsetY) + 'px';
+        webcam.style.right = 'auto';
+        webcam.style.bottom = 'auto';
+    });
+    document.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        webcam.classList.remove('dragging');
+    });
+})();
+
+// ========================
+// 提词器（Document PiP + 降级弹窗）
+// ========================
+const TELEPROMPTER_CSS = `
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; }
+    body { font-family:-apple-system,sans-serif; background:rgba(250,250,250,0.96); color:#333; display:flex; flex-direction:column; }
+    .header { padding:10px 16px; background:white; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between; }
+    .header h2 { font-size:14px; color:#333; display:flex; align-items:center; gap:6px; }
+    .page-nav { display:flex; align-items:center; gap:6px; }
+    .page-label { font-size:13px; font-weight:700; color:#1A3328; min-width:80px; text-align:center; }
+    .nav-btn { width:28px; height:28px; border-radius:50%; border:1.5px solid #ccc; background:white; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
+    .nav-btn:hover { background:#1A3328; color:white; border-color:#1A3328; }
+    .controls { padding:8px 16px; background:white; border-bottom:1px solid #eee; }
+    .ctrl-row { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+    .ctrl-row:last-child { margin-bottom:0; }
+    .ctrl-label { font-size:12px; color:#666; min-width:50px; }
+    .ctrl-row input[type=range] { flex:1; accent-color:#1A3328; }
+    .play-btn { width:28px; height:28px; border-radius:50%; border:2px solid #1A3328; background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:11px; }
+    .play-btn:hover { background:#1A3328; color:white; }
+    .mode-row { display:flex; align-items:center; gap:8px; padding:6px 16px; background:#f8f8f8; border-bottom:1px solid #eee; }
+    .mode-btn { padding:4px 10px; border-radius:6px; border:1px solid #ddd; background:white; font-size:11px; cursor:pointer; }
+    .mode-btn:hover { background:#eee; }
+    .mode-btn.active { background:#1A3328; color:white; border-color:#1A3328; }
+    .mode-hint { font-size:11px; color:#999; }
+    .script-area { padding:16px; flex:1; overflow-y:auto; }
+    .script-text { font-size:20px; line-height:2.0; color:#222; white-space:pre-wrap; font-weight:500; outline:none; }
+    .script-text .cue { color:#999; font-size:14px; font-weight:400; }
+    .script-text.editing { background:rgba(26,51,40,0.03); border-radius:8px; padding:8px; border:1.5px dashed rgba(26,51,40,0.2); }
+    .note { padding:6px 16px; font-size:11px; color:#999; border-top:1px solid #eee; text-align:center; }
+`;
+
+const TELEPROMPTER_HTML = `
+    <div class="header">
+        <h2>📋 提词器</h2>
+        <div class="page-nav">
+            <button class="nav-btn" id="pPrev">◀</button>
+            <span class="page-label" id="pLabel">全景</span>
+            <button class="nav-btn" id="pNext">▶</button>
+        </div>
+    </div>
+    <div class="mode-row">
+        <button class="mode-btn active" id="modeSync">跟随画布</button>
+        <button class="mode-btn" id="modeEdit">编辑模式</button>
+        <span class="mode-hint" id="modeHint"></span>
+    </div>
+    <div class="controls">
+        <div class="ctrl-row">
+            <button class="play-btn" id="playBtn">▶</button>
+            <span class="ctrl-label">滚动</span>
+            <input type="range" id="speedSlider" min="0" max="100" value="30">
+        </div>
+        <div class="ctrl-row">
+            <span class="ctrl-label" style="margin-left:36px;">透明度</span>
+            <input type="range" id="opacitySlider" min="20" max="100" value="85">
+        </div>
+    </div>
+    <div class="script-area" id="scriptArea">
+        <div class="script-text" id="scriptText"></div>
+    </div>
+    <div class="note" id="noteBar">始终置顶 · 不会出现在录制中</div>
+`;
+
+async function openTeleprompter() {
+    if (prompterWin && !prompterWin.closed) { prompterWin.focus(); return; }
+    try {
+        if ('documentPictureInPicture' in window) {
+            prompterWin = await documentPictureInPicture.requestWindow({ width: 380, height: 480 });
+            prompterDoc = prompterWin.document;
+        } else { throw new Error('fallback'); }
+    } catch(e) {
+        prompterWin = window.open('', 'teleprompter', 'width=380,height=480,top=50,left=50');
+        prompterDoc = prompterWin.document;
+    }
+    const style = prompterDoc.createElement('style');
+    style.textContent = TELEPROMPTER_CSS;
+    prompterDoc.head.appendChild(style);
+    prompterDoc.body.innerHTML = TELEPROMPTER_HTML;
+    setupTeleprompterEvents();
+    updateTeleprompter();
+}
+
+// 提词器状态
+let prompterMode = 'sync'; // 'sync' | 'edit'
+let prompterBrowseIdx = 0; // 当前浏览的页面索引（仅 edit 模式用）
+
+// 所有脚本页：0=全景, 1-9=卡片, 10+=网站
+function getAllScriptPages() {
+    const pages = [];
+    pages.push({ label: '全景 · 开场', text: OVERVIEW_SCRIPT, type: 'overview', idx: 0 });
+    for (let i = 0; i < SCRIPTS.length; i++) {
+        pages.push({ label: `卡片 ${i + 1} / ${SCRIPTS.length}`, text: SCRIPTS[i], type: 'card', idx: i });
+    }
+    for (let i = 0; i < WEB_SCRIPTS.length; i++) {
+        pages.push({ label: `网站演示 ${i + 1}`, text: WEB_SCRIPTS[i], type: 'web', idx: i });
+    }
+    return pages;
+}
+
+function getCurrentPageIdx() {
+    if (webMode) return SCRIPTS.length + 1 + currentWebIdx;
+    if (currentIdx === -1) return 0;
+    return currentIdx + 1;
+}
+
+function saveCurrentEdit(doc) {
+    if (!doc) return;
+    const textEl = doc.getElementById('scriptText');
+    if (!textEl) return;
+    const newText = textEl.innerText;
+    const pages = getAllScriptPages();
+    const page = pages[prompterBrowseIdx];
+    if (!page) return;
+    if (page.type === 'overview') {
+        OVERVIEW_SCRIPT = newText;
+        localStorage.setItem('overviewScript', newText);
+    } else if (page.type === 'card') {
+        SCRIPTS[page.idx] = newText;
+        localStorage.setItem('scripts', JSON.stringify(SCRIPTS));
+    } else if (page.type === 'web') {
+        WEB_SCRIPTS[page.idx] = newText;
+        localStorage.setItem('webScripts', JSON.stringify(WEB_SCRIPTS));
+    }
+}
+
+function renderPrompterPage(doc, pageIdx) {
+    const pages = getAllScriptPages();
+    if (pageIdx < 0 || pageIdx >= pages.length) return;
+    prompterBrowseIdx = pageIdx;
+    const page = pages[pageIdx];
+    const rawText = page.text || '';
+    const labelEl = doc.getElementById('pLabel');
+    const textEl = doc.getElementById('scriptText');
+    const areaEl = doc.getElementById('scriptArea');
+    const hintEl = doc.getElementById('modeHint');
+    if (labelEl) labelEl.textContent = page.label;
+    if (textEl) {
+        if (prompterMode === 'edit') {
+            textEl.innerText = rawText;
+        } else {
+            textEl.innerHTML = rawText.replace(/\[([^\]]+)\]/g, '<span class="cue">[$1]</span>');
+        }
+    }
+    if (areaEl) areaEl.scrollTop = 0;
+    if (hintEl) hintEl.textContent = `${pageIdx + 1} / ${pages.length}`;
+    // 停止自动滚动
+    if (prompterScrolling) {
+        prompterScrolling = false;
+        const btn = doc.getElementById('playBtn');
+        if (btn) btn.textContent = '▶';
+        clearInterval(prompterScrollTimer);
+    }
+}
+
+function setupTeleprompterEvents() {
+    if (!prompterDoc) return;
+    const doc = prompterDoc;
+    const opacitySlider = doc.getElementById('opacitySlider');
+    const playBtn = doc.getElementById('playBtn');
+    const speedSlider = doc.getElementById('speedSlider');
+    const scriptArea = doc.getElementById('scriptArea');
+    const pPrev = doc.getElementById('pPrev');
+    const pNext = doc.getElementById('pNext');
+    const modeSync = doc.getElementById('modeSync');
+    const modeEdit = doc.getElementById('modeEdit');
+    const scriptText = doc.getElementById('scriptText');
+
+    if (opacitySlider) {
+        opacitySlider.addEventListener('input', () => {
+            doc.body.style.opacity = opacitySlider.value / 100;
+        });
+        doc.body.style.opacity = opacitySlider.value / 100;
+    }
+    if (playBtn) {
+        playBtn.addEventListener('click', () => {
+            prompterScrolling = !prompterScrolling;
+            playBtn.textContent = prompterScrolling ? '⏸' : '▶';
+            if (prompterScrolling) {
+                prompterScrollTimer = setInterval(() => {
+                    if (scriptArea) scriptArea.scrollTop += (parseInt(speedSlider.value) / 50);
+                }, 16);
+            } else { clearInterval(prompterScrollTimer); }
+        });
+    }
+    // 翻页
+    if (pPrev) pPrev.addEventListener('click', () => {
+        if (prompterMode === 'edit') saveCurrentEdit(doc);
+        const pages = getAllScriptPages();
+        const next = (prompterBrowseIdx - 1 + pages.length) % pages.length;
+        renderPrompterPage(doc, next);
+    });
+    if (pNext) pNext.addEventListener('click', () => {
+        if (prompterMode === 'edit') saveCurrentEdit(doc);
+        const pages = getAllScriptPages();
+        const next = (prompterBrowseIdx + 1) % pages.length;
+        renderPrompterPage(doc, next);
+    });
+    // 模式切换
+    if (modeSync) modeSync.addEventListener('click', () => {
+        if (prompterMode === 'edit') saveCurrentEdit(doc);
+        prompterMode = 'sync';
+        modeSync.classList.add('active');
+        modeEdit.classList.remove('active');
+        scriptText.contentEditable = 'false';
+        scriptText.classList.remove('editing');
+        updateTeleprompter(); // 回到画布同步
+    });
+    // 编辑时实时保存（打字就存）
+    if (scriptText) {
+        scriptText.addEventListener('input', () => {
+            if (prompterMode === 'edit') saveCurrentEdit(doc);
+        });
+    }
+    if (modeEdit) modeEdit.addEventListener('click', () => {
+        prompterMode = 'edit';
+        modeEdit.classList.add('active');
+        modeSync.classList.remove('active');
+        scriptText.contentEditable = 'true';
+        scriptText.classList.add('editing');
+        // 切到当前画布对应的页
+        prompterBrowseIdx = getCurrentPageIdx();
+        renderPrompterPage(doc, prompterBrowseIdx);
+    });
+}
+
+function updateTeleprompter() {
+    if (!prompterWin || prompterWin.closed) return;
+    if (prompterMode === 'edit') return; // 编辑模式不跟随
+    try {
+        const doc = prompterWin.document;
+        if (!doc) return;
+        const pageIdx = getCurrentPageIdx();
+        renderPrompterPage(doc, pageIdx);
+    } catch(e) { console.warn('提词器更新失败:', e); }
+}
+
+document.getElementById('btnTeleprompter').addEventListener('click', openTeleprompter);
+
+// ========================
+// 网站演示
+// ========================
+// 预加载所有 iframe
+function preloadWebIframes() {
+    webFrames.innerHTML = '';
+    WEB_URLS.forEach((url, i) => {
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.dataset.idx = i;
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+        iframe.setAttribute('allowfullscreen', '');
+        webFrames.appendChild(iframe);
+    });
+}
+
+function goWebsite(idx) {
+    if (idx < 0 || idx >= WEB_URLS.length) return;
+    webMode = true;
+    currentWebIdx = idx;
+    currentIdx = -1;
+    // 隐藏画布，显示预加载的 iframe
+    world.style.display = 'none';
+    webLayer.classList.add('show');
+    // 切换活跃 iframe
+    webFrames.querySelectorAll('iframe').forEach(f => f.classList.remove('active'));
+    const target = webFrames.querySelector(`iframe[data-idx="${idx}"]`);
+    if (target) target.classList.add('active');
+    webBarUrl.textContent = WEB_URLS[idx];
+    // 更新导航状态
+    cards.forEach(c => c.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    navOverview.classList.remove('active');
+    clearWebNavActive();
+    const webDots = navBar.querySelectorAll('.nav-dot-web');
+    if (webDots[idx]) webDots[idx].classList.add('active');
+    pageNum.textContent = `🌐 ${idx + 1} / ${WEB_URLS.length}`;
+    updateTeleprompter();
+}
+
+function exitWebMode(silent) {
+    webMode = false;
+    currentWebIdx = -1;
+    webLayer.classList.remove('show');
+    webFrames.querySelectorAll('iframe').forEach(f => f.classList.remove('active'));
+    world.style.display = '';
+    clearWebNavActive();
+}
+
+function clearWebNavActive() {
+    navBar.querySelectorAll('.nav-dot-web').forEach(d => d.classList.remove('active'));
+}
+
+function saveWebUrls() {
+    localStorage.setItem('webUrls', JSON.stringify(WEB_URLS));
+}
+
+function addWebUrl(url) {
+    url = url.trim();
+    if (!url) return;
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    WEB_URLS.push(url);
+    saveWebUrls();
+    renderWebUrlList();
+    renderWebNavDots();
+    preloadWebIframes();
+}
+
+function removeWebUrl(idx) {
+    WEB_URLS.splice(idx, 1);
+    saveWebUrls();
+    renderWebUrlList();
+    renderWebNavDots();
+    preloadWebIframes();
+    if (webMode && currentWebIdx >= WEB_URLS.length) goOverview();
+}
+
+function renderWebUrlList() {
+    if (WEB_URLS.length === 0) {
+        webUrlList.innerHTML = '<div class="web-url-empty">还没有添加网站</div>';
+        return;
+    }
+    webUrlList.innerHTML = WEB_URLS.map((u, i) => `
+        <div class="web-url-item">
+            <span class="idx">${i + 1}</span>
+            <span class="url-text">${u}</span>
+            <button class="go-btn" data-go="${i}">前往</button>
+            <button class="del-btn" data-del="${i}">✕</button>
+        </div>
+    `).join('');
+    webUrlList.querySelectorAll('.go-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            webModal.classList.remove('show');
+            goWebsite(parseInt(btn.dataset.go));
+        });
+    });
+    webUrlList.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', () => removeWebUrl(parseInt(btn.dataset.del)));
+    });
+}
+
+function renderWebNavDots() {
+    // 移除旧的网站导航点
+    navBar.querySelectorAll('.nav-dot-web').forEach(d => d.remove());
+    // 显示/隐藏分隔线
+    navWebSep.classList.toggle('show', WEB_URLS.length > 0);
+    // 添加新的
+    WEB_URLS.forEach((u, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-dot-web';
+        btn.dataset.webIdx = i;
+        btn.textContent = '🌐';
+        btn.title = u;
+        btn.addEventListener('click', () => goWebsite(i));
+        navBar.appendChild(btn);
+    });
+}
+
+// 网站弹窗事件
+document.getElementById('btnWebsite').addEventListener('click', () => webModal.classList.add('show'));
+document.getElementById('closeWebModal').addEventListener('click', () => webModal.classList.remove('show'));
+document.getElementById('webUrlAddBtn').addEventListener('click', () => {
+    addWebUrl(webUrlInput.value);
+    webUrlInput.value = '';
+});
+webUrlInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        addWebUrl(webUrlInput.value);
+        webUrlInput.value = '';
+    }
+});
+document.getElementById('webBarBack').addEventListener('click', goOverview);
+
+// 预加载：在新标签页打开所有网站
+document.getElementById('webPreloadBtn').addEventListener('click', () => {
+    if (WEB_URLS.length === 0) { alert('还没有添加网站'); return; }
+    WEB_URLS.forEach(url => window.open(url, '_blank'));
+    webModal.classList.remove('show');
+});
+
+// 恢复已保存的 URL + 预加载 iframe
+if (WEB_URLS.length > 0) { renderWebUrlList(); renderWebNavDots(); preloadWebIframes(); }
+
+// ========================
+// 录制面板
+// ========================
+const settingsModal = document.getElementById('settingsModal');
+const btnRecord = document.getElementById('btnRecord');
+const recIndicator = document.getElementById('recIndicator');
+const recTimer = document.getElementById('recTimer');
+
+btnRecord.addEventListener('click', () => settingsModal.classList.add('show'));
+document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('show'));
+
+document.getElementById('startRecBtn').addEventListener('click', () => {
+    settingsModal.classList.remove('show');
+    actualStartRecording();
+});
+
+recIndicator.addEventListener('click', stopRecording);
+
+// ========================
+// 录制功能
+// ========================
+let mediaRecorder = null;
+let recordedChunks = [];
+let recStartTime = 0;
+let recTimerInterval = null;
+
+async function actualStartRecording() {
+    try {
+        // 1. 请求麦克风
+        let micStream = null;
+        try {
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        } catch(e) { console.warn('麦克风不可用，仅录画面:', e); }
+
+        // 2. 录制当前标签页（只录这个页面，切换标签页不影响，PiP提词器不录入）
+        const displayStream = await navigator.mediaDevices.getDisplayMedia({
+            video: true,
+            audio: true,
+            preferCurrentTab: true,
+            selfBrowserSurface: 'include'
+        });
+
+        // 3. 用 AudioContext 混音（麦克风 + 系统音频 → 单轨）
+        const audioCtx = new AudioContext();
+        const dest = audioCtx.createMediaStreamDestination();
+        if (displayStream.getAudioTracks().length > 0) {
+            audioCtx.createMediaStreamSource(displayStream).connect(dest);
+        }
+        if (micStream && micStream.getAudioTracks().length > 0) {
+            audioCtx.createMediaStreamSource(micStream).connect(dest);
+        }
+        const combinedStream = new MediaStream([
+            ...displayStream.getVideoTracks(),
+            ...dest.stream.getAudioTracks()
+        ]);
+
+        // 4. 选择格式：优先 MP4，降级 webm
+        recordedChunks = [];
+        let mimeType = 'video/webm';
+        const mp4Types = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4'];
+        for (const t of mp4Types) {
+            if (MediaRecorder.isTypeSupported(t)) { mimeType = t; break; }
+        }
+        if (!mimeType.includes('mp4') && MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')) {
+            mimeType = 'video/webm;codecs=vp9,opus';
+        }
+        console.log('录制格式:', mimeType);
+        mediaRecorder = new MediaRecorder(combinedStream, { mimeType });
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = saveRecording;
+        displayStream.getVideoTracks()[0].onended = () => stopRecording();
+        mediaRecorder.start(100);
+        document.body.classList.add('recording');
+        recStartTime = Date.now();
+        recTimerInterval = setInterval(updateRecTimer, 200);
+    } catch(e) {
+        console.error('录制失败:', e);
+        if (e.name !== 'NotAllowedError') alert('录制启动失败: ' + e.message);
+    }
+}
+
+function stopRecording() {
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+    mediaRecorder.stop();
+    mediaRecorder.stream.getTracks().forEach(t => t.stop());
+    document.body.classList.remove('recording');
+    clearInterval(recTimerInterval);
+}
+
+function saveRecording() {
+    const isMp4 = mediaRecorder && mediaRecorder.mimeType.includes('mp4');
+    const ext = isMp4 ? 'mp4' : 'webm';
+    const type = isMp4 ? 'video/mp4' : 'video/webm';
+    const blob = new Blob(recordedChunks, { type });
+    const ts = new Date().toISOString().slice(0,19).replace(/[T:]/g, '-');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `01fish-pdf2game-${ts}.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+    recordedChunks = [];
+}
+
+function updateRecTimer() {
+    const elapsed = Math.floor((Date.now() - recStartTime) / 1000);
+    const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+    const s = String(elapsed % 60).padStart(2, '0');
+    recTimer.textContent = `${m}:${s}`;
+}
+
+// ========================
+// 美颜滤镜
+// ========================
+const beautyPanel = document.getElementById('beautyPanel');
+const sliderWhiten = document.getElementById('sliderWhiten');
+const sliderSlim = document.getElementById('sliderSlim');
+const sliderTeeth = document.getElementById('sliderTeeth');
+const sliderSmooth = document.getElementById('sliderSmooth');
+
+document.getElementById('btnBeauty').addEventListener('click', () => {
+    beautyPanel.classList.toggle('show');
+});
+
+function applyBeauty() {
+    const w = parseInt(sliderWhiten.value);
+    const t = parseInt(sliderTeeth.value);
+    const sm = parseInt(sliderSmooth.value);
+    const sl = parseInt(sliderSlim.value);
+    const brightness = 1 + w * 0.004;
+    const saturate = Math.max(0.65, 1 - w * 0.0035);
+    const contrast = 1 + t * 0.006;
+    const blur = sm * 0.03;
+    // 瘦脸：视频始终放大 1.2x 撑满圆框，靠 X/Y 比例差实现瘦脸
+    const slimFactor = 1 - sl * 0.0015;
+    const base = 1.2;
+    const sx = -(base * slimFactor);  // 镜像 + 横向压缩
+    const sy = base;                   // 纵向不变
+    camVideo.style.filter = `brightness(${brightness}) saturate(${saturate}) contrast(${contrast}) blur(${blur}px)`;
+    camVideo.style.transform = `scale(${sx}, ${sy})`;
+}
+
+[sliderWhiten, sliderSlim, sliderTeeth, sliderSmooth].forEach(s => {
+    s.addEventListener('input', applyBeauty);
+});
+applyBeauty();
+
+// ========================
+// 实时字幕（Web Speech API）
+// ========================
+const subtitleBar = document.getElementById('subtitleBar');
+const subtitleText = document.getElementById('subtitleText');
+const btnSubtitle = document.getElementById('btnSubtitle');
+let subtitleOn = false;
+let recognition = null;
+let subtitleClearTimer = null;
+
+function startSubtitle() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { alert('当前浏览器不支持语音识别，请使用 Chrome'); return; }
+    recognition = new SR();
+    recognition.lang = 'zh-CN';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onresult = e => {
+        let interim = '', final = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+            const t = e.results[i][0].transcript;
+            if (e.results[i].isFinal) final += t;
+            else interim += t;
+        }
+        subtitleText.textContent = final || interim;
+        clearTimeout(subtitleClearTimer);
+        if (final) {
+            subtitleClearTimer = setTimeout(() => { subtitleText.textContent = ''; }, 3000);
+        }
+    };
+    recognition.onerror = e => {
+        if (e.error === 'no-speech') return;
+        console.warn('语音识别错误:', e.error);
+    };
+    recognition.onend = () => {
+        if (subtitleOn) recognition.start();
+    };
+    recognition.start();
+    subtitleOn = true;
+    subtitleBar.classList.add('show');
+    btnSubtitle.classList.add('active');
+}
+
+function stopSubtitle() {
+    subtitleOn = false;
+    if (recognition) { recognition.abort(); recognition = null; }
+    subtitleBar.classList.remove('show');
+    subtitleText.textContent = '';
+    btnSubtitle.classList.remove('active');
+    clearTimeout(subtitleClearTimer);
+}
+
+btnSubtitle.addEventListener('click', () => subtitleOn ? stopSubtitle() : startSubtitle());
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "uuid": "d8a46773-e0e6-420d-80bb-1fe3bf3844b7",
+    "name": "六气在泉淫胜治法",
+    "source_ref": {
+      "chunk_id": "chunk_0031",
+      "book_index": 0,
+      "snippet": "诸气在泉，风淫于内，治以辛凉...热淫于内，治以咸寒...湿淫于内，治以苦热"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "六气",
+      "内淫",
+      "方剂配伍"
+    ],
+    "prerequisites": [
+      "判断六气在泉之淫胜"
+    ],
+    "constraints": [
+      "需区分主气客气及司天在泉"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (某气在泉而淫胜于内) THEN 制定相应方剂治法"
+  },
+  "core_logic": {
+    "logic_type": "Formula",
+    "execution_body": "1. 风淫于内（厥阴在泉）：\n   - 主药：治以辛凉。\n   - 佐药：佐以苦。\n   - 辅助：以甘缓之，以辛散之。\n\n2. 热淫于内（少阴在泉）：\n   - 主药：治以咸寒。\n   - 佐药：佐以甘苦。\n   - 辅助：以酸收之，以苦发之。\n\n3. 湿淫于内（太阴在泉）：\n   - 主药：治以苦热。\n   - 佐药：佐以酸淡。\n   - 辅助：以苦燥之，以淡泄之。\n\n4. 火淫于内（少阳在泉）：\n   - 主药：治以咸冷。\n   - 佐药：佐以苦辛。\n   - 辅助：以酸收之，以苦发之。\n\n5. 燥淫于内（阳明在泉）：\n   - 主药：治以苦温。\n   - 佐药：佐以甘辛。\n   - 辅助：以苦下之。\n\n6. 寒淫于内（太阳在泉）：\n   - 主药：治以甘热。\n   - 佐药：佐以苦辛。\n   - 辅助：以咸泻之，以辛润之，以苦坚之。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Prescription_Rule",
+    "result_template": "生成针对六气内淫的药物性味及配伍方案"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医",
+      "方剂学",
+      "治则治法"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "详细规定了针对六气在泉淫胜时的具体用药性味原则（君臣佐使及辅助功效），是临床组方的重要依据。"
+}

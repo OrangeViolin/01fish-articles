@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "bc6631cf-601b-4810-bf23-d6d33adc3827",
+    "name": "火星落入第四宫",
+    "source_ref": {
+      "chunk_id": "chunk_0124",
+      "book_index": 0,
+      "snippet": "父母可能有冲突或好战倾向，家庭可能凌乱，适合园艺和农业，晚年活跃。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人本命星盘"
+    ],
+    "prerequisites": [
+      "火星位于第四宫"
+    ],
+    "constraints": [
+      "无特殊限制，需结合相位解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (火星位于第四宫) THEN 应用以下冲突与活动模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 父母关系：有时此配置暗示父母争吵的背景。通常描述父母一方有性冒险经历，或者描述父母一方曾穿过制服（如军人）。\n2. 亲子竞争：个体经常在各个方面与父母竞争，并可能对该人感到相当愤怒。\n3. 祖先背景：有时拥有此火星配置的人来自饱受战争蹂躏的土地，或者有为国而战的祖先。\n4. 家庭用途：偶尔将家庭用于军事目的，或者因为那里的活动太多，家可能像轰炸现场一样凌乱！\n5. 安全风险：家庭中可能有一些火灾的倾向，或者至少烧坏过平底锅。\n6. 职业与生活：这是园艺和耕作的极佳位置，通常父母或其他祖先在土地上工作。\n7. 晚年活动：许多拥有此配置的人将享受非常活跃的晚年。",
+    "variables": [
+      {
+        "name": "火星",
+        "type": "行星",
+        "description": "代表行动力、冲突、冲动和能量"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "分析家庭内部冲突的可能性、家庭环境的整洁度与安全性以及与土地/劳动的联系。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "冲突与能量"
+    ],
+    "importance": "high",
+    "schema_explanation": "标准结构"
+  },
+  "schema_explanation": "标准结构"
+}

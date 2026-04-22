@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>头图 - 好东西都是总结出来的</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1511;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.84);
+    backdrop-filter: blur(10px);
+    padding: 12px 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    z-index: 100;
+  }
+  .toolbar button {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .btn-main { background: #C44536; color: #fff; }
+  .btn-sec { background: rgba(255,255,255,0.14); color: #fff; }
+  .toolbar button:hover { opacity: 0.88; }
+  .info-label { font-size: 14px; color: rgba(255,255,255,0.42); margin-bottom: 18px; }
+
+  .cover {
+    width: 900px;
+    height: 383px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(226,180,90,.16), transparent 18%),
+      radial-gradient(circle at 85% 20%, rgba(196,69,54,.20), transparent 20%),
+      radial-gradient(circle at 70% 78%, rgba(255,255,255,.06), transparent 18%),
+      linear-gradient(135deg, #1A3328 0%, #13261e 48%, #102118 100%);
+    box-shadow: 0 18px 60px rgba(0,0,0,.28);
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: .28;
+  }
+
+  .brand {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 4;
+  }
+  .brand svg { width: 24px; height: 24px; }
+  .brand span {
+    font-size: 12px;
+    color: rgba(255,255,255,.54);
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  .tagline {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 4;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(226,180,90,.34);
+    background: rgba(226,180,90,.10);
+    color: #E2B45A;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+  }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 52px 54px 52px 58px;
+  }
+  .top-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(196,69,54,.18);
+    border: 1px solid rgba(196,69,54,.36);
+    color: #F2EDE3;
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .main-title {
+    font-size: 60px;
+    line-height: .98;
+    font-weight: 900;
+    color: #F2EDE3;
+    letter-spacing: -.02em;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .main-title .accent { color: #E2B45A; }
+  .sub-title {
+    font-size: 22px;
+    color: rgba(255,255,255,.56);
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .mini-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mini-chip {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.68);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mini-chip.hot {
+    background: rgba(196,69,54,.18);
+    color: #F2EDE3;
+    border: 1px solid rgba(196,69,54,.3);
+  }
+
+  .alchemy-zone {
+    position: absolute;
+    right: 8px;
+    top: 58px;
+    width: 318px;
+    height: 262px;
+    z-index: 3;
+  }
+  .card {
+    position: absolute;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(242,237,227,.96);
+    color: #1A3328;
+    box-shadow: 0 10px 24px rgba(0,0,0,.18);
+  }
+  .card .zh { font-size: 14px; font-weight: 900; }
+  .card .en { font-size: 10px; color: rgba(26,51,40,.42); letter-spacing: 1.1px; margin-top: 3px; }
+  .card.c1 { top: 14px; left: 14px; transform: rotate(-10deg); }
+  .card.c2 { top: 8px; right: 24px; transform: rotate(8deg); }
+  .card.c3 { left: 54px; top: 98px; transform: rotate(-7deg); }
+  .card.c4 { right: 0; top: 102px; transform: rotate(10deg); }
+  .card.c5 {
+    left: 84px; bottom: 6px;
+    background: rgba(196,69,54,.95);
+    color: #fff;
+    transform: rotate(-3deg);
+  }
+  .card.c5 .en { color: rgba(255,255,255,.58); }
+
+  .arrow {
+    position: absolute;
+    color: rgba(255,255,255,.18);
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .arrow.a1 { left: 102px; top: 58px; }
+  .arrow.a2 { right: 84px; top: 72px; }
+  .arrow.a3 { left: 146px; top: 150px; }
+  .arrow.a4 { right: 116px; top: 156px; }
+
+  .sticker {
+    position: absolute;
+    z-index: 4;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .6px;
+  }
+  .sticker.s-left {
+    left: 32px;
+    bottom: 20px;
+    background: rgba(255,255,255,.1);
+    color: rgba(255,255,255,.68);
+  }
+  .sticker.s-right {
+    right: 22px;
+    bottom: 18px;
+    background: rgba(226,180,90,.14);
+    color: #E2B45A;
+    border: 1px solid rgba(226,180,90,.26);
+  }
+
+  .doodle {
+    position: absolute;
+    color: rgba(255,255,255,.16);
+    font-weight: 900;
+    z-index: 2;
+    user-select: none;
+  }
+  .doodle.d1 { top: 56px; left: 420px; font-size: 28px; transform: rotate(-10deg); }
+  .doodle.d2 { top: 124px; left: 364px; font-size: 34px; transform: rotate(12deg); }
+  .doodle.d3 { right: 270px; bottom: 38px; font-size: 26px; transform: rotate(-14deg); }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn-main" onclick="downloadCover('main')">下载头图 (900x383)</button>
+  <button class="btn-sec" onclick="downloadCover('secondary')">下载次图 (200x200)</button>
+</div>
+
+<div class="info-label">主头图 900 × 383</div>
+
+<div class="cover" id="cover-main">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+
+  <div class="tagline">META SKILL METHOD</div>
+
+  <div class="content">
+    <div class="top-tag">知识工程老法师总纲</div>
+    <div class="main-title">
+      好东西都是<span class="accent">总结出来的</span>
+    </div>
+    <div class="sub-title">创造 Skill 的 Skill · 元 Skill 方法论</div>
+    <div class="mini-row">
+      <div class="mini-chip hot">OTF</div>
+      <div class="mini-chip">JIT</div>
+      <div class="mini-chip">Bootstrap</div>
+      <div class="mini-chip">14 个元技能</div>
+      <div class="mini-chip">五层抽象金字塔</div>
+    </div>
+  </div>
+
+  <div class="doodle d1">✦</div>
+  <div class="doodle d2">→</div>
+  <div class="doodle d3">✧</div>
+
+  <div class="alchemy-zone">
+    <div class="card c1"><div class="zh">案例</div><div class="en">CASE</div></div>
+    <div class="arrow a1">→</div>
+    <div class="card c2"><div class="zh">模式</div><div class="en">PATTERN</div></div>
+    <div class="card c3"><div class="zh">原则</div><div class="en">RULE</div></div>
+    <div class="arrow a3">↘</div>
+    <div class="card c4"><div class="zh">工具</div><div class="en">TOOL</div></div>
+    <div class="arrow a4">↘</div>
+    <div class="card c5"><div class="zh">Skill</div><div class="en">META SKILL</div></div>
+
+  </div>
+
+  <div class="sticker s-left">演进 &gt; 设计</div>
+  <div class="sticker s-right">总结驱动执行</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+async function downloadCover(type) {
+  const el = document.getElementById('cover-main');
+  const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+  if (type === 'main') {
+    canvas.toBlob(blob => saveAs(blob, '00-META-00_好东西都是总结出来的_头图_900x383.png'));
+  } else {
+    const size = 400;
+    const sx = (canvas.width - size) / 2;
+    const sy = (canvas.height - size) / 2;
+    const crop = document.createElement('canvas');
+    crop.width = size;
+    crop.height = size;
+    crop.getContext('2d').drawImage(canvas, sx, sy, size, size, 0, 0, size, size);
+    crop.toBlob(blob => saveAs(blob, '00-META-00_好东西都是总结出来的_次图_200x200.png'));
+  }
+}
+</script>
+</body>
+</html>

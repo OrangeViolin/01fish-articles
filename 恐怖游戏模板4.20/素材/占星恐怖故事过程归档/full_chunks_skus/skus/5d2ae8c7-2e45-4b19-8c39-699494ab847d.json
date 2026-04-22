@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "uuid": "5d2ae8c7-2e45-4b19-8c39-699494ab847d",
+    "name": "木星的信仰、智慧与社会道德",
+    "source_ref": {
+      "chunk_id": "chunk_0126",
+      "book_index": 0,
+      "snippet": "木星...描述我们的道德规范...智慧是正确判断的能力...只有根据‘更大的整体’来判断"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星",
+      "第九宫",
+      "射手座行星"
+    ],
+    "prerequisites": [
+      "理解社会结构与法律的基础"
+    ],
+    "constraints": [
+      "真正的智慧需要土星的配合（现实与责任）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析个人的信仰体系、道德观念或社会角色 THEN 应用木星的指导原则"
+  },
+  "core_logic": {
+    "logic_type": "Concept_Definition",
+    "execution_body": "1. 信仰与意义：\n   - 我们的信仰决定了我们作为远见者的程度。\n   - 过度木星化的人（大机会主义者、赌徒、乐观主义者）相信一切皆有可能。\n   - 积极思维（对自己或更高力量的信念）是可能的必要条件。\n   - 木星、第九宫的行星（特别是）以及射手座决定了我们对意义的寻找。\n2. 宗教与道德：\n   - 宗教（词源意为‘结合’）将人们聚集在一起；社区建立在共同信仰之上。\n   - 木星涵盖宗教习俗、人生哲学、道德规范、政治信念。\n   - 社会由共同道德定义；法律基于对错观念：木星关注道德前提，土星涉及法律执行。\n3. 智慧的定义：\n   - 来源意为‘告知、展示、引导’。\n   - 智慧是正确判断的能力，只有根据‘更大的整体’来判断某事时才可能实现。\n   - 智慧的获取需要土星以及木星的输入（现实和责任是其中的一部分）。\n4. 扮演上帝的角色：\n   - 木星可能描述我们‘扮演上帝’的领域（例如担任提供建议的角色）。",
+    "variables": [
+      {
+        "name": "belief_system_scope",
+        "type": "string",
+        "description": "信仰系统的范围（宗教、哲学、政治等）"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value_System",
+    "result_template": "定义个人的道德指南、信仰结构以及在社会中扮演的导师/法官角色"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "哲学",
+      "社会学",
+      "灵性"
+    ],
+    "importance": "medium",
+    "partner_planet": "Saturn"
+  },
+  "schema_explanation": "添加partner_planet以强调木星在智慧和社会结构中与土星的互补关系"
+}

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配图 - 传一本武则天正传</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 100px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(26,51,40,0.95); backdrop-filter: blur(10px);
+    padding: 12px 24px; display: flex; gap: 12px; justify-content: center; align-items: center;
+  }
+  .toolbar button {
+    background: #C44536; color: #F2EDE3; border: none; padding: 10px 24px;
+    border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toolbar button:hover { background: #a83a2e; }
+  .toolbar button.secondary { background: rgba(255,255,255,0.15); }
+  .toolbar button.secondary:hover { background: rgba(255,255,255,0.25); }
+  .toolbar .status { color: rgba(255,255,255,0.5); font-size: 12px; display: none; }
+  .slide-label {
+    color: rgba(255,255,255,0.4); font-size: 13px; margin: 48px 0 10px;
+    text-align: center; letter-spacing: 1px;
+  }
+  /* 3:4 比例 = 810 x 1080 */
+  .slide {
+    width: 810px; height: 1080px;
+    position: relative; overflow: hidden; border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .bg-dark { position: absolute; inset: 0; background: #1A3328; }
+  .bg-light { position: absolute; inset: 0; background: #F2EDE3; }
+  .brand {
+    position: absolute; top: 24px; left: 28px; z-index: 10;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .brand svg { width: 28px; height: 28px; }
+  .brand span { font-size: 13px; font-weight: 600; letter-spacing: 1px; }
+  .brand.light span { color: rgba(255,255,255,0.5); }
+  .brand.dark span { color: rgba(26,51,40,0.4); }
+  .page-num {
+    position: absolute; bottom: 24px; right: 28px; z-index: 10;
+    font-size: 13px; font-weight: 600;
+  }
+  .page-num.light { color: rgba(255,255,255,0.2); }
+  .page-num.dark { color: rgba(26,51,40,0.2); }
+  .content {
+    position: relative; z-index: 5;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 72px 48px 56px;
+  }
+  .section-tag {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    letter-spacing: 3px; padding: 5px 14px; border-radius: 4px;
+    margin-bottom: 20px; align-self: flex-start;
+  }
+  .section-tag.on-dark { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+  .section-tag.on-light { background: rgba(26,51,40,0.06); color: rgba(26,51,40,0.5); }
+  .accent { color: #C44536; font-weight: 800; }
+
+  /* 品牌角标 SVG */
+  .svg-light { /* for dark bg */ }
+  .svg-dark { /* for light bg */ }
+
+  /* ===== 配图1: 卡片网格 ===== */
+  .feature-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    flex: 1; align-content: center;
+  }
+  .feat-card {
+    border-radius: 14px; padding: 22px 18px;
+    display: flex; flex-direction: column;
+  }
+  .feat-card.on-dark {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .feat-card.highlight {
+    background: rgba(196,69,54,0.14); border: 1.5px solid rgba(196,69,54,0.35);
+  }
+  .feat-icon { font-size: 28px; margin-bottom: 10px; }
+  .feat-title { font-size: 15px; font-weight: 700; color: #F2EDE3; margin-bottom: 6px; }
+  .feat-desc { font-size: 12.5px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .feat-card.highlight .feat-title { color: #C44536; }
+  .feat-card.highlight .feat-desc { color: rgba(255,255,255,0.6); }
+
+  /* ===== 配图2: 能力卡片 ===== */
+  .power-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    flex: 1; align-content: center;
+  }
+  .power-card {
+    background: #fff; border-radius: 14px; padding: 24px 22px;
+    border: 1px solid rgba(26,51,40,0.08);
+    box-shadow: 0 3px 12px rgba(26,51,40,0.05);
+  }
+  .power-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .power-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(26,51,40,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .power-name { font-size: 16px; font-weight: 700; color: #1A3328; }
+  .power-body { font-size: 13.5px; color: rgba(26,51,40,0.6); line-height: 1.8; }
+  .power-body .hl { color: #C44536; font-weight: 600; }
+
+  /* ===== 配图3: 流程 ===== */
+  .flow-vertical {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0; flex: 1; justify-content: center;
+  }
+  .flow-step {
+    width: 520px; border-radius: 16px; padding: 24px 28px;
+    display: flex; align-items: center; gap: 20px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+  }
+  .flow-num {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; background: #C44536; color: #F2EDE3;
+  }
+  .flow-info { flex: 1; }
+  .flow-title { font-size: 16px; font-weight: 700; color: #F2EDE3; margin-bottom: 4px; }
+  .flow-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+  .flow-arrow-v {
+    color: rgba(255,255,255,0.15); font-size: 28px; padding: 6px 0;
+    text-align: center;
+  }
+  .flow-result {
+    width: 520px; margin-top: 8px; border-radius: 16px; padding: 20px 28px;
+    background: rgba(196,69,54,0.15); border: 1.5px solid rgba(196,69,54,0.3);
+    text-align: center;
+  }
+
+  /* ===== 配图4: 书单 ===== */
+  .book-list {
+    display: flex; flex-direction: column; gap: 8px;
+    flex: 1; justify-content: center;
+  }
+  .book-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 20px; border-radius: 12px;
+  }
+  .book-row:nth-child(odd) { background: rgba(26,51,40,0.04); }
+  .book-row.hl {
+    background: rgba(196,69,54,0.08); border: 1.5px solid rgba(196,69,54,0.2);
+  }
+  .book-emoji { font-size: 28px; flex-shrink: 0; }
+  .book-name { font-size: 15px; font-weight: 700; color: #1A3328; }
+  .book-style { font-size: 12px; color: #C44536; font-weight: 600; margin: 3px 0; }
+  .book-habit { font-size: 12.5px; color: rgba(26,51,40,0.6); line-height: 1.6; }
+  .book-row.hl .book-name { color: #C44536; }
+  .book-row.hl .book-habit { color: rgba(26,51,40,0.75); font-weight: 600; }
+
+  /* ===== 配图5: 对比 ===== */
+  .vs-wrap {
+    display: flex; gap: 24px; flex: 1; align-items: stretch;
+  }
+  .vs-box {
+    flex: 1; border-radius: 16px; padding: 32px 28px;
+    display: flex; flex-direction: column;
+  }
+  .vs-box.bad {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .vs-box.good {
+    background: rgba(196,69,54,0.1); border: 1.5px solid rgba(196,69,54,0.25);
+  }
+  .vs-label {
+    font-size: 14px; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px;
+  }
+  .vs-item {
+    display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px;
+  }
+  .vs-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 6px;
+  }
+  .vs-text { font-size: 14px; line-height: 1.7; }
+  .vs-footer {
+    margin-top: auto; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center; font-size: 14px; font-weight: 700;
+  }
+
+  /* ===== 配图6: 金句 ===== */
+  .quote-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100%; text-align: center;
+    padding: 0 60px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="secondary" onclick="downloadSingle(event)">逐张下载 ↓</button>
+  <span class="status" id="dl-status">下载中...</span>
+</div>
+
+<!-- ===== 配图 1：功能全景（暗底 3:4）===== -->
+<div class="slide-label">配图 1 · 放在「先看它能做什么」标题之后</div>
+<div class="slide" id="slide-1">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">1/6</div>
+  <div class="content">
+    <div class="section-tag on-dark">FEATURES</div>
+    <div style="font-size: 28px; font-weight: 800; color: #F2EDE3; margin-bottom: 8px;">记忆手帐 Memo Journal</div>
+    <div style="font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 32px;">让 Claude Code 住在你的手帐里</div>
+    <div class="feature-grid">
+      <div class="feat-card on-dark">
+        <div class="feat-icon">📝</div>
+        <div class="feat-title">便签备忘录</div>
+        <div class="feat-desc">碎碎念 · 待办 · 灵感<br>标签归类 · 置顶 · 看板</div>
+      </div>
+      <div class="feat-card on-dark">
+        <div class="feat-icon">🎨</div>
+        <div class="feat-title">25 套主题</div>
+        <div class="feat-desc">焦糖布丁 · 马卡龙<br>薄荷绿 · 自定义色</div>
+      </div>
+      <div class="feat-card on-dark">
+        <div class="feat-icon">🎲</div>
+        <div class="feat-title">任务盲盒</div>
+        <div class="feat-desc">随机抽任务<br>拖延症克星</div>
+      </div>
+      <div class="feat-card on-dark">
+        <div class="feat-icon">🔍</div>
+        <div class="feat-title">AI 智能查找</div>
+        <div class="feat-desc">语义级搜索<br>不用记关键词</div>
+      </div>
+      <div class="feat-card on-dark">
+        <div class="feat-icon">🏷️</div>
+        <div class="feat-title">标签整理</div>
+        <div class="feat-desc">CC 扫描分析<br>合并 / 拆分 / 新增</div>
+      </div>
+      <div class="feat-card on-dark">
+        <div class="feat-icon">🕸️</div>
+        <div class="feat-title">任务图谱</div>
+        <div class="feat-desc">可视化关联<br>碎片变网络</div>
+      </div>
+      <div class="feat-card on-dark">
+        <div class="feat-icon">📋</div>
+        <div class="feat-title">今日摘要</div>
+        <div class="feat-desc">每晚 23:55<br>自动生成日报</div>
+      </div>
+      <div class="feat-card on-dark">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">本周总结</div>
+        <div class="feat-desc">周日深度汇总<br>不用写周报</div>
+      </div>
+      <div class="feat-card highlight">
+        <div class="feat-icon">🃏</div>
+        <div class="feat-title">习惯卡池</div>
+        <div class="feat-desc">传一本书 → <strong style="color:#C44536">30 条习惯</strong><br>任何书都能变成打卡</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 配图 2：CC 四个超能力（浅底 3:4）===== -->
+<div class="slide-label">配图 2 · 放在「CC 的四个超能力」标题之后</div>
+<div class="slide" id="slide-2">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">2/6</div>
+  <div class="content">
+    <div class="section-tag on-light">AI POWERS</div>
+    <div style="font-size: 26px; font-weight: 800; color: #1A3328; margin-bottom: 8px;">CC 的四个超能力</div>
+    <div style="font-size: 14px; color: rgba(26,51,40,0.5); margin-bottom: 36px;">不是聊天助手，是安静住在手帐里的 AI 搭档</div>
+    <div class="power-grid">
+      <div class="power-card">
+        <div class="power-head">
+          <div class="power-icon">🔍</div>
+          <div class="power-name">智能查找</div>
+        </div>
+        <div class="power-body">
+          忘了关键词也能搜<br>
+          描述意思 → CC 语义匹配<br>
+          <span class="hl">"那个架构想法" → 找到了</span>
+        </div>
+      </div>
+      <div class="power-card">
+        <div class="power-head">
+          <div class="power-icon">🏷️</div>
+          <div class="power-name">标签整理</div>
+        </div>
+        <div class="power-body">
+          "待办""todo""要做的"= 一回事<br>
+          CC 自动扫描 → 合并/拆分<br>
+          <span class="hl">整理的不是标签，是思维结构</span>
+        </div>
+      </div>
+      <div class="power-card">
+        <div class="power-head">
+          <div class="power-icon">🕸️</div>
+          <div class="power-name">任务图谱</div>
+        </div>
+        <div class="power-body">
+          可视化便签关联图谱<br>
+          节点 = 便签，连线 = 关联<br>
+          <span class="hl">碎片之间的关联不再被埋没</span>
+        </div>
+      </div>
+      <div class="power-card">
+        <div class="power-head">
+          <div class="power-icon">📋</div>
+          <div class="power-name">自动复盘</div>
+        </div>
+        <div class="power-body">
+          每晚 23:55 → 今日摘要<br>
+          每周日 → 深度总结<br>
+          <span class="hl">不用自己写周报了</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 配图 3：习惯卡池流程（暗底 3:4）===== -->
+<div class="slide-label">配图 3 · 放在「重头戏：习惯卡池」段落开头</div>
+<div class="slide" id="slide-3">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">3/6</div>
+  <div class="content" style="justify-content: center;">
+    <div class="section-tag on-dark">HABIT POOL</div>
+    <div style="font-size: 26px; font-weight: 800; color: #F2EDE3; margin-bottom: 8px;">习惯卡池 · 四步玩法</div>
+    <div style="font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 40px;">任何一本书都能变成你的每日打卡习惯</div>
+    <div class="flow-vertical">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-info">
+          <div class="flow-title">上传书籍到 pdf2app.cn</div>
+          <div class="flow-desc">上传任意一本书，下载生成的 skills.zip</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-info">
+          <div class="flow-title">把 skills.zip 导入记忆手帐</div>
+          <div class="flow-desc">拖拽到习惯养成面板，一键导入</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-info">
+          <div class="flow-title">CC 自动提炼 <span style="color:#C44536">30 条每日习惯</span></div>
+          <div class="flow-desc">从书中提取可以每天做的行为，生成专属卡池</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-info">
+          <div class="flow-title">每天抽一张，做完打卡</div>
+          <div class="flow-desc">日历慢慢贴满，习惯慢慢养成</div>
+        </div>
+      </div>
+      <div style="height: 16px;"></div>
+      <div class="flow-result">
+        <div style="font-size: 15px; color: #F2EDE3; font-weight: 700;">《武则天正传》→ 权谋心法打卡 → <span style="color:#C44536">一个月养成复盘习惯</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 配图 4：7本书7种画风（浅底 3:4）===== -->
+<div class="slide-label">配图 4 · 放在「7 本书，7 种完全不同的人生」标题之后</div>
+<div class="slide" id="slide-4">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">4/6</div>
+  <div class="content">
+    <div class="section-tag on-light">7 BOOKS · 7 LIVES</div>
+    <div style="font-size: 26px; font-weight: 800; color: #1A3328; margin-bottom: 8px;">一本书 = 一种习惯画风</div>
+    <div style="font-size: 14px; color: rgba(26,51,40,0.5); margin-bottom: 28px;">你选什么书，就过什么样的生活</div>
+    <div class="book-list">
+      <div class="book-row">
+        <div class="book-emoji">🌸</div>
+        <div>
+          <div class="book-name">《如何快乐生活》</div>
+          <div class="book-style">温柔治愈系</div>
+          <div class="book-habit">"给一个陌生人微笑" · "写下三件感恩的事" · "放下手机走出门"</div>
+        </div>
+      </div>
+      <div class="book-row">
+        <div class="book-emoji">🍚</div>
+        <div>
+          <div class="book-name">《碳水化合物健康食谱》</div>
+          <div class="book-style">吃货养生版</div>
+          <div class="book-habit">"先吃蛋白质再吃主食" · "用粗粮替代一次精米"</div>
+        </div>
+      </div>
+      <div class="book-row">
+        <div class="book-emoji">🌿</div>
+        <div>
+          <div class="book-name">《花卉培养手册》</div>
+          <div class="book-style">森系少女</div>
+          <div class="book-habit">"每天认识一种新植物" · "观察叶片变化并拍照"</div>
+        </div>
+      </div>
+      <div class="book-row">
+        <div class="book-emoji">🔮</div>
+        <div>
+          <div class="book-name">《占星入门指南》</div>
+          <div class="book-style">自我觉察</div>
+          <div class="book-habit">"检视反复出现的行为模式" · "记录让你感到安全的瞬间"</div>
+        </div>
+      </div>
+      <div class="book-row">
+        <div class="book-emoji">🧘</div>
+        <div>
+          <div class="book-name">《正念禅修》</div>
+          <div class="book-style">内在平静</div>
+          <div class="book-habit">"晨起静坐五分钟" · "吃饭时只吃饭" · "睡前放下所有念头"</div>
+        </div>
+      </div>
+      <div class="book-row hl">
+        <div class="book-emoji">👑</div>
+        <div>
+          <div class="book-name">《武则天正传》</div>
+          <div class="book-style">权谋心法</div>
+          <div class="book-habit">"观察身边人的真实动机" · "记录一次隐忍不发的瞬间" · "复盘一个决策的得失"</div>
+        </div>
+      </div>
+      <div class="book-row">
+        <div class="book-emoji">🏛️</div>
+        <div>
+          <div class="book-name">《君主论》</div>
+          <div class="book-style">政治哲学</div>
+          <div class="book-habit">还没试，但光想想就很期待</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 配图 5：传统 vs 卡池（暗底 3:4）===== -->
+<div class="slide-label">配图 5 · 放在「为什么这个功能有效」段落中</div>
+<div class="slide" id="slide-5">
+  <div class="bg-dark"></div>
+  <div class="brand light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num light">5/6</div>
+  <div class="content" style="justify-content: center;">
+    <div class="section-tag on-dark">WHY IT WORKS</div>
+    <div style="font-size: 26px; font-weight: 800; color: #F2EDE3; margin-bottom: 32px;">传统打卡 vs 习惯卡池</div>
+    <div class="vs-wrap">
+      <div class="vs-box bad">
+        <div class="vs-label" style="color: rgba(255,255,255,0.4);">❌ 传统打卡 APP</div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: rgba(255,255,255,0.25);"></div>
+          <div class="vs-text" style="color: rgba(255,255,255,0.5);">习惯是别人定义的</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: rgba(255,255,255,0.25);"></div>
+          <div class="vs-text" style="color: rgba(255,255,255,0.5);">每天喝 8 杯水</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: rgba(255,255,255,0.25);"></div>
+          <div class="vs-text" style="color: rgba(255,255,255,0.5);">每天运动 30 分钟</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: rgba(255,255,255,0.25);"></div>
+          <div class="vs-text" style="color: rgba(255,255,255,0.5);">每天阅读 20 分钟</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: rgba(255,255,255,0.25);"></div>
+          <div class="vs-text" style="color: rgba(255,255,255,0.5);">都对，都坚持不下去</div>
+        </div>
+        <div class="vs-footer" style="border-color: rgba(255,255,255,0.08); color: rgba(255,255,255,0.3);">
+          和你没有关系
+        </div>
+      </div>
+      <div class="vs-box good">
+        <div class="vs-label" style="color: #C44536;">✓ 习惯卡池</div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: #C44536;"></div>
+          <div class="vs-text" style="color: #F2EDE3;">你选你喜欢的书</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: #C44536;"></div>
+          <div class="vs-text" style="color: #F2EDE3;">AI 从你的兴趣里提炼习惯</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: #C44536;"></div>
+          <div class="vs-text" style="color: #F2EDE3;">每天随机抽取，有惊喜感</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: #C44536;"></div>
+          <div class="vs-text" style="color: #F2EDE3;">打卡日历贴满 = 可视化成就</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot" style="background: #C44536;"></div>
+          <div class="vs-text" style="color: #F2EDE3;">练习你感兴趣的东西</div>
+        </div>
+        <div class="vs-footer" style="border-color: rgba(196,69,54,0.2); color: #C44536;">
+          和你的兴趣对齐
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 配图 6：金句终页（浅底 3:4）===== -->
+<div class="slide-label">配图 6 · 放在「写在最后」之前</div>
+<div class="slide" id="slide-6">
+  <div class="bg-light"></div>
+  <div class="brand dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num dark">6/6</div>
+  <div class="content">
+    <div class="quote-wrap">
+      <div style="font-size: 72px; opacity: 0.1; color: #1A3328; margin-bottom: 24px;">❝</div>
+      <div style="font-size: 26px; font-weight: 800; color: #1A3328; line-height: 1.9;">
+        习惯养成的真正瓶颈<br>从来不是"知道该做什么"
+      </div>
+      <div style="font-size: 36px; font-weight: 900; color: #C44536; margin-top: 16px;">
+        是"想做"
+      </div>
+      <div style="margin-top: 48px; display: flex; align-items: center; gap: 20px;">
+        <div style="height: 1px; width: 50px; background: rgba(26,51,40,0.15);"></div>
+        <div style="font-size: 13px; color: rgba(26,51,40,0.3); letter-spacing: 3px;">MEMO JOURNAL × 01FISH</div>
+        <div style="height: 1px; width: 50px; background: rgba(26,51,40,0.15);"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 下载脚本 ===== -->
+<script>
+// 内联 base64 方式下载，不依赖 CDN
+const SCALE = 2;
+const slideIds = ['slide-1','slide-2','slide-3','slide-4','slide-5','slide-6'];
+const labels = ['功能全景','CC四个超能力','习惯卡池流程','7本书7种画风','传统vs卡池','金句终页'];
+
+function showStatus(msg) {
+  const s = document.getElementById('dl-status');
+  s.textContent = msg; s.style.display = 'inline';
+}
+function hideStatus() {
+  document.getElementById('dl-status').style.display = 'none';
+}
+
+async function captureSlide(el) {
+  // Use html2canvas if loaded, else fallback to canvas API
+  if (typeof html2canvas !== 'undefined') {
+    return html2canvas(el, { scale: SCALE, useCORS: true, backgroundColor: null, logging: false });
+  }
+  // Fallback: create canvas manually (won't look as good)
+  const canvas = document.createElement('canvas');
+  canvas.width = el.offsetWidth * SCALE;
+  canvas.height = el.offsetHeight * SCALE;
+  const ctx = canvas.getContext('2d');
+  const data = new XMLSerializer().serializeToString(el);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${el.offsetWidth * SCALE}" height="${el.offsetHeight * SCALE}">
+    <foreignObject width="100%" height="100%">
+      <div xmlns="http://www.w3.org/1999/xhtml">${data}</div>
+    </foreignObject></svg>`;
+  const img = new Image();
+  const blob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  return new Promise((resolve) => {
+    img.onload = () => { ctx.drawImage(img, 0, 0); URL.revokeObjectURL(url); resolve(canvas); };
+    img.onerror = () => { resolve(canvas); };
+    img.src = url;
+  });
+}
+
+async function downloadSingle(e) {
+  // Download each slide one by one
+  for (let i = 0; i < slideIds.length; i++) {
+    showStatus(`正在生成 ${i+1}/${slideIds.length}...`);
+    const el = document.getElementById(slideIds[i]);
+    const canvas = await captureSlide(el);
+    const link = document.createElement('a');
+    link.download = `配图-${i+1}-${labels[i]}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    await new Promise(r => setTimeout(r, 500)); // small delay between downloads
+  }
+  hideStatus();
+}
+
+async function downloadAll() {
+  if (typeof JSZip !== 'undefined') {
+    showStatus('正在打包 ZIP...');
+    const zip = new JSZip();
+    for (let i = 0; i < slideIds.length; i++) {
+      showStatus(`生成 ${i+1}/${slideIds.length}...`);
+      const el = document.getElementById(slideIds[i]);
+      const canvas = await captureSlide(el);
+      const dataUrl = canvas.toDataURL('image/png');
+      zip.file(`配图-${i+1}-${labels[i]}.png`, dataUrl.split(',')[1], { base64: true });
+    }
+    const content = await zip.generateAsync({ type: 'blob' });
+    const link = document.createElement('a');
+    link.download = '传一本武则天正传-配图.zip';
+    link.href = URL.createObjectURL(content);
+    link.click();
+    hideStatus();
+  } else {
+    // Fallback to individual downloads
+    await downloadSingle();
+  }
+}
+</script>
+<!-- CDN libs (best effort, fallback above if blocked) -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</body>
+</html>

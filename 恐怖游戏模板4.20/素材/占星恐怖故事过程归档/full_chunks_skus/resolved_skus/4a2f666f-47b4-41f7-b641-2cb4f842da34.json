@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "4a2f666f-47b4-41f7-b641-2cb4f842da34",
+    "name": "缺乏风象或水象元素的解读与干预",
+    "source_ref": {
+      "chunk_id": "chunk_0093",
+      "book_index": 0,
+      "snippet": "The main problem here can be in seeing the implications of one’s actions... The main difficulty in having a lack of water can be in processing feelings."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星 chart",
+      "个人心理分析"
+    ],
+    "prerequisites": [
+      "出生图中缺乏风象星座行星",
+      "出生图中缺乏水象星座行星"
+    ],
+    "constraints": [
+      "不适用于风象元素平衡的 chart",
+      "不适用于水象元素平衡的 chart"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (birth_chart.lack_of_element == 'Air' OR birth_chart.lack_of_element == 'Water') THEN apply this analysis"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 识别核心困难：\n   - 对于风象缺失：个体难以看清自己或他人行为的后果/含义。\n   - 对于水象缺失：个体在处理情感方面存在障碍。\n2. 评估具体表现（风象缺失）：\n   - 难以鸟瞰全貌，导致无法正确看待事物比例和保持宏观视角。\n   - 难以在他人需求背景下看待自身需求，导致在合作、妥协和理性行为方面存在困难。\n   - 个体无法与问题拉开距离，容易沉溺于痛苦中（尤其是 chart 水象重时）。\n   - 对结识新人和适应新环境感到焦虑，导致难以进行生活改变。\n   - 倾向于往坏处想，成为‘厄运先知’（Eeyore）；担忧是常态。\n   - 确认缺乏风象通常不降低智力或思维能力，但会导致在沟通和学习情境下缺乏自信。\n   - 个体是否容易被他人意见左右。\n3. 评估具体表现（水象缺失）：\n   - 场景 A - 少数情况（情感脱节）：个体可能完全与情感脱节，缺乏同理心。原因通常是早期创伤经历导致情感被痛苦地彻底压抑。\n   - 场景 B - 更常见（情感控制力弱）：情感丰富存在，但关系复杂且控制力弱。比喻：像垫圈坏掉的水龙头，情感来去无常（willy-nilly）。\n   - 个体是否将小冲突（如与爱人争吵）误解为灾难性事件（关系结束）。\n   - 个体是否表现出易怒、防御性强或情感‘生肉’般敏感的状态。\n   - 是否存在周期性的‘伟大的激情’（grand passion），即情感依恋强烈到感觉‘溺水’。\n   - 倾向于以感伤的方式表达情感，并被幼稚或腻歪的情感表达所吸引。\n4. 建议干预措施：\n   - 对于风象缺失：建议使用结构化学科（如心理学或占星学）来提升客观性和宏观视角，这些学科能提供生活的‘地图’。\n   - 对于水象缺失：建议利用音乐或绘画等艺术形式作为情感表达的出口（艺术疗法）。同时，任何涉及人际互动的社交场合都有助于缓解水象缺失。",
+    "variables": [
+      {
+        "name": "water_heaviness",
+        "type": "boolean",
+        "description": "Chart 中水象元素是否较重，影响沉溺痛苦的倾向（针对风象缺失分析）"
+      },
+      {
+        "name": "trauma_history",
+        "type": "boolean",
+        "description": "是否有早期创伤经历，用于判断水象缺失场景 A（情感脱节）的适用性"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis & Advice",
+    "result_template": "识别出元素缺失的具体表现：\n- 风象缺失：如缺乏宏观视角、社交困难、焦虑、担忧等。建议使用结构化学科（心理学/占星学）来提升客观性。\n- 水象缺失：如情感脱节、控制力弱、过度敏感、‘伟大的激情’等。建议艺术疗法和社交接触作为干预手段。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "认知模式",
+      "情感分析",
+      "元素缺失"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs"
+}

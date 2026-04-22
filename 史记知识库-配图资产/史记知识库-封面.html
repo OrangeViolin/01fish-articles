@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>史记知识库 - 视频封面</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Noto Serif SC', serif; }
+
+  .cover { width: 1080px; height: 1440px; position: relative; overflow: hidden; transform-origin: center center; }
+  .bg-main { position: absolute; inset: 0; background: linear-gradient(135deg, #1a1008 0%, #2C1810 30%, #3C2415 60%, #2C1810 100%); }
+  .bg-texture { position: absolute; inset: 0; opacity: 0.035; background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(250,248,240,0.3) 2px, rgba(250,248,240,0.3) 3px); }
+  .gold-line-top { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent 5%, #d4af37 50%, transparent 95%); }
+  .gold-line-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent 5%, #d4af37 50%, transparent 95%); }
+  .ancient-left { position: absolute; left: 20px; top: 50px; bottom: 50px; writing-mode: vertical-rl; font-size: 16px; color: rgba(250,248,240,0.05); letter-spacing: 4px; line-height: 1.8; width: 60px; overflow: hidden; }
+  .ancient-right { position: absolute; right: 20px; top: 50px; bottom: 50px; writing-mode: vertical-rl; font-size: 16px; color: rgba(250,248,240,0.05); letter-spacing: 4px; line-height: 1.8; width: 60px; overflow: hidden; }
+
+  .brand { position: absolute; top: 24px; left: 28px; display: flex; align-items: center; gap: 6px; z-index: 3; }
+  .brand svg { width: 26px; height: 26px; }
+  .brand span { font-size: 13px; color: rgba(250,248,240,0.3); font-weight: 600; letter-spacing: 1px; }
+
+  .content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; padding: 0 100px; }
+  .dual-core { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-bottom: 24px; }
+  .core-box { padding: 10px 24px; text-align: center; }
+  .core-box .label { font-size: 32px; color: rgba(250,248,240,0.45); letter-spacing: 4px; }
+  .core-box .value { font-size: 90px; font-weight: 900; color: #faf8f0; margin-top: 10px; }
+  .core-box .value .gold { color: #d4af37; }
+  .core-plus { font-size: 56px; color: rgba(212,175,55,0.5); font-weight: 300; }
+
+  .subtitle { font-size: 34px; color: rgba(250,248,240,0.45); text-align: center; margin-top: 28px; letter-spacing: 2px; line-height: 1.7; }
+  .subtitle strong { color: rgba(250,248,240,0.7); }
+
+  .entity-bar { display: flex; gap: 14px; margin-top: 48px; flex-wrap: wrap; justify-content: center; }
+  .entity-tag { padding: 8px 20px; border-radius: 5px; font-size: 22px; font-weight: 500; border: 1px solid; }
+
+  .bottom-left { position: absolute; bottom: 20px; left: 28px; font-size: 13px; color: rgba(250,248,240,0.25); z-index: 3; letter-spacing: 1px; }
+  .bottom-right { position: absolute; bottom: 20px; right: 28px; font-size: 13px; color: rgba(250,248,240,0.25); z-index: 3; letter-spacing: 1px; }
+
+  .toolbar { position: fixed; bottom: 0; left: 0; right: 0; background: #222; padding: 14px; display: flex; gap: 12px; z-index: 100; justify-content: center; }
+  .toolbar button { padding: 10px 28px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; background: #d4af37; color: #2C1810; }
+  .toolbar button:hover { background: #e0c04a; }
+</style>
+</head>
+<body>
+  <div class="cover" id="cover">
+    <div class="bg-main"></div>
+    <div class="bg-texture"></div>
+    <div class="gold-line-top"></div>
+    <div class="gold-line-bottom"></div>
+    <div class="ancient-left">黄帝者少典之子姓公孙名曰轩辕生而神灵弱而能言幼而徇齐长而敦敏成而聪明轩辕之时神农氏世衰诸侯相侵伐暴虐百姓而神农氏弗能征于是轩辕乃习用干戈以征不享</div>
+    <div class="ancient-right">太史公曰余读高祖侯功臣察其首封所以失之者然后知获封侯者不过数人天下初定故大城名都散亡户口可得而数者十二三是以大侯不过万家小者五六百户后数世</div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,0.35)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/><circle cx="16" cy="16.3" r="0.7" fill="#faf8f0"/></svg>
+      <span>01fish</span>
+    </div>
+    <div class="content">
+      <div class="dual-core">
+        <div class="core-box">
+          <div class="label">AI 知识库</div>
+          <div class="value"><span class="gold">《史记》</span>全文</div>
+        </div>
+        <div class="core-plus">+</div>
+        <div class="core-box">
+          <div class="label">可复用方法论</div>
+          <div class="value"><span class="gold">26</span> 个 Skill</div>
+        </div>
+      </div>
+      <div class="subtitle">
+        130篇 · <strong>10万次标注</strong> · 3,185事件 · 7,652关系<br>
+        <strong>换一部书，直接创造知识库</strong>
+      </div>
+      <div class="entity-bar">
+        <span class="entity-tag" style="color:#8B4513;border-color:rgba(139,69,19,0.4);background:rgba(139,69,19,0.1);">人名</span>
+        <span class="entity-tag" style="color:#B8860B;border-color:rgba(184,134,11,0.4);background:rgba(184,134,11,0.1);">地名</span>
+        <span class="entity-tag" style="color:#8B0000;border-color:rgba(139,0,0,0.4);background:rgba(139,0,0,0.1);">官职</span>
+        <span class="entity-tag" style="color:#008B8B;border-color:rgba(0,139,139,0.4);background:rgba(0,139,139,0.1);">时间</span>
+        <span class="entity-tag" style="color:#9370DB;border-color:rgba(147,112,219,0.4);background:rgba(147,112,219,0.1);">朝代</span>
+        <span class="entity-tag" style="color:#4682B4;border-color:rgba(70,130,180,0.4);background:rgba(70,130,180,0.1);">制度</span>
+        <span class="entity-tag" style="color:#CD853F;border-color:rgba(205,133,63,0.4);background:rgba(205,133,63,0.1);">器物</span>
+        <span class="entity-tag" style="color:#228B22;border-color:rgba(34,139,34,0.4);background:rgba(34,139,34,0.1);">生物</span>
+        <span class="entity-tag" style="color:rgba(250,248,240,0.3);border-color:rgba(250,248,240,0.15);background:rgba(250,248,240,0.04);">+10类</span>
+      </div>
+    </div>
+    <div class="bottom-left">shiji-kb · 开源 · AI Agent</div>
+    <div class="bottom-right">github.com/baojie/shiji-kb</div>
+  </div>
+
+  <div class="toolbar">
+    <button onclick="downloadCover()">下载封面 PNG (1080×1440)</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    function fitCover() {
+      const el = document.getElementById('cover');
+      const scaleX = window.innerWidth / 1080;
+      const scaleY = (window.innerHeight - 50) / 1440;
+      el.style.transform = `scale(${Math.min(scaleX, scaleY, 1)})`;
+    }
+    fitCover();
+    window.addEventListener('resize', fitCover);
+
+    async function downloadCover() {
+      const el = document.getElementById('cover');
+      const bar = document.querySelector('.toolbar');
+      bar.style.display = 'none';
+      el.style.transform = 'none';
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null, width: 1080, height: 1440 });
+      fitCover();
+      bar.style.display = '';
+      canvas.toBlob(blob => saveAs(blob, '史记知识库-封面.png'));
+    }
+  </script>
+</body>
+</html>

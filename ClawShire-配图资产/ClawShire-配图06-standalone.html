@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#111;display:flex;flex-direction:column;align-items:center;padding:70px 20px 80px;font-family:'Noto Sans SC',-apple-system,sans-serif}
+  .toolbar{position:fixed;top:0;left:0;right:0;background:#222;padding:12px 20px;display:flex;gap:12px;z-index:100;justify-content:center}
+  .toolbar button{padding:8px 20px;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;background:#1A3328;color:#F2EDE3}
+  .sl{color:#888;font-size:13px;margin:30px 0 8px;width:800px;text-align:left;font-family:sans-serif}
+  .s{width:800px;position:relative;overflow:hidden;border-radius:8px;margin-bottom:10px}
+  /* 暗底 */
+  .bd{position:absolute;inset:0;background:linear-gradient(135deg,#0F1F18,#1A3328,#0F1F18)}
+  /* 浅底 */
+  .bl{position:absolute;inset:0;background:#F2EDE3}
+  .bt{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(26,51,40,.2) 2px,rgba(26,51,40,.2) 3px)}
+  /* 品牌角标 */
+  .br{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:5px;z-index:3}
+  .br svg{width:20px;height:20px}
+  .br span{font-size:10px;font-weight:600;letter-spacing:1px}
+  .br.l span{color:rgba(242,237,227,.35)} .br.d span{color:rgba(26,51,40,.3)}
+  .pn{position:absolute;bottom:14px;right:16px;font-size:11px;z-index:3}
+  .pn.l{color:rgba(242,237,227,.2)} .pn.d{color:rgba(26,51,40,.2)}
+  .c{position:relative;z-index:2;padding:50px 40px 40px}
+  .st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:4px;margin-bottom:16px}
+  .st.od{background:rgba(196,69,54,.12);color:rgba(196,69,54,.7)}
+  .st.ol{background:rgba(26,51,40,.08);color:rgba(26,51,40,.5)}
+  .td{color:#F2EDE3;font-weight:900;margin-bottom:16px}
+  .tl{color:#1A3328;font-weight:900;margin-bottom:16px}
+  .gl{width:40px;height:3px;border-radius:2px;margin-bottom:20px}
+  .gl.gd{background:#C44536} .gl.gl2{background:#1A3328}
+
+body{background:#111;margin:0;padding:0;display:flex;justify-content:center} .sl,.toolbar{display:none!important} .s{margin:0!important;border-radius:0!important}</style></head><body><div class="s" style="height:450px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewbox="0 0 32 32"><circle cx="13" cy="16" fill="none" r="10" stroke="rgba(26,51,40,.3)" stroke-width="2.2"></circle><ellipse cx="14" cy="17" fill="#1A3328" rx="3.5" ry="2"></ellipse><polygon fill="#1A3328" points="10,17 7.5,14.5 7.5,19.5"></polygon></svg><span>01fish</span></div>
+<div class="pn d">6/8</div>
+<div class="c">
+<div class="st ol">RESEARCH REPORT STRUCTURE</div>
+<div class="tl" style="font-size:20px">一句话查出的投研报告 · 五大模块</div>
+<div class="gl gl2"></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(196,69,54,.05);border-left:4px solid #C44536">
+<div style="font-size:22px;font-weight:900;color:#C44536;width:28px">01</div>
+<div><div style="font-size:14px;font-weight:700;color:#1A3328">总体特征</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">异动数量、涨跌分布、连续异动比例、ST占比、最大涨幅</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(34,197,94,.04);border-left:4px solid #22c55e">
+<div style="font-size:22px;font-weight:900;color:#22c55e;width:28px">02</div>
+<div><div style="font-size:14px;font-weight:700;color:#1A3328">行情波次</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">按时间分波次，识别资金流向从周期→科技的扩散路径</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(59,130,246,.04);border-left:4px solid #3b82f6">
+<div style="font-size:22px;font-weight:900;color:#3b82f6;width:28px">03</div>
+<div><div style="font-size:14px;font-weight:700;color:#1A3328">板块信号</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">按板块归类代表股，给出信号强度星级和解读</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(245,158,11,.04);border-left:4px solid #f59e0b">
+<div style="font-size:22px;font-weight:900;color:#f59e0b;width:28px">04</div>
+<div><div style="font-size:14px;font-weight:700;color:#1A3328">重点标的</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">高弹性机会、事件驱动型、风险标的分类推荐</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(139,92,246,.04);border-left:4px solid #8b5cf6">
+<div style="font-size:22px;font-weight:900;color:#8b5cf6;width:28px">05</div>
+<div><div style="font-size:14px;font-weight:700;color:#1A3328">操作建议</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">✅可跟踪 / ⚠️谨慎 / ❌规避 三档分级</div></div>
+</div>
+</div>
+</div></div></body></html>

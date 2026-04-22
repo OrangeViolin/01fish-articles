@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "b628f3f7-1826-49da-b7b5-14d24c242afe",
+    "name": "水星与早期教育",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury says more about the early process of learning and making connections."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "第三宫",
+      "早期教育"
+    ],
+    "prerequisites": [
+      "区分水星与第三宫的功能"
+    ],
+    "constraints": [
+      "需与第三宫综合分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析早期教育经历) THEN 综合考察水星和第三宫"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "水星与第三宫在教育分析中的区分：\n1. 第三宫：\n   - 更准确地描述学校环境的实际情况\n   - 包括学校日子的整体经历\n2. 水星：\n   - 更多描述早期学习过程\n   - 描述建立连接的过程\n3. 综合分析：\n   - 两者都需要考察\n   - 水星复合体（包括第三宫）提供完整图景",
+    "variables": [
+      {
+        "name": "第三宫状态",
+        "type": "宫位分析",
+        "description": "第三宫内的行星及宫头星座"
+      },
+      {
+        "name": "水星位置",
+        "type": "行星位置",
+        "description": "水星所在星座、宫位及相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "区分学校环境（第三宫）与学习过程（水星）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "教育分析"
+    ],
+    "importance": "medium",
+    "source_section": "School and Early Education"
+  },
+  "schema_explanation": "区分水星与第三宫在教育分析中的不同作用"
+}

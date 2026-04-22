@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小红书图片 - 上市公司年报一键Agent订阅</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 30px 20px 80px;
+    padding-top: 70px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .slide {
+    width: 540px; height: 720px;
+    position: relative; overflow: hidden;
+    border-radius: 8px; margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .bg-dark {
+    position: absolute; inset: 0; background: #1A3328;
+  }
+  .bg-dark::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 15%, rgba(255,255,255,0.03) 0%, transparent 50%),
+      radial-gradient(circle at 20% 85%, rgba(0,0,0,0.08) 0%, transparent 50%);
+  }
+  .bg-light { position: absolute; inset: 0; background: #F2EDE3; }
+  .content {
+    position: absolute; inset: 0; padding: 28px;
+    display: flex; flex-direction: column; z-index: 2;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px; display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+  }
+  .toolbar .btn {
+    background: #1A3328; color: #F2EDE3; border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 600; cursor: pointer;
+  }
+  .toolbar .btn.accent { background: #C44536; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn accent" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn" onclick="downloadOne()">下载当前</button>
+  <span class="progress" id="progress"></span>
+</div>
+
+<!-- ========== 第 1 张 · 封面 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);background-size:24px 24px;z-index:1;"></div>
+  <div style="position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 40%, rgba(196,69,54,0.1) 0%, transparent 60%);"></div>
+  <div class="content">
+    <!-- 品牌角标 -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:auto;">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+        <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+        <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span style="font-size:13px;color:rgba(255,255,255,0.4);letter-spacing:1px;">01fish</span>
+    </div>
+
+    <!-- 标签 -->
+    <div style="display:inline-block;width:fit-content;font-size:13px;font-weight:700;letter-spacing:3px;padding:5px 14px;border-radius:5px;background:rgba(196,69,54,0.3);color:rgba(255,200,190,0.9);margin-bottom:20px;">CLAWSHIRE × AGENT</div>
+
+    <!-- 主标题 -->
+    <div style="font-size:52px;font-weight:900;color:#F2EDE3;line-height:1.2;margin-bottom:16px;">
+      上市公司年报<br>
+      <span style="color:#C44536;font-size:60px;">一键 Agent</span><br>
+      订阅
+    </div>
+
+    <!-- 副标题 -->
+    <div style="font-size:18px;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:24px;">
+      PDF 进去，结构化数据出来<br>
+      让你的龙虾不再生啃年报
+    </div>
+
+    <!-- 数据行 -->
+    <div style="display:flex;gap:24px;align-items:baseline;margin-top:auto;margin-bottom:20px;">
+      <div>
+        <span style="font-size:42px;font-weight:900;color:#C44536;">100+</span>
+        <span style="font-size:14px;color:rgba(255,255,255,0.4);margin-left:4px;">公告类型</span>
+      </div>
+      <span style="color:rgba(255,255,255,0.15);font-size:24px;">/</span>
+      <div>
+        <span style="font-size:42px;font-weight:900;color:#C44536;">95%+</span>
+        <span style="font-size:14px;color:rgba(255,255,255,0.4);margin-left:4px;">准确率</span>
+      </div>
+    </div>
+
+    <!-- 页码 -->
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(255,255,255,0.2);">1/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 2 张 · ClawShire 是什么（美化截图 #3） ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:#7A8C80;letter-spacing:1px;">01fish</span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:4px;border:1.5px solid #C44536;color:#C44536;">PRODUCT</span>
+    </div>
+
+    <div style="font-size:24px;font-weight:900;color:#1A3328;margin-bottom:20px;">ClawShire 做了什么？</div>
+
+    <!-- 产品卡片模拟 -->
+    <div style="background:#0D1B2A;border-radius:16px;padding:24px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="background:#1a2d40;border-radius:10px;padding:6px 14px;display:flex;align-items:center;gap:6px;">
+          <span style="font-size:16px;font-weight:700;color:#4A9EE5;">C</span>
+          <span style="font-size:14px;font-weight:600;color:#e0e0e0;">lawShire</span>
+        </div>
+        <div style="background:rgba(74,158,229,0.15);border-radius:20px;padding:4px 12px;font-size:11px;color:#4A9EE5;font-weight:600;">ClawShire Skills</div>
+      </div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:12px;">A 股金融文档 · 实时结构化 · AI Agent 专用</div>
+      <div style="font-size:28px;font-weight:900;color:#fff;line-height:1.3;margin-bottom:14px;">
+        A 股金融文档<br>结构化提取，<br><span style="color:#4A9EE5;">Agent 即用</span>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7;">
+        PDF 解析、数据提取，这些脏活交给我们。<br>
+        公告、研报、年报等金融文档，统一转化为<br>Agent 可直接消费的结构化数据。
+      </div>
+    </div>
+
+    <!-- 核心标签 -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="background:rgba(26,51,40,0.08);border-radius:20px;padding:6px 14px;font-size:12px;color:#1A3328;font-weight:600;">沪深北三市</div>
+      <div style="background:rgba(26,51,40,0.08);border-radius:20px;padding:6px 14px;font-size:12px;color:#1A3328;font-weight:600;">100+ 公告类别</div>
+      <div style="background:rgba(196,69,54,0.1);border-radius:20px;padding:6px 14px;font-size:12px;color:#C44536;font-weight:600;">1-3 分钟推送</div>
+    </div>
+
+    <div style="margin-top:auto;font-size:13px;color:#7A8C80;line-height:1.6;">
+      一句话：把 PDF 里最脏最重复的活自动化掉，<br>Agent 直接吃结构化数据干活。
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(26,51,40,0.2);">2/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 3 张 · 年报风险分析实战（美化截图 #4） ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);background-size:24px 24px;z-index:1;"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:1px;">01fish</span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:4px;border:1.5px solid #C44536;color:rgba(196,69,54,0.9);">DEMO</span>
+    </div>
+
+    <div style="font-size:22px;font-weight:900;color:#F2EDE3;margin-bottom:6px;">实战：东方财富 2025 年报</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:20px;">分析时间：2026-03-28 13:33:41</div>
+
+    <!-- 风险概览卡 -->
+    <div style="background:rgba(255,255,255,0.06);border-radius:14px;padding:20px;margin-bottom:14px;">
+      <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.6);margin-bottom:16px;">风险概览</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+        <!-- 全部 -->
+        <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:36px;font-weight:900;color:#F2EDE3;">23</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">全部风险</div>
+          <div style="height:3px;background:rgba(255,255,255,0.15);border-radius:2px;margin-top:8px;"></div>
+        </div>
+        <!-- 高风险 -->
+        <div style="background:rgba(196,69,54,0.15);border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:36px;font-weight:900;color:#C44536;">6</div>
+          <div style="font-size:12px;color:#C44536;margin-top:4px;font-weight:600;">高风险</div>
+          <div style="height:3px;background:#C44536;border-radius:2px;margin-top:8px;width:60%;"></div>
+        </div>
+        <!-- 中风险 -->
+        <div style="background:rgba(232,180,60,0.12);border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:36px;font-weight:900;color:#E8B43C;">8</div>
+          <div style="font-size:12px;color:#E8B43C;margin-top:4px;font-weight:600;">中风险</div>
+          <div style="height:3px;background:#E8B43C;border-radius:2px;margin-top:8px;width:40%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 风险等级标签 -->
+    <div style="display:inline-block;width:fit-content;background:rgba(196,69,54,0.2);border:1px solid rgba(196,69,54,0.4);border-radius:8px;padding:8px 16px;margin-bottom:14px;">
+      <span style="font-size:14px;font-weight:700;color:#C44536;">整体风险等级：高风险</span>
+    </div>
+
+    <!-- 说明 -->
+    <div style="border-left:3px solid #C44536;padding:12px 16px;background:rgba(255,255,255,0.04);border-radius:0 8px 8px 0;margin-top:auto;">
+      <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8;">
+        Agent 自动识别年报中的 23 个风险点，按严重程度分级。<br>
+        不是"读完就忘"，而是<strong style="color:#F2EDE3;">结构化拆解、可追问、可监控</strong>。
+      </p>
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(255,255,255,0.2);">3/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 4 张 · 处理流程 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:#7A8C80;letter-spacing:1px;">01fish</span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:4px;border:1.5px solid #C44536;color:#C44536;">PIPELINE</span>
+    </div>
+
+    <div style="font-size:24px;font-weight:900;color:#1A3328;margin-bottom:28px;">年报怎么变成数据？</div>
+
+    <!-- 流程步骤 -->
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <!-- Step 1 -->
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#1A3328;color:#F2EDE3;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;">1</div>
+          <div style="width:2px;height:40px;background:rgba(26,51,40,0.15);"></div>
+        </div>
+        <div style="padding-top:6px;">
+          <div style="font-size:16px;font-weight:800;color:#1A3328;">年报 PDF 上站</div>
+          <div style="font-size:13px;color:#7A8C80;margin-top:4px;">交易所发布后自动抓取</div>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#1A3328;color:#F2EDE3;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;">2</div>
+          <div style="width:2px;height:40px;background:rgba(26,51,40,0.15);"></div>
+        </div>
+        <div style="padding-top:6px;">
+          <div style="font-size:16px;font-weight:800;color:#1A3328;">文档解析 + AI 提取</div>
+          <div style="font-size:13px;color:#7A8C80;margin-top:4px;">大语言模型拆字段、洗数据</div>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#1A3328;color:#F2EDE3;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</div>
+          <div style="width:2px;height:40px;background:rgba(26,51,40,0.15);"></div>
+        </div>
+        <div style="padding-top:6px;">
+          <div style="font-size:16px;font-weight:800;color:#1A3328;">结构化 JSON 输出</div>
+          <div style="font-size:13px;color:#7A8C80;margin-top:4px;">风险分级、财务指标、关键事件</div>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#C44536;color:#F2EDE3;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;">4</div>
+        </div>
+        <div style="padding-top:6px;">
+          <div style="font-size:16px;font-weight:800;color:#C44536;">Agent / API / 推送</div>
+          <div style="font-size:13px;color:#7A8C80;margin-top:4px;">你的龙虾直接吃数据干活</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部强调 -->
+    <div style="margin-top:auto;background:rgba(26,51,40,0.06);border-radius:10px;padding:16px;text-align:center;">
+      <div style="font-size:14px;font-weight:700;color:#1A3328;">目标：<span style="color:#C44536;">10 秒内</span>完成全链路</div>
+      <div style="font-size:12px;color:#7A8C80;margin-top:4px;">从年报上站 → 结构化分析完成 → 交给 Agent</div>
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(26,51,40,0.2);">4/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 5 张 · 数据规模 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);background-size:24px 24px;z-index:1;"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:1px;">01fish</span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:4px;border:1.5px solid #C44536;color:rgba(196,69,54,0.9);">SCALE</span>
+    </div>
+
+    <div style="font-size:22px;font-weight:900;color:#F2EDE3;margin-bottom:32px;">这台引擎有多硬？</div>
+
+    <!-- 大数字网格 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+      <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:42px;font-weight:900;color:#C44536;">4000</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:6px;">份/天 处理量</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:42px;font-weight:900;color:#C44536;">100</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:6px;">万+ 份/年</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:42px;font-weight:900;color:#C44536;">100</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:6px;">类公告数据</div>
+      </div>
+      <div style="background:rgba(196,69,54,0.15);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:42px;font-weight:900;color:#C44536;">95%+</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:6px;">提取准确率</div>
+      </div>
+    </div>
+
+    <!-- 覆盖范围 -->
+    <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:16px;">
+      <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);margin-bottom:10px;">覆盖范围</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.08);border-radius:6px;padding:6px 12px;font-size:12px;color:#F2EDE3;font-weight:600;">沪市</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:6px;padding:6px 12px;font-size:12px;color:#F2EDE3;font-weight:600;">深市</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:6px;padding:6px 12px;font-size:12px;color:#F2EDE3;font-weight:600;">北交所</div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6;">
+      公告只是第一步。年报、研报的结构化数据正在持续更新。
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(255,255,255,0.2);">5/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 6 张 · 三种用法 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:#7A8C80;letter-spacing:1px;">01fish</span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:4px;border:1.5px solid #C44536;color:#C44536;">HOW TO</span>
+    </div>
+
+    <div style="font-size:24px;font-weight:900;color:#1A3328;margin-bottom:24px;">三种接入方式</div>
+
+    <!-- 方式 1 -->
+    <div style="background:rgba(26,51,40,0.06);border-radius:12px;padding:18px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#1A3328;color:#F2EDE3;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;">1</div>
+        <div style="font-size:16px;font-weight:800;color:#1A3328;">Agent Skill</div>
+        <div style="margin-left:auto;font-size:11px;color:#C44536;font-weight:600;">零代码</div>
+      </div>
+      <div style="font-size:12px;color:#666;line-height:1.6;">
+        一句自然语言直接查。<br>
+        <span style="color:#1A3328;font-weight:600;font-family:monospace;font-size:11px;">npx skills add lihanghang/clawshire-open-skill</span>
+      </div>
+    </div>
+
+    <!-- 方式 2 -->
+    <div style="background:rgba(26,51,40,0.06);border-radius:12px;padding:18px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#1A3328;color:#F2EDE3;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;">2</div>
+        <div style="font-size:16px;font-weight:800;color:#1A3328;">API 接入</div>
+        <div style="margin-left:auto;font-size:11px;color:#C44536;font-weight:600;">开发者</div>
+      </div>
+      <div style="font-size:12px;color:#666;line-height:1.6;">
+        curl / Python 标准接口，免费 API Key。<br>
+        接到日报脚本、异动监控、研究后台。
+      </div>
+    </div>
+
+    <!-- 方式 3 -->
+    <div style="background:rgba(26,51,40,0.06);border-radius:12px;padding:18px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#C44536;color:#F2EDE3;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</div>
+        <div style="font-size:16px;font-weight:800;color:#1A3328;">订阅推送</div>
+        <div style="margin-left:auto;font-size:11px;color:#C44536;font-weight:600;">团队</div>
+      </div>
+      <div style="font-size:12px;color:#666;line-height:1.6;">
+        按公司/类型订阅，钉钉/飞书自动推。<br>
+        从被动查找变成主动送达。
+      </div>
+    </div>
+
+    <div style="margin-top:auto;font-size:13px;color:#7A8C80;text-align:center;">
+      不想写代码？用 Skill。想精控？用 API。团队用？配推送。
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(26,51,40,0.2);">6/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 7 张 · 年报能挖出什么 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);background-size:24px 24px;z-index:1;"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:1px;">01fish</span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:4px;border:1.5px solid #C44536;color:rgba(196,69,54,0.9);">INSIGHT</span>
+    </div>
+
+    <div style="font-size:22px;font-weight:900;color:#F2EDE3;margin-bottom:24px;">年报里能挖出什么？</div>
+
+    <!-- 2x3 能力网格 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:rgba(196,69,54,0.15);border-radius:10px;padding:16px;">
+        <div style="font-size:22px;margin-bottom:8px;">🔴</div>
+        <div style="font-size:14px;color:#F2EDE3;font-weight:700;">风险分级</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;margin-top:4px;">高/中/低 自动分类<br>23 个风险点一目了然</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:16px;">
+        <div style="font-size:22px;margin-bottom:8px;">📊</div>
+        <div style="font-size:14px;color:#F2EDE3;font-weight:700;">财务指标</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;margin-top:4px;">营收、利润、现金流<br>关键数据结构化提取</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:16px;">
+        <div style="font-size:22px;margin-bottom:8px;">👥</div>
+        <div style="font-size:14px;color:#F2EDE3;font-weight:700;">人事变动</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;margin-top:4px;">董监高变更追踪<br>控制权变更预警</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:16px;">
+        <div style="font-size:22px;margin-bottom:8px;">📈</div>
+        <div style="font-size:14px;color:#F2EDE3;font-weight:700;">业务拆解</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;margin-top:4px;">按业务线/区域拆分<br>增长点与拖累项识别</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:16px;">
+        <div style="font-size:22px;margin-bottom:8px;">🔍</div>
+        <div style="font-size:14px;color:#F2EDE3;font-weight:700;">审计意见</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;margin-top:4px;">非标意见自动标记<br>关注事项提取</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:16px;">
+        <div style="font-size:22px;margin-bottom:8px;">⚡</div>
+        <div style="font-size:14px;color:#F2EDE3;font-weight:700;">异动信号</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;margin-top:4px;">股票交易异常波动<br>关联交易重点提示</div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;font-size:13px;color:rgba(255,255,255,0.4);text-align:center;">
+      不是让模型"读一遍年报"——是把年报变成可筛选、可追问的数据。
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(255,255,255,0.2);">7/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 8 张 · 许愿池 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <div class="content" style="align-items:center;text-align:center;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;align-self:flex-start;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:#7A8C80;letter-spacing:1px;">01fish</span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:4px;border:1.5px solid #C44536;color:#C44536;">WISH</span>
+    </div>
+
+    <div style="font-size:48px;margin-bottom:16px;margin-top:20px;">🎋</div>
+    <div style="font-size:28px;font-weight:900;color:#1A3328;margin-bottom:8px;">评论区许愿池</div>
+    <div style="font-size:15px;color:#7A8C80;margin-bottom:28px;">你最想要什么年报分析功能？</div>
+
+    <!-- 许愿示例 -->
+    <div style="width:100%;text-align:left;">
+      <div style="background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px;">
+        <div style="font-size:16px;">💬</div>
+        <div style="font-size:13px;color:#555;line-height:1.6;">"想要自动对比同行业年报的营收增速"</div>
+      </div>
+      <div style="background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px;">
+        <div style="font-size:16px;">💬</div>
+        <div style="font-size:13px;color:#555;line-height:1.6;">"能不能追踪某家公司连续三年的风险变化？"</div>
+      </div>
+      <div style="background:rgba(26,51,40,0.06);border-radius:10px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px;">
+        <div style="font-size:16px;">💬</div>
+        <div style="font-size:13px;color:#555;line-height:1.6;">"年报里的研发投入占比能不能自动排名？"</div>
+      </div>
+      <div style="background:rgba(196,69,54,0.08);border:1px dashed rgba(196,69,54,0.3);border-radius:10px;padding:14px 16px;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <div style="font-size:16px;">✍️</div>
+        <div style="font-size:14px;color:#C44536;font-weight:600;">你的需求是 _____ ？</div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;font-size:13px;color:#7A8C80;line-height:1.6;">
+      评论区留下你的年报分析需求<br>
+      <strong style="color:#1A3328;">高赞需求优先开发</strong>
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(26,51,40,0.2);">8/9</div>
+  </div>
+</div>
+
+<!-- ========== 第 9 张 · CTA ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);background-size:24px 24px;z-index:1;"></div>
+  <div style="position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 50%, rgba(196,69,54,0.08) 0%, transparent 60%);"></div>
+  <div class="content" style="align-items:center;text-align:center;justify-content:center;">
+    <div style="display:flex;align-items:center;gap:8px;position:absolute;top:28px;left:28px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+        <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      </svg>
+      <span style="font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:1px;">01fish</span>
+    </div>
+
+    <!-- 大 CTA -->
+    <div style="font-size:36px;font-weight:900;color:#F2EDE3;margin-bottom:12px;line-height:1.3;">
+      给你的龙虾<br>
+      <span style="color:#C44536;">喂真正的数据</span>
+    </div>
+    <div style="font-size:15px;color:rgba(255,255,255,0.45);margin-bottom:36px;">
+      别再让 Agent 生啃 PDF 了
+    </div>
+
+    <!-- 链接框 -->
+    <div style="border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:16px 24px;margin-bottom:14px;width:100%;max-width:380px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:6px;letter-spacing:2px;">PRODUCT</div>
+      <div style="font-size:15px;color:#C44536;font-weight:600;">clawshire.cn</div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:16px 24px;margin-bottom:14px;width:100%;max-width:380px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:6px;letter-spacing:2px;">API DOCS</div>
+      <div style="font-size:15px;color:#C44536;font-weight:600;">api.clawshire.cn/scalar</div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:16px 24px;margin-bottom:14px;width:100%;max-width:380px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:6px;letter-spacing:2px;">SKILL</div>
+      <div style="font-size:15px;color:#C44536;font-weight:600;">clawshire.cn/skill</div>
+    </div>
+
+    <!-- 微信号 -->
+    <div style="margin-top:20px;background:rgba(196,69,54,0.15);border-radius:10px;padding:12px 24px;">
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:4px;">加群交流</div>
+      <div style="font-size:18px;font-weight:700;color:#C44536;">18501790646</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:2px;">备注 pdf2x</div>
+    </div>
+
+    <div style="position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(255,255,255,0.2);">9/9</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SCALE = 2;
+async function renderSlide(s) {
+  return html2canvas(s, { scale: SCALE, useCORS: true, backgroundColor: null, width: 540, height: 720, logging: false });
+}
+function canvasToBlob(c) { return new Promise(r => c.toBlob(r, 'image/png')); }
+
+async function downloadAll() {
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const zip = new JSZip();
+  for (let i = 0; i < slides.length; i++) {
+    progress.textContent = `渲染第 ${i+1}/${slides.length} 张...`;
+    const canvas = await renderSlide(slides[i]);
+    zip.file(`ClawShire年报-${String(i+1).padStart(2,'0')}.png`, await canvasToBlob(canvas));
+  }
+  progress.textContent = '打包中...';
+  saveAs(await zip.generateAsync({type:'blob'}), 'ClawShire年报-全部.zip');
+  progress.textContent = `${slides.length} 张已下载`;
+}
+
+async function downloadOne() {
+  const slides = document.querySelectorAll('.slide');
+  const vc = window.innerHeight / 2;
+  let idx = 0, min = Infinity;
+  slides.forEach((s,i) => {
+    const d = Math.abs(s.getBoundingClientRect().top + 360 - vc);
+    if (d < min) { min = d; idx = i; }
+  });
+  const canvas = await renderSlide(slides[idx]);
+  saveAs(await canvasToBlob(canvas), `ClawShire年报-${String(idx+1).padStart(2,'0')}.png`);
+}
+</script>
+</body>
+</html>

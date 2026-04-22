@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "9b61cfa3-0791-4b15-a641-2e2ef50fc9bc",
+    "name": "凯龙的世俗议题：残疾、死亡与医疗",
+    "source_ref": {
+      "chunk_id": "chunk_0018",
+      "book_index": 0,
+      "snippet": "Themes like voluntary euthanasia, assisted suicide, living wills... are specifically symbolized by Chiron"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Chiron",
+      "Pluto",
+      "Saturn",
+      "8th House",
+      "Scorpio",
+      "Mercury"
+    ],
+    "prerequisites": [
+      "Natal Chart analysis",
+      "Medical astrology indicators"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF analyzing issues related to disability, death, chronic illness, or medical skills THEN consider Chiron"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 残疾表征：\n   - 符号联系：占星家 Kim Rogers-Gallagher 指出凯龙的符号与轮椅通道符号相似。该符号于 1968 年采纳，当时凯龙位于白羊座 0 度（诞生点）。\n   - 共同指征：与冥王星一样，凯龙是某种残疾的共同指征，尤其是那些需要使用轮椅或可能在未来需要轮椅的情况，特别是当事人对此遮遮掩掩时。\n   - 隐性残疾：如果凯龙落入第八宫，可能描述残疾是保密的（如罗斯福总统，其第六宫守护星水星精确刑克冥王星标志残疾，而凯龙在八宫意味着公众眼中的“沉默的受苦”）。\n   - 遗传弱点：凯龙有时从字面上描述遗传的身体虚弱。疾病很少根除，而是代代相传，就像九头蛇身上长出的新头。\n2. 死亡与过渡：\n   - 主要指征：土星、冥王星、第八宫和天蝎座。\n   - 凯龙的角色：属于“对死亡的有意识接受”范畴。具体象征：安乐死、协助自杀、生前预嘱（Living Wills）和临终者的权利。\n   - 行运触发：凯龙行运可能象征生活中重要他人的死亡（通常有其他指标佐证），或在疾病期间活跃，迫使人们面对必死性。\n   - 交叉火力：常在重大灾难中显著，尤其是当它与土星相对时（神话中赫拉克勒斯误伤凯龙）。\n3. 医疗与音乐：\n   - 词源联系：Chiropody（足病）、Chiropractice（脊椎指压）和 Chiromancy（手相术）都共享希腊词根 'cheir'（手）。也联想到 'handicap'（障碍）。\n   - 医疗进展：自凯龙发现以来，正统外科手术（如钥匙孔手术）和手眼协调技能取得了重大进展；替代疗法也大幅增加。\n   - 音乐：凯龙可能是音乐的指征，至少是“录制”音乐。关键在于‘录制’一词，符合凯龙‘追溯’事物的倾向。",
+    "variables": [
+      {
+        "name": "Chiron",
+        "type": "Celestial Body",
+        "description": "Significator of disability, conscious death, and hand skills"
+      },
+      {
+        "name": "Saturn Opposition",
+        "type": "Aspect",
+        "description": "Indicator often prominent in major disaster charts involving Chiron"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Indicator",
+    "result_template": "Identify Chiron's placement to understand themes of hidden disability, conscious acceptance of mortality, or aptitude for healing/manual skills."
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "医疗占星",
+      "世俗占星",
+      "卜卦占星"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "Grouped disability, death, and medicine as they represent specific concrete manifestations of the Wounded Healer archetype in the material world."
+}

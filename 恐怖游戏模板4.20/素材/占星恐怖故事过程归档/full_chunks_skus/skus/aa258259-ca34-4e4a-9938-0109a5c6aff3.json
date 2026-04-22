@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "aa258259-ca34-4e4a-9938-0109a5c6aff3",
+    "name": "大三角相位解读",
+    "source_ref": {
+      "chunk_id": "chunk_0025",
+      "book_index": 0,
+      "snippet": "大三角提供稳定感，但过多的稳定容易导致惰性。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星本命盘"
+    ],
+    "prerequisites": [
+      "识别出三颗行星彼此形成三分相",
+      "确认属于同一元素"
+    ],
+    "constraints": [
+      "非 dissociate aspects (非关联相位)"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (两颗行星三分相 且 均与第三颗行星三分相) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 识别结构：\n   - 三颗行星彼此形成三分相。\n   - 除非是非关联相位，否则三颗星体通常落在同一元素（火、土、风、水）中。\n\n2. 核心特质解读：\n   - 拥有者通常在配置涉及的元素和宫位方面感到“被保护”、“幸运”或享有特权。\n   - 提供稳定性，但缺乏挑战可能导致被动的成熟度缺失。\n\n3. 依据具体元素解读：\n   - 火象大三角：生活在快车道，经常意识不到风险，在危险情境中似乎受到保护。\n   - 土象大三角：通常物质运气好，通过继承、婚姻或其他原因免受贫困。\n   - 风象大三角：兴趣广泛，社交机会从不缺乏。但倾向于被动学习，可能导致理解肤浅。\n   - 水象大三角：表现出通常的水象依赖需求，但这些需求很容易得到满足，可能导致不承认或无法克服天性中的需求感。\n\n4. 潜在陷阱与修正：\n   - 惰性：过多的稳定性导致不想打破现状。\n   - 缺乏动力：惰性不激发野心或成长冲动。\n   - 解决方案：个人需要从星盘的其他地方寻找“动力” 来利用这些天赋。",
+    "variables": [
+      {
+        "name": "Element",
+        "type": "Category",
+        "description": "配置所在的元素（火、土、风、水），决定保护的形式"
+      },
+      {
+        "name": "Houses Involved",
+        "type": "House",
+        "description": "受配置影响的宫位，显示运气和天赋所在的领域"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Insight & Warning",
+    "result_template": "指出个人的天赋领域、受保护感，并发出关于惰性和缺乏成长动力的警告"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "本命占星",
+      "相位模式",
+      "柔和相位"
+    ],
+    "importance": "medium",
+    "pattern_type": "Grand Trine"
+  },
+  "schema_explanation": "大三角具有独特的元素解读逻辑和特定的“惰性”陷阱，作为一个独立的知识单元。"
+}

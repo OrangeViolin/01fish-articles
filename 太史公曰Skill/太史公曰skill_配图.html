@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>太史公曰 Skill 配图</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  :root{
+    --bg:#120f1f;
+    --bg2:#23183b;
+    --paper:#fff7ef;
+    --paper2:#fff0e2;
+    --ink:#1c1730;
+    --text:#fff7f1;
+    --muted:rgba(255,247,241,.66);
+    --muted-dark:rgba(28,23,48,.52);
+    --red:#ff6b57;
+    --orange:#ff9a3d;
+    --yellow:#ffd84d;
+    --green:#2bc48a;
+    --cyan:#4fc3ff;
+    --blue:#4b6bff;
+    --purple:#8a63ff;
+    --pink:#ff66c4;
+    --line:rgba(255,255,255,.12);
+    --line-dark:rgba(28,23,48,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#111;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:70px 20px 80px;
+    font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif
+  }
+  .toolbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(8,7,14,.88);
+    backdrop-filter:blur(12px);
+    display:flex;justify-content:center;gap:12px;padding:12px 20px
+  }
+  .toolbar button{
+    padding:9px 18px;border:none;border-radius:999px;cursor:pointer;
+    font-size:14px;font-weight:800
+  }
+  .toolbar .main{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff}
+  .toolbar .sub{background:rgba(255,255,255,.12);color:#fff}
+  .sl{
+    color:#888;font-size:13px;margin:28px 0 8px;width:800px;text-align:left;
+    font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif
+  }
+  .s{
+    width:800px;position:relative;overflow:hidden;border-radius:28px;margin-bottom:10px;
+    box-shadow:0 26px 60px rgba(0,0,0,.22)
+  }
+  .bd,.bl,.noise,.grid,.decor,.brand,.pn,.c{position:absolute}
+  .bd{
+    inset:0;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255,106,87,.32), transparent 20%),
+      radial-gradient(circle at 88% 18%, rgba(79,195,255,.24), transparent 18%),
+      radial-gradient(circle at 76% 84%, rgba(138,99,255,.26), transparent 18%),
+      linear-gradient(135deg, #23183b 0%, #17112a 42%, #271437 100%);
+  }
+  .bl{
+    inset:0;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(255,216,77,.18), transparent 20%),
+      radial-gradient(circle at 84% 12%, rgba(79,195,255,.16), transparent 18%),
+      radial-gradient(circle at 72% 88%, rgba(138,99,255,.12), transparent 20%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+  }
+  .noise{
+    inset:0;opacity:.46;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:28px 28px
+  }
+  .grid{
+    inset:14px;border-radius:22px;border:1px solid rgba(255,255,255,.1);pointer-events:none
+  }
+  .grid.light{border-color:rgba(28,23,48,.08)}
+  .decor{pointer-events:none}
+  .bubble{
+    position:absolute;border-radius:50%;filter:blur(2px);opacity:.8
+  }
+  .dark .bubble.a{width:210px;height:210px;left:-60px;top:24px;background:radial-gradient(circle,rgba(255,216,77,.34),rgba(255,216,77,0))}
+  .dark .bubble.b{width:240px;height:240px;right:-48px;top:-40px;background:radial-gradient(circle,rgba(79,195,255,.28),rgba(79,195,255,0))}
+  .dark .bubble.c{width:260px;height:260px;right:120px;bottom:-120px;background:radial-gradient(circle,rgba(255,102,196,.22),rgba(255,102,196,0))}
+  .light .bubble.a{width:180px;height:180px;left:-20px;top:8px;background:radial-gradient(circle,rgba(255,216,77,.22),rgba(255,216,77,0))}
+  .light .bubble.b{width:180px;height:180px;right:20px;top:-20px;background:radial-gradient(circle,rgba(79,195,255,.18),rgba(79,195,255,0))}
+  .light .bubble.c{width:220px;height:220px;right:120px;bottom:-100px;background:radial-gradient(circle,rgba(138,99,255,.14),rgba(138,99,255,0))}
+  .ring{position:absolute;border-radius:50%;border:2px dashed rgba(255,255,255,.12)}
+  .light .ring{border-color:rgba(28,23,48,.08)}
+  .brand{
+    top:16px;left:18px;display:flex;align-items:center;gap:8px;z-index:3
+  }
+  .brand-mark{
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,var(--red),var(--yellow));
+    box-shadow:0 0 0 4px rgba(255,107,87,.12)
+  }
+  .brand span{font-size:10px;font-weight:800;letter-spacing:1px}
+  .dark .brand span{color:rgba(255,247,241,.46)}
+  .light .brand span{color:rgba(28,23,48,.32)}
+  .pn{
+    right:18px;bottom:14px;font-size:11px;font-weight:700;z-index:3;letter-spacing:.4px
+  }
+  .dark .pn{color:rgba(255,247,241,.28)}
+  .light .pn{color:rgba(28,23,48,.24)}
+  .c{inset:0;padding:46px 34px 48px;z-index:2}
+  .st{
+    display:inline-block;padding:6px 12px;border-radius:999px;margin-bottom:14px;
+    font-size:11px;font-weight:900;letter-spacing:1px
+  }
+  .dark .st{background:rgba(255,255,255,.1);color:rgba(255,247,241,.86)}
+  .light .st{background:rgba(28,23,48,.06);color:rgba(28,23,48,.56)}
+  .td,.tl{font-weight:900;line-height:1.15}
+  .td{color:var(--text)}
+  .tl{color:var(--ink)}
+  .gl{width:42px;height:4px;border-radius:999px;margin:14px 0 20px}
+  .dark .gl{background:linear-gradient(90deg,var(--yellow),var(--pink))}
+  .light .gl{background:linear-gradient(90deg,var(--red),var(--orange))}
+  .muted{font-size:13px;line-height:1.6}
+  .dark .muted{color:var(--muted)}
+  .light .muted{color:var(--muted-dark)}
+  .pill{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:900
+  }
+  .card{
+    border-radius:22px;padding:18px 18px 16px;position:relative
+  }
+  .dark .glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+  .light .glass{background:rgba(255,255,255,.72);border:1px solid rgba(28,23,48,.08)}
+  .mini{font-size:11px;font-weight:800;letter-spacing:.5px}
+  .dark .mini{color:rgba(255,247,241,.46)}
+  .light .mini{color:rgba(28,23,48,.4)}
+  .row{display:flex;gap:14px}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="main" onclick="downloadAll()">全部下载</button>
+  <button class="sub" onclick="downloadCurrent()">下载当前</button>
+  <button class="sub" onclick="checkOverflow(true)">检查溢出</button>
+</div>
+
+<div class="sl">配图 1 · 放在「0. 先让太史公点评一下现代生活」之后</div>
+<div class="s dark" style="height:560px">
+  <div class="bd"></div><div class="noise"></div><div class="grid"></div>
+  <div class="decor bubble a"></div><div class="decor bubble b"></div><div class="decor bubble c"></div>
+  <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+  <div class="pn">1 / 7</div>
+  <div class="c">
+    <div class="st">4 MODERN LINES → 太史公曰 + 太史公赞</div>
+    <div class="td" style="font-size:26px">现代社畜废话，一键长出史官冷评与收束短赞</div>
+    <div class="gl"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="card glass">
+        <div class="mini">原句</div>
+        <div style="margin-top:8px;font-size:18px;font-weight:900;color:#fff7f1;line-height:1.5">今天一穿上牛马市服，班味就自动登录了。</div>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(255,216,77,.12);font-size:13px;line-height:1.65;color:#fff2be">太史公曰：牛马之服者，玄羽衣也。被之入署，吏气自著。<br>太史公赞：未入其门，而班气先至。</div>
+      </div>
+      <div class="card glass">
+        <div class="mini">原句</div>
+        <div style="margin-top:8px;font-size:18px;font-weight:900;color:#fff7f1;line-height:1.5">我把哭哭马放在工位上，领导说很喜庆。</div>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(79,195,255,.12);font-size:13px;line-height:1.65;color:#d7f2ff">太史公曰：案前置泣马。长者见之，以为喜具；其人笑而不答。<br>太史公赞：饰若可喜，意实可哀。</div>
+      </div>
+      <div class="card glass">
+        <div class="mini">原句</div>
+        <div style="margin-top:8px;font-size:18px;font-weight:900;color:#fff7f1;line-height:1.5">这个需求太抽象了，大家都说自己对。</div>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(255,102,196,.12);font-size:13px;line-height:1.65;color:#ffd5ef">太史公曰：是议也，众各持一说，皆自以为是。听者愈惑。<br>太史公赞：言愈多者，事愈晦。</div>
+      </div>
+      <div class="card glass">
+        <div class="mini">原句</div>
+        <div style="margin-top:8px;font-size:18px;font-weight:900;color:#fff7f1;line-height:1.5">今天不想情绪稳定了，我决定发疯可耻但有用。</div>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(255,107,87,.12);font-size:13px;line-height:1.65;color:#ffd9cf">太史公曰：众皆劝人持重。及事迫于前，一发而后成。其状若狂，其效甚著。<br>太史公赞：发而中节，亦一术也。</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <div class="pill" style="background:linear-gradient(135deg,var(--yellow),#fff0a1);color:#342100">不是翻译</div>
+      <div class="pill" style="background:linear-gradient(135deg,var(--cyan),#7bd7ff);color:#0d2030">是风格迁移</div>
+      <div class="pill" style="background:linear-gradient(135deg,var(--pink),#ff99d9);color:#3c1126">也是情绪加工</div>
+    </div>
+  </div>
+</div>
+
+<div class="sl">配图 2 · 放在「这事为什么会发生」之后</div>
+<div class="s dark" style="height:560px">
+  <div class="bd"></div><div class="noise"></div><div class="grid"></div>
+  <div class="decor bubble a"></div><div class="decor bubble b"></div><div class="decor bubble c"></div>
+  <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+  <div class="pn">2 / 7</div>
+  <div class="c">
+    <div class="st">WHY THIS SKILL EXISTS</div>
+    <div class="td" style="font-size:26px">不是凭空玩梗，是开源知识库先长出来了</div>
+    <div class="gl"></div>
+    <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:8px">
+      <div class="card glass" style="width:124px;text-align:center;padding:16px 12px 14px">
+        <div style="font-size:30px;margin-bottom:6px">📚</div>
+        <div style="font-size:14px;font-weight:900;color:#fff7f1">shiji-kb</div>
+        <div class="mini" style="margin-top:6px">130篇 · 57万字</div>
+      </div>
+      <div style="font-size:24px;color:rgba(255,255,255,.38)">→</div>
+      <div class="card glass" style="width:124px;text-align:center;padding:16px 12px 14px">
+        <div style="font-size:30px;margin-bottom:6px">🧩</div>
+        <div style="font-size:14px;font-weight:900;color:#fff7f1">结构化</div>
+        <div class="mini" style="margin-top:6px">实体 / 事件 / 关系</div>
+      </div>
+      <div style="font-size:24px;color:rgba(255,255,255,.38)">→</div>
+      <div class="card glass" style="width:124px;text-align:center;padding:16px 12px 14px">
+        <div style="font-size:30px;margin-bottom:6px">🧠</div>
+        <div style="font-size:14px;font-weight:900;color:#fff7f1">语气抽象</div>
+        <div class="mini" style="margin-top:6px">叙事 + 判断 + 冷评</div>
+      </div>
+      <div style="font-size:24px;color:rgba(255,255,255,.38)">→</div>
+      <div class="card glass" style="width:124px;text-align:center;border:2px solid rgba(255,107,87,.26);padding:16px 12px 14px">
+        <div style="font-size:30px;margin-bottom:6px">🗣️</div>
+        <div style="font-size:14px;font-weight:900;color:#fff7f1">太史公曰 / 赞</div>
+        <div class="mini" style="margin-top:6px;color:#ffcabf">任意文字重写</div>
+      </div>
+      <div style="font-size:24px;color:rgba(255,255,255,.38)">→</div>
+      <div class="card glass" style="width:124px;text-align:center;padding:16px 12px 14px">
+        <div style="font-size:30px;margin-bottom:6px">🎉</div>
+        <div style="font-size:14px;font-weight:900;color:#fff7f1">评论区二创</div>
+        <div class="mini" style="margin-top:6px">越玩越多</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:grid;grid-template-columns:1.25fr .95fr;gap:12px">
+      <div class="card glass">
+        <div class="mini">核心逻辑</div>
+        <div style="margin-top:8px;font-size:18px;font-weight:900;color:#fff7f1;line-height:1.55">书一旦被真正结构化，二创就会自己长出来。阅读器、检索、播客、游戏会长出来，风格 Skill 也会长出来。</div>
+      </div>
+      <div class="card glass">
+        <div class="mini">最重要的不是古文腔</div>
+        <div style="margin-top:8px;font-size:16px;font-weight:900;color:#ffd7c8;line-height:1.65">而是《史记》那种“我在旁边看着你”的判断感。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sl">配图 3 · 放在「我把它做成了一个开源 Skill」之后</div>
+<div class="s light" style="height:490px">
+  <div class="bl"></div><div class="noise" style="opacity:.16"></div><div class="grid light"></div>
+  <div class="decor bubble a"></div><div class="decor bubble b"></div><div class="decor bubble c"></div>
+  <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+  <div class="pn">3 / 7</div>
+  <div class="c" style="padding:42px 30px 40px">
+    <div class="st">THREE-LAYER SKILL</div>
+    <div class="tl" style="font-size:24px">这套 skill 不是一句 prompt，而是三层转换</div>
+    <div class="gl"></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div class="card glass" style="padding:16px 16px 14px">
+        <div class="pill" style="background:linear-gradient(135deg,var(--yellow),#fff1a2);color:#382300">01 现代名词古化</div>
+        <div style="margin-top:10px;font-size:18px;font-weight:900;color:var(--ink)">先消掉现代感</div>
+        <div style="margin-top:6px;font-size:13px;line-height:1.72;color:rgba(28,23,48,.58)">知识图谱→知识经纬，项目→事，AI Agent→智能体。先把名词变古。</div>
+      </div>
+      <div class="card glass" style="padding:16px 16px 14px">
+        <div class="pill" style="background:linear-gradient(135deg,var(--cyan),#9be4ff);color:#11283b">02 白话转文言</div>
+        <div style="margin-top:10px;font-size:18px;font-weight:900;color:var(--ink)">再把句子文言化</div>
+        <div style="margin-top:6px;font-size:13px;line-height:1.72;color:rgba(28,23,48,.58)">删“的地得了”，改现代动词和句式，把白话彻底压成文言。</div>
+      </div>
+      <div class="card glass" style="padding:16px 16px 14px">
+        <div class="pill" style="background:linear-gradient(135deg,var(--pink),#ffb2e4);color:#3e1429">03 太史公句法</div>
+        <div style="margin-top:10px;font-size:18px;font-weight:900;color:var(--ink)">最后才有史官味</div>
+        <div style="margin-top:6px;font-size:13px;line-height:1.72;color:rgba(28,23,48,.58)">者也开篇、层递并列、白描补刀、太史公曰与太史公赞。重点不是古，是“像司马迁会怎么说”。</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:14px 16px;border-radius:20px;background:rgba(28,23,48,.04);border:1px solid rgba(28,23,48,.06)">
+      <div class="mini" style="color:rgba(28,23,48,.42)">一句话总结</div>
+      <div style="margin-top:6px;font-size:17px;font-weight:900;line-height:1.55;color:var(--ink)">不是把现代中文简单写古，而是按三层技能，把现代中文一步步压成“像司马迁会怎么说”。</div>
+    </div>
+  </div>
+</div>
+
+<div class="sl">配图 4 · 放在「最短用法也很直接」之后</div>
+<div class="s dark" style="height:540px">
+  <div class="bd"></div><div class="noise"></div><div class="grid"></div>
+  <div class="decor bubble a"></div><div class="decor bubble b"></div><div class="decor bubble c"></div>
+  <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+  <div class="pn">4 / 7</div>
+  <div class="c">
+    <div class="st">QUICK START</div>
+    <div class="td" style="font-size:26px">一句话装上，一句话开玩</div>
+    <div class="gl"></div>
+    <div class="row">
+      <div class="card glass" style="flex:1">
+        <div class="mini">怎么用</div>
+        <div style="margin-top:12px" class="mono">
+          <div style="padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.22);color:#fff7f1;font-size:13px;line-height:1.8">
+            1. 打开这个地址：<br>
+            <span style="color:#ffd84d;word-break:break-all">https://github.com/baojie/shiji-kb/tree/main/labs/sima-qian-style</span><br>
+            2. 最简单触发句：<br>
+            <span style="color:#4fc3ff">用太史公文笔改写下面这段话，并输出太史公曰与太史公赞：</span><br>
+            3. 把你的现代文字贴进去
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:10px 12px;border-radius:16px;background:rgba(255,216,77,.12);border:1px solid rgba(255,216,77,.14);font-size:13px;line-height:1.7;color:#fff1be">
+          Claude Code / 支持 skills 的 Agent，最省事的方式就是直接让它读这个文件夹。不会自动读 skill 的 Agent，再把 4 个 skill 文件一起交给它。
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <div class="pill" style="background:rgba(255,216,77,.12);color:#ffe896">Claude</div>
+          <div class="pill" style="background:rgba(79,195,255,.12);color:#c7efff">Cursor</div>
+          <div class="pill" style="background:rgba(255,102,196,.12);color:#ffd1ec">Codex</div>
+          <div class="pill" style="background:rgba(43,196,138,.12);color:#d5ffef">更多 Agent</div>
+        </div>
+      </div>
+      <div class="card glass" style="flex:1.1">
+        <div class="mini">拿来试刀的句子</div>
+        <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);color:#fff7f1;font-size:13px;line-height:1.55">这人 PPT 做得一般，但特别会抢功。</div>
+          <div style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);color:#fff7f1;font-size:13px;line-height:1.55">我本来想减肥，结果夜里点了烧烤。</div>
+          <div style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);color:#fff7f1;font-size:13px;line-height:1.55">项目死不了，但总在半死不活之间横跳。</div>
+          <div style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);color:#fff7f1;font-size:13px;line-height:1.55">他说尊重所有意见，但最后还是按自己那版改了。</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,107,87,.12),rgba(255,102,196,.08));border:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.7;color:#ffd9cf">
+      最短指令甚至可以直接写：<span class="mono" style="font-weight:900;color:#fff7f1">用太史公文笔改写下面这段话，并输出太史公曰与太史公赞：今天不想情绪稳定了，我决定发疯可耻但有用。</span>
+    </div>
+  </div>
+</div>
+
+<div class="sl">配图 5 · 放在「欢迎把它玩出花来」之前</div>
+<div class="s light" style="height:540px">
+  <div class="bl"></div><div class="noise" style="opacity:.16"></div><div class="grid light"></div>
+  <div class="decor bubble a"></div><div class="decor bubble b"></div><div class="decor bubble c"></div>
+  <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+  <div class="pn">5 / 7</div>
+  <div class="c" style="padding:42px 30px 40px">
+    <div class="st">PLAY WITH IT</div>
+    <div class="tl" style="font-size:24px">最适合玩的，不是宏大主题，是鸡毛蒜皮</div>
+    <div class="gl"></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div class="card glass" style="text-align:center;padding:14px 12px 12px">
+        <div style="font-size:30px">📝</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">请假条</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">最容易写出奏章感</div>
+      </div>
+      <div class="card glass" style="text-align:center;padding:14px 12px 12px">
+        <div style="font-size:30px">📊</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">周报</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">天然适合夹带私货</div>
+      </div>
+      <div class="card glass" style="text-align:center;padding:14px 12px 12px">
+        <div style="font-size:30px">💔</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">分手短信</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">非常容易长出史家叹息</div>
+      </div>
+      <div class="card glass" style="text-align:center;padding:14px 12px 12px">
+        <div style="font-size:30px">💼</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">投资人黑话</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">一改就有“其志实竞”味</div>
+      </div>
+      <div class="card glass" style="text-align:center;padding:14px 12px 12px">
+        <div style="font-size:30px">🧾</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">需求文档</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">抽象需求最适合补刀</div>
+      </div>
+      <div class="card glass" style="text-align:center;padding:14px 12px 12px">
+        <div style="font-size:30px">🦞</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">打工人吐槽</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">评论区天然素材库</div>
+      </div>
+      <div class="card glass" style="text-align:center;padding:14px 12px 12px">
+        <div style="font-size:30px">👨‍👩‍👧</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">家庭群聊天</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">越日常越容易出戏</div>
+      </div>
+      <div class="card glass" style="text-align:center;border:2px solid rgba(255,107,87,.18);padding:14px 12px 12px">
+        <div style="font-size:30px">🎙️</div>
+        <div style="margin-top:8px;font-size:15px;font-weight:900;color:var(--ink)">播客标题</div>
+        <div class="muted" style="margin-top:6px;font-size:12px">最容易出传播感</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;padding:12px 14px;border-radius:18px;background:rgba(28,23,48,.04);border:1px solid rgba(28,23,48,.06);font-size:13px;font-weight:900;line-height:1.55;color:var(--ink)">
+      越现代、越日常，越容易撞出那种“司马迁怎么突然开始点评我同事”的效果。
+    </div>
+  </div>
+</div>
+
+<div class="sl">配图 6 · 放在「欢迎把它玩出花来」段落中</div>
+<div class="s light" style="height:540px">
+  <div class="bl"></div><div class="noise" style="opacity:.16"></div><div class="grid light"></div>
+  <div class="decor bubble a"></div><div class="decor bubble b"></div><div class="decor bubble c"></div>
+  <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+  <div class="pn">6 / 7</div>
+  <div class="c">
+    <div class="st">TRY THESE FIRST</div>
+    <div class="tl" style="font-size:26px">先拿这些日常破句开刀，更容易出效果</div>
+    <div class="gl"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“他说尊重所有意见，但最后还是按自己那版改了。”</div>
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“这个会本来半小时，结果开了三小时。”</div>
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“项目没死，但一直在半死不活之间横跳。”</div>
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“他说不卷，结果最先在群里发战报。”</div>
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“我本来想请假一天，结果写申请写出了奏章感。”</div>
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“这人 PPT 做得一般，但特别会抢功。”</div>
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“我本来想减肥，结果夜里点了烧烤。”</div>
+      <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,23,48,.06);font-size:14px;line-height:1.6;color:var(--ink);font-weight:800">“他说随便，其实很在意。”</div>
+    </div>
+    <div style="margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(28,23,48,.04);border:1px solid rgba(28,23,48,.06);font-size:14px;font-weight:900;line-height:1.65;color:var(--ink)">
+      最容易出彩的，往往不是大命题，而是嘴硬、甩锅、开会、请假、周报、抢功这些办公室小戏码。
+    </div>
+  </div>
+</div>
+
+<div class="sl">配图 7 · 放在文章结尾 / 评论区引导之前</div>
+<div class="s dark" style="height:520px">
+  <div class="bd"></div><div class="noise"></div><div class="grid"></div>
+  <div class="decor bubble a"></div><div class="decor bubble b"></div><div class="decor bubble c"></div>
+  <div class="brand"><span class="brand-mark"></span><span>01FISH · SHIJI KB LAB</span></div>
+  <div class="pn">7 / 7</div>
+  <div class="c">
+    <div class="st">COMMENT BAIT</div>
+    <div class="td" style="font-size:26px">把你的一句现代吐槽丢进来，看看司马迁会怎么说</div>
+    <div class="gl"></div>
+    <div class="row">
+      <div class="card glass" style="flex:1">
+        <div class="mini">建议评论区玩法</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+          <div style="padding:12px 14px;border-radius:16px;background:rgba(255,216,77,.12);color:#fff2be;font-size:15px;font-weight:900">1. 先贴原句</div>
+          <div style="padding:12px 14px;border-radius:16px;background:rgba(79,195,255,.12);color:#d7f2ff;font-size:15px;font-weight:900">2. 再贴转换结果</div>
+          <div style="padding:12px 14px;border-radius:16px;background:rgba(255,102,196,.12);color:#ffd5ef;font-size:15px;font-weight:900">3. 大家现场比谁最像、最损、最有史官味</div>
+        </div>
+      </div>
+      <div class="card glass" style="flex:1.1">
+        <div class="mini">现成模板</div>
+        <div style="margin-top:10px;padding:14px 16px;border-radius:18px;background:rgba(0,0,0,.24);font-size:15px;line-height:1.75;color:#fff7f1" class="mono">
+          原句：<span style="color:#ffd84d">____________</span><br>
+          太史公曰：<span style="color:#4fc3ff">____________</span><br>
+          太史公赞：<span style="color:#ff9fdc">____________</span>
+        </div>
+        <div style="margin-top:12px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,107,87,.14),rgba(255,102,196,.08));border:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.65;color:#ffd9cf">
+          评论区可直接接龙：<br>
+          最像的那句。<br>
+          最损的那句。<br>
+          最有太史公味的那句。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+  const slides = [...document.querySelectorAll('.s')];
+  let currentSlide = 0;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) currentSlide = slides.indexOf(entry.target);
+    });
+  }, { threshold: 0.6 });
+  slides.forEach(s => io.observe(s));
+
+  async function renderSlide(node){
+    return await html2canvas(node, { scale: 2, useCORS: true, backgroundColor: null });
+  }
+
+  function checkOverflow(showAlert = false){
+    const issues = [];
+    slides.forEach((slide, idx) => {
+      const slideRect = slide.getBoundingClientRect();
+      let maxBottom = 0;
+      let maxRight = 0;
+      slide.querySelectorAll('*').forEach(el => {
+        const style = getComputedStyle(el);
+        if (style.display === 'none' || style.position === 'fixed') return;
+        const r = el.getBoundingClientRect();
+        maxBottom = Math.max(maxBottom, r.bottom - slideRect.top);
+        maxRight = Math.max(maxRight, r.right - slideRect.left);
+      });
+      const overflowY = maxBottom - slideRect.height;
+      const overflowX = maxRight - slideRect.width;
+      slide.style.outline = '';
+      if (overflowY > 1 || overflowX > 1) {
+        slide.style.outline = '3px solid #ff6b57';
+        issues.push({
+          slide: idx + 1,
+          overflowY: Math.round(overflowY),
+          overflowX: Math.round(overflowX)
+        });
+      }
+    });
+    console.log('overflow-check', issues.length ? issues : 'no overflow');
+    if (showAlert) {
+      if (issues.length) {
+        alert('发现可能溢出的页：' + issues.map(i => `#${i.slide} (Y:${i.overflowY}, X:${i.overflowX})`).join('，'));
+      } else {
+        alert('已检查，当前未发现明显溢出。');
+      }
+    }
+    return issues;
+  }
+
+  async function downloadCurrent(){
+    const canvas = await renderSlide(slides[currentSlide]);
+    canvas.toBlob(blob => saveAs(blob, `太史公曰skill_配图${String(currentSlide+1).padStart(2,'0')}.png`));
+  }
+
+  async function downloadAll(){
+    const zip = new JSZip();
+    for(let i=0;i<slides.length;i++){
+      const canvas = await renderSlide(slides[i]);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve));
+      zip.file(`太史公曰skill_配图${String(i+1).padStart(2,'0')}.png`, blob);
+    }
+    const content = await zip.generateAsync({ type: 'blob' });
+    saveAs(content, '太史公曰skill_配图.zip');
+  }
+
+  window.addEventListener('load', () => checkOverflow(false));
+  window.addEventListener('resize', () => checkOverflow(false));
+</script>
+</body>
+</html>

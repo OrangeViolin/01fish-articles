@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "1fd86b0d-c4c9-4afd-860a-d98b36c3e32c",
+    "name": "脉象与时令死期预测",
+    "source_ref": {
+      "chunk_id": "chunk_0011",
+      "book_index": 0,
+      "snippet": "冬阴夏阳奈何？...九候之脉，皆沉细悬绝者为阴...盛躁喘数者为阳"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "危重病人",
+      "脉象"
+    ],
+    "prerequisites": [
+      "确定脉象阴阳属性",
+      "确定当前时令"
+    ],
+    "constraints": [
+      "需结合具体病邪性质（如风、热、水）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (发现特定阴阳脉象或特殊病邪) THEN (预测死亡时间)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 根据脉象阴阳预测死期：\n   - 阴脉（沉细悬绝）：主冬，死在夜半（阴极之时）。\n   - 阳脉（盛躁喘数）：主夏，死在日中（阳极之时）。\n\n2. 根据病邪性质预测死期：\n   - 寒热病：死在平旦（阴阳交会之时）。\n   - 热中及热病（内里热、外表热）：死在日中（阳极之时）。\n   - 病风者：死在日夕（申酉之时）。\n   - 病水者：死在夜半（阴极之时）。\n\n3. 根据脉象节律预测死期：\n   - 脉象乍疏乍数、乍迟乍疾（脾气内绝）：死在日乘四季（辰、戌、丑、未之时）。\n\n4. 预后判断原则：\n   - 必须先了解正常脉象，才能识别病脉。\n   - 若有七诊之脉（独小、独大等），且脉候败坏，必发哕噫（呃逆），为死证。",
+    "variables": [
+      {
+        "name": "脉象属性",
+        "type": "Category",
+        "description": "阴（沉细悬绝）或阳（盛躁喘数）"
+      },
+      {
+        "name": "病邪类型",
+        "type": "Category",
+        "description": "寒热、热、风、水等"
+      },
+      {
+        "name": "死亡时辰",
+        "type": "Time",
+        "description": "夜半、日中、平旦、日夕、四季"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prognosis",
+    "result_template": "预测病人的死亡时间（具体时辰或时段）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医诊断学",
+      "预后",
+      "时间医学"
+    ],
+    "importance": "high",
+    "source_section": "三部九候论"
+  },
+  "schema_explanation": "整合了基于脉象阴阳属性和病邪类型的死亡时间预测规则，涵盖了具体的时辰对应关系"
+}

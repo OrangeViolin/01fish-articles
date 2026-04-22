@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "fe76fb8e-446b-48ff-bd81-d1695a7924ed",
+    "name": "水星在射手座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "A broad-minded, fun-loving Mercury, this placement can be associated with people who travel a great deal."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在射手座的人"
+    ],
+    "prerequisites": [
+      "水星在射手座的位置"
+    ],
+    "constraints": [
+      "需结合全盘确认旅行倾向"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在射手座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在射手座的特质：\n1. 思维风格：\n   - 思想开放、有趣的 Mercury\n   - 可能与大量旅行的人相关（尤其是星盘其他部分确认这一点）\n2. 职业适合性：\n   - 旅行社、导游和长途卡车司机的理想位置\n3. 叙事能力：\n   - 编故事的绝佳技能\n   - 讲述高大（钓鱼！）故事属于这里\n   - 可能在准确性或特定故事的细节方面有些马虎\n   - 但通常有赋予轶事乐趣、火花或意义的绝佳能力\n4. 视角特点：\n   - 擅长看到更广阔的视野\n   - 掌握手头问题的要点\n5. 职业领域：\n   - 被要求评论宗教、哲学或政治问题的人的理想位置\n6. 道德判断：\n   - 射手座是一个经常关注特定情况道德的星座\n   - 所以这可能是一个相当评判性的水星\n7. 思维慷慨：\n   - 然而，有此位置的人也通常在思想上是慷慨的\n   - 总是给别人怀疑的好处",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "射手座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在射手座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Sagittarius"
+  },
+  "schema_explanation": "水星在射手座的广阔思维特征"
+}

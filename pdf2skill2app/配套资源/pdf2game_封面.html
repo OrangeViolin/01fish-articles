@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pdf2game 封面 — 三版对比</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #e8e4de;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    padding: 80px 20px 60px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,51,40,0.96); backdrop-filter: blur(12px);
+    padding: 12px 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .toolbar button {
+    padding: 7px 18px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08); color: #e8e0d4;
+    border-radius: 6px; cursor: pointer; font-size: 12px;
+    font-family: inherit; transition: all 0.2s; font-weight: 500;
+  }
+  .toolbar button:hover { background: rgba(255,255,255,0.18); }
+  .toolbar button.active { background: #C44536; border-color: #C44536; color: #fff; }
+
+  /* ── Version Label ── */
+  .version-label {
+    margin: 36px 0 14px;
+    font-size: 14px; font-weight: 600; color: #1A3328;
+    letter-spacing: 1px; text-align: center;
+  }
+  .version-label:first-of-type { margin-top: 10px; }
+  .version-label span {
+    background: #1A3328; color: #F2EDE3; padding: 3px 12px; border-radius: 4px;
+    font-size: 11px; letter-spacing: 2px; margin-right: 8px;
+  }
+
+  /* ── Cover Base ── */
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* ── Shared Elements ── */
+  .brand-logo {
+    position: absolute; top: 20px; left: 24px; z-index: 10;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .brand-logo svg { width: 26px; height: 26px; }
+  .brand-logo-text { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+
+  .cover-content {
+    position: absolute; inset: 0; z-index: 8;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 55px 80px 48px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 24px;
+    border-radius: 5px;
+    font-size: 20px; font-weight: 800;
+    letter-spacing: 4px;
+    font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+    margin-bottom: 16px;
+  }
+
+  .cover-title {
+    font-size: 36px; font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+  }
+  .cover-title em {
+    font-style: normal; font-weight: 800;
+  }
+
+  .divider {
+    width: 48px; height: 2.5px;
+    border-radius: 2px;
+    margin: 14px 0;
+  }
+
+  .cover-tags {
+    position: absolute; bottom: 20px; left: 0; right: 0;
+    text-align: center; z-index: 10;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 1.5px;
+  }
+  .cover-tags .sep { margin: 0 8px; opacity: 0.4; }
+
+  /* ═══════════════════════════
+     VERSION A — 01fish 品牌色
+     ═══════════════════════════ */
+  #cover-a {
+    background: #F2EDE3;
+  }
+  #cover-a::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(26,51,40,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(196,69,54,0.03) 0%, transparent 50%);
+  }
+  /* 墨绿色块装饰 */
+  #cover-a .deco-block {
+    position: absolute; top: 0; right: 0; width: 280px; height: 100%;
+    background: linear-gradient(180deg, #1A3328 0%, #243d31 100%);
+    z-index: 1;
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  #cover-a .deco-block::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(255,255,255,0.03) 0%, transparent 50%);
+  }
+  /* 放大镜在墨绿色块上 */
+  #cover-a .magnifier-svg {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%) rotate(-18deg);
+    z-index: 2; opacity: 0.28; pointer-events: none;
+  }
+  /* 书本装饰 */
+  #cover-a .book-svg {
+    position: absolute; left: 50px; bottom: 30px;
+    z-index: 2; opacity: 0.08; pointer-events: none;
+  }
+  #cover-a .cover-content { align-items: flex-start; text-align: left; padding-right: 320px; }
+  #cover-a .badge {
+    background: rgba(196,69,54,0.1); border: 1.5px solid rgba(196,69,54,0.5);
+    color: #C44536;
+  }
+  #cover-a .cover-title { color: #1A3328; }
+  #cover-a .cover-title em { color: #C44536; }
+  #cover-a .divider { background: linear-gradient(90deg, #C44536, rgba(196,69,54,0.15)); }
+  #cover-a .brand-logo-text { color: rgba(26,51,40,0.4); }
+  #cover-a .cover-tags { color: rgba(26,51,40,0.3); }
+  /* 页码装饰 */
+  #cover-a .page-deco {
+    position: absolute; right: 310px; top: 24px;
+    font-size: 56px; font-weight: 900; color: rgba(26,51,40,0.04);
+    z-index: 2; pointer-events: none; line-height: 1;
+    font-family: 'Georgia', serif;
+  }
+
+  /* ═══════════════════════════
+     VERSION B — 复古侦探
+     ═══════════════════════════ */
+  #cover-b {
+    background: #F5ECD7;
+  }
+  #cover-b::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(139,90,43,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 30%, rgba(160,110,60,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(120,80,30,0.03) 0%, transparent 40%);
+  }
+  /* 纸张纹理 */
+  #cover-b::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background-image:
+      linear-gradient(rgba(120,80,30,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,80,30,0.015) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+  /* 左侧竖条 */
+  #cover-b .deco-stripe {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+    background: #8B5A2B; z-index: 3;
+  }
+  #cover-b .deco-stripe::after {
+    content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px;
+    background: rgba(139,90,43,0.15);
+  }
+  /* 红色蜡封 */
+  #cover-b .seal {
+    position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+    z-index: 3; pointer-events: none;
+  }
+  /* 放大镜 */
+  #cover-b .magnifier-svg {
+    position: absolute; right: 40px; bottom: 30px;
+    z-index: 2; opacity: 0.09; pointer-events: none;
+    transform: rotate(-25deg);
+  }
+  /* 书装饰 */
+  #cover-b .book-svg {
+    position: absolute; left: 30px; top: 50%; transform: translateY(-50%);
+    z-index: 2; opacity: 0.07; pointer-events: none;
+  }
+  #cover-b .cover-content { align-items: center; padding: 50px 160px 48px 80px; }
+  #cover-b .badge {
+    background: #8B5A2B; color: #F5ECD7;
+    border: none; letter-spacing: 4px;
+  }
+  #cover-b .cover-title { color: #3D2B1F; }
+  #cover-b .cover-title em { color: #8B2500; }
+  #cover-b .divider { background: linear-gradient(90deg, transparent, #8B5A2B, transparent); }
+  #cover-b .brand-logo-text { color: rgba(61,43,31,0.35); }
+  #cover-b .cover-tags { color: rgba(61,43,31,0.3); }
+  /* 案件编号水印 */
+  #cover-b .case-number {
+    position: absolute; right: 30px; top: 22px;
+    font-size: 11px; font-weight: 600; color: rgba(139,90,43,0.25);
+    z-index: 3; letter-spacing: 2px;
+    font-family: 'SF Mono', 'Menlo', monospace;
+  }
+
+  /* ═══════════════════════════
+     VERSION C — 极简黑白红
+     ═══════════════════════════ */
+  #cover-c {
+    background: #FAFAFA;
+  }
+  #cover-c::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 80%, rgba(0,0,0,0.02) 0%, transparent 50%);
+  }
+  /* 大面积红色竖块 */
+  #cover-c .deco-red {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background: #C44536; z-index: 3;
+  }
+  /* 右侧灰底区域 */
+  #cover-c .deco-gray {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 180px;
+    background: #1a1a1a; z-index: 1;
+  }
+  /* 放大镜在灰区 */
+  #cover-c .magnifier-svg {
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%) rotate(-15deg);
+    z-index: 2; opacity: 0.15; pointer-events: none;
+  }
+  /* 书 */
+  #cover-c .book-svg {
+    position: absolute; left: 40px; bottom: 24px;
+    z-index: 2; opacity: 0.06; pointer-events: none;
+  }
+  #cover-c .cover-content { align-items: flex-start; text-align: left; padding: 50px 220px 48px 48px; }
+  #cover-c .badge {
+    background: #C44536; color: #fff; border: none;
+  }
+  #cover-c .cover-title { color: #1a1a1a; }
+  #cover-c .cover-title em { color: #C44536; }
+  #cover-c .divider { background: linear-gradient(90deg, #C44536, rgba(196,69,54,0.1)); }
+  #cover-c .brand-logo-text { color: rgba(0,0,0,0.3); }
+  #cover-c .cover-tags { color: rgba(0,0,0,0.25); }
+  /* 821 watermark */
+  #cover-c .num-deco {
+    position: absolute; right: 200px; top: 20px;
+    font-size: 100px; font-weight: 900; color: rgba(0,0,0,0.025);
+    z-index: 2; pointer-events: none; line-height: 1;
+    font-family: 'Georgia', serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <button onclick="download('cover-a','A-01fish品牌色')">下载 A · 01fish品牌色</button>
+  <button onclick="download('cover-b','B-复古侦探')">下载 B · 复古侦探</button>
+  <button onclick="download('cover-c','C-极简黑白红')">下载 C · 极简黑白红</button>
+  <button onclick="downloadThumb('cover-a','A')">次图 A (200×200)</button>
+  <button onclick="downloadThumb('cover-b','B')">次图 B (200×200)</button>
+  <button onclick="downloadThumb('cover-c','C')">次图 C (200×200)</button>
+</div>
+
+<!-- ═══ Shared SVG snippets (reused via innerHTML) ═══ -->
+
+<!-- ═══════════════════════════════
+     VERSION A — 01fish 品牌色
+     ═══════════════════════════════ -->
+<div class="version-label"><span>A</span>01fish 品牌色（墨绿 + 宣纸 + 鱼红）</div>
+<div class="cover" id="cover-a">
+  <div class="deco-block"></div>
+  <div class="page-deco">821</div>
+
+  <!-- 放大镜 -->
+  <div class="magnifier-svg">
+    <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+      <circle cx="80" cy="80" r="54" stroke="rgba(242,237,227,0.5)" stroke-width="4" fill="none"/>
+      <circle cx="80" cy="80" r="49" stroke="rgba(242,237,227,0.15)" stroke-width="1" fill="none"/>
+      <line x1="120" y1="120" x2="178" y2="178" stroke="rgba(242,237,227,0.5)" stroke-width="6.5" stroke-linecap="round"/>
+      <ellipse cx="66" cy="66" rx="19" ry="12" transform="rotate(-30 66 66)" stroke="rgba(242,237,227,0.1)" stroke-width="1.2" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- 书 -->
+  <div class="book-svg">
+    <svg width="90" height="120" viewBox="0 0 90 120" fill="none">
+      <rect x="8" y="6" width="6" height="108" rx="1.5" fill="rgba(26,51,40,0.5)"/>
+      <rect x="14" y="10" width="62" height="104" rx="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.2" fill="rgba(26,51,40,0.02)"/>
+      <rect x="17" y="6" width="62" height="104" rx="2" stroke="rgba(26,51,40,0.5)" stroke-width="1.5" fill="rgba(26,51,40,0.03)"/>
+      <line x1="28" y1="28" x2="68" y2="28" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="28" y1="36" x2="56" y2="36" stroke="rgba(26,51,40,0.15)" stroke-width="0.8" stroke-linecap="round"/>
+      <circle cx="48" cy="70" r="11" stroke="rgba(196,69,54,0.2)" stroke-width="0.8" fill="none"/>
+      <circle cx="48" cy="70" r="7" stroke="rgba(196,69,54,0.15)" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Brand -->
+  <div class="brand-logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-logo-text">01fish</span>
+  </div>
+
+  <!-- Content -->
+  <div class="cover-content">
+    <div class="badge">pdf2game</div>
+    <div class="divider"></div>
+    <div class="cover-title">一本推理笔记<br>变为<em>AI 无限</em>推理游戏全过程</div>
+  </div>
+
+  <div class="cover-tags">
+    pdf2skills<span class="sep">·</span>江户川乱步<span class="sep">·</span>821 条诡计<span class="sep">·</span>AI 无限案件
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════
+     VERSION B — 复古侦探
+     ═══════════════════════════════ -->
+<div class="version-label"><span>B</span>复古侦探（牛皮纸 + 棕 + 暗红）</div>
+<div class="cover" id="cover-b">
+  <div class="deco-stripe"></div>
+  <div class="case-number">CASE FILE NO. 0821</div>
+
+  <!-- 蜡封 -->
+  <div class="seal">
+    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="38" fill="rgba(139,37,0,0.08)"/>
+      <circle cx="50" cy="50" r="38" stroke="rgba(139,37,0,0.2)" stroke-width="2" fill="none"/>
+      <circle cx="50" cy="50" r="30" stroke="rgba(139,37,0,0.12)" stroke-width="1" fill="none"/>
+      <text x="50" y="44" text-anchor="middle" font-size="8" font-weight="700" fill="rgba(139,37,0,0.3)" letter-spacing="3" font-family="serif">PDF → GAME</text>
+      <text x="50" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="rgba(139,37,0,0.25)" font-family="Georgia, serif">821</text>
+    </svg>
+  </div>
+
+  <!-- 放大镜 -->
+  <div class="magnifier-svg">
+    <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+      <circle cx="56" cy="56" r="38" stroke="rgba(61,43,31,0.4)" stroke-width="3" fill="none"/>
+      <line x1="84" y1="84" x2="125" y2="125" stroke="rgba(61,43,31,0.4)" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="45" cy="45" rx="14" ry="9" transform="rotate(-30 45 45)" stroke="rgba(61,43,31,0.08)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- 书 -->
+  <div class="book-svg">
+    <svg width="80" height="110" viewBox="0 0 80 110" fill="none">
+      <rect x="6" y="5" width="6" height="100" rx="1.5" fill="rgba(61,43,31,0.35)"/>
+      <rect x="12" y="8" width="56" height="96" rx="2" stroke="rgba(61,43,31,0.3)" stroke-width="1.2" fill="rgba(61,43,31,0.015)"/>
+      <rect x="15" y="5" width="56" height="96" rx="2" stroke="rgba(61,43,31,0.4)" stroke-width="1.5" fill="rgba(61,43,31,0.02)"/>
+      <line x1="25" y1="25" x2="60" y2="25" stroke="rgba(61,43,31,0.2)" stroke-width="1" stroke-linecap="round"/>
+      <line x1="25" y1="33" x2="50" y2="33" stroke="rgba(61,43,31,0.12)" stroke-width="0.7" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Brand -->
+  <div class="brand-logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(61,43,31,0.35)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(61,43,31,0.2)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B5A2B"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B5A2B"/><circle cx="16" cy="16.3" r="0.7" fill="#F5ECD7"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(61,43,31,0.35)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(61,43,31,0.35)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(61,43,31,0.35)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-logo-text">01fish</span>
+  </div>
+
+  <!-- Content -->
+  <div class="cover-content">
+    <div class="badge">pdf2game</div>
+    <div class="divider"></div>
+    <div class="cover-title">一本推理笔记<br>变为<em>AI 无限</em>推理游戏全过程</div>
+  </div>
+
+  <div class="cover-tags">
+    pdf2skills<span class="sep">·</span>江户川乱步<span class="sep">·</span>821 条诡计<span class="sep">·</span>AI 无限案件
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════
+     VERSION C — 极简黑白红
+     ═══════════════════════════════ -->
+<div class="version-label"><span>C</span>极简黑白红（高反差 + 现代感）</div>
+<div class="cover" id="cover-c">
+  <div class="deco-red"></div>
+  <div class="deco-gray"></div>
+  <div class="num-deco">821</div>
+
+  <!-- 放大镜 -->
+  <div class="magnifier-svg">
+    <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+      <circle cx="64" cy="64" r="44" stroke="rgba(250,250,250,0.35)" stroke-width="3.5" fill="none"/>
+      <circle cx="64" cy="64" r="39" stroke="rgba(250,250,250,0.1)" stroke-width="0.8" fill="none"/>
+      <line x1="96" y1="96" x2="142" y2="142" stroke="rgba(250,250,250,0.35)" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse cx="53" cy="53" rx="16" ry="10" transform="rotate(-30 53 53)" stroke="rgba(250,250,250,0.08)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- 书 -->
+  <div class="book-svg">
+    <svg width="80" height="105" viewBox="0 0 80 105" fill="none">
+      <rect x="6" y="5" width="6" height="95" rx="1.5" fill="rgba(0,0,0,0.3)"/>
+      <rect x="12" y="8" width="55" height="91" rx="2" stroke="rgba(0,0,0,0.2)" stroke-width="1" fill="rgba(0,0,0,0.01)"/>
+      <rect x="15" y="5" width="55" height="91" rx="2" stroke="rgba(0,0,0,0.3)" stroke-width="1.3" fill="rgba(0,0,0,0.015)"/>
+      <line x1="25" y1="24" x2="58" y2="24" stroke="rgba(0,0,0,0.12)" stroke-width="1" stroke-linecap="round"/>
+      <line x1="25" y1="31" x2="48" y2="31" stroke="rgba(0,0,0,0.08)" stroke-width="0.7" stroke-linecap="round"/>
+      <circle cx="42" cy="60" r="9" stroke="rgba(196,69,54,0.15)" stroke-width="0.7" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Brand -->
+  <div class="brand-logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(0,0,0,0.3)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(0,0,0,0.18)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#FAFAFA"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(0,0,0,0.3)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(0,0,0,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(0,0,0,0.3)" stroke-width="1.5" fill="none"/></svg>
+    <span class="brand-logo-text">01fish</span>
+  </div>
+
+  <!-- Content -->
+  <div class="cover-content">
+    <div class="badge">pdf2game</div>
+    <div class="divider"></div>
+    <div class="cover-title">一本推理笔记<br>变为<em>AI 无限</em>推理游戏全过程</div>
+  </div>
+
+  <div class="cover-tags">
+    pdf2skills<span class="sep">·</span>江户川乱步<span class="sep">·</span>821 条诡计<span class="sep">·</span>AI 无限案件
+  </div>
+</div>
+
+
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script>
+async function download(id, label) {
+  const el = document.getElementById(id);
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '渲染中...'; btn.disabled = true;
+  try {
+    const canvas = await html2canvas(el, {
+      scale: 2, useCORS: true,
+      backgroundColor: null,
+      width: 900, height: 383, logging: false
+    });
+    canvas.toBlob(blob => {
+      saveAs(blob, `pdf2game_封面_${label}_900x383.png`);
+    }, 'image/png');
+  } finally {
+    btn.textContent = orig; btn.disabled = false;
+  }
+}
+
+async function downloadThumb(id, label) {
+  const el = document.getElementById(id);
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '渲染中...'; btn.disabled = true;
+  try {
+    const canvas = await html2canvas(el, {
+      scale: 2, useCORS: true,
+      backgroundColor: null,
+      width: 900, height: 383, logging: false
+    });
+    const cropSize = 400;
+    const sx = (canvas.width - cropSize) / 2;
+    const sy = (canvas.height - cropSize) / 2;
+    const thumb = document.createElement('canvas');
+    thumb.width = 200; thumb.height = 200;
+    const ctx = thumb.getContext('2d');
+    ctx.drawImage(canvas, sx, sy, cropSize, cropSize, 0, 0, 200, 200);
+    thumb.toBlob(blob => {
+      saveAs(blob, `pdf2game_次图_${label}_200x200.png`);
+    }, 'image/png');
+  } finally {
+    btn.textContent = orig; btn.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>

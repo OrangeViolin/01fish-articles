@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Yesir 头图</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#111; display:flex; flex-direction:column; align-items:center;
+  padding:70px 20px 80px;
+  font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+.toolbar {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(17,17,17,0.95); backdrop-filter:blur(10px);
+  padding:12px 20px; display:flex; gap:12px; justify-content:center;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.toolbar button {
+  padding:8px 22px; border-radius:8px; border:none; cursor:pointer;
+  font-size:14px; font-weight:600; transition:all 0.2s;
+}
+.btn-p { background:#C44536; color:#fff; }
+.btn-p:hover { background:#d95545; }
+.btn-s { background:rgba(255,255,255,0.1); color:#fff; }
+.btn-s:hover { background:rgba(255,255,255,0.2); }
+.label {
+  color:rgba(255,255,255,0.3); font-size:12px; margin-bottom:8px;
+  width:900px; text-align:left; letter-spacing:0.5px; margin-top:0;
+}
+.cover {
+  width:900px; height:383px; position:relative; overflow:hidden;
+  border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.cover-sm {
+  width:200px; height:200px; position:relative; overflow:hidden;
+  border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  margin-top:20px;
+}
+/* text layer */
+.text-layer {
+  position:absolute; inset:0; z-index:10;
+  display:flex; align-items:center; padding:0 0 0 52px;
+}
+.year-tag {
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;
+}
+.yr { font-size:12px; font-weight:700; letter-spacing:1.5px; font-family:'SF Mono',monospace; }
+.yr-old { color:rgba(255,255,255,0.35); }
+.yr-arrow { color:#C44536; font-size:15px; }
+.yr-new { color:rgba(255,255,255,0.6); }
+.t1 {
+  font-size:42px; font-weight:900; color:#F2EDE3;
+  line-height:1.15; letter-spacing:-0.5px; margin-bottom:2px;
+}
+.t2 {
+  font-size:46px; font-weight:900; line-height:1.15;
+  letter-spacing:-0.5px; margin-bottom:18px;
+}
+.t2 .name {
+  color:#C44536; font-family:'SF Mono','Fira Code',monospace;
+  font-style:italic; font-size:52px;
+}
+.desc {
+  font-size:15px; color:rgba(255,255,255,0.42); line-height:1.65;
+}
+/* brand */
+.brand {
+  position:absolute; bottom:20px; left:52px; z-index:11;
+  display:flex; align-items:center; gap:7px;
+}
+.brand-name {
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  color:rgba(255,255,255,0.3); text-transform:uppercase;
+}
+/* version badge */
+.version {
+  position:absolute; bottom:20px; right:22px; z-index:11;
+  background:rgba(196,69,54,0.12); border:1px solid rgba(196,69,54,0.25);
+  border-radius:4px; padding:4px 10px;
+  font-size:10px; font-family:monospace; color:rgba(196,69,54,0.65);
+  letter-spacing:1px;
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn-p" onclick="downloadMain()">⬇ 下载头图 900×383</button>
+  <button class="btn-s" onclick="downloadSm()">⬇ 下载次图 200×200</button>
+</div>
+
+<div class="label">头图 · 公众号封面（900×383）</div>
+
+<div class="cover" id="cover-main">
+  <!-- Full SVG background: atmosphere + code text + lobster + overlay -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="900" height="383"
+       style="position:absolute;inset:0;z-index:1;" viewBox="0 0 900 383">
+    <defs>
+      <radialGradient id="bg-glow" cx="72%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#1E4A32" stop-opacity="0.9"/>
+        <stop offset="60%" stop-color="#0A1C12" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#060F0A" stop-opacity="1"/>
+      </radialGradient>
+      <linearGradient id="left-overlay" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#060F0A" stop-opacity="0.98"/>
+        <stop offset="38%"  stop-color="#060F0A" stop-opacity="0.92"/>
+        <stop offset="56%"  stop-color="#060F0A" stop-opacity="0.55"/>
+        <stop offset="72%"  stop-color="#060F0A" stop-opacity="0.12"/>
+        <stop offset="85%"  stop-color="#060F0A" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="lobster-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background -->
+    <rect width="900" height="383" fill="#060F0A"/>
+    <rect width="900" height="383" fill="url(#bg-glow)"/>
+
+    <!-- Floating code text (barely visible ambiance) -->
+    <g font-family="'SF Mono',monospace" fill="#C44536" opacity="0.09">
+      <text x="510" y="52" font-size="10">package com.semanticwww;</text>
+      <text x="575" y="76" font-size="10">public class Meme implements DCElement {</text>
+      <text x="595" y="94" font-size="10">  String title, creator, date, content;</text>
+      <text x="595" y="112" font-size="10">  URL source; String category;</text>
+      <text x="575" y="130" font-size="10">}</text>
+    </g>
+    <g font-family="'SF Mono',monospace" fill="#F2EDE3" opacity="0.035">
+      <text x="545" y="268" font-size="10">class Gateway {</text>
+      <text x="560" y="285" font-size="10">  Importer in; Exporter out;</text>
+      <text x="560" y="302" font-size="10">  void execute(TaskEngine e) { ... }</text>
+      <text x="545" y="320" font-size="10">}</text>
+      <text x="530" y="348" font-size="9">// Iowa State University · 2003.12</text>
+    </g>
+
+    <!-- ===== LOBSTER SVG (center at 668, 193) ===== -->
+    <g transform="translate(668, 193)" filter="url(#lobster-glow)">
+
+      <!-- Long antennae -->
+      <line x1="-14" y1="-96" x2="-112" y2="-178" stroke="#C44536" stroke-width="1.5" opacity="0.42"/>
+      <line x1="14"  y1="-96" x2="112"  y2="-178" stroke="#C44536" stroke-width="1.5" opacity="0.42"/>
+      <circle cx="-112" cy="-178" r="2.5" fill="#C44536" opacity="0.32"/>
+      <circle cx="112"  cy="-178" r="2.5" fill="#C44536" opacity="0.32"/>
+
+      <!-- Short antennules -->
+      <line x1="-9" y1="-97" x2="-36" y2="-120" stroke="#C44536" stroke-width="1" opacity="0.35"/>
+      <line x1="9"  y1="-97" x2="36"  y2="-120" stroke="#C44536" stroke-width="1" opacity="0.35"/>
+
+      <!-- Eye stalks -->
+      <line x1="-20" y1="-100" x2="-28" y2="-113" stroke="#C44536" stroke-width="1.5" opacity="0.55"/>
+      <line x1="20"  y1="-100" x2="28"  y2="-113" stroke="#C44536" stroke-width="1.5" opacity="0.55"/>
+      <circle cx="-28" cy="-115" r="5.5" fill="#B03020" opacity="0.78"/>
+      <circle cx="28"  cy="-115" r="5.5" fill="#B03020" opacity="0.78"/>
+      <circle cx="-28" cy="-115" r="2.5" fill="#F2EDE3" opacity="0.9"/>
+      <circle cx="28"  cy="-115" r="2.5" fill="#F2EDE3" opacity="0.9"/>
+
+      <!-- Cephalothorax (head+thorax) -->
+      <ellipse cx="0" cy="-74" rx="46" ry="38" fill="#C44536" opacity="0.62"/>
+
+      <!-- Left major claw arm -->
+      <path d="M -46 -84 Q -78 -98 -88 -82 L -74 -66 Q -60 -70 -46 -84 Z"
+            fill="#B03020" opacity="0.68"/>
+      <!-- Left claw pincer upper -->
+      <path d="M -86 -100 Q -112 -112 -116 -93 Q -112 -76 -92 -80 Z"
+            fill="#C44536" opacity="0.65"/>
+      <!-- Left claw pincer lower -->
+      <path d="M -86 -100 Q -108 -88 -106 -70 Q -100 -58 -88 -64 Z"
+            fill="#9A2A1A" opacity="0.68"/>
+
+      <!-- Right major claw arm -->
+      <path d="M 46 -84 Q 78 -98 88 -82 L 74 -66 Q 60 -70 46 -84 Z"
+            fill="#B03020" opacity="0.68"/>
+      <!-- Right claw pincer upper -->
+      <path d="M 86 -100 Q 112 -112 116 -93 Q 112 -76 92 -80 Z"
+            fill="#C44536" opacity="0.65"/>
+      <!-- Right claw pincer lower -->
+      <path d="M 86 -100 Q 108 -88 106 -70 Q 100 -58 88 -64 Z"
+            fill="#9A2A1A" opacity="0.68"/>
+
+      <!-- Abdomen segments (5) -->
+      <ellipse cx="0" cy="-29" rx="36" ry="26" fill="#C44536" opacity="0.72"/>
+      <path d="M -35 -29 L 35 -29" stroke="#9A2A1A" stroke-width="1.5" opacity="0.28"/>
+      <ellipse cx="0" cy="3" rx="32" ry="22" fill="#B03020" opacity="0.70"/>
+      <path d="M -31 3 L 31 3" stroke="#9A2A1A" stroke-width="1.5" opacity="0.28"/>
+      <ellipse cx="0" cy="31" rx="27" ry="20" fill="#C44536" opacity="0.68"/>
+      <path d="M -26 31 L 26 31" stroke="#9A2A1A" stroke-width="1.5" opacity="0.28"/>
+      <ellipse cx="0" cy="56" rx="22" ry="17" fill="#B03020" opacity="0.65"/>
+      <path d="M -21 56 L 21 56" stroke="#9A2A1A" stroke-width="1.5" opacity="0.28"/>
+      <ellipse cx="0" cy="78" rx="17" ry="13" fill="#C44536" opacity="0.62"/>
+
+      <!-- Circuit details on thorax -->
+      <line x1="-17" y1="-29" x2="17" y2="-29" stroke="rgba(242,237,227,0.18)" stroke-width="1"/>
+      <circle cx="0" cy="-29" r="3" fill="rgba(242,237,227,0.22)"/>
+      <line x1="-12" y1="3" x2="12" y2="3" stroke="rgba(242,237,227,0.14)" stroke-width="1"/>
+      <circle cx="0" cy="3" r="2.5" fill="rgba(242,237,227,0.16)"/>
+      <line x1="0" y1="-74" x2="0" y2="-29" stroke="rgba(242,237,227,0.08)" stroke-width="1.5"/>
+
+      <!-- Walking legs left -->
+      <line x1="-36" y1="-39" x2="-62" y2="-25" stroke="#C44536" stroke-width="2.2" opacity="0.46"/>
+      <line x1="-33" y1="-10" x2="-60" y2="0"   stroke="#C44536" stroke-width="2.2" opacity="0.46"/>
+      <line x1="-28" y1="16"  x2="-56" y2="28"  stroke="#C44536" stroke-width="2.2" opacity="0.46"/>
+      <line x1="-22" y1="40"  x2="-50" y2="52"  stroke="#C44536" stroke-width="2.2" opacity="0.44"/>
+      <line x1="-17" y1="64"  x2="-40" y2="76"  stroke="#C44536" stroke-width="1.8" opacity="0.36"/>
+      <line x1="-62" y1="-25" x2="-72" y2="-18" stroke="#C44536" stroke-width="1.5" opacity="0.32"/>
+      <line x1="-60" y1="0"   x2="-70" y2="8"   stroke="#C44536" stroke-width="1.5" opacity="0.32"/>
+      <line x1="-56" y1="28"  x2="-66" y2="36"  stroke="#C44536" stroke-width="1.5" opacity="0.32"/>
+      <line x1="-50" y1="52"  x2="-60" y2="60"  stroke="#C44536" stroke-width="1.5" opacity="0.30"/>
+
+      <!-- Walking legs right -->
+      <line x1="36"  y1="-39" x2="62"  y2="-25" stroke="#C44536" stroke-width="2.2" opacity="0.46"/>
+      <line x1="33"  y1="-10" x2="60"  y2="0"   stroke="#C44536" stroke-width="2.2" opacity="0.46"/>
+      <line x1="28"  y1="16"  x2="56"  y2="28"  stroke="#C44536" stroke-width="2.2" opacity="0.46"/>
+      <line x1="22"  y1="40"  x2="50"  y2="52"  stroke="#C44536" stroke-width="2.2" opacity="0.44"/>
+      <line x1="17"  y1="64"  x2="40"  y2="76"  stroke="#C44536" stroke-width="1.8" opacity="0.36"/>
+      <line x1="62"  y1="-25" x2="72"  y2="-18" stroke="#C44536" stroke-width="1.5" opacity="0.32"/>
+      <line x1="60"  y1="0"   x2="70"  y2="8"   stroke="#C44536" stroke-width="1.5" opacity="0.32"/>
+      <line x1="56"  y1="28"  x2="66"  y2="36"  stroke="#C44536" stroke-width="1.5" opacity="0.32"/>
+      <line x1="50"  y1="52"  x2="60"  y2="60"  stroke="#C44536" stroke-width="1.5" opacity="0.30"/>
+
+      <!-- Tail fan (uropods + telson) -->
+      <path d="M -20 87 Q -38 112 -26 120 Q -14 126 -6 110 Q 0 98 0 89 Z"
+            fill="#C44536" opacity="0.60"/>
+      <path d="M -6 89 Q -10 116 0 122 Q 8 126 12 112 Q 14 100 8 89 Z"
+            fill="#B03020" opacity="0.65"/>
+      <path d="M 8 89 Q 14 116 8 122 Q 16 126 24 118 Q 30 108 20 92 Z"
+            fill="#C44536" opacity="0.60"/>
+      <path d="M 20 87 Q 40 112 28 120 Q 16 126 8 112 Z"
+            fill="#B03020" opacity="0.55"/>
+      <path d="M -4 89 Q 0 118 4 89" stroke="#9A2A1A" stroke-width="1.5" fill="none" opacity="0.6"/>
+    </g>
+    <!-- ===== END LOBSTER ===== -->
+
+    <!-- Gradient overlay (left dark → right transparent) -->
+    <rect width="900" height="383" fill="url(#left-overlay)"/>
+  </svg>
+
+  <!-- Text layer -->
+  <div class="text-layer">
+    <div>
+      <div class="year-tag">
+        <span class="yr yr-old">2003.12</span>
+        <span class="yr-arrow">→</span>
+        <span class="yr yr-new">2026</span>
+      </div>
+      <div class="t1">23年前我做了一只龙虾</div>
+      <div class="t2">叫 <span class="name">Yesir</span></div>
+      <div class="desc">
+        它和今天 24.8万★ 的 OpenClaw<br>
+        用的是同一张蓝图
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand -->
+  <div class="brand">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.4)" stroke-width="2.2"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+    </svg>
+    <span class="brand-name">01fish</span>
+  </div>
+
+  <!-- Version badge -->
+  <div class="version">Yesir v1.0.1 · Iowa State · 2003</div>
+</div>
+
+<!-- Secondary image -->
+<div class="label" style="margin-top:28px;">次图 · 200×200（公众号方形封面）</div>
+<div class="cover-sm" id="cover-sm">
+  <svg width="200" height="200" viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="bg-sm" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#1E4A32"/>
+        <stop offset="100%" stop-color="#060F0A"/>
+      </radialGradient>
+      <filter id="glow-sm">
+        <feGaussianBlur stdDeviation="3" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect width="200" height="200" fill="url(#bg-sm)"/>
+
+    <!-- Mini lobster -->
+    <g transform="translate(100, 95)" filter="url(#glow-sm)">
+      <!-- Antennae -->
+      <line x1="-8" y1="-56" x2="-58" y2="-92" stroke="#C44536" stroke-width="1" opacity="0.5"/>
+      <line x1="8"  y1="-56" x2="58"  y2="-92" stroke="#C44536" stroke-width="1" opacity="0.5"/>
+      <!-- Eyes -->
+      <circle cx="-14" cy="-64" r="3.5" fill="#B03020" opacity="0.8"/>
+      <circle cx="14"  cy="-64" r="3.5" fill="#B03020" opacity="0.8"/>
+      <circle cx="-14" cy="-64" r="1.5" fill="#F2EDE3" opacity="0.9"/>
+      <circle cx="14"  cy="-64" r="1.5" fill="#F2EDE3" opacity="0.9"/>
+      <!-- Head -->
+      <ellipse cx="0" cy="-44" rx="26" ry="21" fill="#C44536" opacity="0.7"/>
+      <!-- Claws -->
+      <path d="M -26 -50 L -50 -60 L -58 -45 L -44 -35 L -32 -42 Z" fill="#B03020" opacity="0.72"/>
+      <path d="M -50 -60 L -64 -65 L -66 -50 L -54 -46 Z" fill="#C44536" opacity="0.65"/>
+      <path d="M -50 -60 L -64 -52 L -62 -40 L -50 -44 Z" fill="#9A2A1A" opacity="0.68"/>
+      <path d="M 26 -50 L 50 -60 L 58 -45 L 44 -35 L 32 -42 Z" fill="#B03020" opacity="0.72"/>
+      <path d="M 50 -60 L 64 -65 L 66 -50 L 54 -46 Z" fill="#C44536" opacity="0.65"/>
+      <path d="M 50 -60 L 64 -52 L 62 -40 L 50 -44 Z" fill="#9A2A1A" opacity="0.68"/>
+      <!-- Body segments -->
+      <ellipse cx="0" cy="-18" rx="20" ry="14" fill="#C44536" opacity="0.72"/>
+      <ellipse cx="0" cy="2"   rx="18" ry="12" fill="#B03020" opacity="0.70"/>
+      <ellipse cx="0" cy="20"  rx="15" ry="10" fill="#C44536" opacity="0.68"/>
+      <ellipse cx="0" cy="36"  rx="11" ry="8"  fill="#B03020" opacity="0.65"/>
+      <!-- Tail -->
+      <path d="M -10 43 Q -18 58 -10 63 Q -3 67 0 55 Z" fill="#C44536" opacity="0.62"/>
+      <path d="M 0 44 Q 0 60 6 63 Q 12 65 10 51 Z" fill="#B03020" opacity="0.64"/>
+      <path d="M 10 43 Q 18 58 10 63 Q 3 67 0 55 Z" fill="#C44536" opacity="0.62"/>
+      <!-- Circuit dot -->
+      <circle cx="0" cy="-18" r="2.5" fill="rgba(242,237,227,0.25)"/>
+    </g>
+
+    <!-- Text -->
+    <text x="100" y="174" text-anchor="middle" font-size="16" font-weight="900"
+          fill="#C44536" font-family="'SF Mono',monospace" font-style="italic">Yesir</text>
+    <text x="100" y="190" text-anchor="middle" font-size="10"
+          fill="rgba(242,237,227,0.4)" font-family="-apple-system,'PingFang SC',sans-serif">2003 · Information Agent</text>
+  </svg>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+async function downloadMain() {
+  const el = document.getElementById('cover-main');
+  const canvas = await html2canvas(el, { scale:2, useCORS:true, backgroundColor:null, logging:false });
+  canvas.toBlob(b => saveAs(b, '23年前我做了一只龙虾叫Yesir_头图_900x383.png'));
+}
+async function downloadSm() {
+  const el = document.getElementById('cover-sm');
+  const canvas = await html2canvas(el, { scale:2, useCORS:true, backgroundColor:null, logging:false });
+  canvas.toBlob(b => saveAs(b, '23年前我做了一只龙虾叫Yesir_次图_200x200.png'));
+}
+</script>
+</body>
+</html>

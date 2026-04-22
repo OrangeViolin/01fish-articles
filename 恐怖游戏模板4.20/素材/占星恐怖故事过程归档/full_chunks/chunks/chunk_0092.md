@@ -1,0 +1,14 @@
+---
+id: chunk_0092
+title: Contents (Part 2) (Part 1) (Part 3)
+---
+
+instance. After all, Pluto may be in a sign for thirty years and Uranus and Neptune are each in a sign for seven and fourteen years respectively. Similarly, Jupiter and Saturn need to be given much less weight than the personal planets.
+
+What about Angles and Houses?
+
+Like the other personal planets, and especially the Sun, Moon and Ascendant ruler, the Ascendant sign itself can be weighted fairly strongly in terms of assessing elemental preponderance, whereas the MC should probably be ignored from an elemental point of view, as it is not really such a personal point in the chart. However, it sometimes occurs that an individual has no planets in a particular element although that element is found on the Ascendant or MC. In my view, when an element is found on the Ascendant but scarcely anywhere else, the issue is that the individual still lacks the element but has some awareness of the lack and often accesses the element through the medium of the sign which is rising. Or someone may have no earthy planets, for instance, but have packed earth houses (Second, Sixth, Tenth). In this example, the individual will usually work with the earthy lack in their professional activities. The same would apply if the ‘missing’ element is found on the MC but nowhere else, an example of this being the horoscope for Marilyn Monroe.² Marilyn had no planets in earth, other than Chiron, but did have Taurus on her MC. Her career featured her looks and body a great deal, and to an extent her physicality is what she is famous for. However, her psychological make-up had all the hallmarks of an earthy lack.
+
+Absence of Planets in Fire
+
+While a lack of fire can sometimes manifest as a lack of drive and ‘oomph’ (depending on what the fiery planets – Sun, Mars and Jupiter – are up to in the chart), the more common difficulties concern accessing trust and faith. Faith and confidence in oneself, and in life itself, can be elusive. It is not easy for those who lack fire to access the childlike knowledge that things will ‘turn out all right in the end’. The intuitions and hunches of the individual lacking fire tend to be negative. This may manifest as frequent feelings that something terrible is going to happen, such as dramatic ‘something is out to get me’ imaginings of assaults, robberies, murders and road traffic accidents. Superstition is another common manifestation. Many people consult the church, astrologers and clairvoyants (or take up these subjects) because of a lack of fire; they think if they know the worst, they can prepare for it! They can be slow too to realize that their fate, to a large extent, lies in their own hands. Subjects that defy easy explanation are ideal for the individual lacking fire. Subjects such as astrology and tarot can be beneficial because they open up the notion of possibility. Any kind of play

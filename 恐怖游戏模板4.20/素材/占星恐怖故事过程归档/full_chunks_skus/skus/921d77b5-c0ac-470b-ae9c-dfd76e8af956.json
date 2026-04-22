@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "921d77b5-c0ac-470b-ae9c-dfd76e8af956",
+    "name": "海王星在水瓶座过境解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0048",
+      "book_index": 0,
+      "snippet": "Last transit: 1834 to 1847/8. Current transit: 1998 to 2011/12. The combination of Uranian and Neptunian energies..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星解读",
+      "科技发展分析",
+      "社会文化研究"
+    ],
+    "prerequisites": [
+      "海王星过境时间知识",
+      "水瓶座象征意义理解（科技、群体、理想、人道主义）"
+    ],
+    "constraints": [
+      "天王星与海王星互容（天王星在双鱼座）",
+      "个人主义与同质化并存"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 海王星过境水瓶座（约14年周期） THEN 应用此解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 核心主题识别：\n   - 天王星与海王星能量结合\n   - 摄影、电影制作和混合媒体领域的革命\n\n2. 科技与媒体革命：\n   - 独立电影制作人的好时机\n   - 特效前沿的好时机\n   - 大众享受数字电视和广播\n   - 手机、MP3播放器、相机和电脑技术的爆炸式增长\n   - 数字摄影让普通人也能创造专业照片的假象\n   - 摄影1839年诞生于上次过境（William Herschel首次使用'摄影'一词）\n\n3. 名人文化：\n   - 社会机会让人们看起来像专家（实际知之甚少）\n   - 获得名人的地位\n   - 年轻人渴望成名，不追求做任何特别的事，仅因存在就觉得有权被视为特别\n   - 真人秀热潮：赢得才艺比赛无门槛\n   - 公众投票可能不选最有才华的参赛者，专家意见被削弱\n\n4. 同质化趋势：\n   - 平庸的理想化，对平凡的歌颂\n   - 转基因作物兴起：每株植物都属于同一物种\n   - 个人性、独立性和多样性在转基因田中没有位置\n   - 政治正确抹平人与人之间的差异\n\n5. 自由化法律：\n   - 更自由的法律引入\n   - 英国：大麻降级、更自由的饮酒法律、同性伴侣民事结合\n   - 新药发现突破（如1840年代发现麻醉剂）\n   - 通过基因工程等技术发现新药\n\n6. 超自然研究：\n   - 更真实地审视ESP、催眠术、替代医学和各种意识改变状态",
+    "variables": [
+      {
+        "name": "transit_period",
+        "type": "date_range",
+        "description": "过境时间段，约14年"
+      },
+      {
+        "name": "themes",
+        "type": "list",
+        "description": "核心主题：科技、名人、同质化、自由"
+      },
+      {
+        "name": "mutual_reception",
+        "type": "boolean",
+        "description": "与天王星互容"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "提供该过境期间的科技革命、名人文化、同质化趋势、自由化法律的综合解读"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "海王星过境",
+      "数字革命",
+      "名人文化"
+    ],
+    "importance": "high",
+    "last_transit": "1834-1847/8",
+    "current_transit": "1998-2011/12",
+    "element": "Air",
+    "mutual_reception_with": "Uranus in Pisces"
+  },
+  "schema_explanation": "记录与天王星的互容关系及两次过境时间"
+}

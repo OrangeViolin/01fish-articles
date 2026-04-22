@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>pdf2skills 内测定价</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column;
+    align-items: center; padding: 70px 20px 80px;
+    font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+    display: flex; gap: 12px; padding: 12px 20px; justify-content: center;
+  }
+  .toolbar button {
+    padding: 8px 20px; border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1); color: #fff; border-radius: 6px;
+    cursor: pointer; font-size: 14px;
+  }
+  .toolbar button:hover { background: rgba(255,255,255,0.2); }
+
+  .poster {
+    width: 900px;
+    position: relative; overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(165deg, #0a0f1a 0%, #0d1420 40%, #111827 100%);
+  }
+
+  /* 装饰光效 */
+  .glow-1 {
+    position: absolute; top: -120px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 65%);
+  }
+  .glow-2 {
+    position: absolute; bottom: -100px; left: -60px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 65%);
+  }
+  .glow-3 {
+    position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(99,102,241,0.04) 0%, transparent 70%);
+  }
+
+  .inner {
+    position: relative; z-index: 2;
+    padding: 44px 48px 40px;
+  }
+
+  /* 头部 */
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .header .beta-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px;
+    color: #fbbf24;
+    background: rgba(251,191,36,0.12);
+    border: 1px solid rgba(251,191,36,0.25);
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 30px; font-weight: 800;
+    color: #f1f5f9;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: #818cf8; }
+  .header p {
+    font-size: 13px;
+    color: rgba(148,163,184,0.7);
+    line-height: 1.6;
+  }
+
+  /* 月付标注 */
+  .billing-note {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .billing-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600;
+    color: #fbbf24;
+    background: rgba(251,191,36,0.08);
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(251,191,36,0.15);
+  }
+
+  /* 三列卡片 */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .card.featured {
+    background: rgba(99,102,241,0.08);
+    border: 1.5px solid rgba(99,102,241,0.3);
+    box-shadow: 0 0 40px rgba(99,102,241,0.08);
+  }
+  .card.featured .popular-badge {
+    position: absolute; top: -1px; right: 20px;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 0 0 8px 8px;
+    letter-spacing: 1px;
+  }
+
+  .card-name {
+    font-size: 13px; font-weight: 700;
+    color: rgba(148,163,184,0.7);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    margin-bottom: 4px;
+  }
+  .card-currency {
+    font-size: 16px; font-weight: 700;
+    color: #f1f5f9;
+  }
+  .card-amount {
+    font-size: 40px; font-weight: 900;
+    color: #f1f5f9;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+  .card-period {
+    font-size: 13px; font-weight: 500;
+    color: rgba(148,163,184,0.6);
+    margin-left: 4px;
+  }
+
+  .card-billed {
+    font-size: 11px;
+    color: rgba(148,163,184,0.45);
+    margin-bottom: 16px;
+    min-height: 15px;
+  }
+
+  /* 功能列表 */
+  .features {
+    list-style: none;
+    display: flex; flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .features li {
+    display: flex; align-items: flex-start; gap: 7px;
+    font-size: 12.5px; color: #cbd5e1;
+    line-height: 1.5;
+  }
+  .features li.disabled {
+    color: rgba(148,163,184,0.35);
+  }
+  .features li.highlight {
+    color: #a5b4fc;
+    font-weight: 600;
+  }
+  .features li .icon {
+    width: 15px; height: 15px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .check { color: #10b981; }
+  .cross { color: rgba(148,163,184,0.25); }
+
+  /* 付款码 */
+  .qr-section {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .qr-box {
+    width: 110px; height: 110px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 6px;
+    flex-shrink: 0;
+  }
+  .qr-box img {
+    width: 100%; height: 100%;
+    display: block; border-radius: 4px;
+    object-fit: cover;
+  }
+  .qr-text {
+    font-size: 11px;
+    color: rgba(148,163,184,0.6);
+    line-height: 1.6;
+  }
+  .qr-text strong {
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  .free-tag {
+    display: inline-block;
+    font-size: 12px; font-weight: 700;
+    color: #10b981;
+    background: rgba(16,185,129,0.12);
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(16,185,129,0.2);
+    text-align: center;
+    width: 100%;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  /* SVG 内联 */
+  .ck svg, .cx svg { width: 14px; height: 14px; }
+
+  /* 底部说明 */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer p {
+    font-size: 11px;
+    color: rgba(251,191,36,0.6);
+    line-height: 2;
+    text-align: left;
+  }
+  .footer strong {
+    color: #fbbf24;
+    font-weight: 700;
+  }
+  .footer-qr {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .footer-qr .qr-img {
+    width: 120px;
+    background: #fff; border-radius: 8px; padding: 4px;
+  }
+  .footer-qr .qr-img img {
+    width: 100%; height: auto;
+    display: block; border-radius: 4px;
+  }
+  .footer-qr .qr-label {
+    font-size: 11px; color: rgba(251,191,36,0.6); line-height: 1.6;
+  }
+  .footer-qr .qr-label strong {
+    color: #fbbf24;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="download()">下载 PNG</button>
+  </div>
+
+  <div class="poster" id="poster">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="glow-3"></div>
+
+    <div class="inner">
+      <!-- 头部 -->
+      <div class="header">
+        <div class="beta-tag">🧪 内测阶段 · 限时特惠</div>
+        <h1>pdf2skills <span>内测方案</span></h1>
+        <p>上传 PDF → AI 自动提取结构化知识 → 一键生成可运行 App</p>
+      </div>
+
+      <div class="billing-note">
+        <div class="billing-badge">
+          📌 内测阶段仅支持按月购买 · 定价与正式版将有差异
+        </div>
+      </div>
+
+      <!-- 三列卡片 -->
+      <div class="cards">
+        <!-- FREE -->
+        <div class="card">
+          <div class="card-name">FREE · 免费体验</div>
+          <div class="card-price">
+            <span class="card-amount" style="color:#10b981;">免费</span>
+          </div>
+          <div class="card-billed">内测阶段免费使用</div>
+          <div class="free-tag">✓ 当前方案</div>
+          <ul class="features">
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>10 本书上传额度</li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>文档限制：100MB / 1000 页</li>
+            <li class="disabled"><span class="icon cross cx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>不支持二次编辑修改</li>
+            <li class="disabled"><span class="icon cross cx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>下载源码</li>
+          </ul>
+        </div>
+
+        <!-- PRO -->
+        <div class="card">
+          <div class="card-name">PRO · 进阶创作者</div>
+          <div class="card-price">
+            <span class="card-currency">¥</span>
+            <span class="card-amount">49</span>
+            <span class="card-period">/月</span>
+          </div>
+          <div class="card-billed">内测特惠价</div>
+          <ul class="features">
+            <li class="highlight"><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><strong>20 本书上传额度</strong></li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>文档限制：200MB / 2000 页</li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>下载源码</li>
+            <li class="disabled"><span class="icon cross cx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>修改功能（即将上线）</li>
+          </ul>
+          <div class="qr-section">
+            <div class="qr-box">
+              <img src="pdf2skills_付款码_max129.jpg" alt="Pro 付款码" />
+            </div>
+            <div class="qr-text">
+              <strong>扫码付款 ¥49</strong><br>
+              备注手机号<br>用于调整权限
+            </div>
+          </div>
+        </div>
+
+        <!-- MAX -->
+        <div class="card featured">
+          <div class="popular-badge">推荐</div>
+          <div class="card-name">MAX · 资深用户</div>
+          <div class="card-price">
+            <span class="card-currency">¥</span>
+            <span class="card-amount">129</span>
+            <span class="card-period">/月</span>
+          </div>
+          <div class="card-billed">内测特惠价</div>
+          <ul class="features">
+            <li class="highlight"><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><strong>60 本书上传额度</strong></li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>无文档大小限制</li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>提前内测修改功能</li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>新功能早期体验</li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>一对一沟通优化</li>
+            <li><span class="icon check ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>下载源码</li>
+          </ul>
+          <div class="qr-section">
+            <div class="qr-box">
+              <img src="pdf2skills_付款码_pro49.jpg" alt="Max 付款码" />
+            </div>
+            <div class="qr-text">
+              <strong>扫码付款 ¥129</strong><br>
+              备注手机号<br>用于调整权限
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部说明 -->
+      <div class="footer">
+        <p>
+          <strong>内测阶段说明</strong>：已付费月份权益不变 · 正式版定价将有调整<br>
+          付费用户将享受 <strong>排队优先</strong> 福利<br>
+          付款请备注手机号，或将付款截图发给 <strong>余姗</strong> 调整账号权限
+        </p>
+        <div class="footer-qr">
+          <div class="qr-label"><strong>余姗微信</strong><br>扫码添加</div>
+          <div class="qr-img"><img src="pdf2skills_余姗微信.jpg" alt="余姗微信" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script>
+    async function download() {
+      const el = document.getElementById('poster');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: null });
+      canvas.toBlob(blob => saveAs(blob, 'pdf2skills_内测定价.png'));
+    }
+  </script>
+</body>
+</html>

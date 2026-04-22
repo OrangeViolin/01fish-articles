@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "73b5bf1a-4e96-4c27-b96b-04fd7ee39892",
+    "name": "冥王星在摩羯座的影响特征",
+    "source_ref": {
+      "chunk_id": "chunk_0084",
+      "book_index": 0,
+      "snippet": "Pluto in Capricorn might herald the overthrow of governments..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "社会结构",
+      "政府机构",
+      "大型企业",
+      "父亲角色",
+      "老年男性群体"
+    ],
+    "prerequisites": [
+      "冥王星进入摩羯座",
+      "特定时间周期"
+    ],
+    "constraints": [
+      "不适用于冥王星在其他星座的周期"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (冥王星进入摩羯座) THEN (分析社会与结构的深层转变)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 确定周期：识别冥王星位于摩羯座的时期（例如 2008年至2023/4年，历史上还有1515/16-1532年和1762-1777/8年）。\n2. 评估社会与政治影响：\n   - 预示着已成为既定机构或特定社会基石的政府和公司可能被推翻。\n   - 全球变暖的影响可能预示着自然灾害的发生。\n3. 分析商业与个体挑战：\n   - 大企业和公司董事在此时期可能显得脆弱。\n   - 如果在此期间天王星刑冥王星，个人挑战跨国公司的现象可能会大量增加。\n4. 评估传统与家庭结构：\n   - 冥王星在此位置注定会暴露机构的弱点，且不太可能支持传统。\n   - 许多社会中父亲的角色可能会被重新评估。\n5. 评估健康风险：\n   - 影响老年男性的疾病，或阻止男性活到老年的疾病可能成为议题。",
+    "variables": [
+      {
+        "name": "Transit_Period",
+        "type": "Time_Range",
+        "description": "冥王星停留在摩羯座的年份范围"
+      },
+      {
+        "name": "Uranus_Aspect",
+        "type": "Aspect_Status",
+        "description": "天王星是否与冥王星形成刑相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prediction",
+    "result_template": "描述社会动荡、机构变革及特定群体（如父亲、老年男性）面临的挑战与风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "世俗占星",
+      "冥王星",
+      "摩羯座"
+    ],
+    "importance": "high",
+    "astrological_category": "行星过境"
+  },
+  "schema_explanation": "custom_attributes 用于标记特定的占星领域（如世运占星）和相关行星，以便于知识检索。"
+}

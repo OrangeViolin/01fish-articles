@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "503a56e1-faad-4547-8ec6-cb8bfca1224a",
+    "name": "水星在天秤座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "A capacity for reflecting back the opinions and ideas of others."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在天秤座的人"
+    ],
+    "prerequisites": [
+      "水星在天秤座的位置"
+    ],
+    "constraints": [
+      "需综合全盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在天秤座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在天秤座的特质：\n1. 反映能力：\n   - 能够反映他人的观点和想法\n   - 可能确保他人感到被理解的天赋\n   - 可能知道别人怎么想，即使不太确定自己的观点\n2. 职业适合性：\n   - 反映能力使其成为咨询师的有用位置（如果整体星盘同意）\n3. 表达风格：\n   - 最佳情况下，赋予自我表达的优雅\n   - 高度的得体\n   - 能够以最友好的方式传达事物\n4. 说服力：\n   - 可以使水星在天秤座的人非常有说服力\n   - 即使不总是完全诚实\n5. 决策特点：\n   - 有些人可能同意对立双方的双方观点\n   - 其他人总是权衡利弊，可能发现任何决策过程都很困难\n6. 职业领域：\n   - 适合从事美容行业行政工作的人\n   - 也适合公共关系和外交领域的工作",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "天秤座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在天秤座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Libra"
+  },
+  "schema_explanation": "水星在天秤座的平衡性思维特征"
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "a5de6797-d13e-4d21-8194-25ef6c65453a",
+    "name": "水星与思维内容",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "What we think about. Although simplistic, even the sign placement can be relevant here."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星",
+      "星座位置"
+    ],
+    "prerequisites": [
+      "水星所在星座"
+    ],
+    "constraints": [
+      "仅为一般倾向，需结合全盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析一个人的思维内容倾向) THEN 考察水星星座位置"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "水星星座与思维内容的关联：\n1. 水星在金牛座：\n   - 思维倾向于晚餐和赚钱\n   - 关注物质层面\n2. 水星在射手座：\n   - 思考生命意义\n   - 想象下一次出国旅行\n3. 其他星座位置各有其思维倾向\n4. 注意：这是简化视角，完整分析需要考察整个水星复合体",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "水星所在的黄道星座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据水星星座判断思维内容的一般倾向"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析"
+    ],
+    "importance": "medium",
+    "source_section": "Communication - What we think about"
+  },
+  "schema_explanation": "思维内容是水星的核心解读维度之一"
+}

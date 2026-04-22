@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "109b5bee-865e-4ce5-9e53-c0da7f2b3266",
+    "name": "金星与享受快乐幸福",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Our capacity to enjoy life and to be happy has surprisingly little to do with our life experiences."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "金星",
+      "幸福感"
+    ],
+    "prerequisites": [
+      "金星位置及相位"
+    ],
+    "constraints": [
+      "月亮和木星也有影响"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析享受生活和幸福的能力) THEN 考察金星位置"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "金星与享受、快乐和幸福的关系：\n1. 幸福的来源：\n   - 我们享受生活和幸福的能力与生活经历关系不大\n   - 主要由我们的内在本性决定\n2. 金星原则描述：\n   - 我们欣赏美的能力\n   - 欣赏周围世界和其中的人的能力\n   - 我们从生活中获得乐趣的地方和方式\n   - 在很大程度上，我们喜欢做什么\n3. 快乐来源：\n   - 什么给我们快乐（木星也可能有影响）\n   - 什么让我们幸福\n4. 相位的影响：\n   - 金星的相位显示我们接受他人给予的东西或生活发给我们的牌有多容易\n5. 取悦难易度：\n   - 金星的强度和风味显示我们有多容易或难以取悦\n   - （月亮有迎合他人的愿望，木星作为信仰和乐观的指标也相关）\n6. 让他人幸福：\n   - 金星位置也显示我们采取什么步骤让他人幸福\n7. 词源关联：\n   - please、pleasing和pleasure都有相同的词根\n   - 都在金星的范围内\n8. 自我探索问题：\n   - 什么给你快乐？\n   - 什么让你兴奋和被唤起？\n   - 什么让早上起床变得值得？\n   - 金星——其星座、宫位和相位——可能不是所有这些问题的答案\n   - 但会提供很好的起点\n9. 镜像过程：\n   - 金星符号看起来像手镜（阿芙洛狄忒经常被描绘携带一个）\n   - 与月亮一起，似乎象征着镜像过程\n   - 例如，人们坠入爱河，至少部分因为对方正在爱上他们\n   - 人们通常发现彼此相互吸引或不吸引\n   - 一个人喜欢一个不喜欢他们的人很少发生；至少不会持续很长时间\n   - 同样，当我们取悦他人时，我们感到高兴",
+    "variables": [
+      {
+        "name": "金星位置",
+        "type": "行星位置",
+        "description": "金星所在星座、宫位及相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述个体的快乐来源和幸福能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理分析"
+    ],
+    "importance": "high",
+    "source_section": "Enjoyment, Pleasure and Happiness"
+  },
+  "schema_explanation": "快乐和幸福是金星的核心领域"
+}

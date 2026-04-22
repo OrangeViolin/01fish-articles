@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "3f79c39a-e0ef-4715-acc7-6cdd1f370d6d",
+    "name": "饮食水谷精气输布生理",
+    "source_ref": {
+      "chunk_id": "chunk_0011",
+      "book_index": 0,
+      "snippet": "食气入胃，散精于肝...饮入于胃，游溢精气，上输于脾"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人体消化系统",
+      "气血生化过程"
+    ],
+    "prerequisites": [
+      "理解脏腑功能",
+      "理解经络走向"
+    ],
+    "constraints": [
+      "描述的是正常生理状态下的输布过程"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解释饮食消化与气血生成机制) THEN (应用精气输布理论)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 食气（谷气）输布过程：\n   - 入胃：食气进入胃中。\n   - 散精于肝：一部分精微输散到肝脏，淫气（滋润）于筋。\n   - 归心：浊气（谷气）归心，淫精于脉。\n   - 归肺：脉气流经，经气归于肺，肺朝百脉（百脉会合于肺）。\n   - 输精皮毛：肺将精气输送到皮毛。\n   - 行气于腑：毛脉合精，行气于六腑。\n   - 留于四脏：腑精神明，留于心、肝、脾、肾四脏。\n   - 气口成寸：气归于权衡（肺），通过气口脉象判断死生。\n\n2. 饮液输布过程：\n   - 入胃：饮入于胃。\n   - 游溢精气：放散精气。\n   - 上输于脾：上行输送到脾脏。\n   - 上归于肺：脾气散精，向上输送到肺。\n   - 通调水道：肺气通调水道。\n   - 下输膀胱：下行输入膀胱。\n   - 水精四布：水精散布于周身，五经并行。\n   - 合于四时：符合四时五脏阴阳揆度，以为常。",
+    "variables": [
+      {
+        "name": "食气",
+        "type": "Substance",
+        "description": "食物化生的精微物质"
+      },
+      {
+        "name": "饮液",
+        "type": "Substance",
+        "description": "水液化生的精微物质"
+      },
+      {
+        "name": "气口",
+        "type": "Location",
+        "description": "手腕脉诊部位，反映肺气情况"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Physiological_Model",
+    "result_template": "描述了饮食入胃后，精气如何输布至五脏六腑及皮毛，并最终体现于气口脉象的完整生理路径"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "生理学",
+      "藏象学说"
+    ],
+    "importance": "high",
+    "source_section": "经脉别论"
+  },
+  "schema_explanation": "详细梳理了《经脉别论》中关于食气和饮液在人体内的代谢输布路径，强调了肺朝百脉和气口诊断的生理基础"
+}

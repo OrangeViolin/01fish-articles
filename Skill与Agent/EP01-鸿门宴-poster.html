@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>史记罗生门 EP01 海报</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  :root {
+    --paper: #f5ecda;
+    --paper-2: #eedfc3;
+    --ink: #183227;
+    --red: #c74a34;
+    --gold: #d9a34b;
+    --gold-light: #F2C877;
+    --jade: #2c5a4f;
+    --ai: #53b8b0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif; }
+
+  /* 下载按钮 - 不在海报内 */
+  .download-btn {
+    position: fixed; top: 24px; right: 24px; z-index: 999;
+    background: var(--red); color: #fff; border: none;
+    padding: 12px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 700; cursor: pointer; letter-spacing: 1px;
+    box-shadow: 0 4px 16px rgba(199,74,52,0.3);
+    transition: all 0.2s;
+  }
+  .download-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(199,74,52,0.4); }
+
+  /* 海报容器 16:9 */
+  #poster {
+    width: 1280px; height: 720px;
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 80% at 20% 50%, rgba(217,163,75,0.15), transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(83,184,176,0.08), transparent 50%),
+      radial-gradient(circle at 50% 100%, rgba(24,50,39,0.06), transparent 40%),
+      linear-gradient(135deg, var(--paper) 0%, var(--paper-2) 60%, #e8d9b8 100%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  /* 古纸纹理 */
+  #poster::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(135deg, transparent, transparent 50px, rgba(24,50,39,0.006) 50px, rgba(24,50,39,0.006) 52px);
+    z-index: 0;
+  }
+
+  /* 内边框 */
+  .inner-border {
+    position: absolute; inset: 14px;
+    border: 1px solid rgba(24,50,39,0.06);
+    z-index: 1;
+  }
+
+  /* ===== 左侧：封面图 + 装饰 ===== */
+  .cover-area {
+    position: absolute; top: 50%; left: 60px; transform: translateY(-50%);
+    z-index: 10;
+  }
+  .cover-frame {
+    width: 280px; height: 280px; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 16px 48px rgba(24,50,39,0.18), 0 0 0 3px rgba(217,163,75,0.2);
+    position: relative;
+  }
+  .cover-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  /* 封面上的播放按钮 */
+  .play-badge {
+    position: absolute; bottom: 14px; right: 14px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-badge::after {
+    content: '';
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid var(--ink);
+    margin-left: 3px;
+  }
+  /* 时长标签 */
+  .duration-tag {
+    position: absolute; top: -10px; right: -10px;
+    background: var(--red); color: #fff;
+    font-size: 12px; font-weight: 800; padding: 5px 12px;
+    border-radius: 12px; letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(199,74,52,0.3);
+    transform: rotate(4deg);
+    z-index: 2;
+  }
+
+  /* ===== 中右侧：文字内容 ===== */
+  .content {
+    position: absolute; top: 50%; left: 400px; right: 60px;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  .show-name {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .show-name-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 3px rgba(199,74,52,0.12);
+  }
+  .show-name-text {
+    font-size: 14px; font-weight: 800; color: rgba(24,50,39,0.4);
+    letter-spacing: 3px;
+  }
+
+  .ep-tag {
+    display: inline-block;
+    background: var(--jade); color: #fff;
+    font-size: 13px; font-weight: 800; padding: 4px 14px;
+    border-radius: 6px; letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .title {
+    font-family: KaiTi, STKaiti, 'Songti SC', serif;
+    font-size: 40px; font-weight: 700;
+    color: var(--ink); line-height: 1.3;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .title .red { color: var(--red); }
+
+  .desc {
+    font-size: 15px; color: rgba(24,50,39,0.5);
+    line-height: 1.8; margin-bottom: 20px;
+    max-width: 520px;
+  }
+
+  .meta-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 18px;
+  }
+  .meta-pill {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 700; color: rgba(24,50,39,0.4);
+    background: rgba(255,255,255,0.5);
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid rgba(24,50,39,0.06);
+  }
+
+  /* 二维码区 */
+  .qr-area {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .qr-box {
+    width: 80px; height: 80px; border-radius: 10px;
+    background: #fff; padding: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    border: 1px solid rgba(24,50,39,0.06);
+  }
+  .qr-box img { width: 100%; height: 100%; border-radius: 4px; }
+  .qr-text {
+    font-size: 12px; color: rgba(24,50,39,0.4);
+    line-height: 1.6;
+  }
+  .qr-text strong {
+    display: block; font-size: 13px; color: var(--jade);
+    font-weight: 800; letter-spacing: 0.5px;
+  }
+
+  /* ===== 右上装饰 ===== */
+  .decor-scroll {
+    position: absolute; top: 24px; right: 40px;
+    font-size: 38px; transform: rotate(8deg);
+    filter: drop-shadow(0 3px 8px rgba(0,0,0,0.08));
+    z-index: 5; opacity: 0.6;
+  }
+
+  /* 散落星星 */
+  .star { position: absolute; color: var(--gold); z-index: 3; }
+
+  /* 节点网络装饰 */
+  .node {
+    position: absolute; border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(83,184,176,0.08);
+    z-index: 3;
+  }
+  .node.n1 { width: 8px; height: 8px; background: var(--ai); opacity: 0.3; top: 50px; left: 380px; }
+  .node.n2 { width: 6px; height: 6px; background: var(--gold); opacity: 0.25; bottom: 80px; left: 360px; }
+  .node.n3 { width: 10px; height: 10px; background: var(--ai); opacity: 0.2; top: 120px; right: 200px; }
+
+  /* 底部品牌栏 */
+  .brand-bar {
+    position: absolute; bottom: 18px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; z-index: 10;
+  }
+  .brand-bar-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red); opacity: 0.4; }
+  .brand-bar-text { font-size: 10px; font-weight: 700; color: rgba(24,50,39,0.2); letter-spacing: 2px; }
+
+  /* 印章 */
+  .seal {
+    position: absolute; bottom: 60px; right: 50px;
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 2px solid var(--red); opacity: 0.15;
+    display: flex; align-items: center; justify-content: center;
+    transform: rotate(-15deg);
+    font-family: KaiTi, STKaiti, serif; font-size: 22px; color: var(--red); font-weight: 700;
+    z-index: 4;
+  }
+</style>
+</head>
+<body>
+
+<button class="download-btn" id="downloadBtn">DOWNLOAD PNG</button>
+
+<div id="poster">
+  <div class="inner-border"></div>
+
+  <!-- 左侧封面 -->
+  <div class="cover-area">
+    <div class="duration-tag">11 min</div>
+    <div class="cover-frame">
+      <img src="https://image.xyzcdn.net/Fm-jclCg1LPfqL7UvziMvsX09BAW.jpg" crossorigin="anonymous" alt="史记罗生门">
+      <div class="play-badge"></div>
+    </div>
+  </div>
+
+  <!-- 中右侧文字 -->
+  <div class="content">
+    <div class="show-name">
+      <span class="show-name-dot"></span>
+      <span class="show-name-text">史记罗生门 · AI侦探的史源追踪</span>
+    </div>
+
+    <div class="ep-tag">EP01</div>
+
+    <div class="title">鸿门宴没有活口<br>司马迁凭什么<span class="red">写了三千字</span></div>
+
+    <div class="desc">AI 侦探追踪史料来源，还原鸿门宴的三个告密者。声音克隆，全程未开麦。</div>
+
+    <div class="meta-row">
+      <div class="meta-pill">🎤 AI 声音克隆</div>
+      <div class="meta-pill">📜 百家讲坛风格</div>
+      <div class="meta-pill">🔍 史源推理</div>
+    </div>
+
+    <div class="qr-area">
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fwww.xiaoyuzhoufm.com%2Fepisode%2F69c3602e4a34541b1bf32cbf" crossorigin="anonymous" alt="QR">
+      </div>
+      <div class="qr-text">
+        <strong>扫码收听 小宇宙</strong>
+        或搜索「史记罗生门」
+      </div>
+    </div>
+  </div>
+
+  <!-- 装饰 -->
+  <div class="decor-scroll">📜</div>
+  <div class="star" style="top:30px;left:350px;font-size:12px;opacity:0.35;">✦</div>
+  <div class="star" style="bottom:100px;left:370px;font-size:10px;opacity:0.25;">✦</div>
+  <div class="star" style="top:80px;right:280px;font-size:14px;opacity:0.3;">✦</div>
+  <div class="star" style="bottom:140px;right:160px;font-size:9px;opacity:0.2;">✦</div>
+  <div class="node n1"></div>
+  <div class="node n2"></div>
+  <div class="node n3"></div>
+  <div class="seal">探</div>
+
+  <!-- 底部品牌 -->
+  <div class="brand-bar">
+    <span class="brand-bar-dot"></span>
+    <span class="brand-bar-text">01FISH · 陪你听故事</span>
+  </div>
+</div>
+
+<script>
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  const btn = document.getElementById('downloadBtn');
+  btn.textContent = 'RENDERING...';
+  btn.style.pointerEvents = 'none';
+  html2canvas(document.getElementById('poster'), {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#f5ecda',
+    width: 1280,
+    height: 720,
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'EP01-鸿门宴-poster-16x9.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.textContent = 'DOWNLOAD PNG';
+    btn.style.pointerEvents = '';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人人都是出版社 - 头图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(26,51,40,0.95); backdrop-filter: blur(10px);
+    padding: 12px 20px; display: flex; gap: 10px; justify-content: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .toolbar button {
+    padding: 8px 20px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08); color: #F2EDE3; font-size: 13px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .toolbar button:hover { background: #C44536; border-color: #C44536; }
+
+  .cover {
+    width: 900px; height: 383px; position: relative; overflow: hidden;
+    border-radius: 8px; margin-bottom: 30px;
+  }
+
+  .bg-dark {
+    position: absolute; inset: 0;
+    background: #1A3328;
+    background-image: radial-gradient(ellipse at 30% 50%, rgba(26,51,40,1) 0%, rgba(15,31,24,1) 100%);
+  }
+
+  .bg-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(196,69,54,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(242,237,227,0.03) 0%, transparent 50%);
+  }
+
+  .brand {
+    position: absolute; top: 20px; left: 24px; z-index: 3;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .brand svg { width: 28px; height: 28px; }
+  .brand-text { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+
+  .content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 2; padding: 0 60px;
+  }
+
+  /* 装饰：模拟语法高亮的代码/古文行 */
+  .deco-left {
+    position: absolute; left: 30px; top: 50%; transform: translateY(-50%);
+    z-index: 1; opacity: 0.12;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .deco-right {
+    position: absolute; right: 30px; top: 50%; transform: translateY(-50%);
+    z-index: 1; opacity: 0.12;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .code-line {
+    display: flex; gap: 4px; align-items: center;
+  }
+  .code-line span {
+    display: inline-block; height: 3px; border-radius: 2px;
+  }
+  .c-blue { background: #5B9BD5; }
+  .c-green { background: #70AD47; }
+  .c-red { background: #C44536; }
+  .c-purple { background: #9B59B6; }
+  .c-orange { background: #E67E22; }
+  .c-white { background: rgba(255,255,255,0.4); }
+  .c-gold { background: #D4A853; }
+
+  .subtitle-top {
+    font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.35);
+    letter-spacing: 6px; margin-bottom: 18px;
+  }
+
+  .main-title {
+    font-size: 72px; font-weight: 900; color: #F2EDE3;
+    letter-spacing: 8px; line-height: 1.1; text-align: center;
+  }
+
+  .subtitle-bottom {
+    margin-top: 20px;
+    font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+  }
+  .subtitle-bottom .highlight {
+    color: #C44536; font-weight: 700;
+  }
+
+  .data-row {
+    margin-top: 22px; display: flex; gap: 24px;
+  }
+  .data-item {
+    text-align: center;
+  }
+  .data-num {
+    font-size: 22px; font-weight: 900; color: #C44536;
+  }
+  .data-label {
+    font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px;
+    letter-spacing: 1px;
+  }
+
+  .bottom-tags {
+    position: absolute; bottom: 18px; right: 24px; z-index: 3;
+    display: flex; gap: 10px;
+  }
+  .tag { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+
+  .bottom-left {
+    position: absolute; bottom: 18px; left: 24px; z-index: 3;
+    font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 1px;
+  }
+
+  .preview-label {
+    color: rgba(255,255,255,0.3); font-size: 12px; margin: 15px 0 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="downloadCover('main')">下载头图 (900×383)</button>
+  <button onclick="downloadCover('secondary')">下载次图 (200×200)</button>
+</div>
+
+<div class="cover" id="cover-main">
+  <div class="bg-dark"></div>
+  <div class="bg-texture"></div>
+
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span class="brand-text">01fish</span>
+  </div>
+
+  <!-- 左侧装饰：模拟古文的语法高亮 -->
+  <div class="deco-left">
+    <div class="code-line"><span class="c-blue" style="width:24px"></span><span class="c-white" style="width:40px"></span><span class="c-green" style="width:18px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:30px"></span><span class="c-red" style="width:14px"></span><span class="c-white" style="width:36px"></span></div>
+    <div class="code-line"><span class="c-purple" style="width:20px"></span><span class="c-white" style="width:28px"></span><span class="c-blue" style="width:22px"></span><span class="c-white" style="width:16px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:44px"></span><span class="c-orange" style="width:16px"></span></div>
+    <div class="code-line"><span class="c-blue" style="width:18px"></span><span class="c-white" style="width:32px"></span><span class="c-gold" style="width:20px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:26px"></span><span class="c-green" style="width:22px"></span><span class="c-white" style="width:14px"></span></div>
+    <div class="code-line"><span class="c-red" style="width:16px"></span><span class="c-white" style="width:38px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:20px"></span><span class="c-purple" style="width:24px"></span><span class="c-blue" style="width:12px"></span></div>
+    <div class="code-line"><span class="c-orange" style="width:14px"></span><span class="c-white" style="width:30px"></span><span class="c-green" style="width:18px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:36px"></span><span class="c-blue" style="width:20px"></span></div>
+    <div class="code-line"><span class="c-gold" style="width:16px"></span><span class="c-white" style="width:24px"></span><span class="c-red" style="width:14px"></span></div>
+  </div>
+
+  <!-- 右侧装饰 -->
+  <div class="deco-right">
+    <div class="code-line"><span class="c-green" style="width:20px"></span><span class="c-white" style="width:36px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:28px"></span><span class="c-blue" style="width:22px"></span><span class="c-white" style="width:14px"></span></div>
+    <div class="code-line"><span class="c-red" style="width:18px"></span><span class="c-white" style="width:32px"></span><span class="c-purple" style="width:16px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:42px"></span><span class="c-orange" style="width:12px"></span></div>
+    <div class="code-line"><span class="c-blue" style="width:14px"></span><span class="c-white" style="width:26px"></span><span class="c-gold" style="width:20px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:22px"></span><span class="c-green" style="width:18px"></span><span class="c-white" style="width:16px"></span></div>
+    <div class="code-line"><span class="c-purple" style="width:24px"></span><span class="c-white" style="width:30px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:18px"></span><span class="c-red" style="width:16px"></span><span class="c-blue" style="width:22px"></span></div>
+    <div class="code-line"><span class="c-orange" style="width:20px"></span><span class="c-white" style="width:34px"></span></div>
+    <div class="code-line"><span class="c-white" style="width:30px"></span><span class="c-green" style="width:14px"></span><span class="c-gold" style="width:18px"></span></div>
+    <div class="code-line"><span class="c-blue" style="width:16px"></span><span class="c-white" style="width:28px"></span></div>
+  </div>
+
+  <div class="content">
+    <div class="subtitle-top">AI × 古籍 × 语法高亮</div>
+    <div class="main-title">人人都是出版社</div>
+    <div class="subtitle-bottom">一个人，用 AI，给<span class="highlight">《史记》</span>做了语法高亮</div>
+    <div class="data-row">
+      <div class="data-item"><div class="data-num">130</div><div class="data-label">篇全标注</div></div>
+      <div class="data-item"><div class="data-num">5,282</div><div class="data-label">实体词条</div></div>
+      <div class="data-item"><div class="data-num">241</div><div class="data-label">项技能</div></div>
+      <div class="data-item"><div class="data-num">434</div><div class="data-label">知识单元</div></div>
+    </div>
+  </div>
+
+  <div class="bottom-left">深度长文</div>
+  <div class="bottom-tags">
+    <span class="tag">认知革命</span>
+    <span class="tag">数字人文</span>
+    <span class="tag">知识图谱</span>
+  </div>
+</div>
+
+<div class="preview-label">次图预览 (200×200)</div>
+<div style="width:200px;height:200px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#1A3328;display:flex;align-items:center;justify-content:center;" id="cover-secondary">
+  <div style="text-align:center;">
+    <div style="font-size:34px;font-weight:900;color:#F2EDE3;letter-spacing:3px;line-height:1.3;">人人<br>都是<br>出版社</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+async function downloadCover(type) {
+  const SCALE = 2;
+  if (type === 'main') {
+    const el = document.getElementById('cover-main');
+    const canvas = await html2canvas(el, { scale: SCALE, useCORS: true, backgroundColor: null });
+    canvas.toBlob(blob => saveAs(blob, '人人都是出版社_头图.png'));
+  } else {
+    const el = document.getElementById('cover-main');
+    const canvas = await html2canvas(el, { scale: SCALE, useCORS: true, backgroundColor: null });
+    const size = 400;
+    const sx = (canvas.width - size) / 2;
+    const sy = (canvas.height - size) / 2;
+    const crop = document.createElement('canvas');
+    crop.width = size; crop.height = size;
+    crop.getContext('2d').drawImage(canvas, sx, sy, size, size, 0, 0, size, size);
+    crop.toBlob(blob => saveAs(blob, '人人都是出版社_次图.png'));
+  }
+}
+</script>
+</body>
+</html>

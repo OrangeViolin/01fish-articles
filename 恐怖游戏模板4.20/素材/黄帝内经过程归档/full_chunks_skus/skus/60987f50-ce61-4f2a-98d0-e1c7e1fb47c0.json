@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "60987f50-ce61-4f2a-98d0-e1c7e1fb47c0",
+    "name": "天地阴阳交通与生气保护机制",
+    "source_ref": {
+      "chunk_id": "chunk_0002",
+      "book_index": 0,
+      "snippet": "天气，清净光明者也...唯圣人从之，故身无奇病"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "自然界",
+      "人体生命"
+    ],
+    "prerequisites": [
+      "天地存在运行"
+    ],
+    "constraints": [
+      "违背自然规律会导致生命枯竭"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (天地运行正常) THEN 万物生化；IF (天地阴阳失调) THEN 万物灾害"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 天之德性：天气清净光明，隐藏德行不止（藏德不止），故不倾泻而下（故不下也）。\n2. 正常机制（阴阳交通）：\n   - 若天气显露清明（天明则日月不明），无邪害空窍。\n   - 阳气通畅，地气清明，云雾精微，上应白露下降。\n   - 交通表达于表（交通不表的反面），万物生命得以施布（万物命故不施的反面）。\n3. 异常机制（阴阳失调）：\n   - 阻滞现象：日月不明，邪气害空窍，阳气闭塞，地气遮蔽光明（地气者冒明）。\n   - 气象异常：云雾不精，白露不降。\n   - 生命阻断：天地交通不能表达于表，万物生命不能施布。\n   - 后果：名木多死。\n4. 恶性循环：\n   - 恶气不发，风雨不节，白露不下。\n   - 植物枯槁不荣（菀槁不荣）。\n   - 贼风数至，暴雨数起。\n   - 天地四时不能相互保育（不相保）。\n5. 终局：与道相失，生命在未达中天时即绝灭（未央绝灭）。\n6. 圣人养生法：顺应自然规律（从之）。\n7. 顺应结果：身体没有奇病，万物不失，生机不竭。",
+    "variables": [
+      {
+        "name": "天气状态",
+        "type": "State",
+        "description": "清净光明 vs 日月不明"
+      },
+      {
+        "name": "阴阳交通",
+        "type": "State",
+        "description": "交通不表（阻滞） vs 正常升降"
+      },
+      {
+        "name": "生机状态",
+        "type": "State",
+        "description": "生气不竭 vs 未央绝灭"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Vitality_Level",
+    "result_template": "顺应则身无奇病，生气不竭；逆之则未央绝灭，名木多死"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "阴阳五行",
+      "自然哲学",
+      "黄帝内经"
+    ],
+    "importance": "high",
+    "principle": "Correspondence between Man and Nature (天人合一)"
+  },
+  "schema_explanation": "增加了principle字段，强调了中医天人相应的基本思想，详细描述了天地阴阳阻隔导致的连锁灾害反应"
+}

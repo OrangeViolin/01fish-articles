@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "4a2f666f-47b4-41f7-b641-2cb4f842da34",
+    "name": "缺乏风象元素的解读与干预",
+    "source_ref": {
+      "chunk_id": "chunk_0093",
+      "book_index": 0,
+      "snippet": "The main problem here can be in seeing the implications of one’s actions..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星 chart",
+      "个人心理分析"
+    ],
+    "prerequisites": [
+      "出生图中缺乏风象星座行星"
+    ],
+    "constraints": [
+      "不适用于风象元素平衡的 chart"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (birth_chart.lack_of_element == 'Air') THEN apply this analysis"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 识别认知盲点：个体难以看清自己或他人行为的后果/含义。\n2. 评估宏观视角：难以鸟瞰全貌，导致无法正确看待事物比例和保持视角。\n3. 评估社交与理性能力：难以在他人需求背景下看待自身需求，导致在合作、妥协和理性行为方面存在困难。\n4. 检查抽离能力：个体无法与问题拉开距离，容易沉溺于痛苦中（尤其是 chart 水象重时）。\n5. 评估适应焦虑：对结识新人和适应新环境感到焦虑，导致难以进行生活改变。\n6. 检查思维模式：倾向于往坏处想，成为‘厄运先知’（Eeyore）；担忧是常态。\n7. 澄清智力水平：确认缺乏风象通常不降低智力或思维能力（如爱因斯坦案例），但会导致在沟通和学习情境下缺乏自信。\n8. 检查易受影响性：个体是否容易被他人意见左右。\n9. 建议补救学科：喜欢能提供生活‘地图’的学科（如心理学或占星学），以帮助增强客观性和宏观视角。",
+    "variables": [
+      {
+        "name": "water_heaviness",
+        "type": "boolean",
+        "description": "Chart 中水象元素是否较重，影响沉溺痛苦的倾向"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis & Advice",
+    "result_template": "识别出风象缺失的具体表现（如缺乏宏观视角、社交困难、焦虑、担忧），并建议使用结构化学科（心理学/占星学）来提升客观性。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "认知模式",
+      "元素缺失"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "添加了 water_heaviness 变量，因为源文本提到沉溺痛苦的倾向在‘水象重’时会加重。"
+}

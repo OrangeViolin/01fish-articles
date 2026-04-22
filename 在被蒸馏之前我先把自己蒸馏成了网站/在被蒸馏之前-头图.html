@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>头图下载 · portfolioai 同款风格</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'SF Pro Display', 'Microsoft YaHei', sans-serif;
+    gap: 30px;
+  }
+  .toolbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(26,26,46,0.95);
+    padding: 14px 20px;
+    z-index: 99;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn {
+    background: linear-gradient(135deg, #8B5CF6, #A855F7);
+    color: white; border: none;
+    padding: 10px 22px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 14px rgba(139,92,246,0.35);
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.sec { background: #4B3F6B; box-shadow: none; }
+  .hint { color: rgba(255,255,255,0.5); font-size: 12px; margin-left: 10px; }
+
+  .cover-label { color: rgba(255,255,255,0.5); font-size: 13px; letter-spacing: 2px; }
+
+  /* ==================== 主头图 900x383 ==================== */
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 88% 25%, rgba(168,85,247,0.18) 0%, transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(236,72,153,0.12) 0%, transparent 50%),
+      linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #EEF2FF 100%);
+  }
+
+  /* 网格点装饰 */
+  .grid-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(139,92,246,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.5;
+  }
+
+  /* 顶部 bar (仿网站 header) */
+  .site-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(139,92,246,0.08);
+    display: flex; align-items: center;
+    padding: 0 24px;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .site-bar .logo {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 700; color: #1F2937;
+  }
+  .site-bar .logo .fox {
+    width: 22px; height: 22px;
+    background: linear-gradient(135deg, #F97316, #EA580C);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .site-bar .nav {
+    display: flex; gap: 22px;
+    font-size: 13px; color: #6B7280;
+  }
+  .site-bar .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 12px; font-weight: 600;
+  }
+
+  /* 内容区 */
+  .content {
+    position: absolute;
+    top: 44px; bottom: 0; left: 0;
+    width: 520px;
+    padding: 42px 0 0 48px;
+    z-index: 3;
+  }
+  .tag-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(139,92,246,0.08);
+    border: 1px solid rgba(139,92,246,0.25);
+    color: #7C3AED;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .tag-pill .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #8B5CF6;
+    box-shadow: 0 0 8px rgba(139,92,246,0.6);
+  }
+  .title {
+    font-size: 46px;
+    font-weight: 800;
+    color: #1F2937;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .title .hl {
+    background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: #6B7280;
+    line-height: 1.6;
+    max-width: 440px;
+    margin-bottom: 20px;
+  }
+  .cta-row {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .cta-primary {
+    background: linear-gradient(135deg, #8B5CF6, #A855F7);
+    color: white;
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.35);
+  }
+  .cta-link {
+    color: #7C3AED;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* 右侧模拟预览卡 */
+  .preview-card {
+    position: absolute;
+    top: 70px;
+    right: 42px;
+    width: 330px;
+    height: 230px;
+    background: white;
+    border-radius: 14px;
+    box-shadow:
+      0 20px 50px rgba(139,92,246,0.18),
+      0 4px 12px rgba(168,85,247,0.08);
+    overflow: hidden;
+    z-index: 3;
+  }
+  .preview-card .pc-bar {
+    height: 26px;
+    background: #FAFAFA;
+    display: flex; align-items: center;
+    padding: 0 10px;
+    gap: 5px;
+    border-bottom: 1px solid #F1F1F5;
+  }
+  .preview-card .pc-bar span {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .preview-card .pc-bar span:nth-child(1) { background: #FF5F57; }
+  .preview-card .pc-bar span:nth-child(2) { background: #FEBC2E; }
+  .preview-card .pc-bar span:nth-child(3) { background: #28C840; }
+  .preview-card .pc-body {
+    padding: 16px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .preview-card .pc-title-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #6B7280;
+    margin-bottom: 4px;
+  }
+  .preview-card .pc-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    transition: all .2s;
+  }
+  .preview-card .pc-option.sel {
+    background: linear-gradient(135deg, rgba(168,85,247,0.12), rgba(236,72,153,0.08));
+    border: 1px solid rgba(168,85,247,0.3);
+    color: #1F2937;
+    font-weight: 600;
+  }
+  .preview-card .pc-option.pla {
+    background: #F7F6FB;
+    color: #6B7280;
+  }
+  .preview-card .pc-option .icon {
+    width: 22px; height: 22px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; flex-shrink: 0;
+  }
+  .preview-card .pc-option.sel .icon { background: rgba(168,85,247,0.18); }
+  .preview-card .pc-option.pla .icon { background: rgba(107,114,128,0.1); }
+
+  /* 浮动狐狸 */
+  .fox-float {
+    position: absolute;
+    right: 32px;
+    bottom: 20px;
+    width: 70px; height: 70px;
+    background: linear-gradient(135deg, #FB923C, #F97316);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px;
+    box-shadow: 0 10px 30px rgba(249,115,22,0.35);
+    transform: rotate(-5deg);
+    z-index: 5;
+    border: 3px solid white;
+  }
+
+  /* 01fish 水印 */
+  .watermark {
+    position: absolute;
+    bottom: 12px; left: 48px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10px; letter-spacing: 2px;
+    color: rgba(107,114,128,0.5);
+    font-weight: 600;
+    z-index: 3;
+  }
+
+  /* ==================== 次图 200x200 ==================== */
+  .cover-sq {
+    width: 200px; height: 200px;
+    position: relative; overflow: hidden;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 70% 30%, rgba(236,72,153,0.22) 0%, transparent 60%),
+      linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 100%);
+  }
+  .cover-sq .sq-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 20px;
+    text-align: center;
+  }
+  .cover-sq .sq-fox {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, #FB923C, #F97316);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(249,115,22,0.3);
+  }
+  .cover-sq .sq-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1F2937;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .cover-sq .sq-title .hl {
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cover-sq .sq-sub {
+    font-size: 9px;
+    color: rgba(107,114,128,0.6);
+    letter-spacing: 3px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn" onclick="downloadCover('main')">下载头图 (900×383)</button>
+  <button class="btn sec" onclick="downloadCover('sq')">下载次图 (200×200)</button>
+  <span class="hint">portfolioai 同款 · 浅紫白底 + 紫粉渐变</span>
+</div>
+
+<div class="cover-label">▼ 主头图 900×383</div>
+
+<div class="cover" id="cover-main">
+  <div class="grid-dots"></div>
+
+  <!-- 模仿网站顶栏 -->
+  <div class="site-bar">
+    <div class="logo">
+      <div class="fox">🦊</div>
+      <span>CreateAnySite</span>
+    </div>
+    <div class="nav">
+      <span>创建</span>
+      <span>我的网站</span>
+      <span>知识库</span>
+    </div>
+    <div class="avatar">01</div>
+  </div>
+
+  <!-- 左侧内容 -->
+  <div class="content">
+    <div class="tag-pill">
+      <span class="dot"></span>
+      AI · 蒸馏自己 · 01fish 推荐
+    </div>
+    <div class="title">
+      在被蒸馏之前<br>
+      我先<span class="hl">蒸馏了自己</span>
+    </div>
+    <div class="subtitle">
+      一份简历 → 一个会聊天的个人网站<br>
+      18 种风格 · 附赠 AI 数字分身
+    </div>
+    <div class="cta-row">
+      <div class="cta-primary">开始蒸馏自己</div>
+      <div class="cta-link">看大家的网站 →</div>
+    </div>
+  </div>
+
+  <!-- 右侧预览卡（模仿网站对话式构建） -->
+  <div class="preview-card">
+    <div class="pc-bar">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="pc-body">
+      <div class="pc-title-row">
+        <span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#A855F7,#EC4899);display:flex;align-items:center;justify-content:center;color:white;font-size:9px;font-weight:700;">AI</span>
+        AI 正在蒸馏你的简历…
+      </div>
+      <div class="pc-option sel">
+        <div class="icon">✦</div>
+        <div>选一个风格：水墨风</div>
+      </div>
+      <div class="pc-option pla">
+        <div class="icon">✧</div>
+        <div>赛博朋克</div>
+      </div>
+      <div class="pc-option pla">
+        <div class="icon">✧</div>
+        <div>杂志编辑</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 狐狸吉祥物 -->
+  <div class="fox-float">🦊</div>
+
+  <!-- 水印 -->
+  <div class="watermark">01FISH · PORTFOLIOAI.PDF2APP.CN</div>
+</div>
+
+<div class="cover-label" style="margin-top:30px;">▼ 次图 200×200</div>
+
+<div class="cover-sq" id="cover-sq">
+  <div class="sq-inner">
+    <div class="sq-fox">🦊</div>
+    <div class="sq-title">蒸馏<br><span class="hl">自己</span></div>
+    <div class="sq-sub">01FISH</div>
+  </div>
+</div>
+
+<script>
+  function downloadCover(type) {
+    const id = type === 'main' ? 'cover-main' : 'cover-sq';
+    const el = document.getElementById(id);
+    const w = type === 'main' ? 900 : 200;
+    const h = type === 'main' ? 383 : 200;
+    html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      width: w,
+      height: h,
+      backgroundColor: null
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = type === 'main'
+        ? '在被蒸馏之前-头图-900x383.png'
+        : '在被蒸馏之前-次图-200x200.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  }
+</script>
+
+</body>
+</html>

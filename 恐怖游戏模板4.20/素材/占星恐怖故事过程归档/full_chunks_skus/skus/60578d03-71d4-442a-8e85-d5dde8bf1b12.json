@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "60578d03-71d4-442a-8e85-d5dde8bf1b12",
+    "name": "黄道十二宫的三扇区分组解读法",
+    "source_ref": {
+      "chunk_id": "chunk_0117",
+      "book_index": 0,
+      "snippet": "The first sector... basics of life... Next four... social... last four... collective."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘整体分析",
+      "性格侧写"
+    ],
+    "prerequisites": [
+      "了解十二星座顺序"
+    ],
+    "constraints": [
+      "需结合其他 chart factors 验证",
+      "不可单独作为判断依据"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析星盘中的行星分布或宫位分布) THEN (检查其在三个扇区中的聚集或缺失情况)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 划分扇区：将12个星座/宫位均分为三个包含四个单位的扇区：\n   - 第一扇区（第1-4星座/宫位）：白羊座、金牛座、双子座、巨蟹座。关注点：生活的基础、基本或生存需求。\n   - 第二扇区（第5-8星座/宫位）：狮子座、处女座、天秤座、天蝎座。关注点：更多的社会和关系问题。\n   - 第三扇区（第9-12星座/宫位）：射手座、摩羯座、水瓶座、双鱼座。关注点：集体或普遍事务，以及（双鱼座的）精神领域。\n2. 解读缺失或强调：\n   - 若前4个星座/宫位无行星：个体可能将自己的个人需求搁置一旁，或与此脱节。\n   - 若后4个星座/宫位无行星：个体可能忽视生活中更宏大的问题或更广阔的世界。\n3. 交叉验证：\n   - 只有当被占据的宫位反映了与被占据的星座相似的理念时（例如：后4星座无行星 且 后4宫也无行星），才具有显著性。\n4. 权重控制：除非有其他因素支持，否则不要过分强调这一规则。",
+    "variables": [
+      {
+        "name": "Sector_Emphasis",
+        "type": "Categorical",
+        "description": "行星集中的扇区（个人/社会/集体）"
+      },
+      {
+        "name": "Sector_Lack",
+        "type": "Categorical",
+        "description": "缺失行星的扇区"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation Profile",
+    "result_template": "识别个体的关注焦点（生存、关系或集体）及可能忽视的生活领域"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "星盘解读技巧",
+      "元素分组"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "该规则提供了一种宏观切入星盘分析的方法，补充了元素和模态的平衡分析"
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#111;display:flex;flex-direction:column;align-items:center;padding:70px 20px 80px;font-family:'Noto Sans SC',-apple-system,sans-serif}
+  .toolbar{position:fixed;top:0;left:0;right:0;background:#222;padding:12px 20px;display:flex;gap:12px;z-index:100;justify-content:center}
+  .toolbar button{padding:8px 20px;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;background:#1A3328;color:#F2EDE3}
+  .sl{color:#888;font-size:13px;margin:30px 0 8px;width:800px;text-align:left;font-family:sans-serif}
+  .s{width:800px;position:relative;overflow:hidden;border-radius:8px;margin-bottom:10px}
+  /* 暗底 */
+  .bd{position:absolute;inset:0;background:linear-gradient(135deg,#0F1F18,#1A3328,#0F1F18)}
+  /* 浅底 */
+  .bl{position:absolute;inset:0;background:#F2EDE3}
+  .bt{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(26,51,40,.2) 2px,rgba(26,51,40,.2) 3px)}
+  /* 品牌角标 */
+  .br{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:5px;z-index:3}
+  .br svg{width:20px;height:20px}
+  .br span{font-size:10px;font-weight:600;letter-spacing:1px}
+  .br.l span{color:rgba(242,237,227,.35)} .br.d span{color:rgba(26,51,40,.3)}
+  .pn{position:absolute;bottom:14px;right:16px;font-size:11px;z-index:3}
+  .pn.l{color:rgba(242,237,227,.2)} .pn.d{color:rgba(26,51,40,.2)}
+  .c{position:relative;z-index:2;padding:50px 40px 40px}
+  .st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:4px;margin-bottom:16px}
+  .st.od{background:rgba(196,69,54,.12);color:rgba(196,69,54,.7)}
+  .st.ol{background:rgba(26,51,40,.08);color:rgba(26,51,40,.5)}
+  .td{color:#F2EDE3;font-weight:900;margin-bottom:16px}
+  .tl{color:#1A3328;font-weight:900;margin-bottom:16px}
+  .gl{width:40px;height:3px;border-radius:2px;margin-bottom:20px}
+  .gl.gd{background:#C44536} .gl.gl2{background:#1A3328}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="downloadAll()">全部下载 (ZIP)</button>
+</div>
+
+<!-- 1: 核心数据 暗底 -->
+<div class="sl">配图 1 · 放在「核心数据」表格之后</div>
+<div class="s" style="height:420px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(242,237,227,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><span>01fish</span></div>
+<div class="pn l">1/8</div>
+<div class="c">
+  <div class="st od">CORE DATA</div>
+  <div class="td" style="font-size:22px">装上 Skill，让龙虾拥有 PDF → 数据引擎</div>
+  <div class="gl gd"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.08)">
+      <div style="font-size:32px;font-weight:900;color:#C44536">4,000</div><div style="font-size:11px;color:rgba(242,237,227,.45);margin-top:4px">份/天 PDF公告</div></div>
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.08)">
+      <div style="font-size:32px;font-weight:900;color:#22c55e">100</div><div style="font-size:11px;color:rgba(242,237,227,.45);margin-top:4px">类首批开放数据</div></div>
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.08)">
+      <div style="font-size:32px;font-weight:900;color:#3b82f6">90%+</div><div style="font-size:11px;color:rgba(242,237,227,.45);margin-top:4px">目标准确度</div></div>
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.08)">
+      <div style="font-size:32px;font-weight:900;color:#f59e0b">30+</div><div style="font-size:11px;color:rgba(242,237,227,.45);margin-top:4px">Agent平台覆盖</div></div>
+  </div>
+  <div style="display:flex;gap:28px;justify-content:center;margin-top:18px">
+    <div style="text-align:center"><div style="font-size:24px;font-weight:900;color:#8b5cf6">100万+</div><div style="font-size:10px;color:rgba(242,237,227,.35)">年处理公告</div></div>
+    <div style="text-align:center"><div style="font-size:24px;font-weight:900;color:#C44536">10s</div><div style="font-size:10px;color:rgba(242,237,227,.35)">目标完整链路</div></div>
+    <div style="text-align:center"><div style="font-size:24px;font-weight:900;color:#22c55e">3</div><div style="font-size:10px;color:rgba(242,237,227,.35)">种调用方式</div></div>
+    <div style="text-align:center"><div style="font-size:24px;font-weight:900;color:#3b82f6">更新中</div><div style="font-size:10px;color:rgba(242,237,227,.35)">年报等公开数据</div></div>
+  </div>
+</div></div>
+
+<!-- 2: 100类数据 浅底 -->
+<div class="sl">配图 2 · 放在「首批开放数据种类」之后</div>
+<div class="s" style="height:440px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#1A3328"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#1A3328"/></svg><span>01fish</span></div>
+<div class="pn d">2/8</div>
+<div class="c">
+  <div class="st ol">100 DATA TYPES</div>
+  <div class="tl" style="font-size:20px">首批开放 100 类公告数据 · 年报等公开数据持续更新</div>
+  <div class="gl gl2"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+    <div style="padding:10px;border-radius:6px;background:rgba(196,69,54,.06);border:1px solid rgba(196,69,54,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#C44536">人事变动</div>
+      <div style="font-size:18px;font-weight:900;color:#C44536;margin-top:2px">已开放</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#22c55e">业绩预告</div>
+      <div style="font-size:18px;font-weight:900;color:#22c55e;margin-top:2px">已开放</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#3b82f6">异常波动</div>
+      <div style="font-size:18px;font-weight:900;color:#3b82f6;margin-top:2px">已开放</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#f59e0b">证券简称变更</div>
+      <div style="font-size:18px;font-weight:900;color:#f59e0b;margin-top:2px">已开放</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#8b5cf6">核心人员离职</div>
+      <div style="font-size:18px;font-weight:900;color:#8b5cf6;margin-top:2px">已开放</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(26,51,40,.06);border:1px solid rgba(26,51,40,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#1A3328">中标候选人</div>
+      <div style="font-size:18px;font-weight:900;color:#1A3328;margin-top:2px">已开放</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(196,69,54,.06);border:1px solid rgba(196,69,54,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#C44536">董事会决议</div>
+      <div style="font-size:18px;font-weight:900;color:#C44536;margin-top:2px">已开放</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);text-align:center">
+      <div style="font-size:13px;font-weight:700;color:#22c55e">年报 / 定期报告</div>
+      <div style="font-size:18px;font-weight:900;color:#22c55e;margin-top:2px">逐步更新</div></div>
+  </div>
+  <div style="text-align:center;margin-top:12px;font-size:12px;color:rgba(26,51,40,.4)">首批 100 类已开放 · Skill 随底层数据能力同步增强</div>
+</div></div>
+
+<!-- 3: 质控与速度 暗底 -->
+<div class="sl">配图 3 · 放在「质控与速度」之后</div>
+<div class="s" style="height:400px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(242,237,227,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><span>01fish</span></div>
+<div class="pn l">3/8</div>
+<div class="c">
+  <div class="st od">QUALITY & SPEED</div>
+  <div class="td" style="font-size:20px">目标：10 秒内 · 90%+ 准确度 · 从上站到分析完成</div>
+  <div class="gl gd"></div>
+  <div style="display:flex;align-items:center;gap:6px;justify-content:center">
+    <div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.08);width:112px">
+      <div style="font-size:28px;margin-bottom:6px">📄</div>
+      <div style="font-size:12px;font-weight:700;color:rgba(242,237,227,.7)">上网站</div>
+      <div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">公告 / PDF<br/>新文档进入</div>
+    </div>
+    <div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+    <div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(196,69,54,.1);border:1px solid rgba(196,69,54,.2);width:112px">
+      <div style="font-size:28px;margin-bottom:6px">⚡</div>
+      <div style="font-size:12px;font-weight:700;color:#C44536">抓取解析</div>
+      <div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">快拿原文<br/>稳拆版式</div>
+    </div>
+    <div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+    <div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15);width:112px">
+      <div style="font-size:28px;margin-bottom:6px">🧠</div>
+      <div style="font-size:12px;font-weight:700;color:#22c55e">结构化提取</div>
+      <div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">字段落盘<br/>可继续追问</div>
+    </div>
+    <div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+    <div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);width:112px">
+      <div style="font-size:28px;margin-bottom:6px">🛡️</div>
+      <div style="font-size:12px;font-weight:700;color:#3b82f6">自动质控</div>
+      <div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">快不靠人盯<br/>准不靠手修</div>
+    </div>
+    <div style="color:rgba(196,69,54,.5);font-size:20px">→</div>
+    <div style="text-align:center;padding:14px 10px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.15);width:112px">
+      <div style="font-size:28px;margin-bottom:6px">🦞</div>
+      <div style="font-size:12px;font-weight:700;color:#f59e0b">Agent 分析</div>
+      <div style="font-size:10px;color:rgba(242,237,227,.35);margin-top:3px">直接喂龙虾<br/>继续干活</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:22px;justify-content:center;margin-top:18px">
+    <div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#C44536">10s</div><div style="font-size:10px;color:rgba(242,237,227,.35)">目标完整链路</div></div>
+    <div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#22c55e">90%+</div><div style="font-size:10px;color:rgba(242,237,227,.35)">目标准确度</div></div>
+    <div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#3b82f6">自动</div><div style="font-size:10px;color:rgba(242,237,227,.35)">质控前置</div></div>
+    <div style="text-align:center"><div style="font-size:22px;font-weight:900;color:#f59e0b">批量</div><div style="font-size:10px;color:rgba(242,237,227,.35)">不是单次 demo</div></div>
+  </div>
+</div></div>
+
+<!-- 4: 三种查询方式 浅底 -->
+<div class="sl">配图 4 · 放在「三种查询方式」之后</div>
+<div class="s" style="height:380px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#1A3328"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#1A3328"/></svg><span>01fish</span></div>
+<div class="pn d">4/8</div>
+<div class="c">
+  <div class="st ol">THREE ACCESS METHODS</div>
+  <div class="tl" style="font-size:20px">同一份数据 · 三种姿势 · 选顺手的用</div>
+  <div class="gl gl2"></div>
+  <div style="display:flex;gap:14px;justify-content:center">
+    <div style="flex:1;padding:20px 16px;border-radius:10px;background:rgba(26,51,40,.04);border:1px solid rgba(26,51,40,.1);text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">⌨️</div>
+      <div style="font-size:16px;font-weight:900;color:#1A3328">curl</div>
+      <div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:6px;line-height:1.5">零环境要求<br/>复制即跑<br/>Shell脚本</div>
+      <div style="margin-top:10px;padding:4px 10px;border-radius:12px;font-size:10px;background:rgba(26,51,40,.08);color:rgba(26,51,40,.5);display:inline-block">运维 / 快速验证</div>
+    </div>
+    <div style="flex:1;padding:20px 16px;border-radius:10px;background:rgba(26,51,40,.04);border:1px solid rgba(26,51,40,.1);text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">🐍</div>
+      <div style="font-size:16px;font-weight:900;color:#1A3328">Python</div>
+      <div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:6px;line-height:1.5">标准库即可<br/>不需要pip<br/>返回dict</div>
+      <div style="margin-top:10px;padding:4px 10px;border-radius:12px;font-size:10px;background:rgba(26,51,40,.08);color:rgba(26,51,40,.5);display:inline-block">量化 / 数据团队</div>
+    </div>
+    <div style="flex:1;padding:20px 16px;border-radius:10px;background:rgba(196,69,54,.05);border:2px solid rgba(196,69,54,.2);text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">🧠</div>
+      <div style="font-size:16px;font-weight:900;color:#C44536">Agent Skill</div>
+      <div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:6px;line-height:1.5">自然语言查询<br/>一行安装<br/>30+平台</div>
+      <div style="margin-top:10px;padding:4px 10px;border-radius:12px;font-size:10px;background:rgba(196,69,54,.1);color:#C44536;display:inline-block;font-weight:600">最推荐</div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 5: Agent Skill演示 暗底 -->
+<div class="sl">配图 5 · 放在「Claude Agent Skill」之后</div>
+<div class="s" style="height:520px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(242,237,227,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><span>01fish</span></div>
+<div class="pn l">5/8</div>
+<div class="c">
+  <div class="st od">NATURAL LANGUAGE → RESEARCH REPORT</div>
+  <div class="td" style="font-size:19px">一句话 → 完整投研报告 · 全程不写代码</div>
+  <div class="gl gd"></div>
+  <!-- 对话模拟 -->
+  <div style="background:rgba(0,0,0,.3);border-radius:10px;padding:14px 18px;font-family:monospace;font-size:12px;line-height:1.65">
+    <div style="color:rgba(242,237,227,.4)">❯ <span style="color:#F2EDE3">帮我查下最近有股票异常波动的公司</span></div>
+    <div style="margin-top:10px;color:rgba(242,237,227,.6);font-size:11px;line-height:1.7">
+      <span style="color:#22c55e">●</span> 查到 <span style="color:#f59e0b;font-weight:700">22</span> 条异常波动公告（2026-03-13 至 03-16）<br/>
+      <span style="color:#22c55e">●</span> 上涨异常 <span style="color:#C44536;font-weight:700">21</span> 只（95%）· 下跌异常 1 只<br/>
+      <span style="color:#22c55e">●</span> 3日连续异动 <span style="color:#3b82f6;font-weight:700">15</span> 只（68%）<br/>
+      <span style="color:#22c55e">●</span> 最大涨幅 <span style="color:#C44536;font-weight:700">超30%</span>（宏景科技、纳百川）
+    </div>
+    <div style="margin-top:10px;border-top:1px solid rgba(242,237,227,.1);padding-top:8px;color:rgba(242,237,227,.5);font-size:10.5px;line-height:1.7">
+      → 板块信号：能源化工⭐⭐⭐⭐ · 新能源⭐⭐⭐⭐ · 半导体⭐⭐⭐<br/>
+      → 操作建议：✅可跟踪 纳百川、宏景科技 ⚠️谨慎 真爱美家 ❌规避 *ST万方
+    </div>
+    <div style="margin-top:10px;color:rgba(242,237,227,.4)">❯ <span style="color:#F2EDE3">纳百川 深挖一下</span></div>
+    <div style="margin-top:8px;color:rgba(242,237,227,.5);font-size:10.5px;line-height:1.7">
+      → 催化①：注册资本变更（定增/引战信号）<br/>
+      → 催化②：新能源赛道板块共振<br/>
+      → 催化③：IPO募资5.56亿充裕 · 催化④：董事会换届蜜月期<br/>
+      → 建议：不追高，等回调后关注后续公告
+    </div>
+  </div>
+</div></div>
+
+<!-- 6: 投研报告结构 浅底 -->
+<div class="sl">配图 6 · 放在「投研报告长什么样」之后</div>
+<div class="s" style="height:450px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#1A3328"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#1A3328"/></svg><span>01fish</span></div>
+<div class="pn d">6/8</div>
+<div class="c">
+  <div class="st ol">RESEARCH REPORT STRUCTURE</div>
+  <div class="tl" style="font-size:20px">一句话查出的投研报告 · 五大模块</div>
+  <div class="gl gl2"></div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(196,69,54,.05);border-left:4px solid #C44536">
+      <div style="font-size:22px;font-weight:900;color:#C44536;width:28px">01</div>
+      <div><div style="font-size:14px;font-weight:700;color:#1A3328">总体特征</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">异动数量、涨跌分布、连续异动比例、ST占比、最大涨幅</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(34,197,94,.04);border-left:4px solid #22c55e">
+      <div style="font-size:22px;font-weight:900;color:#22c55e;width:28px">02</div>
+      <div><div style="font-size:14px;font-weight:700;color:#1A3328">行情波次</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">按时间分波次，识别资金流向从周期→科技的扩散路径</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(59,130,246,.04);border-left:4px solid #3b82f6">
+      <div style="font-size:22px;font-weight:900;color:#3b82f6;width:28px">03</div>
+      <div><div style="font-size:14px;font-weight:700;color:#1A3328">板块信号</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">按板块归类代表股，给出信号强度星级和解读</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(245,158,11,.04);border-left:4px solid #f59e0b">
+      <div style="font-size:22px;font-weight:900;color:#f59e0b;width:28px">04</div>
+      <div><div style="font-size:14px;font-weight:700;color:#1A3328">重点标的</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">高弹性机会、事件驱动型、风险标的分类推荐</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;background:rgba(139,92,246,.04);border-left:4px solid #8b5cf6">
+      <div style="font-size:22px;font-weight:900;color:#8b5cf6;width:28px">05</div>
+      <div><div style="font-size:14px;font-weight:700;color:#1A3328">操作建议</div><div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:2px">✅可跟踪 / ⚠️谨慎 / ❌规避 三档分级</div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 7: API端点速查 暗底 -->
+<div class="sl">配图 7 · 放在「怎么用」各层之后</div>
+<div class="s" style="height:400px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(242,237,227,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/></svg><span>01fish</span></div>
+<div class="pn l">7/8</div>
+<div class="c">
+  <div class="st od">API ENDPOINTS</div>
+  <div class="td" style="font-size:20px">3个端点 · 覆盖所有查询场景</div>
+  <div class="gl gd"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="padding:14px 18px;border-radius:8px;background:rgba(0,0,0,.25);font-family:monospace;font-size:13px">
+      <div style="color:rgba(242,237,227,.4)">GET</div>
+      <div style="color:#22c55e;margin-top:2px">/api/v1/announcements</div>
+      <div style="color:rgba(242,237,227,.45);font-size:11px;margin-top:4px;font-family:'Noto Sans SC',sans-serif">按日期范围 + 公告类型查询</div>
+    </div>
+    <div style="padding:14px 18px;border-radius:8px;background:rgba(0,0,0,.25);font-family:monospace;font-size:13px">
+      <div style="color:rgba(242,237,227,.4)">GET</div>
+      <div style="color:#3b82f6;margin-top:2px">/api/v1/stock/<span style="color:#f59e0b">{证券代码}</span>/announcements</div>
+      <div style="color:rgba(242,237,227,.45);font-size:11px;margin-top:4px;font-family:'Noto Sans SC',sans-serif">按股票代码查询所有公告</div>
+    </div>
+    <div style="padding:14px 18px;border-radius:8px;background:rgba(0,0,0,.25);font-family:monospace;font-size:13px">
+      <div style="color:rgba(242,237,227,.4)">GET</div>
+      <div style="color:#8b5cf6;margin-top:2px">/api/v1/met_link?met_link=<span style="color:#f59e0b">{链接}</span></div>
+      <div style="color:rgba(242,237,227,.45);font-size:11px;margin-top:4px;font-family:'Noto Sans SC',sans-serif">按公告原文链接直接查提取结果</div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 8: 推送配置 浅底 -->
+<div class="sl">配图 8 · 放在「配置实时推送」之后</div>
+<div class="s" style="height:390px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#1A3328"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#1A3328"/></svg><span>01fish</span></div>
+<div class="pn d">8/8</div>
+<div class="c">
+  <div class="st ol">PUSH NOTIFICATIONS</div>
+  <div class="tl" style="font-size:20px">公告发布1-3分钟 · 自动推到群里</div>
+  <div class="gl gl2"></div>
+  <div style="display:flex;gap:14px;justify-content:center">
+    <div style="flex:1;padding:20px 16px;border-radius:10px;background:rgba(26,51,40,.04);border:1px solid rgba(26,51,40,.1);text-align:center">
+      <div style="font-size:36px;margin-bottom:8px">💬</div>
+      <div style="font-size:15px;font-weight:700;color:#1A3328">钉钉群机器人</div>
+      <div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:6px;line-height:1.5">Webhook + 加签<br/>实时推送到群</div>
+    </div>
+    <div style="flex:1;padding:20px 16px;border-radius:10px;background:rgba(26,51,40,.04);border:1px solid rgba(26,51,40,.1);text-align:center">
+      <div style="font-size:36px;margin-bottom:8px">🐦</div>
+      <div style="font-size:15px;font-weight:700;color:#1A3328">飞书群机器人</div>
+      <div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:6px;line-height:1.5">自定义机器人<br/>签名校验</div>
+    </div>
+    <div style="flex:1;padding:20px 16px;border-radius:10px;background:rgba(26,51,40,.04);border:1px solid rgba(26,51,40,.1);text-align:center">
+      <div style="font-size:36px;margin-bottom:8px">📧</div>
+      <div style="font-size:15px;font-weight:700;color:#1A3328">邮箱通知</div>
+      <div style="font-size:11px;color:rgba(26,51,40,.5);margin-top:6px;line-height:1.5">按公司/类型<br/>精准订阅</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:16px;font-size:12px;color:rgba(26,51,40,.4)">控制台 → 新建订阅 → 粘贴Webhook → 完成</div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+async function downloadAll(){
+  const slides=document.querySelectorAll('.s');
+  const zip=new JSZip();
+  const names=['核心数据','100类数据','质控与速度','三种方式','Agent投研','报告结构','API端点','推送配置'];
+  for(let i=0;i<slides.length;i++){
+    const canvas=await html2canvas(slides[i],{scale:2,useCORS:true,backgroundColor:null});
+    const blob=await new Promise(r=>canvas.toBlob(r));
+    zip.file(`配图-${String(i+1).padStart(2,'0')}-${names[i]}.png`,blob);
+  }
+  const z=await zip.generateAsync({type:'blob'});
+  saveAs(z,'ClawShire-配图.zip');
+}
+</script>
+</body>
+</html>

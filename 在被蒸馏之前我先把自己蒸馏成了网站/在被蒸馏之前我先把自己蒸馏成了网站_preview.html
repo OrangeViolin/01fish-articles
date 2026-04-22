@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01fish · 公众号预览</title>
+<style>
+  body { margin:0; padding:0; background:#E8E2D2; }
+  * { box-sizing:border-box; }
+  section.wx-root p:first-child { margin-top:0; }
+  section.wx-root h1:first-child { margin-top:0; }
+</style>
+</head>
+<body>
+<section class="wx-root" style="max-width:680px;margin:32px auto;padding:40px 28px;background:#F2EDE3;font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;color:#1A3328;line-height:1.8;font-size:15px;box-shadow:0 4px 24px rgba(26,51,40,.08);border-radius:8px;">
+<section style="display:block;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid #D4DDD7;"><span style="font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;font-size:16px;font-weight:700;color:#1A3328;letter-spacing:2px;">01fish</span><span style="margin-left:10px;font-size:12px;color:#7A8C80;letter-spacing:1px;">AI · 内容 · 产品</span></section>
+<h1 style="margin:28px 0 18px;font-size:22px;font-weight:700;color:#1A3328;line-height:1.45;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;border-bottom:2px solid #1A3328;padding-bottom:10px;">在被蒸馏之前，我先把自己蒸馏成了一个网站</h1>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">GitHub 上最近有个词特别火：<strong style="color:#C44536;font-weight:700;">蒸馏</strong>。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">不是蒸馏学习那种技术名词。是蒸馏人。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">蒸馏同事.skill、蒸馏老板.skill、蒸馏张雪峰、蒸馏女娲——最头部的项目已经一万多星。原理很简单：把一个人所有能找到的公开资料喂给 AI，让它学会这个人的说话方式。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">然后你就有了一个数字版的他。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这事儿很多人害怕。害怕自己哪天在不知不觉中被公司蒸馏了，留下一具赛博肉身继续干活，直到公司倒闭。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我想了想，觉得这个恐慌反了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">别人蒸馏你是被动的，你蒸馏自己是主动的。前者留下一具数字肉身给公司，后者留下一个数字分身给全世界。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">于是我做了一个工具，专门用来让你先蒸馏自己一次——</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">把简历 PDF 扔进去，它会读懂你，用 AI 生成一个属于你的个人网站，附送 18 种视觉风格，外加一个会跟访客聊天的卡通 AI 分身。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">三周，一个人加 AI，从零到部署上线。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">先看成品</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这就是它生成出来的样子。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="主页截图" src="../../归档/个人简历截图/主页截图.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">网站名叫 <strong style="color:#C44536;font-weight:700;">CreateAnySite</strong>。域名：portfolioai.pdf2app.cn。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">几个关键数据摆出来：</p>
+<table style="margin:18px 0;border-collapse:collapse;width:100%;font-size:15px;color:#1A3328;">
+<thead>
+<tr>
+<th style="padding:10px 12px;background:#1A3328;color:#F2EDE3;text-align:left;font-weight:600;border:1px solid #1A3328;">指标</th>
+<th style="padding:10px 12px;background:#1A3328;color:#F2EDE3;text-align:left;font-weight:600;border:1px solid #1A3328;">数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">开发时间</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">3 周</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">团队规模</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">1 人 + Claude</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">视觉风格</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">18 种可选</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">AI 分身</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">7 种卡通动物</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">代码量</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">37K 行</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">部署状态</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">线上可用</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">打开官网，三步就完事：<strong style="color:#C44536;font-weight:700;">上传简历 → 选风格 → 你的个人网站上线</strong>。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">为什么是「蒸馏自己」？</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我想明白了一件事。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">现在网上讨论的蒸馏，主角永远是"别人"。蒸馏同事、蒸馏前任、蒸馏名人——对象都是其他人，问题都是伦理和隐私。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">但其实最该被蒸馏的，是你自己。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">你的简历、你写过的东西、你做过的项目、你讲过的话——这些数据只有你最清楚，也只有你有权决定怎么用。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">把它们喂给 AI，它能干很多事：</p>
+<ul style="margin:14px 0;padding-left:22px;color:#1A3328;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;color:#1A3328;">写一份精准的自我介绍</li>
+<li style="margin:6px 0;color:#1A3328;">做一个会说话的个人主页</li>
+<li style="margin:6px 0;color:#1A3328;">24 小时替你接待陌生访客</li>
+<li style="margin:6px 0;color:#1A3328;">甚至处理一些重复性沟通</li>
+</ul>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这不是被动被蒸馏，是主动把自己结构化。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">两种状态对比一下：</p>
+<table style="margin:18px 0;border-collapse:collapse;width:100%;font-size:15px;color:#1A3328;">
+<thead>
+<tr>
+<th style="padding:10px 12px;background:#1A3328;color:#F2EDE3;text-align:left;font-weight:600;border:1px solid #1A3328;">维度</th>
+<th style="padding:10px 12px;background:#1A3328;color:#F2EDE3;text-align:left;font-weight:600;border:1px solid #1A3328;">被别人蒸馏</th>
+<th style="padding:10px 12px;background:#1A3328;color:#F2EDE3;text-align:left;font-weight:600;border:1px solid #1A3328;">主动蒸馏自己</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">数据来源</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">被拿走的飞书聊天、工作文档</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">你主动丢进去的简历和作品</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">产物归属</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">公司的 AI 员工</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">你自己的个人网站</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">心理状态</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">害怕</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">爽</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">结局</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">被替换</td>
+<td style="padding:10px 12px;border:1px solid #D4DDD7;background:rgba(255,255,255,.4);">被看见</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">别人蒸馏你，是想复制你。你蒸馏自己，是想放大你。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">方向完全相反。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">三步蒸馏法</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">打开 portfolioai.pdf2app.cn，三步。</p>
+<h3 style="margin:26px 0 12px;font-size:17px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.4px;">Step 1：丢一份简历进去</h3>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">真的就是丢。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">不用整理、不用分类、不用填表。PDF 拖进去就完事。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">系统会用 MinerU 解析 PDF，AI 自动提取姓名、职位、技能、项目、经历——全程不需要你动手。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这一步我特意留了一个口子：<strong style="color:#C44536;font-weight:700;">让用户可以乱传。</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">一个项目的 PRD、几张作品截图、博客链接、随手写的想法——全扔进去就行。多知识库合并注入，AI 会自己整理出结构。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">用户最烦的就是"请按格式填写"。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">能让 AI 干的事，绝不让人干。</p>
+<h3 style="margin:26px 0 12px;font-size:17px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.4px;">Step 2：选一个风格</h3>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这里有个小故事。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">最开始我只做了 4 种风格——撞色波普、吉卜力水彩、暗码终端、玻璃拟态。做完直接上线。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">用户反馈来了：每次都是这四个，太死板了。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">我加了个按钮：<strong style="color:#C44536;font-weight:700;">换一批</strong>。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">风格池扩充到 12 种，每次随机抽 4 个展示，不满意就点"换一批"。后来又加了几种，现在总共 18 种全部可用。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="大胆活泼风" src="../../归档/个人简历截图/大胆活泼风.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="复古怀旧" src="../../归档/个人简历截图/复古怀旧.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="杂志编辑风" src="../../归档/个人简历截图/杂志编辑风.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="水墨风-王羲之" src="../../归档/个人简历截图/水墨风-王羲之.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="电影质感-柯南" src="../../归档/个人简历截图/电影质感-柯南.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="赛博科技风" src="../../归档/个人简历截图/赛博科技风.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="清新自然" src="../../归档/个人简历截图/清新自然.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">上面几张随便挑的，看差别有多大。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">同一份简历，18 种长相。</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">你甚至可以这周挂水墨风发朋友圈，下周换赛博朋克发小红书——数据是一份，皮是无穷的。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">一个很小的改动，但体验完全不同。用户觉得这个 AI 是活的，不是填表的。</p>
+<h3 style="margin:26px 0 12px;font-size:17px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.4px;">Step 3：送你一个 AI 分身</h3>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">生成的每个网站右下角，都蹲着一只卡通动物。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">它是你的 AI 分身。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="AI 分身" src="../../归档/个人简历截图/ai分身.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">访客点进来，可以直接跟它聊——"这个人会什么""他最近在忙啥""怎么联系他"——它全答得上来。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">因为它吃过你的简历，它认识你。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">七种动物：猫、柴犬、兔子、狐狸、猫头鹰、熊猫、企鹅。根据你选的风格自动匹配。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">细节我抠得很碎：</p>
+<ul style="margin:14px 0;padding-left:22px;color:#1A3328;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;color:#1A3328;">猫耳朵内侧半透明粉色</li>
+<li style="margin:6px 0;color:#1A3328;">柴犬脸颊有腮红</li>
+<li style="margin:6px 0;color:#1A3328;">兔子耳朵内侧用主题色 35% 透明度</li>
+<li style="margin:6px 0;color:#1A3328;">狐狸脸部有奶白色胸毛</li>
+</ul>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这些在 64px 的尺寸下几乎看不清，但去掉就会觉得少了什么。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">产品质感就是这些"看不清但少了不对劲"的细节堆出来的。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">几个我自己都没预想到的用法</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">做完之后，它被用出了几个意外场景。</p>
+<h3 style="margin:26px 0 12px;font-size:17px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.4px;">一次蒸馏，多处分发</h3>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">一份简历生成的网站，URL 是固定的。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">你可以——</p>
+<ul style="margin:14px 0;padding-left:22px;color:#1A3328;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;color:#1A3328;">放到微信名片栏</li>
+<li style="margin:6px 0;color:#1A3328;">发到朋友圈</li>
+<li style="margin:6px 0;color:#1A3328;">转到招聘对话里</li>
+<li style="margin:6px 0;color:#1A3328;">打印二维码贴在实体名片上</li>
+</ul>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">从此不用写"一段话介绍自己"了。甩个链接就完事。</p>
+<h3 style="margin:26px 0 12px;font-size:17px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.4px;">分享海报自带二维码</h3>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">生成海报按钮一点，系统会画一张带头像、简介、技能标签、二维码的图。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><img alt="分享海报" src="../../归档/个人简历截图/海报分享.png" / style="max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px;"></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">访客扫码直接进你的站。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">朋友圈那种"求职中"的动态配这张图，反馈比甩文字多三倍。</p>
+<h3 style="margin:26px 0 12px;font-size:17px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.4px;">访客跟 AI 聊完再找你</h3>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这个用法最有意思。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">以前别人对你有兴趣，第一步是直接微信加你问。现在他们先跟你的 AI 分身聊几句——问清楚基本信息、擅长什么、过往项目——觉得合适了再来找你。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">你跟陌生人的第一次沟通，从你变成了你的分身。该筛的已经筛完，剩下的都是真的对你有兴趣的人。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">蒸馏自己，是一种前置占位</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">回到开头那个恐慌——害怕自己被蒸馏了被替换。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">说实话，害怕没用。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">能被公开资料蒸馏出来的你，本来就不是你最值钱的部分。你最值钱的部分是判断力、是临场应变、是跟人建立信任的能力——这些 AI 蒸馏不出来。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">真正该担心的，不是被蒸馏，是<strong style="color:#C44536;font-weight:700;">连蒸馏都没人蒸馏你</strong>。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">那意味着你的公开资料太少，可被发现的自己太少。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">所以我的建议反过来——主动把自己蒸馏一次。丢一份简历给 AI，让它把你结构化、可视化、可聊化。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">这叫前置占位。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">你先占了"你"这个关键词的搜索结果、链接卡片、分享海报、AI 分身——后面再有人想了解你，第一个搜到的就是你自己的官方版本。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">一份简历。一个网站。一个分身。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">与其怕被蒸馏，不如先蒸馏自己。</strong></p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<h2 style="margin:36px 0 16px;font-size:19px;font-weight:700;color:#1A3328;line-height:1.5;letter-spacing:.5px;font-family:"Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, serif;padding:6px 0 6px 14px;border-left:4px solid #C44536;">拿走即用</h2>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">网址：<strong style="color:#C44536;font-weight:700;">portfolioai.pdf2app.cn</strong></p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">三步：</p>
+<ol style="margin:14px 0;padding-left:22px;color:#1A3328;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;color:#1A3328;">上传简历 PDF</li>
+<li style="margin:6px 0;color:#1A3328;">选一个风格（或者点"换一批"）</li>
+<li style="margin:6px 0;color:#1A3328;">等 AI 生成，拿到你的专属链接</li>
+</ol>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">生成后可以在对话里继续调整——"把背景改深点""加一个二维码版名片""右下角分身换成狐狸"。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">自然语言说，它自己会改。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">免费试用，喜欢就留，不喜欢重做一次就行。毕竟才三步。</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">蒸馏一次自己，不花你十分钟。</p>
+<hr / style="margin:32px auto;border:0;border-top:1px dashed #7A8C80;width:40%;">
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;"><strong style="color:#C44536;font-weight:700;">调研 &amp; 撰写</strong>：AI（Claude）<br />
+<strong style="color:#C44536;font-weight:700;">主导 &amp; 审校</strong>：01fish<br />
+<strong style="color:#C44536;font-weight:700;">创作时间</strong>：约 45 分钟（查热点 + 读素材 15 分钟 + 写作 30 分钟）</p>
+<p style="margin:14px 0;line-height:1.85;color:#1A3328;font-size:15px;letter-spacing:.3px;">01fish，做你硬核有趣小白友好的 AI 解说员</p>
+<section style="margin-top:40px;padding-top:20px;border-top:1px solid #D4DDD7;text-align:center;color:#7A8C80;font-size:12px;letter-spacing:1px;">— 01fish · 感谢阅读 —</section>
+</section>
+</body>
+</html>

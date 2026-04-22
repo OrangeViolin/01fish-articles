@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "uuid": "51ebb21c-10a9-4e44-a256-5ea6cfd6e928",
+    "name": "谷神星的定义与象征意义",
+    "source_ref": {
+      "chunk_id": "chunk_0019",
+      "book_index": 0,
+      "snippet": "Ceres is usually associated with Mother Earth... describes how we nurture..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "Birth Chart (星盘)",
+      "Asteroids (小行星)",
+      "Ceres (谷神星)"
+    ],
+    "prerequisites": [
+      "已确定的星盘数据"
+    ],
+    "constraints": [
+      "需与月球等其他象征'滋养'的天体区分开以细化含义"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读星盘中的小行星 OR 分析谷神星位置) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic|Interpretation_Framework",
+    "execution_body": "1. 物理属性与分类：\n   - 位于火星和木星之间的小行星带（约2000万英里/3200万公里宽）。\n   - 直径约580英里/930公里，是最大的小行星。\n   - 2006年8月24日被重新分类为“矮行星”。\n   - 体积比凯龙星大5倍（凯龙星直径112英里/180公里），距离近60倍。\n\n2. 核心象征意义（女性技能与原型）：\n   - 四大小行星（谷神星、帕拉斯、灶神星、朱诺）描述了女性特质的不同方面及特定技能。\n   - **与月球的共性**：描述我们如何滋养、照顾和护理他人。\n   - **分离主题**：特指母亲与孩子之间不可避免的、往往是痛苦的分离。描述所有涉及分离的情况，包括死亡时的分离。\n   - **大地与农业**：与大地之母相关联。随着人类对破坏地球意识的增强，其地位提升。单词‘cereal’（谷物）源于Ceres。与农业相关联。",
+    "variables": [
+      {
+        "name": "Ceres",
+        "type": "Celestial Body",
+        "description": "谷神星/矮行星，象征滋养、分离、农业与大地"
+      },
+      {
+        "name": "Moon",
+        "type": "Celestial Body",
+        "description": "月亮，作为对照用于理解谷神星的滋养功能"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "分析谷神星在星盘中的位置以确定个人的养育方式、经历分离的课题以及与自然/农业的联结。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "小行星占星",
+      "原型占星"
+    ],
+    "importance": "high",
+    "key_asteroids_group": "The Four Main Asteroids"
+  },
+  "schema_explanation": "添加'key_asteroids_group'以标示其作为四大小行星之首的地位；'importance'设为high因为它是唯一被重新分类为矮行星且象征意义极其丰富的小行星。"
+}

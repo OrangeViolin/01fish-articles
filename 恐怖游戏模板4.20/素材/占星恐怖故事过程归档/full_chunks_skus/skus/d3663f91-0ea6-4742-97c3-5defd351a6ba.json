@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "d3663f91-0ea6-4742-97c3-5defd351a6ba",
+    "name": "冥王星在第8宫的心理与行为影响",
+    "source_ref": {
+      "chunk_id": "chunk_0139",
+      "book_index": 0,
+      "snippet": "对企业的怀疑、家庭秘密（破产、自杀等）及情感整合"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星图",
+      "冥王星",
+      "第8宫"
+    ],
+    "prerequisites": [
+      "确认冥王星位于第8宫"
+    ],
+    "constraints": [
+      "需结合全盘其他征象确认极端事件（如自杀、谋杀）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (冥王星位于第8宫) THEN 应用此心理与行为分析逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 对企业界的态度：\n   - 个体可能对企业界持怀疑态度，选择将现金藏在床垫下而不信任银行。\n   - 另一种极端是发现企业界非常迷人。\n   - 这是一个探索金钱力量的良好位置（在各种情境下）。\n\n2. 家庭秘密与创伤：\n   - 家庭秘密可能涉及破产（通常发生在个体出生前）。\n   - 在此情况下，个体在高度金融事务上可能变得非常精明（street-wise）。\n   - 潜在的其他家庭秘密包括自杀、强奸或谋杀（需注意：这些极端情况必须在星图其他位置也有显示才能成立）。\n   - 个体会不遗余力地探究这些事情，即使他们没有意识到是什么促使他们这样做。\n\n3. 情感处理与整合：\n   - 核心任务是拥有自己更原始/未开化的情感。\n   - 必须找到社会可接受的方式来表达这些情感。\n   - 这对于拥有此配置的人出生至关重要。",
+    "variables": [
+      {
+        "name": "placement",
+        "type": "string",
+        "description": "冥王星位于第8宫"
+      },
+      {
+        "name": "family_history",
+        "type": "context",
+        "description": "家庭历史中的秘密或创伤"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "分析个体对金钱/企业的信任度、潜在的家庭秘密模式以及情感整合的需求"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "现代占星",
+      "心理占星",
+      "宫位解读"
+    ],
+    "importance": "high",
+    "aspect_pattern": "Pluto in 8th House"
+  },
+  "schema_explanation": "添加了'aspect_pattern'以明确具体的占星配置，'domain_tags'用于分类占星领域"
+}

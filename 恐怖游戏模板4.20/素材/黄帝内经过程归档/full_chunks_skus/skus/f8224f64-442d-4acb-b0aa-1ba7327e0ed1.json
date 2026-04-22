@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "f8224f64-442d-4acb-b0aa-1ba7327e0ed1",
+    "name": "男子八岁生长发育周期",
+    "source_ref": {
+      "chunk_id": "chunk_0001",
+      "book_index": 0,
+      "snippet": "丈夫八岁，肾气实...二八，肾气盛，天癸至...八八，则齿发去"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "男性"
+    ],
+    "prerequisites": [
+      "肾气正常发育"
+    ],
+    "constraints": [
+      "先天禀赋不足者可能不符合此规律"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (男性年龄增长) THEN (根据年龄判断生理状态)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 八岁：肾气盛实，头发长长，牙齿更换。\n2. 二八（16岁）：\n   - 肾气充盛\n   - 天癸发育成熟\n   - 精气充满溢泻\n   - 阴阳交合\n   - 具备生育能力（有子）\n3. 三八（24岁）：肾气平和充盛，筋骨坚强，智齿生长，身高长到极限。\n4. 四八（32岁）：筋骨粗壮隆盛，肌肉充实壮健。\n5. 五八（40岁）：肾气衰退，头发脱落，牙齿干枯。\n6. 六八（48岁）：阳气在头部衰竭，面色憔悴，鬓发变白。\n7. 七八（56岁）：肝气衰弱，筋脉迟滞导致手足运动不灵活；天癸竭竭，精气稀少，肾脏衰弱。\n8. 八八（64岁）：\n   - 牙齿和头发脱落\n   - 形体衰惫（形体皆极）\n   - 五脏皆衰，筋骨无力\n   - 天癸耗尽\n   - 身体沉重，步态不正\n   - 失去生育能力（无子）。\n9. 补充机制：肾主水，受五脏六腑之精而藏之，脏腑旺盛时肾脏才能排泄（生殖）精气。",
+    "variables": [
+      {
+        "name": "天癸",
+        "type": "substance",
+        "description": "促进生殖机能发育成熟的物质"
+      },
+      {
+        "name": "肾气",
+        "type": "vital_energy",
+        "description": "促进生长发育和生殖的根本动力"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Physiological_State",
+    "result_template": "根据年龄判断肾气充盛程度及生殖能力"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "生理学",
+      "男性健康",
+      "生命周期"
+    ],
+    "importance": "high",
+    "source_chapter": "上古天真论篇第一"
+  },
+  "schema_explanation": "提取了具体的年龄节点和对应的生理变化，包括五脏六腑与肾脏的精微贮藏关系。"
+}

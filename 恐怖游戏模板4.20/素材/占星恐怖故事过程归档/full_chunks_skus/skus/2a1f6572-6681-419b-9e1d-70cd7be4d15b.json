@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "uuid": "2a1f6572-6681-419b-9e1d-70cd7be4d15b",
+    "name": "太阳的心理核心与生命力机制",
+    "source_ref": {
+      "chunk_id": "chunk_0035",
+      "book_index": 0,
+      "snippet": "The Sun in a chart describes how and where we want to be recognized..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生星盘",
+      "太阳"
+    ],
+    "prerequisites": [
+      "确定太阳在星盘中的宫位、星座及相位"
+    ],
+    "constraints": [
+      "需结合月亮及其他行星进行综合分析，不能单独论断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要分析个人自我认同、活力来源或行星间能量互动) THEN (应用此知识)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 定义自我认同与认可机制：\n   - 太阳描述了我们希望如何以及在哪里被认可。\n   - 认可强化了我们的身份感；如果无法获得认可或认可不足，太阳心理机制会退化为单纯的寻求关注。\n   - 太阳揭示了我们要如何获得“自我”感（sense of ‘I’），某种程度上当我们说“我”时，是从太阳视角出发的。\n\n2. 评估生命活力与意志力：\n   - 太阳是地球生命能量的源泉，贡献巨大的意志力和生命力（类似“神圣火花”的概念）。\n   - 星盘中太阳的强度指示了基本的生存冲动和存在的渴望。\n   - 活力强度比喻：有些人像“150瓦灯泡”一样散发活力，有些人则勉强维持在“40瓦”。\n   - 活力触发点：当人们执行太阳的讯息时，感觉最充满生命力（例如：太阳在第三宫的人在教室感到“通电”，在第五宫的人在派对上“发光”）。\n\n3. 分析太阳与其他天体的互动（光照与被吞噬）：\n   - 太阳对其他天体的影响：当太阳与星盘中的行星或点位形成强相位时，太阳赋予对方活力、力量和强度。任何被太阳触及的事物（如宫位或其他行星）都会立即被照亮和温暖，聚光灯打在它上面，使其充满活力。\n   - 其他天体对太阳的影响：相位是双向的。行星能接入太阳（如土星）也会削弱太阳的力量和强度，就像太阳镜会抑制阳光的强度一样。",
+    "variables": [
+      {
+        "name": "Sun_Position",
+        "type": "Chart_Location",
+        "description": "太阳在星盘中的宫位和星座位置"
+      },
+      {
+        "name": "Solar_Aspects",
+        "type": "Aspect_List",
+        "description": "太阳与其他行星形成的相位关系"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "个体的自我认同方式、活力水平以及太阳如何“照亮”星盘中其他部分的描述"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "核心自我"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "添加了核心自我和活力相关的心理机制解释"
+}

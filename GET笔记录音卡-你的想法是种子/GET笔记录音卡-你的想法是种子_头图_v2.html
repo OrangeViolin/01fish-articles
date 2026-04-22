@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI录音卡横评 - 头图 v2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 70px 20px 80px;
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .toolbar {
+    display: flex; gap: 12px; position: fixed; top: 20px; z-index: 100;
+  }
+  .toolbar button {
+    padding: 12px 20px; border: none; border-radius: 8px;
+    background: #4A90E2; color: white; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .toolbar button:hover { background: #357ABD; transform: translateY(-1px); }
+
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden; border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  /* === 背景 === */
+  .bg-base {
+    position: absolute; inset: 0;
+    background: linear-gradient(145deg, #1A3328 0%, #1F3B30 30%, #162D23 60%, #0F1F18 100%);
+  }
+  .bg-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 450px 380px at 8% 50%, rgba(196,69,54,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 350px 300px at 95% 35%, rgba(196,69,54,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 300px 250px at 50% 100%, rgba(196,69,54,0.06) 0%, transparent 60%);
+  }
+  .bg-dots {
+    position: absolute; inset: 0; opacity: 0.025;
+    background-image: radial-gradient(circle, #F2EDE3 0.8px, transparent 0.8px);
+    background-size: 24px 24px;
+  }
+
+  /* === 声波 === */
+  .waveform {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 140px; z-index: 2;
+    display: flex; align-items: flex-end; justify-content: center; gap: 3px;
+    padding: 0 40px;
+    opacity: 0.10;
+    mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+  }
+  .waveform .bar {
+    width: 4px; border-radius: 2px;
+    background: linear-gradient(to top, #C44536, #F2EDE3);
+    flex-shrink: 0;
+  }
+
+  /* === 左侧竖线 === */
+  .left-accent {
+    position: absolute; left: 44px; top: 50px; bottom: 50px;
+    width: 3px; z-index: 3;
+    background: linear-gradient(to bottom, transparent, #C44536, transparent);
+    opacity: 0.4; border-radius: 2px;
+  }
+
+  /* === 内容区（左侧） === */
+  .content-left {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 520px;
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 10;
+    padding: 0 0 0 78px;
+  }
+
+  /* === 品牌角标 === */
+  .brand {
+    position: absolute; top: 22px; left: 44px; z-index: 11;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-icon { width: 26px; height: 26px; }
+  .brand-text {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* === 标签 === */
+  .tags { display: flex; gap: 10px; margin-bottom: 16px; }
+  .tag {
+    padding: 4px 12px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .tag-accent {
+    background: rgba(196,69,54,0.18); color: #E8876E;
+    border: 1.5px solid rgba(196,69,54,0.4);
+  }
+  .tag-ghost {
+    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.45);
+    border: 1.5px solid rgba(255,255,255,0.1);
+  }
+
+  /* === 标题 === */
+  .title-main {
+    font-size: 56px; font-weight: 900; color: #F2EDE3;
+    line-height: 1.05; letter-spacing: -1px;
+    margin-bottom: 2px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+  .title-accent {
+    font-size: 56px; font-weight: 900; color: #C44536;
+    line-height: 1.05; letter-spacing: -1px;
+    margin-bottom: 16px;
+    text-shadow: 0 0 40px rgba(196,69,54,0.3);
+  }
+
+  /* === 副标题 === */
+  .subtitle-row { display: flex; align-items: center; gap: 14px; }
+  .sub-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 14px; color: rgba(255,255,255,0.45); font-weight: 500;
+  }
+  .sub-arrow { color: #C44536; font-size: 12px; }
+  .sub-divider { width: 1px; height: 13px; background: rgba(255,255,255,0.1); }
+
+  /* === 右侧产品阵列 === */
+  .products-panel {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 380px;
+    z-index: 8;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(90deg, transparent 0%, rgba(242,237,227,0.02) 30%, rgba(242,237,227,0.03) 100%);
+  }
+  .products-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    width: 340px;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .product-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px;
+  }
+  .product-card {
+    border-radius: 10px;
+    border: 1.2px solid rgba(242,237,227,0.15);
+    background: rgba(242,237,227,0.05);
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(2px);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(242,237,227,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .product-name {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* 主角产品（GetSeed）大一号 */
+  .product-hero .product-card {
+    width: 120px; height: 85px;
+    border-color: rgba(242,237,227,0.2);
+    background: rgba(242,237,227,0.06);
+  }
+  .product-hero .product-name {
+    color: rgba(255,255,255,0.5); font-weight: 700; font-size: 10px;
+  }
+  /* 普通产品 */
+  .product-normal .product-card {
+    width: 100px; height: 72px;
+  }
+
+  /* === 右上徽章 === */
+  .badge {
+    position: absolute; top: 18px; right: 24px; z-index: 11;
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 20px;
+    background: rgba(196,69,54,0.15);
+    border: 1.5px solid rgba(196,69,54,0.3);
+    backdrop-filter: blur(4px);
+  }
+  .badge-num { font-size: 24px; font-weight: 900; color: #C44536; }
+  .badge-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.45); line-height: 1.2; }
+
+  /* === 底部 === */
+  .bottom-line {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px; z-index: 11;
+    background: linear-gradient(90deg, transparent 5%, #C44536 25%, #C44536 75%, transparent 95%);
+  }
+  .bottom-info {
+    position: absolute; bottom: 12px; right: 24px; z-index: 11;
+    display: flex; gap: 8px;
+  }
+  .bottom-tag {
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.28);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="dlMain()">下载头图 (900×383)</button>
+  <button onclick="dlSq()">下载次图 (200×200)</button>
+</div>
+
+<div class="cover" id="cover">
+
+  <!-- 背景 -->
+  <div class="bg-base"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-dots"></div>
+
+  <!-- 左侧竖线 -->
+  <div class="left-accent"></div>
+
+  <!-- 声波 -->
+  <div class="waveform" id="waveform"></div>
+
+  <!-- 几何暗纹 -->
+  <svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 900 383">
+    <circle cx="80" cy="60" r="30" stroke="rgba(242,237,227,0.03)" stroke-width="0.8" fill="none"/>
+    <line x1="0" y1="383" x2="150" y2="290" stroke="rgba(196,69,54,0.025)" stroke-width="0.8"/>
+    <circle cx="130" cy="270" r="1.5" fill="rgba(196,69,54,0.04)"/>
+  </svg>
+
+  <!-- ===== 品牌角标 ===== -->
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="brand-text">01FISH</div>
+  </div>
+
+  <!-- ===== 右上徽章 ===== -->
+  <div class="badge">
+    <div class="badge-num">5</div>
+    <div class="badge-label">款<br>横评</div>
+  </div>
+
+  <!-- ===== 左侧内容 ===== -->
+  <div class="content-left">
+    <div class="tags">
+      <div class="tag tag-accent">24H 录音</div>
+      <div class="tag tag-accent">无限 AI 分析</div>
+      <div class="tag tag-accent">知识库关联</div>
+    </div>
+
+    <div class="title-main">AI录音卡横评</div>
+    <div class="title-accent">谁是性价比之王？</div>
+
+    <div class="subtitle-row">
+      <div class="sub-item"><span class="sub-arrow">▸</span> 京东实价</div>
+      <div class="sub-divider"></div>
+      <div class="sub-item"><span class="sub-arrow">▸</span> 会员算账</div>
+      <div class="sub-divider"></div>
+      <div class="sub-item"><span class="sub-arrow">▸</span> 真实场景</div>
+    </div>
+  </div>
+
+  <!-- ===== 右侧：5款产品阵列 ===== -->
+  <div class="products-panel">
+    <div class="products-grid">
+
+      <!-- 上排：3款卡片型 -->
+
+      <!-- GetSeed — 主角，大卡 -->
+      <div class="product-item product-hero">
+        <div class="product-card">
+          <svg width="96" height="62" viewBox="0 0 96 62" fill="none">
+            <!-- 卡片主体 -->
+            <rect x="2" y="2" width="92" height="58" rx="8" stroke="#F2EDE3" stroke-width="1.2" fill="none" opacity="0.4"/>
+            <!-- 左下圆形按钮 -->
+            <circle cx="20" cy="44" r="6" stroke="#F2EDE3" stroke-width="0.8" fill="none" opacity="0.3"/>
+            <circle cx="20" cy="44" r="2" fill="#F2EDE3" opacity="0.2"/>
+            <!-- MARK 文字 -->
+            <text x="30" y="47" font-size="5" fill="#F2EDE3" opacity="0.3" font-weight="700">MARK</text>
+            <!-- 顶部品牌 -->
+            <text x="8" y="14" font-size="6" fill="#F2EDE3" opacity="0.35" font-weight="600">Get笔记</text>
+            <!-- 右上麦克风图标 -->
+            <circle cx="80" cy="14" r="4" stroke="#F2EDE3" stroke-width="0.6" fill="none" opacity="0.3"/>
+            <line x1="80" y1="10" x2="80" y2="18" stroke="#F2EDE3" stroke-width="0.6" opacity="0.3"/>
+            <!-- 表面纹理线 -->
+            <line x1="50" y1="8" x2="50" y2="54" stroke="#F2EDE3" stroke-width="0.3" opacity="0.08"/>
+            <line x1="60" y1="8" x2="60" y2="54" stroke="#F2EDE3" stroke-width="0.3" opacity="0.06"/>
+            <line x1="70" y1="8" x2="70" y2="54" stroke="#F2EDE3" stroke-width="0.3" opacity="0.06"/>
+          </svg>
+        </div>
+        <div class="product-name">GetSeed ¥888</div>
+      </div>
+
+      <!-- PLAUD Note Pro — 竖条纹卡片 -->
+      <div class="product-item product-normal">
+        <div class="product-card">
+          <svg width="80" height="52" viewBox="0 0 80 52" fill="none">
+            <rect x="2" y="2" width="76" height="48" rx="6" stroke="#F2EDE3" stroke-width="0.8" fill="none" opacity="0.35"/>
+            <!-- 竖条纹肌理 -->
+            <line x1="12" y1="6" x2="12" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.18"/>
+            <line x1="18" y1="6" x2="18" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.10"/>
+            <line x1="24" y1="6" x2="24" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.12"/>
+            <line x1="30" y1="6" x2="30" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.10"/>
+            <line x1="36" y1="6" x2="36" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.12"/>
+            <line x1="42" y1="6" x2="42" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.10"/>
+            <line x1="48" y1="6" x2="48" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.12"/>
+            <line x1="54" y1="6" x2="54" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.10"/>
+            <line x1="60" y1="6" x2="60" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.12"/>
+            <line x1="66" y1="6" x2="66" y2="46" stroke="#F2EDE3" stroke-width="0.4" opacity="0.10"/>
+            <!-- 品牌 -->
+            <text x="8" y="14" font-size="5.5" fill="#F2EDE3" opacity="0.3" font-weight="600">PLAUD</text>
+          </svg>
+        </div>
+        <div class="product-name">PLAUD Note Pro ¥1299</div>
+      </div>
+
+      <!-- DingTalk A1 — 卡片型 -->
+      <div class="product-item product-normal">
+        <div class="product-card">
+          <svg width="80" height="52" viewBox="0 0 80 52" fill="none">
+            <rect x="2" y="2" width="76" height="48" rx="6" stroke="#F2EDE3" stroke-width="0.8" fill="none" opacity="0.35"/>
+            <!-- 钉钉logo简化：一个圆+闪电 -->
+            <circle cx="40" cy="22" r="8" stroke="#F2EDE3" stroke-width="0.6" fill="none" opacity="0.2"/>
+            <path d="M38 18 L42 22 L38 26" stroke="#F2EDE3" stroke-width="0.8" fill="none" opacity="0.25"/>
+            <!-- 底部文字 -->
+            <text x="22" y="42" font-size="5" fill="#F2EDE3" opacity="0.25" font-weight="600">DingTalk</text>
+          </svg>
+        </div>
+        <div class="product-name">钉钉 A1 ¥799</div>
+      </div>
+
+      <!-- 下排：2款小型设备 -->
+
+      <!-- 讯飞 Pokee — 小方块 -->
+      <div class="product-item product-normal">
+        <div class="product-card" style="width:80px;height:72px;">
+          <svg width="60" height="56" viewBox="0 0 60 56" fill="none">
+            <!-- 圆润小方块 -->
+            <rect x="6" y="4" width="48" height="48" rx="12" stroke="#F2EDE3" stroke-width="0.8" fill="none" opacity="0.35"/>
+            <!-- 磁吸背夹指示 -->
+            <line x1="18" y1="16" x2="42" y2="16" stroke="#F2EDE3" stroke-width="0.4" opacity="0.15"/>
+            <!-- 中心指示灯 -->
+            <circle cx="30" cy="28" r="3" stroke="#F2EDE3" stroke-width="0.6" fill="none" opacity="0.2"/>
+            <circle cx="30" cy="28" r="1" fill="#F2EDE3" opacity="0.15"/>
+            <!-- 底部拾音孔 -->
+            <circle cx="24" cy="40" r="0.8" fill="#F2EDE3" opacity="0.12"/>
+            <circle cx="30" cy="40" r="0.8" fill="#F2EDE3" opacity="0.12"/>
+            <circle cx="36" cy="40" r="0.8" fill="#F2EDE3" opacity="0.12"/>
+            <!-- 品牌 -->
+            <text x="12" y="12" font-size="4.5" fill="#F2EDE3" opacity="0.2" font-weight="600">iFLYTEK</text>
+          </svg>
+        </div>
+        <div class="product-name">讯飞 Pokee ¥494</div>
+      </div>
+
+      <!-- 安克录音豆 — 圆饼+挂环 -->
+      <div class="product-item product-normal">
+        <div class="product-card" style="width:80px;height:72px;">
+          <svg width="56" height="60" viewBox="0 0 56 60" fill="none">
+            <!-- 挂环 -->
+            <ellipse cx="28" cy="10" rx="6" ry="4" stroke="#F2EDE3" stroke-width="0.6" fill="none" opacity="0.2"/>
+            <!-- 圆饼主体 -->
+            <circle cx="28" cy="34" r="18" stroke="#F2EDE3" stroke-width="0.8" fill="none" opacity="0.35"/>
+            <!-- 连接环到主体 -->
+            <line x1="28" y1="14" x2="28" y2="16" stroke="#F2EDE3" stroke-width="0.6" opacity="0.2"/>
+            <!-- 中心装饰 -->
+            <circle cx="28" cy="34" r="6" stroke="#F2EDE3" stroke-width="0.5" fill="none" opacity="0.15"/>
+            <!-- 指示灯 -->
+            <circle cx="28" cy="24" r="1.2" fill="#C44536" opacity="0.25"/>
+            <!-- 侧面按钮 -->
+            <rect x="45" y="30" width="3" height="8" rx="1.5" fill="#F2EDE3" opacity="0.12"/>
+            <!-- 品牌 -->
+            <text x="17" y="48" font-size="4" fill="#F2EDE3" opacity="0.2" font-weight="600">Anker</text>
+          </svg>
+        </div>
+        <div class="product-name">安克录音豆 ¥899</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="bottom-line"></div>
+  <div class="bottom-info">
+    <div class="bottom-tag">2026.04</div>
+    <div class="bottom-tag">AI硬件</div>
+    <div class="bottom-tag">深度横评</div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const container = document.getElementById('waveform');
+  const barCount = 120;
+  for (let i = 0; i < barCount; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const x = i / barCount;
+    const base = Math.sin(x * Math.PI) * 0.6 + 0.2;
+    const noise = Math.sin(i * 0.7) * 0.15 + Math.sin(i * 1.3) * 0.1 + Math.sin(i * 3.7) * 0.08;
+    const h = Math.max(6, (base + noise) * 130);
+    bar.style.height = h + 'px';
+    container.appendChild(bar);
+  }
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+function dlMain() {
+  html2canvas(document.getElementById('cover'), {
+    scale: 2, backgroundColor: null, useCORS: true, allowTaint: true
+  }).then(c => c.toBlob(b => saveAs(b, 'AI录音卡横评-头图-900x383.png')));
+}
+function dlSq() {
+  html2canvas(document.getElementById('cover'), {
+    scale: 2, backgroundColor: null, useCORS: true, allowTaint: true
+  }).then(canvas => {
+    const c2 = document.createElement('canvas');
+    const ctx = c2.getContext('2d');
+    c2.width = 400; c2.height = 400;
+    const sx = (canvas.width - 400) / 2, sy = (canvas.height - 400) / 2;
+    ctx.drawImage(canvas, sx, sy, 400, 400, 0, 0, 400, 400);
+    c2.toBlob(b => saveAs(b, 'AI录音卡横评-次图-200x200.png'));
+  });
+}
+</script>
+</body>
+</html>

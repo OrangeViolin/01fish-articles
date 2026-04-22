@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "b5f17978-6a3c-4687-8b2c-3e8312d2747d",
+    "name": "月亮的内在时间与心理象征",
+    "source_ref": {
+      "chunk_id": "chunk_0065",
+      "book_index": 0,
+      "snippet": "The Moon is concerned with the past... concerned with the daily round."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人星盘",
+      "心理分析"
+    ],
+    "prerequisites": [
+      "出生图中月亮的位置",
+      "IC (天底) 和第四宫的信息"
+    ],
+    "constraints": [
+      "不适用于象征重大人生决策（这是太阳的领域）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (需要分析个人背景、潜意识记忆、行为模式或日常生活习惯) THEN (应用月亮的内在时间象征)"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **背景与根源分析**：\n   - 月亮（与 IC 和第四宫一起）描述个人的背景、根基和传承。\n   - 解释“我们从哪里来”以及在不同语境下的根源。\n\n2. **过去导向与记忆**：\n   - 不同于太阳的“未来导向”，月亮关注“过去”和“过去的记忆”（无论意识与否）。\n   - 识别那些倾向于“将我们拖回”的行为模式。\n   - 识别对人、地点、事物或想法的依恋故事。\n\n3. **心理功能**：\n   - 虽然这些感觉和记忆可能阻碍我们前进，但它们提供了安全感、归属感和熟悉感。\n   - 在童年和老年（回顾过去）时期，这种月亮心理特别活跃。\n\n4. **日常生活与福祉**：\n   - 月亮关注“日常例行事务”，而非重大人生决策（太阳）。\n   - 在晚年，重点转向小型家庭事务（如花园状态、午餐菜单）而非国家大事。\n   - 描述个人如何在日常生活中维持内在的情感和身体健康。",
+    "variables": [
+      {
+        "name": "Sun",
+        "type": "Celestial Body",
+        "description": "象征未来导向、重大决策，与月亮形成对比"
+      },
+      {
+        "name": "IC",
+        "type": "Point",
+        "description": "天底，与月亮共同描述背景和根源"
+      },
+      {
+        "name": "Fourth House",
+        "type": "House",
+        "description": "第四宫，涉及根源和家庭基础"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "个体的潜意识行为模式、情感依恋对象以及日常生活方式的心理画像"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "心理占星",
+      "行星能量",
+      "生活模式"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "添加 'domain_tags' 以区分心理层面的解释与其他功能；'importance' 设为 high 因为它是理解个体心理基础的核心。"
+}

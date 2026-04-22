@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "0844abb0-c495-4a0c-a7f3-f3dac13716dd",
+    "name": "天王星显化领域：物理特征、语言模式与象征关联",
+    "source_ref": {
+      "chunk_id": "chunk_0031",
+      "book_index": 0,
+      "snippet": "Uranus is the planet to associate with splitting; with separating one portion of something from its other part."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "天王星宫位解读",
+      "世俗占星",
+      "医疗占星",
+      "地理占星"
+    ],
+    "prerequisites": [
+      "天王星在星盘中的位置信息"
+    ],
+    "constraints": [
+      "需结合具体宫位和相位综合判断，单一因素不足以确定具体显化方式"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (解读天王星的具体显化领域和表现形式) THEN 应用此知识单元"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 分裂与分离原则：\n   - 如同金属铀(uranium)和核裂变概念\n   - 天王星与分裂相关：将某物的一部分与其另一部分分离\n   - 关系分裂：人际关系的清晰、彻底断裂通常有天王星参与\n\n2. 继亲关系的指示星：\n   - 第四宫（有时第十宫）：继父母\n   - 第五宫：继子女\n   - 第三宫：继兄弟姐妹\n\n3. 土星vs天王星的'brake/break'区分：\n   - 土星(Saturn)与brakes（刹车）相关\n   - 天王星(Uranus)主宰所有breaks（断裂）\n   - 从破碎的餐具到破碎的家庭\n   - 健康领域：若土星也参与，可能包括骨折\n   - 日常用语：'Give us a break' = '让我因打破规则而脱身'\n\n4. 社会性拒绝、驱逐与流放：\n   - 天王星发现时期伴随巨大社会政治变革\n   - 法国大革命、美国独立、英国工业革命\n   - 大规模被社会排斥的情境非常天王星\n   - 个人自愿移民也属此范畴\n\n5. 澳大利亚的天王星关联：\n   - 18世纪末英国和爱尔兰将约165,000公民送往澳大利亚\n   - 海上旅程近九个月（如同坠落铁砧九天到达塔耳塔洛斯）\n   - 澳大利亚与天王星振动强烈共振的原因：\n     a) 早期白人定居者被出生地拒绝（他们也拒绝了原住民）\n     b) 大量天空，人口居住在大陆边缘\n     c) 内陆（荒漠）人口稀少\n     d) 陆地本身与其他大陆分离\n     e) 可能拥有地球上最大的铀矿储量\n   - 欧洲人在重大天王星行运或方向期间访问澳大利亚\n\n6. 差异性与偏离：\n   - 天王星总是促使相反行动\n   - 倾向于与之前发生的事物相反或逆向移动\n   - 传统类型将坚持走自己的路视为偏离\n   - 'Deviate'字面意思是走另一条路\n   - 所有形式的偏离和异常本质上是天王星的\n   - 凡有'差异性'，即可感受到该行星的影响\n\n7. 语言前缀关联：\n   - 'Un-'前缀：反转词义（usual→unusual）\n   - 符合天王星位置的词汇：unusual, unconventional, unexpected, unpredictable, unco-operative等\n   - 'Anti-'前缀同样适用\n   - 'Ir-'前缀（如irregular, irreverent）较不恒定但也适用\n\n8. 物理特征：\n   - 以闪电般的速度运作\n   - 特质：快速、冰冷、紧绷\n   - 极端突然和意外的特质，通常令人震惊\n   - 美学角度：天空蓝、绿松石蓝、蓝绿色\n   - 不规则和断裂的线条和条纹\n   - 各种爆炸、闪电和闪光\n   - 节奏断裂的情境\n   - 在世俗占星中特别值得注意：天王星的作用通常趋向极端主义，很少以折中方式呈现",
+    "variables": [
+      {
+        "name": "天王星宫位",
+        "type": "占星配置",
+        "description": "天王星所在的宫位位置"
+      },
+      {
+        "name": "显化领域",
+        "type": "分类",
+        "description": "物理特征、社会现象、地理关联、语言模式等"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据天王星位置和语境，确定其在分裂/分离、继亲关系、社会排斥、物理特征、语言模式等方面的具体显化方式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "世俗占星",
+      "医疗占星",
+      "地理占星"
+    ],
+    "importance": "high",
+    "geographical_association": "澳大利亚",
+    "physical_attributes": [
+      "闪电速度",
+      "冰冷",
+      "紧绷",
+      "天空蓝/绿松石蓝/蓝绿色"
+    ]
+  },
+  "schema_explanation": "添加geographical_association和physical_attributes字段以记录文本中特定的地理关联和物理属性信息"
+}

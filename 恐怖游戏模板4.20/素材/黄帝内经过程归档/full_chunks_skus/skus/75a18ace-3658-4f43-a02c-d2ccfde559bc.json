@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "75a18ace-3658-4f43-a02c-d2ccfde559bc",
+    "name": "阴阳偏胜病证诊断与预后",
+    "source_ref": {
+      "chunk_id": "chunk_0005",
+      "book_index": 0,
+      "snippet": "阳胜则身热，腠理闭，喘粗为之俯仰...阴胜则身寒，汗出，身常清..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人体",
+      "患者"
+    ],
+    "prerequisites": [
+      "观察到明显的寒热症状",
+      "分辨阴阳属性"
+    ],
+    "constraints": [
+      "非单纯外感表证",
+      "病情已深入脏腑"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (患者出现极度发热伴闭塞 OR 极度恶寒伴汗出) THEN 判断阴阳偏胜及预后"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 判定阳胜（阳气过盛）：\n   - 主要症状：身体发热，腠理（毛孔）闭塞，喘息粗大导致呼吸时身体俯仰，汗不出且发热，牙齿干燥，心中烦闷。\n   - 死症判定：若出现“腹满”（腹部胀满），为死证。\n   - 季节耐受性：能耐受冬天，不能耐受夏天（阳胜病逢夏季阳热则加剧）。\n\n2. 判定阴胜（阴气过盛）：\n   - 主要症状：身体发寒，出汗，身体常感清冷，频频战栗而寒冷，寒气导致手足厥冷。\n   - 死症判定：若出现“腹满”（腹部胀满），为死证。\n   - 季节耐受性：能耐受夏天，不能耐受冬天（阴胜病逢冬季阴寒则加剧）。\n\n3. 总则：这是阴阳偏胜、失去平衡所引起的疾病症状和机理。",
+    "variables": [
+      {
+        "name": "阳胜",
+        "type": "Syndrome",
+        "description": "阳气过盛状态"
+      },
+      {
+        "name": "阴胜",
+        "type": "Syndrome",
+        "description": "阴气过盛状态"
+      },
+      {
+        "name": "腹满",
+        "type": "Symptom",
+        "description": "腹部胀满，判定死证的关键指标"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Diagnosis",
+    "result_template": "确认为[阳胜/阴胜]之病，预后[吉/凶]，耐[冬/夏]不耐[冬/夏]"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中医基础理论",
+      "病因病机",
+      "阴阳五行"
+    ],
+    "importance": "high",
+    "source_section": "阴阳应象大论篇第五"
+  },
+  "schema_explanation": "提取了阴阳偏胜的具体症状表现、死证判定标准（腹满）以及基于季节的生存预后规律。"
+}

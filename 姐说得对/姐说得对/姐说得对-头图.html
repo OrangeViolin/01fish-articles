@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #F5F0F0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 60px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; gap: 12px; padding: 14px 24px;
+    background: rgba(255,248,240,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid rgba(255,107,138,0.2);
+  }
+  .toolbar button {
+    padding: 8px 20px; border-radius: 20px; border: none;
+    background: linear-gradient(135deg, #FF6B8A, #E8456B); color: #fff;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .toolbar button.secondary {
+    background: #fff; color: #FF6B8A;
+    border: 1.5px solid rgba(255,107,138,0.3);
+  }
+  .label { text-align: center; font-size: 13px; color: #A088A8; margin-bottom: 14px; }
+
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden; border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(255,107,138,0.12);
+    margin-bottom: 40px;
+  }
+  .cover-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #FFF8F0 0%, #FFF0F0 30%, #F8F0FF 70%, #FFF0F5 100%);
+  }
+  .cover-bg::before {
+    content: ''; position: absolute;
+    width: 300px; height: 300px; top: -80px; right: 50px;
+    background: radial-gradient(circle, rgba(255,107,138,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-bg::after {
+    content: ''; position: absolute;
+    width: 250px; height: 250px; bottom: -80px; left: 80px;
+    background: radial-gradient(circle, rgba(184,169,232,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover .content {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    padding: 0 0 0 65px;
+  }
+  .brand {
+    position: absolute; top: 18px; left: 22px; z-index: 3;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .brand-text { font-size: 12px; font-weight: 700; color: rgba(61,32,64,0.3); letter-spacing: 1px; }
+
+  .cover .eng { font-size: 13px; font-weight: 800; letter-spacing: 6px; color: #B8A9E8; margin-bottom: 6px; }
+  .cover .main-title {
+    font-size: 92px; font-weight: 900; line-height: 1.05;
+    background: linear-gradient(135deg, #FF6B8A 0%, #E8456B 40%, #B8A9E8 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 8px; letter-spacing: 6px;
+  }
+  .cover .subtitle {
+    font-size: 25px; color: #6B4570; margin-bottom: 18px; font-weight: 700; letter-spacing: 3px;
+  }
+  .cover .values-row { display: flex; gap: 14px; align-items: center; }
+  .cover .vtag {
+    font-size: 14px; font-weight: 800; color: #FF6B8A;
+    padding: 6px 18px; border-radius: 20px;
+    background: rgba(255,107,138,0.08); border: 1.5px solid rgba(255,107,138,0.2);
+  }
+  .cover .vdot { width: 4px; height: 4px; border-radius: 50%; background: #FFB84D; }
+  .cover .bottom-tags {
+    position: absolute; bottom: 16px; left: 65px; z-index: 3;
+    display: flex; gap: 10px;
+  }
+  .cover .btag { font-size: 11px; color: #A088A8; }
+  .deco {
+    position: absolute; z-index: 1; pointer-events: none;
+    font-style: normal; line-height: 1;
+  }
+
+  .figure-wrap {
+    position: absolute; right: 35px; bottom: 0; z-index: 1;
+    width: 260px; height: 383px;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+
+  .sec { width: 200px; height: 200px; border-radius: 16px; overflow: hidden; position: relative;
+    box-shadow: 0 4px 20px rgba(255,107,138,0.1); }
+  .sec .cover-bg { position: absolute; inset: 0;
+    background: linear-gradient(135deg, #FFF0F0 0%, #F8F0FF 100%); }
+  .sec .content {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .sec .main-title {
+    font-size: 42px; font-weight: 900;
+    background: linear-gradient(135deg, #FF6B8A, #B8A9E8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1.1;
+  }
+  .sec .sub { font-size: 10px; color: #6B4570; margin-top: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="downloadCover('main')">下载头图 (900x383)</button>
+  <button onclick="downloadCover('secondary')" class="secondary">下载次图 (200x200)</button>
+</div>
+
+<div class="label">主头图 · 900 x 383</div>
+<div class="cover" id="cover-main">
+  <div class="cover-bg"></div>
+
+  <!-- 装饰 -->
+  <i class="deco" style="top:28px;right:240px;font-size:18px;color:rgba(255,107,138,0.18);">✦</i>
+  <i class="deco" style="top:78px;right:55px;font-size:12px;color:rgba(184,169,232,0.22);">✧</i>
+  <i class="deco" style="bottom:55px;left:45px;font-size:16px;color:rgba(255,107,138,0.15);">♡</i>
+  <i class="deco" style="bottom:115px;left:145px;font-size:10px;color:rgba(255,184,77,0.25);">★</i>
+  <i class="deco" style="top:60px;left:125px;font-size:14px;color:rgba(184,169,232,0.18);">✿</i>
+  <i class="deco" style="bottom:38px;left:260px;font-size:14px;color:rgba(255,184,77,0.18);">✦</i>
+  <i class="deco" style="top:168px;left:28px;font-size:10px;color:rgba(255,107,138,0.13);">♡</i>
+  <i class="deco" style="top:48px;left:310px;font-size:9px;color:rgba(184,169,232,0.16);">✧</i>
+  <i class="deco" style="top:24px;right:95px;font-size:13px;color:rgba(255,184,77,0.2);">♀</i>
+  <i class="deco" style="bottom:68px;right:290px;font-size:11px;color:rgba(184,169,232,0.2);">♀</i>
+  <span class="deco" style="bottom:16px;right:28px;font-size:9px;color:rgba(184,169,232,0.18);font-weight:700;letter-spacing:2px;">HER VOICE</span>
+
+  <!-- 可爱公主剪影：大头、短卷发、王冠、蓬蓬裙 -->
+  <div class="figure-wrap">
+    <svg width="240" height="360" viewBox="0 0 240 360" fill="none">
+      <defs>
+        <linearGradient id="body" x1="120" y1="20" x2="120" y2="360" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF6B8A" stop-opacity="0.22"/>
+          <stop offset="50%" stop-color="#E8456B" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#B8A9E8" stop-opacity="0.07"/>
+        </linearGradient>
+        <linearGradient id="crown" x1="120" y1="0" x2="120" y2="45" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFB84D" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#FF6B8A" stop-opacity="0.25"/>
+        </linearGradient>
+        <linearGradient id="dress" x1="120" y1="170" x2="120" y2="360" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF6B8A" stop-opacity="0.2"/>
+          <stop offset="40%" stop-color="#E8456B" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#B8A9E8" stop-opacity="0.08"/>
+        </linearGradient>
+        <linearGradient id="hair" x1="100" y1="40" x2="160" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6B4570" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#3D2040" stop-opacity="0.12"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ===== 王冠 ===== -->
+      <!-- 冠底座 -->
+      <ellipse cx="120" cy="42" rx="38" ry="6" fill="url(#crown)"/>
+      <!-- 五个尖角 -->
+      <polygon points="82,42 88,12 94,42" fill="url(#crown)"/>
+      <polygon points="94,42 103,6 112,42" fill="url(#crown)"/>
+      <polygon points="108,42 120,0 132,42" fill="url(#crown)"/>
+      <polygon points="128,42 137,6 146,42" fill="url(#crown)"/>
+      <polygon points="146,42 152,12 158,42" fill="url(#crown)"/>
+      <!-- 宝石 -->
+      <circle cx="120" cy="18" r="4" fill="rgba(255,107,138,0.35)"/>
+      <circle cx="103" cy="22" r="2.5" fill="rgba(255,184,77,0.4)"/>
+      <circle cx="137" cy="22" r="2.5" fill="rgba(255,184,77,0.4)"/>
+      <circle cx="88" cy="28" r="2" fill="rgba(184,169,232,0.35)"/>
+      <circle cx="152" cy="28" r="2" fill="rgba(184,169,232,0.35)"/>
+
+      <!-- ===== 头（大圆脸） ===== -->
+      <ellipse cx="120" cy="82" rx="46" ry="48" fill="url(#body)"/>
+
+      <!-- ===== 短卷发 ===== -->
+      <!-- 左侧卷发 -->
+      <path d="M74,72 C68,58 70,46 80,42 C74,50 72,62 76,76 Z" fill="url(#hair)"/>
+      <path d="M70,88 C60,78 58,62 66,52 C60,65 62,80 72,92 Z" fill="url(#hair)"/>
+      <path d="M68,105 C55,98 50,82 56,68 C52,82 56,98 70,108 Z" fill="url(#hair)"/>
+      <ellipse cx="72" cy="95" rx="12" ry="18" fill="url(#hair)" transform="rotate(15,72,95)"/>
+      <!-- 右侧卷发 -->
+      <path d="M166,72 C172,58 170,46 160,42 C166,50 168,62 164,76 Z" fill="url(#hair)"/>
+      <path d="M170,88 C180,78 182,62 174,52 C180,65 178,80 168,92 Z" fill="url(#hair)"/>
+      <path d="M172,105 C185,98 190,82 184,68 C188,82 184,98 170,108 Z" fill="url(#hair)"/>
+      <ellipse cx="168" cy="95" rx="12" ry="18" fill="url(#hair)" transform="rotate(-15,168,95)"/>
+      <!-- 头顶刘海 -->
+      <path d="M84,55 C90,40 105,34 120,34 C135,34 150,40 156,55 C150,45 135,40 120,40 C105,40 90,45 84,55 Z" fill="url(#hair)"/>
+      <path d="M88,62 C92,48 106,42 120,42 C134,42 148,48 152,62 C146,52 134,47 120,47 C106,47 94,52 88,62 Z" fill="url(#hair)" opacity="0.6"/>
+
+      <!-- ===== 大眼睛 ===== -->
+      <!-- 左眼 -->
+      <ellipse cx="103" cy="82" rx="10" ry="11" fill="rgba(61,32,64,0.12)"/>
+      <ellipse cx="103" cy="81" rx="7.5" ry="8.5" fill="rgba(61,32,64,0.18)"/>
+      <circle cx="106" cy="78" r="3" fill="rgba(255,255,255,0.5)"/>
+      <!-- 右眼 -->
+      <ellipse cx="137" cy="82" rx="10" ry="11" fill="rgba(61,32,64,0.12)"/>
+      <ellipse cx="137" cy="81" rx="7.5" ry="8.5" fill="rgba(61,32,64,0.18)"/>
+      <circle cx="140" cy="78" r="3" fill="rgba(255,255,255,0.5)"/>
+      <!-- 腮红 -->
+      <ellipse cx="90" cy="95" rx="8" ry="5" fill="rgba(255,107,138,0.12)"/>
+      <ellipse cx="150" cy="95" rx="8" ry="5" fill="rgba(255,107,138,0.12)"/>
+      <!-- 小嘴 -->
+      <path d="M114,100 Q120,106 126,100" fill="none" stroke="rgba(232,69,107,0.2)" stroke-width="2" stroke-linecap="round"/>
+      <!-- 耳饰 -->
+      <circle cx="73" cy="90" r="3.5" fill="rgba(255,184,77,0.3)"/>
+      <circle cx="167" cy="90" r="3.5" fill="rgba(255,184,77,0.3)"/>
+
+      <!-- ===== 脖子 ===== -->
+      <rect x="112" y="126" width="16" height="18" rx="8" fill="url(#body)"/>
+
+      <!-- ===== 泡泡袖 + 身体 ===== -->
+      <!-- 身体上半 -->
+      <path d="M102,142 L138,142 L142,175 L98,175 Z" fill="url(#body)"/>
+      <!-- V 领 -->
+      <path d="M102,142 L120,162 L138,142" fill="none" stroke="rgba(255,184,77,0.25)" stroke-width="1.5"/>
+      <!-- 腰带 -->
+      <rect x="95" y="172" width="50" height="8" rx="4" fill="rgba(255,184,77,0.2)"/>
+      <!-- 蝴蝶结 -->
+      <path d="M110,176 Q120,170 130,176 Q120,182 110,176 Z" fill="rgba(255,184,77,0.25)"/>
+      <!-- 左泡泡袖 -->
+      <ellipse cx="90" cy="150" rx="18" ry="14" fill="url(#body)"/>
+      <!-- 右泡泡袖 -->
+      <ellipse cx="150" cy="150" rx="18" ry="14" fill="url(#body)"/>
+
+      <!-- ===== 手臂 ===== -->
+      <!-- 左臂叉腰 -->
+      <path d="M78,158 L70,178 L80,190 L92,178" fill="none" stroke="url(#body)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- 右臂自然下垂微提裙摆 -->
+      <path d="M162,158 L170,180 L165,210" fill="none" stroke="url(#body)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- ===== 大蓬蓬裙 ===== -->
+      <path d="
+        M95,178
+        C85,195 55,240 42,290
+        C32,330 35,350 40,360
+        L200,360
+        C205,350 208,330 198,290
+        C185,240 155,195 145,178
+        Z
+      " fill="url(#dress)"/>
+      <!-- 裙摆褶皱 -->
+      <path d="M65,310 Q90,295 105,320" fill="none" stroke="rgba(255,107,138,0.08)" stroke-width="1.5"/>
+      <path d="M95,300 Q120,280 140,305" fill="none" stroke="rgba(255,107,138,0.08)" stroke-width="1.5"/>
+      <path d="M135,310 Q155,295 175,315" fill="none" stroke="rgba(255,107,138,0.08)" stroke-width="1.5"/>
+      <!-- 裙底弧线 -->
+      <path d="M42,355 Q80,340 120,355 Q160,340 200,355" fill="none" stroke="rgba(184,169,232,0.1)" stroke-width="1.5"/>
+
+      <!-- ===== 小鞋子 ===== -->
+      <ellipse cx="85" cy="358" rx="12" ry="5" fill="rgba(255,184,77,0.18)"/>
+      <ellipse cx="155" cy="358" rx="12" ry="5" fill="rgba(255,184,77,0.18)"/>
+    </svg>
+  </div>
+
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(61,32,64,0.25)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/>
+    </svg>
+    <span class="brand-text">01fish</span>
+  </div>
+  <div class="content">
+    <div class="eng">SHE'S RIGHT</div>
+    <div class="main-title">姐说得对</div>
+    <div class="subtitle">我想用 AI 游戏把女性主义讲明白</div>
+    <div class="values-row">
+      <div class="vtag">♡ 有理</div>
+      <div class="vdot"></div>
+      <div class="vtag">✦ 有趣</div>
+      <div class="vdot"></div>
+      <div class="vtag">✊ 有力量</div>
+    </div>
+  </div>
+  <div class="bottom-tags">
+    <span class="btag">12 关卡</span>
+    <span class="btag">·</span>
+    <span class="btag">逻辑拆解 × 女性主义理论</span>
+  </div>
+</div>
+
+<div class="label" style="margin-top:30px;">次图预览 · 200 x 200</div>
+<div class="sec" id="cover-secondary">
+  <div class="cover-bg"></div>
+  <i class="deco" style="top:15px;right:20px;font-size:16px;color:rgba(255,107,138,0.2);">✦</i>
+  <i class="deco" style="bottom:20px;left:18px;font-size:12px;color:rgba(184,169,232,0.25);">♡</i>
+  <div class="content">
+    <div class="main-title">姐说<br>得对</div>
+    <div class="sub">有理 · 有趣 · 有力量</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+async function downloadCover(type) {
+  const el = document.getElementById(type === 'main' ? 'cover-main' : 'cover-secondary');
+  const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null, logging: false });
+  canvas.toBlob(blob => {
+    const name = type === 'main' ? '姐说得对-头图-900x383.png' : '姐说得对-次图-200x200.png';
+    saveAs(blob, name);
+  }, 'image/png');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "uuid": "0cf68628-47fc-43ec-adc8-d9557e6e3565",
+    "name": "冥王星的占星象征意义体系",
+    "source_ref": {
+      "chunk_id": "chunk_0101",
+      "book_index": 0,
+      "snippet": "Pluto is a major significator of dogs...bankruptcy...redundancy"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "冥王星（占星学中的行星象征）",
+      "个人星盘解读",
+      "行运预测分析"
+    ],
+    "prerequisites": [
+      "基础占星学知识",
+      "星盘中的宫位系统",
+      "行星守护关系认知"
+    ],
+    "constraints": [
+      "不适用于非占星学语境",
+      "象征意义需结合具体星盘配置综合判断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 分析星盘中冥王星的影响 OR 解读与冥王星相关的生命议题 THEN 应用此知识体系"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "冥王星在占星学中具有多重象征意义，具体包括：\n\n一、冥王星与狗的关联：\n1. 历史巧合：1930年冥王星被发现，同年迪士尼米老鼠角色获得一只宠物狗，一年后被命名为Pluto，共出演48部电影\n2. 神话联系：冥界守护者Cerberus（地狱三头犬）出现在哈迪斯神话中\n3. 观察验证：通过观察与狗相关工作或养狗者的星盘，以及涉及狗相关事件的行运时间点得出\n4. 延伸象征：冥王星与嗅觉、本能有强烈联系，本能本质上关乎物种生存\n\n二、冥王星与破产的关联：\n1. 词源依据：'bankrupt'一词由拉丁语bancus（桌子）和ruptus（断裂）组成\n2. 历史背景：罗马时期债权人会折断债务人的工作台作为惩罚和对其他可能破产商人的警告\n3. 象征意义：\n   - 破产曾被视为耻辱\n   - 破产者被剥夺公民权利\n   - 冥王星关注强制性的社会性死亡及更字面意义上的消亡\n\n三、冥王星与裁员的关联：\n1. 具体判断规则：如果冥王星位于第六宫或第十宫，或守护第六宫或第十宫，则经历裁员的可能性较强\n2. 心理影响：当事人别无选择，感到无力、无能甚至羞耻\n3. 象征本质：冥王星关注削减、谦卑、剥离、回归事物最本质的骨架，裁员（down-sizing）即是此类体现\n4. 重要区分：裁员针对的是职位而非个人能力，但当事人仍会产生负面情绪",
+    "variables": [
+      {
+        "name": "冥王星位置",
+        "type": "宫位",
+        "description": "冥王星在星盘中所落宫位"
+      },
+      {
+        "name": "宫位守护关系",
+        "type": "守护星",
+        "description": "冥王星是否守护第六宫或第十宫"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据冥王星在星盘中的位置及守护关系，解读其在狗、破产、裁员等生命议题上的象征意义和潜在影响"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星象征",
+      "冥王星"
+    ],
+    "importance": "medium",
+    "source_context": "外行星研究文献",
+    "symbolic_level": "原型象征"
+  },
+  "schema_explanation": "添加symbolic_level字段以标明此知识属于原型象征层面，而非精确预测规则；source_context字段用于追溯知识来源背景"
+}

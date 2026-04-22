@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "uuid": "38d8b38b-2e79-4052-9743-f8f6d1ffb219",
+    "name": "痹证（筋肌骨）针刺疗法",
+    "source_ref": {
+      "chunk_id": "chunk_0020",
+      "book_index": 0,
+      "snippet": "病在筋，筋挛节痛...名曰筋痹...病在肌肤...名曰肌痹...病在骨...名曰骨痹"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "筋痹",
+      "肌痹",
+      "骨痹患者"
+    ],
+    "prerequisites": [
+      "确诊痹证类型"
+    ],
+    "constraints": [
+      "注意针刺深度，避免伤及非目标组织"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (确诊为筋痹/肌痹/骨痹) THEN (执行对应针刺方案)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 筋痹治疗：\n   - 症状：筋挛节痛，不可以行。\n   - 针法：刺筋上为故（准则），刺分肉间。\n   - 禁忌：不可中骨。\n   - 停针标准：病起筋炅（筋有热感），病已止。\n2. 肌痹治疗：\n   - 症状：肌肤尽痛，伤于寒湿。\n   - 针法：刺大分、小分（肌肉会合处），多发针而深之。\n   - 禁忌：无伤筋骨（伤则痈发若经变）。\n   - 停针标准：以热为故（产生热感），诸分尽热，病已止。\n3. 骨痹治疗：\n   - 症状：骨重不可举，骨髓酸痛，寒气至。\n   - 针法：深者刺，其道大分小分（刺至大分小分之间）。\n   - 禁忌：无伤脉肉。\n   - 停针标准：骨热病已止。",
+    "variables": []
+  },
+  "output": {
+    "output_type": "Action",
+    "result_template": "针对不同深度的痹证，在相应层次针刺，以产生热感为治愈指标"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "痹证",
+      "针灸"
+    ],
+    "importance": "medium",
+    "source_chapter": "长刺节论篇第五十五"
+  },
+  "schema_explanation": "区分了筋、肌、骨三种不同深度的痹证，分别规定了针刺部位、深浅要求、禁忌事项以及停止治疗的标准（热感）。"
+}

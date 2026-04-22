@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "4fff71c0-5940-4c58-bbaf-1732c72f5218",
+    "name": "水星在巨蟹座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "There can be a liking for recording information or a need to do so."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在巨蟹座的人"
+    ],
+    "prerequisites": [
+      "水星在巨蟹座的位置"
+    ],
+    "constraints": [
+      "需综合全盘分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在巨蟹座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在巨蟹座的特质：\n1. 记录信息的倾向：\n   - 喜欢记录信息或有此需要\n   - 日记作者或策展人的绝佳位置\n   - 可能是录制讲座的人\n   - 因为需要能够回放，能够重播过去，回顾事物\n2. 历史兴趣：\n   - 通常对历史感兴趣\n3. 感官关联：\n   - 记忆和触觉可能联系在一起\n   - 一些水星在此的人特别喜欢用手触摸东西\n4. 特殊案例：\n   - 一位水星在巨蟹座上升的著名演员（因此位置非常强势）\n   - 有触摸女性乳房的臭名昭著的名声（巨蟹座关联）\n5. 职业适合性：\n   - 餐饮业者的好位置\n   - 因为结合了商业（水星）与食物和养育（巨蟹座）\n6. 沟通需求：\n   - 可能需要母亲形象来交谈\n   - 许多人会为他人承担这个角色\n   - 暗示专注和有同情心的沟通者\n7. 信息处理的情感影响：\n   - 事实的接收和传达可能被情感扭曲\n   - 个人经历可能影响个体对数据的解释态度\n   - 甚至自己都没有意识到",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "巨蟹座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在巨蟹座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Cancer"
+  },
+  "schema_explanation": "水星在巨蟹座的情感化思维特征"
+}

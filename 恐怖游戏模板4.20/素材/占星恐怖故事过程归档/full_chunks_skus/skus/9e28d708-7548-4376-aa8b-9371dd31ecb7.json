@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "uuid": "9e28d708-7548-4376-aa8b-9371dd31ecb7",
+    "name": "水星在金牛座解读",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Clear, step-by-step learning or teaching can be a feature."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "水星在金牛座的人"
+    ],
+    "prerequisites": [
+      "水星在金牛座的位置"
+    ],
+    "constraints": [
+      "需结合其他因素综合分析"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (水星在金牛座) THEN 应用此解读"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在金牛座的特质：\n1. 学习和教学特点：\n   - 清晰、循序渐进的学习或教学\n   - 简单表达的天赋\n   - 以稳定、保持简单、积木式的方式传达信息\n2. 信息偏好：\n   - 喜欢信息以尽可能视觉化或逻辑化的方式呈现\n   - 可能因此与塔罗牌相关（尤其是太阳在双子座时）——因为可以触摸信息\n3. 兴趣领域：\n   - 可能对艺术感兴趣\n   - 或倾向于大量思考金钱和物质考虑\n   - 可能有大量与财产和土地相关的往来\n4. 声音特点：\n   - 愉快的声音是常态，尤其是与金星结合时\n5. 决策特点：\n   - 决策缓慢\n   - 不愿改变主意\n   - 固执的想法属于这里\n6. 设备使用习惯：\n   - 倾向于保留电脑或其他设备而不是更新\n   - 因为喜欢旧机器的舒适和熟悉感\n7. 沟通中的情感表现：\n   - 可能看起来不受悲伤或喜悦的影响\n   - 因为金牛座天生的坚忍倾向",
+    "variables": [
+      {
+        "name": "水星星座",
+        "type": "星座",
+        "description": "金牛座"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述水星在金牛座的思维和沟通特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读"
+    ],
+    "importance": "high",
+    "source_section": "Mercury Through The Signs - Taurus"
+  },
+  "schema_explanation": "星座位置解读是占星学的核心应用"
+}

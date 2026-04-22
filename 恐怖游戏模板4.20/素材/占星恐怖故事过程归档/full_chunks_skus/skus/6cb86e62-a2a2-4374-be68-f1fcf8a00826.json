@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "uuid": "6cb86e62-a2a2-4374-be68-f1fcf8a00826",
+    "name": "木星落入第十二宫的守护天使与危机机制",
+    "source_ref": {
+      "chunk_id": "chunk_0174",
+      "book_index": 0,
+      "snippet": "这通常被称为‘守护天使’的配置，因为它通常与骑兵在关键时刻..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "出生图中木星位于第十二宫的个体"
+    ],
+    "prerequisites": [
+      "确认木星在第十二宫的位置"
+    ],
+    "constraints": [
+      "不适用于木星位于其他宫位的情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (木星位于第十二宫) THEN 应用此保护与危机逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. ‘守护天使’效应：\n   - 该配置通常被称为‘守护天使’位置。\n   - 象征着在紧要关头（‘just in the nick of time’）获得救援（如‘骑兵过山’般的奇迹）。\n\n2. 保护的前提条件：\n   - 虽然木星在此提供大量保护，但个体通常必须先经历危机，守护天使才会前来救援。\n\n3. 早期教育与信念系统：\n   - 个体通常被教育不应依赖运气。\n   - 乐观主义、信仰有时甚至宗教实践可能不被提倡，或者难以获得。\n\n4. 秘密的信仰与支持：\n   - 拥有宗教信念或在最黑暗时刻给予支持的信仰，可能是这些人携带的秘密。\n\n5. ‘秘密赌徒’倾向：\n   - 该配置可以描述一种‘秘密赌徒’。\n   - 个体无意识地将自己推向必须发现上帝（或更高力量）是否真的会提供帮助的境地。\n\n6. 慈善与慷慨：\n   - 对于木星来说，这可能是一个非常慈善的位置。\n   - 对某些人来说，他们的秘密在于他们给予他人的慷慨程度。",
+    "variables": [
+      {
+        "name": "木星位置",
+        "type": "astrological_placement",
+        "description": "确认木星位于第十二宫"
+      },
+      {
+        "name": "危机经历",
+        "type": "event",
+        "description": "个体是否经历过触发救援的危机"
+      },
+      {
+        "name": "信仰倾向",
+        "type": "belief_system",
+        "description": "个体对宗教或更高力量的内在信仰"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Behavioral_Pattern",
+    "result_template": "评估个体是否具有‘危机-救援’的生活模式，其乐观主义是否受到压抑，以及是否存在无意识的冒险行为（测试神意）或隐秘的慈善倾向。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "心理占星",
+      "木星",
+      "第十二宫"
+    ],
+    "importance": "high",
+    "archetype": "The Guardian Angel / The Hidden Benefactor",
+    "key_themes": [
+      "Protection",
+      "Crisis",
+      "Faith",
+      "Gambling with Fate"
+    ]
+  },
+  "schema_explanation": "添加了‘archetype’（原型）和‘key_themes’（关键主题）字段，因为木星在此处的表现具有特定的救赎和扩张原型，且文本明确指出了‘守护天使’和‘赌徒’这两个核心主题。"
+}

@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "uuid": "b05aaa9b-4b1f-421b-b8bc-e42b0a3e956d",
+    "name": "阴阳原理及其占星学分类",
+    "source_ref": {
+      "chunk_id": "chunk_0038",
+      "book_index": 0,
+      "snippet": "The principle of gender... yang force is outgoing... yin force is receptive."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "所有事物",
+      "占星符号",
+      "行星",
+      "黄道十二宫",
+      "人类互动"
+    ],
+    "prerequisites": [
+      "理解二元对立的基本概念"
+    ],
+    "constraints": [
+      "该原理适用于物理、情感和精神层面，但不代表绝对的好坏"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析事物的性质/属性 OR 分类占星元素和行星) THEN 应用阴阳原理"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree|Heuristic",
+    "execution_body": "1. 定义阴阳基本属性：\n   - 阳：外向的、积极的、主动发起的。\n   - 阴：接纳的、内向的、接收的。\n2. 应用于人类互动场景：\n   - 说话者处于阳模式（给予输出）。\n   - 聆听者处于阴模式（接收输入）。\n3. 应用于占星学元素分类：\n   - 阳性（男性）元素：火象星座、风象星座。\n   - 阴性（女性）元素：土象星座、水象星座。\n4. 应用于行星分类：\n   - 阳性行星：太阳、火星。\n   - 阴性行星：月亮、金星。",
+    "variables": [
+      {
+        "name": "阴阳属性",
+        "type": "enum",
+        "description": "阳 或 阴"
+      },
+      {
+        "name": "占星对象",
+        "type": "object",
+        "description": "元素或行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Classification",
+    "result_template": "确定对象的阴阳属性（如：火星属阳，水象属阴）"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学基础",
+      "哲学原理",
+      "阴阳二元论"
+    ],
+    "importance": "high",
+    "scope": "physical, emotional, spiritual"
+  },
+  "schema_explanation": "提取了文中关于阴阳定义及其在具体占星符号（行星、元素）中应用的明确规则。"
+}

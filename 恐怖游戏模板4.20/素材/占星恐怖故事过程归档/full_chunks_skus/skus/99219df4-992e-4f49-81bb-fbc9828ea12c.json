@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "uuid": "99219df4-992e-4f49-81bb-fbc9828ea12c",
+    "name": "社会行星落入第一宫解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0102",
+      "book_index": 0,
+      "snippet": "Jupiter...philosophical turn of mind...Saturn...strong sense of responsibility"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "木星",
+      "土星",
+      "第一宫"
+    ],
+    "prerequisites": [
+      "确定木星或土星落入第一宫或与上升点合相",
+      "考虑整体星盘背景"
+    ],
+    "constraints": [
+      "需结合整体星盘和相关行星全面研究，单一位置不能完全定义表现"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 社会行星（木星/土星）落入第一宫或与上升点合相 THEN 应用对应解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "**木星在第一宫**：\n- 天生具有哲学思维倾向\n- 带着热切的热情走出前门，渴望将尽可能多的世界纳入个人轨道\n- 因此常有明显的旅行和探索欲望\n- 童年：可能接受了「自己是幸运的」和「一切皆可能」的信息\n- 此位置确实增添活力和乐观，以及生活是一场旅程的感觉\n- 许多有此位置的人倾向于活在未来，总是期待着某事\n- 有些人喜欢站在最新时尚和潮流的前沿\n- 其他人花时间计划下一次大旅行\n- 可能倾向于过度扩展自己；对计划、承诺或金钱过于奢侈和粗心\n- 如往常一样，必须整体研究整个星盘和相关行星\n- 有时阿姨或叔叔可能在个人早期生活中扮演重要角色\n- 自我放纵可能导致体重问题\n\n**土星在第一宫**：\n- 个人通常带着强烈的责任感接近生活、眼前环境和其中的人\n- 倾向于认真对待生活，常有一定程度的谨慎和焦虑\n- 有一种「缓慢起步」的感觉\n- 通常早期的艰辛或悲伤促成了「不能踏错一步」和「不能留下任何侥幸」的感觉\n- 因此可能倾向于想要控制事物，当然也想要控制自己\n- 典型特征：受控的外在形象和强大的防御，以及年轻时承担责任\n- 个人常在童年时父亲去世、生病或背叛后承担父亲的角色\n- 许多有此位置的人身材瘦削，常有明显的骨骼结构",
+    "variables": [
+      {
+        "name": "行星位置",
+        "type": "Planet_In_House",
+        "description": "行星在第一宫的位置状态"
+      },
+      {
+        "name": "整体星盘",
+        "type": "Chart_Context",
+        "description": "星盘整体背景对行星表现的影响"
+      },
+      {
+        "name": "早期家庭因素",
+        "type": "Family_Dynamic",
+        "description": "与行星相关的家庭动态影响"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "根据具体社会行星位置，输出该行星在第一宫的详细解读，包括思维模式、生活态度、早期经验等"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "第一宫",
+      "社会行星",
+      "木星",
+      "土星"
+    ],
+    "importance": "high",
+    "planet_category": "社会行星"
+  },
+  "schema_explanation": "保持与内行星单元一致的planet_category字段结构"
+}

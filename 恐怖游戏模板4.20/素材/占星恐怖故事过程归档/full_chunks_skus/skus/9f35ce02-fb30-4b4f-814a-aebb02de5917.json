@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "9f35ce02-fb30-4b4f-814a-aebb02de5917",
+    "name": "水星在关系中的作用",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury plays a huge, indeed central, role in relationships – all relationships."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "人际关系",
+      "水星"
+    ],
+    "prerequisites": [
+      "关系分析"
+    ],
+    "constraints": [
+      "关系问题可能涉及其他因素"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析关系问题) THEN 考察沟通因素"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在关系中的核心作用：\n1. 信息传递方式决定信息接收方式\n2. 关系问题的根源：\n   - 无法有效沟通\n   - 无法倾听\n   - 无法理解\n3. 大多数关系问题始于沟通困难\n4. 水星在所有类型的关系中都扮演核心角色\n5. 解读要点：考察水星位置、相位及整个水星复合体",
+    "variables": [
+      {
+        "name": "沟通能力",
+        "type": "评估",
+        "description": "有效沟通的能力评估"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "识别关系中的沟通问题根源"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "关系分析"
+    ],
+    "importance": "high",
+    "source_section": "The Role of Mercury in Relationships"
+  },
+  "schema_explanation": "关系分析是占星学的重要应用领域"
+}

@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "2b4fff88-b24b-47ae-a26c-4155ea9ba345",
+    "name": "太阳落入第四宫",
+    "source_ref": {
+      "chunk_id": "chunk_0124",
+      "book_index": 0,
+      "snippet": "拥有一个引以为豪的家非常重要，需要掌控家庭并意识到土地和遗产。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "个人本命星盘"
+    ],
+    "prerequisites": [
+      "太阳位于第四宫"
+    ],
+    "constraints": [
+      "需结合整体星盘解读"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (太阳位于第四宫) THEN 应用以下心理与行为模式分析"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 核心需求：拥有一个让自己引以为豪的家，有些人会将家打造得像展示场所。\n2. 掌控欲：需要成为自己领地的“领主”或“女士”，因此此人需要掌控家庭事务。\n3. 根源意识：可能对土地和遗产有强烈的意识和欣赏。\n4. 身份认同：家庭和背景是赋予个人信心和身份认同的来源。\n5. 展示欲：许多人会为自己的出身感到自豪，并想炫耀它，也许能够追溯几个世纪的根源。",
+    "variables": [
+      {
+        "name": "太阳",
+        "type": "行星",
+        "description": "代表自我核心、意志力和父亲形象"
+      },
+      {
+        "name": "第四宫",
+        "type": "宫位",
+        "description": "代表家庭、根基、房产和晚年生活"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "分析个体在家庭环境中的主导地位、对家园的自豪感以及对家族根源的重视程度。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星落宫",
+      "心理分析"
+    ],
+    "importance": "high",
+    "schema_explanation": "无特定自定义字段，使用标准结构。"
+  },
+  "schema_explanation": "标准结构"
+}

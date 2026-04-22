@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>经络异闻 · 推广海报 16:9</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    font-family: 'Noto Serif SC', -apple-system, 'PingFang SC', serif;
+  }
+
+  .download-btn {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 999;
+    background: #C44536;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(196,69,54,0.5);
+    transition: background 0.2s;
+  }
+  .download-btn:hover { background: #A73A2C; }
+
+  /* 16:9 海报 1600×900 */
+  .poster {
+    width: 1600px;
+    height: 900px;
+    position: relative;
+    overflow: hidden;
+    background: #0a0404;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.8);
+    display: flex;
+  }
+
+  /* 背景层 */
+  .bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(196,69,54,0.22) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(80,20,20,0.4) 0%, transparent 55%),
+      linear-gradient(135deg, #0a0404 0%, #1a0808 45%, #0a0404 100%);
+  }
+  .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  /* 装饰 - 血丝 */
+  .vein {
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(196,69,54,0.5), transparent);
+    filter: blur(0.5px);
+  }
+  .vein-1 { top: 0; left: 45%; height: 100%; transform: rotate(-8deg); }
+  .vein-2 { top: 10%; left: 60%; height: 80%; transform: rotate(5deg); opacity: 0.5; }
+  .vein-3 { top: 0; left: 75%; height: 70%; transform: rotate(-3deg); opacity: 0.4; }
+
+  /* 品牌角标 */
+  .brand {
+    position: absolute;
+    top: 32px;
+    left: 40px;
+    z-index: 20;
+    color: rgba(244,235,212,0.85);
+    font-size: 16px;
+    letter-spacing: 4px;
+    background: rgba(0,0,0,0.4);
+    padding: 8px 14px;
+    border: 1px solid rgba(196,69,54,0.5);
+    backdrop-filter: blur(4px);
+  }
+  .brand .dot { color: #C44536; margin: 0 4px; }
+
+  /* 警示条 */
+  .warning-strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #C44536;
+    color: #f4ebd4;
+    padding: 10px 40px;
+    font-size: 14px;
+    letter-spacing: 6px;
+    font-weight: 700;
+    transform: rotate(0);
+    z-index: 15;
+    box-shadow: 0 4px 16px rgba(196,69,54,0.5);
+  }
+
+  /* 左栏：主视觉 */
+  .left-col {
+    position: relative;
+    width: 560px;
+    height: 100%;
+    padding: 100px 0 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 10;
+  }
+  .episode-num {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 22px;
+    color: #C44536;
+    letter-spacing: 8px;
+    margin-bottom: 16px;
+    text-shadow: 0 0 12px rgba(196,69,54,0.5);
+  }
+  .main-title-vertical {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .main-title-cn {
+    font-family: 'Ma Shan Zheng', serif;
+    writing-mode: vertical-rl;
+    font-size: 180px;
+    color: #f4ebd4;
+    font-weight: 900;
+    letter-spacing: 8px;
+    line-height: 1;
+    text-shadow:
+      0 0 30px rgba(196,69,54,0.5),
+      6px 6px 0 #1a0404,
+      0 8px 20px rgba(0,0,0,0.9);
+    height: 720px;
+  }
+  .main-title-cn .red { color: #C44536; }
+  .main-title-en {
+    margin-top: 12px;
+  }
+  .en-stack {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 32px;
+    color: rgba(244,235,212,0.5);
+    letter-spacing: 4px;
+    writing-mode: vertical-rl;
+    font-style: italic;
+    height: 380px;
+  }
+
+  /* 中栏：核心文案 */
+  .mid-col {
+    flex: 1;
+    padding: 120px 50px 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 10;
+    position: relative;
+  }
+  .tagline {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 48px;
+    color: #f4ebd4;
+    line-height: 1.3;
+    letter-spacing: 4px;
+    margin-bottom: 36px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  }
+  .tagline .accent {
+    color: #C44536;
+    text-shadow:
+      0 0 20px rgba(196,69,54,0.7),
+      0 4px 10px rgba(0,0,0,0.95);
+  }
+
+  .rules-box {
+    border: 1px solid rgba(196,69,54,0.4);
+    padding: 24px 28px;
+    background: rgba(10,4,4,0.6);
+    backdrop-filter: blur(4px);
+    position: relative;
+  }
+  .rules-title {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #C44536;
+    font-size: 20px;
+    letter-spacing: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .rules-title::before, .rules-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196,69,54,0.5), transparent);
+  }
+  .rules-item {
+    font-family: 'Noto Serif SC', serif;
+    color: rgba(244,235,212,0.85);
+    font-size: 17px;
+    line-height: 1.7;
+    letter-spacing: 1px;
+    padding: 6px 0;
+    position: relative;
+    padding-left: 24px;
+  }
+  .rules-item::before {
+    content: '◉';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    color: #C44536;
+    font-size: 10px;
+  }
+  .rules-item .key {
+    color: #C44536;
+    font-weight: 700;
+  }
+
+  .source-tag {
+    margin-top: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 18px;
+    background: rgba(196,69,54,0.15);
+    border: 1px solid rgba(196,69,54,0.4);
+    align-self: flex-start;
+  }
+  .source-tag .label {
+    color: rgba(244,235,212,0.5);
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+  .source-tag .book {
+    color: #f4ebd4;
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+
+  /* 右栏：二维码 */
+  .right-col {
+    width: 340px;
+    padding: 80px 50px 50px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    position: relative;
+  }
+  .right-col::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(196,69,54,0.4), transparent);
+  }
+
+  .cta-text {
+    font-family: 'Ma Shan Zheng', serif;
+    color: #f4ebd4;
+    font-size: 28px;
+    letter-spacing: 6px;
+    text-align: center;
+    margin-bottom: 4px;
+    text-shadow: 0 0 14px rgba(196,69,54,0.5);
+  }
+  .cta-sub {
+    color: rgba(244,235,212,0.5);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .qr-box {
+    width: 220px;
+    height: 220px;
+    padding: 16px;
+    background: #f4ebd4;
+    border: 3px solid #C44536;
+    box-shadow:
+      0 12px 40px rgba(0,0,0,0.8),
+      0 0 30px rgba(196,69,54,0.4);
+    position: relative;
+  }
+  .qr-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .qr-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #C44536;
+  }
+  .qr-corner.tl { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+  .qr-corner.tr { top: -3px; right: -3px; border-left: none; border-bottom: none; }
+  .qr-corner.bl { bottom: -3px; left: -3px; border-right: none; border-top: none; }
+  .qr-corner.br { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+
+  .scan-label {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(244,235,212,0.8);
+    letter-spacing: 5px;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .build-tag {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: rgba(244,235,212,0.3);
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+
+  /* 底部提示 */
+  .footer-line {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    font-size: 13px;
+    color: rgba(244,235,212,0.4);
+    letter-spacing: 3px;
+    z-index: 20;
+  }
+  .footer-line .c { color: #C44536; margin: 0 6px; }
+</style>
+</head>
+<body>
+  <button class="download-btn" id="downloadBtn">DOWNLOAD PNG</button>
+
+  <div class="poster" id="poster">
+    <div class="bg"></div>
+    <div class="noise"></div>
+    <div class="vein vein-1"></div>
+    <div class="vein vein-2"></div>
+    <div class="vein vein-3"></div>
+
+    <div class="brand">01fish<span class="dot">·</span>AI 恐怖游戏生成器</div>
+    <div class="warning-strip">⚠ 高能 · 慎入</div>
+
+    <div class="left-col">
+      <div class="episode-num">· EP 01 ·</div>
+      <div class="main-title-vertical">
+        <div class="main-title-cn">经络<span class="red">异闻</span></div>
+        <div class="main-title-en">
+          <div class="en-stack">MERIDIAN HORROR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mid-col">
+      <div class="tagline">
+        我以为继承的是老药铺<br>
+        没想到<span class="accent">我的皮下</span><br>
+        有东西<span class="accent">在游走</span>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-title">药铺守则</div>
+        <div class="rules-item">皮下<span class="key">青线向上游走</span>时，按压内关穴并停止呼吸</div>
+        <div class="rules-item">严禁在<span class="key">子时</span>对镜检查自己的脉象</div>
+        <div class="rules-item">若胸腔传来<span class="key">"一、二、三"</span>的计数，千万不要回应</div>
+      </div>
+
+      <div class="source-tag">
+        <span class="label">书源</span>
+        <span class="book">《黄帝内经》</span>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="cta-text">扫码体验</div>
+      <div class="cta-sub">SCAN TO ENTER</div>
+      <div class="qr-box">
+        <span class="qr-corner tl"></span>
+        <span class="qr-corner tr"></span>
+        <span class="qr-corner bl"></span>
+        <span class="qr-corner br"></span>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fra-6dd0ec90-3136-4d62-aded-8b809a79df10.apps.pdf2app.cn%2F" crossorigin="anonymous" alt="QR">
+      </div>
+      <div class="scan-label">子时·入局</div>
+      <div class="build-tag">基于 pdf2skills.memect.cn 构建</div>
+    </div>
+
+    <div class="footer-line">PDF<span class="c">→</span>AI<span class="c">→</span>HORROR GAME · 把任意古籍扔进 AI，变成恐怖游戏</div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const btn = document.getElementById('downloadBtn');
+    btn.textContent = 'RENDERING...';
+    btn.style.pointerEvents = 'none';
+    html2canvas(document.getElementById('poster'), {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#0a0404',
+      width: 1600,
+      height: 900
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = '海报1_经络异闻_1600x900.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      btn.textContent = 'DOWNLOAD PNG';
+      btn.style.pointerEvents = '';
+    });
+  });
+</script>
+</body>
+</html>

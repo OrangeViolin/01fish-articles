@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小红书图片 - 姐说得对</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 80px;
+    padding-top: 70px;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .slide {
+    width: 540px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  /* 浅底：粉紫蜜桃渐变 */
+  .bg-light {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #FFF0F0 0%, #F8F0FF 50%, #FFF8F0 100%);
+  }
+
+  /* 暗底：深梅紫 */
+  .bg-dark {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #3A1F40 0%, #281530 100%);
+  }
+  .bg-dark::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 75% 20%, rgba(255,107,138,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 25% 80%, rgba(184,169,232,0.06) 0%, transparent 50%);
+  }
+
+  /* 装饰小元素 */
+  .deco {
+    position: absolute; z-index: 1; pointer-events: none; font-style: normal; line-height: 1;
+  }
+
+  /* 品牌角标 */
+  .brand-tag {
+    position: absolute; top: 24px; left: 28px;
+    display: flex; align-items: center; gap: 6px; z-index: 3;
+  }
+  .brand-tag svg { width: 20px; height: 20px; }
+  .brand-tag span { font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  .brand-tag.light span { color: rgba(255,220,230,0.5); }
+  .brand-tag.dark span { color: rgba(61,32,64,0.25); }
+
+  .page-num {
+    position: absolute; bottom: 24px; right: 28px;
+    font-size: 12px; z-index: 3;
+  }
+  .page-num.light { color: rgba(255,220,230,0.25); }
+  .page-num.dark { color: rgba(61,32,64,0.2); }
+
+  .content {
+    position: absolute; inset: 0;
+    padding: 28px;
+    display: flex; flex-direction: column;
+    z-index: 2;
+  }
+
+  .cover-content {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+  }
+
+  .slide-title {
+    font-size: 26px; font-weight: 800;
+    line-height: 1.3; margin-bottom: 6px; letter-spacing: 1px;
+  }
+  .slide-title.on-dark { color: #FFF0F0; }
+  .slide-title.on-light { color: #6B4570; }
+
+  .slide-subtitle {
+    font-size: 13px; margin-bottom: 18px; letter-spacing: 1px;
+  }
+  .slide-subtitle.on-dark { color: rgba(184,169,232,0.6); }
+  .slide-subtitle.on-light { color: #A088A8; }
+
+  .accent-bar {
+    width: 36px; height: 3px;
+    background: #FF6B8A; border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .text-block {
+    font-size: 15px; line-height: 2; letter-spacing: 0.5px;
+  }
+  .text-block.on-dark { color: rgba(255,240,245,0.72); }
+  .text-block.on-dark strong { color: #FFF0F0; font-weight: 700; }
+  .text-block.on-light { color: #7A5580; }
+  .text-block.on-light strong { color: #6B4570; font-weight: 700; }
+  .text-block .pink { color: #E8456B; font-weight: 700; }
+  .text-block .lav { color: #B8A9E8; font-weight: 600; }
+
+  .info-row {
+    display: flex; align-items: center;
+    padding: 12px 16px; border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .info-row.on-dark { background: rgba(184,169,232,0.08); }
+  .info-row.on-light { background: rgba(107,69,112,0.06); }
+  .info-row .label {
+    font-size: 13px; font-weight: 700; min-width: 80px;
+    color: #FF6B8A;
+  }
+  .info-row .value { font-size: 13px; flex: 1; }
+  .info-row.on-dark .value { color: rgba(255,240,245,0.6); }
+  .info-row.on-light .value { color: #7A5580; }
+
+  .step {
+    display: flex; gap: 14px; margin-bottom: 14px;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF6B8A, #E8456B);
+    color: #FFF0F0;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-text { font-size: 14px; line-height: 1.7; }
+  .step-text.on-dark { color: rgba(255,240,245,0.72); }
+  .step-text.on-dark strong { color: #FFF0F0; }
+  .step-text.on-light { color: #7A5580; }
+  .step-text.on-light strong { color: #6B4570; }
+
+  .cta-box {
+    border: 1px solid rgba(255,107,138,0.3); border-radius: 12px;
+    padding: 16px 20px; text-align: center; margin-top: 12px;
+  }
+  .cta-box .cta-label {
+    font-size: 11px; color: rgba(184,169,232,0.5);
+    margin-bottom: 6px; letter-spacing: 2px;
+  }
+  .cta-box .cta-url {
+    font-size: 14px; color: #FF6B8A; font-weight: 600;
+    word-break: break-all;
+  }
+
+  .quote-card {
+    border-left: 3px solid #FF6B8A;
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 10px;
+  }
+  .quote-card.on-dark { background: rgba(184,169,232,0.06); }
+  .quote-card.on-light { background: rgba(255,107,138,0.05); }
+  .quote-card .quote-text {
+    font-size: 15px; font-style: italic; line-height: 1.8;
+  }
+  .quote-card.on-dark .quote-text { color: rgba(255,240,245,0.6); }
+  .quote-card.on-light .quote-text { color: #7A5580; }
+
+  .spacer { flex: 1; }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px; display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+  }
+  .toolbar .btn {
+    background: #3A1F40; color: #FFF0F0; border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 600; cursor: pointer;
+  }
+  .toolbar .btn.accent { background: #FF6B8A; }
+  .toolbar .progress {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    min-width: 100px; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn accent" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn" onclick="downloadOne()">下载当前</button>
+  <span class="progress" id="progress"></span>
+</div>
+
+<!-- ========== 第 1 张：封面 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <i class="deco" style="top:30px;right:40px;font-size:22px;color:rgba(255,107,138,0.15);">✦</i>
+  <i class="deco" style="bottom:40px;left:40px;font-size:16px;color:rgba(184,169,232,0.2);">♡</i>
+  <i class="deco" style="top:80px;left:55px;font-size:13px;color:rgba(255,184,77,0.2);">★</i>
+  <i class="deco" style="bottom:70px;right:55px;font-size:18px;color:rgba(184,169,232,0.15);">✿</i>
+  <i class="deco" style="top:140px;right:90px;font-size:11px;color:rgba(255,107,138,0.12);">✧</i>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(61,32,64,0.2)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content cover-content">
+    <div style="font-size:12px;font-weight:800;letter-spacing:6px;color:#FF6B8A;margin-bottom:14px;opacity:0.7;">SHE'S RIGHT</div>
+    <div style="font-size:56px;font-weight:900;line-height:1.2;background:linear-gradient(135deg,#FF6B8A 0%,#E8456B 40%,#B8A9E8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px;letter-spacing:3px;">我用AI做了<br>一款女性主义<br>游戏</div>
+    <div style="width:48px;height:3px;background:#FF6B8A;border-radius:2px;margin:0 auto 20px;"></div>
+    <div style="font-size:16px;color:#A088A8;font-weight:500;line-height:1.9;letter-spacing:1px;">
+      12句你一定听过的话<br>
+      12关从5岁到60岁的人生<br>
+      <span style="color:#E8456B;font-weight:700;">一刀一刀把它们拆开看</span>
+    </div>
+  </div>
+  <div class="page-num dark">1/9</div>
+</div>
+
+<!-- ========== 第 2 张：先看结果 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <i class="deco" style="top:25px;right:35px;font-size:18px;color:rgba(255,107,138,0.12);">✦</i>
+  <i class="deco" style="bottom:35px;left:35px;font-size:12px;color:rgba(184,169,232,0.15);">✧</i>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,220,230,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title on-dark">这个游戏叫「姐说得对」</div>
+    <div class="slide-subtitle on-dark">shes-right.memect.cn</div>
+    <div class="accent-bar"></div>
+    <div class="text-block on-dark" style="margin-bottom:16px;">
+      我叫 Caroline，做了这款游戏<br>
+      因为每次聊到女性主义<br>
+      概念太多，不知道从哪开口<br><br>
+      但那些让人<span class="pink">别扭了二十年的话</span><br>
+      <strong>我们每个人都听过</strong>
+    </div>
+    <div style="background:linear-gradient(135deg,rgba(255,107,138,0.1),rgba(184,169,232,0.1));border-radius:12px;padding:20px;margin-bottom:14px;">
+      <div style="display:flex;align-items:baseline;gap:14px;justify-content:center;margin-bottom:12px;">
+        <div style="font-size:56px;font-weight:900;color:#FF6B8A;">12</div>
+        <div style="font-size:20px;font-weight:700;color:#FFF0F0;">关人生线</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:20px;">
+        <div style="text-align:center;">
+          <div style="font-size:11px;color:rgba(184,169,232,0.5);">起点</div>
+          <div style="font-size:16px;color:#FFF0F0;font-weight:700;">5岁</div>
+        </div>
+        <div style="color:rgba(184,169,232,0.4);font-size:20px;align-self:center;">→</div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;color:rgba(184,169,232,0.5);">终点</div>
+          <div style="font-size:16px;color:#FFF0F0;font-weight:700;">60岁</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-row on-dark"><div class="label">玩法</div><div class="value">逻辑拆解 + 理论配对</div></div>
+    <div class="info-row on-dark"><div class="label">理论</div><div class="value">波伏娃 × 费代里奇</div></div>
+    <div class="info-row on-dark"><div class="label">核心</div><div class="value">有理 · 有趣 · 有力量</div></div>
+  </div>
+  <div class="page-num light">2/9</div>
+</div>
+
+<!-- ========== 第 3 张：那些话 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <i class="deco" style="top:28px;right:38px;font-size:16px;color:rgba(184,169,232,0.2);">♡</i>
+  <i class="deco" style="bottom:45px;left:40px;font-size:13px;color:rgba(255,107,138,0.12);">✦</i>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(61,32,64,0.2)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title on-light">这些话你一定听过</div>
+    <div class="slide-subtitle on-light">每一句都让人说不清哪里不对</div>
+    <div class="accent-bar"></div>
+    <div class="quote-card on-light" style="margin-bottom:10px;">
+      <div class="quote-text">"女孩子要懂事。"<span style="font-size:11px;color:rgba(232,69,107,0.5);margin-left:8px;">5岁 · 亲戚</span></div>
+    </div>
+    <div class="quote-card on-light" style="margin-bottom:10px;">
+      <div class="quote-text">"这种事别让别人知道。"<span style="font-size:11px;color:rgba(232,69,107,0.5);margin-left:8px;">12岁 · 同学</span></div>
+    </div>
+    <div class="quote-card on-light" style="margin-bottom:10px;">
+      <div class="quote-text">"你打算什么时候生孩子？"<span style="font-size:11px;color:rgba(232,69,107,0.5);margin-left:8px;">25岁 · 面试官</span></div>
+    </div>
+    <div class="quote-card on-light" style="margin-bottom:10px;">
+      <div class="quote-text">"妈妈还是要多上点心。"<span style="font-size:11px;color:rgba(232,69,107,0.5);margin-left:8px;">45岁 · 班主任</span></div>
+    </div>
+    <div class="quote-card on-light">
+      <div class="quote-text">"妈您就别操心了。"<span style="font-size:11px;color:rgba(232,69,107,0.5);margin-left:8px;">60岁 · 晚辈</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div style="text-align:center;padding:14px;background:rgba(107,69,112,0.06);border-radius:10px;">
+      <span style="font-size:13px;color:#A088A8;">你知道它不对，但开口就被堵回来<br>"你太敏感了""想太多了"</span>
+    </div>
+  </div>
+  <div class="page-num dark">3/9</div>
+</div>
+
+<!-- ========== 第 4 张：图尔敏五问 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <i class="deco" style="top:30px;right:40px;font-size:14px;color:rgba(255,184,77,0.12);">★</i>
+  <i class="deco" style="bottom:40px;left:40px;font-size:18px;color:rgba(184,169,232,0.12);">✿</i>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,220,230,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title on-dark">一套拆解的手术刀</div>
+    <div class="slide-subtitle on-dark">图尔敏论证模型 · 五刀下去结构一清二楚</div>
+    <div class="accent-bar"></div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text on-dark"><strong>表面建议</strong><br>这句话在要你做什么？</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text on-dark"><strong>明面理由</strong><br>它给了什么理由？</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text on-dark"><strong>隐含规则</strong><br>它默认了什么才能成立？</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text on-dark"><strong>责任转移</strong><br>它把责任推给了谁？</div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-text on-dark"><strong>被遮蔽的事实</strong><br>它不让你看到什么？</div>
+    </div>
+    <div class="spacer"></div>
+    <div style="text-align:center;background:rgba(184,169,232,0.1);border-radius:10px;padding:14px;">
+      <span style="font-size:13px;color:#B8A9E8;">不用先懂理论，五刀拆完你就看清了</span>
+    </div>
+  </div>
+  <div class="page-num light">4/9</div>
+</div>
+
+<!-- ========== 第 5 张：拆一个看看 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <i class="deco" style="top:25px;right:35px;font-size:20px;color:rgba(255,107,138,0.12);">✦</i>
+  <i class="deco" style="bottom:35px;right:50px;font-size:14px;color:rgba(184,169,232,0.18);">✧</i>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(61,32,64,0.2)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:50px;">
+    <div class="slide-title on-light">拆一个给你看</div>
+    <div class="slide-subtitle on-light">第7关 · 25岁 · 求职面试</div>
+    <div class="accent-bar"></div>
+    <div style="text-align:center;padding:16px;background:rgba(232,69,107,0.08);border:1px solid rgba(232,69,107,0.15);border-radius:12px;margin-bottom:16px;">
+      <div style="font-size:18px;color:#E8456B;font-weight:700;line-height:1.6;">"你打算什么时候生孩子？"</div>
+      <div style="font-size:11px;color:#A088A8;margin-top:6px;">—— 面试官</div>
+    </div>
+    <div class="info-row on-light" style="margin-bottom:6px;">
+      <div class="label" style="min-width:90px;">表面建议</div>
+      <div class="value">评估你的"稳定性"</div>
+    </div>
+    <div class="info-row on-light" style="margin-bottom:6px;">
+      <div class="label" style="min-width:90px;">明面理由</div>
+      <div class="value">生育会影响工作连续性</div>
+    </div>
+    <div class="info-row on-light" style="margin-bottom:6px;">
+      <div class="label" style="min-width:90px;">隐含规则</div>
+      <div class="value">职业价值由生育计划决定</div>
+    </div>
+    <div class="info-row on-light" style="margin-bottom:6px;">
+      <div class="label" style="min-width:90px;">责任转移</div>
+      <div class="value">社会成本变成她的"风险"</div>
+    </div>
+    <div class="info-row on-light" style="margin-bottom:6px;">
+      <div class="label" style="min-width:90px;">被遮蔽的</div>
+      <div class="value">男性从不被问这个问题</div>
+    </div>
+    <div class="spacer"></div>
+    <div style="text-align:center;font-size:13px;color:#A088A8;">
+      五刀下去，这句话的结构一清二楚
+    </div>
+  </div>
+  <div class="page-num dark">5/9</div>
+</div>
+
+<!-- ========== 第 6 张：12关人生线 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <i class="deco" style="top:28px;right:36px;font-size:16px;color:rgba(255,184,77,0.1);">★</i>
+  <i class="deco" style="bottom:38px;left:36px;font-size:14px;color:rgba(255,107,138,0.1);">♡</i>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,220,230,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:52px;">
+    <div class="slide-title on-dark">12关，一条完整的人生</div>
+    <div class="slide-subtitle on-dark">从童年的角色分配到老年的话语权消失</div>
+    <div class="accent-bar"></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px;">
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">5岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"女孩子要懂事" · <span style="color:#B8A9E8;">童年角色建构</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">8岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"女孩子学这个干嘛" · <span style="color:#B8A9E8;">兴趣分轨</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">12岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"这种事别让别人知道" · <span style="color:#B8A9E8;">身体异化</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">15岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"你只是暂时的" · <span style="color:#B8A9E8;">智识否定</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">17岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"被拍了别怪别人" · <span style="color:#B8A9E8;">身体政治化</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">22岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"你应该感恩" · <span style="color:#B8A9E8;">"他者"与依附</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">25岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"什么时候生孩子？" · <span style="color:#B8A9E8;">生育资本化</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">28岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"再拖就没人要了" · <span style="color:#B8A9E8;">婚姻经济逻辑</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">32岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"孩子当然跟爸爸姓" · <span style="color:#B8A9E8;">父权法律结构</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">38岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"真正的决定不在会议室" · <span style="color:#B8A9E8;">行会排斥</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">45岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"妈妈还是多上点心" · <span style="color:#B8A9E8;">密集母职</span></div>
+      <div style="color:#FF6B8A;font-weight:700;text-align:right;">60岁</div>
+      <div style="color:rgba(255,240,245,0.6);">"妈您就别操心了" · <span style="color:#B8A9E8;">老年悖论自由</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div style="text-align:center;background:rgba(184,169,232,0.1);border-radius:10px;padding:12px;">
+      <span style="font-size:12px;color:#B8A9E8;">每一句背后都站着一套完整的逻辑拆解<br>和一个有出处的女性主义理论</span>
+    </div>
+  </div>
+  <div class="page-num light">6/9</div>
+</div>
+
+<!-- ========== 第 7 张：最重要的转向 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <i class="deco" style="top:26px;right:38px;font-size:18px;color:rgba(184,169,232,0.18);">✿</i>
+  <i class="deco" style="bottom:40px;left:38px;font-size:12px;color:rgba(255,107,138,0.12);">✦</i>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(61,32,64,0.2)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="padding-top:56px;">
+    <div class="slide-title on-light">做到一半，我把方向推翻了</div>
+    <div class="slide-subtitle on-light">这是整个项目最重要的一次改动</div>
+    <div class="accent-bar"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+      <div style="background:rgba(107,69,112,0.06);border-radius:12px;padding:18px;">
+        <div style="font-size:11px;color:#A088A8;letter-spacing:2px;margin-bottom:10px;">旧版</div>
+        <div style="font-size:14px;color:#A088A8;line-height:1.8;">
+          "你是她的守护者"<br>
+          帮她拦截有毒的话<br>
+          <span style="font-size:12px;color:rgba(160,136,168,0.5);">按钮：继续守护</span>
+        </div>
+      </div>
+      <div style="background:rgba(232,69,107,0.08);border:1px solid rgba(232,69,107,0.15);border-radius:12px;padding:18px;">
+        <div style="font-size:11px;color:#E8456B;letter-spacing:2px;margin-bottom:10px;">新版</div>
+        <div style="font-size:14px;color:#6B4570;line-height:1.8;">
+          <strong>"听她说"</strong><br>
+          她自己命名，自己判断<br>
+          <span style="font-size:12px;color:#E8456B;">按钮：姐说的对</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-block on-light" style="margin-bottom:16px;">
+      "守护"暗示她需要被保护<br>
+      而这恰恰是那12句话的底层逻辑：<br>
+      <span class="pink">你不行，让我来</span><br><br>
+      一个反规训的作品<br>
+      不能悄悄复制规训
+    </div>
+    <div style="text-align:center;background:rgba(107,69,112,0.06);border-radius:10px;padding:14px;">
+      <span style="font-size:13px;color:#A088A8;">12关全部从第三人称改写为<strong style="color:#E8456B;">第一人称</strong><br>她从"被分析的对象"变成了"讲故事的人"</span>
+    </div>
+  </div>
+  <div class="page-num dark">7/9</div>
+</div>
+
+<!-- ========== 第 8 张：有理有趣有力量 ========== -->
+<div class="slide">
+  <div class="bg-dark"></div>
+  <i class="deco" style="top:28px;right:36px;font-size:20px;color:rgba(255,107,138,0.1);">✦</i>
+  <i class="deco" style="bottom:40px;left:40px;font-size:15px;color:rgba(255,184,77,0.1);">★</i>
+  <i class="deco" style="top:100px;left:50px;font-size:12px;color:rgba(184,169,232,0.12);">♡</i>
+  <div class="brand-tag light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,220,230,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="justify-content:center;align-items:center;text-align:center;padding:50px 40px;">
+    <div style="font-size:13px;color:#B8A9E8;letter-spacing:3px;margin-bottom:36px;">我一直想找到一种进入方式</div>
+    <div style="display:flex;gap:20px;justify-content:center;margin-bottom:36px;">
+      <div style="background:linear-gradient(135deg,rgba(255,107,138,0.12),rgba(184,169,232,0.12));border-radius:14px;padding:20px 18px;text-align:center;width:130px;">
+        <div style="font-size:32px;margin-bottom:8px;">📐</div>
+        <div style="font-size:18px;color:#FF6B8A;font-weight:800;margin-bottom:4px;">有理</div>
+        <div style="font-size:11px;color:rgba(255,240,245,0.5);line-height:1.6;">每一步拆解<br>都有逻辑框架</div>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(255,107,138,0.12),rgba(184,169,232,0.12));border-radius:14px;padding:20px 18px;text-align:center;width:130px;">
+        <div style="font-size:32px;margin-bottom:8px;">🎮</div>
+        <div style="font-size:18px;color:#FF6B8A;font-weight:800;margin-bottom:4px;">有趣</div>
+        <div style="font-size:11px;color:rgba(255,240,245,0.5);line-height:1.6;">它是个游戏<br>边玩边学</div>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(255,107,138,0.12),rgba(184,169,232,0.12));border-radius:14px;padding:20px 18px;text-align:center;width:130px;">
+        <div style="font-size:32px;margin-bottom:8px;">💪</div>
+        <div style="font-size:18px;color:#FF6B8A;font-weight:800;margin-bottom:4px;">有力量</div>
+        <div style="font-size:11px;color:rgba(255,240,245,0.5);line-height:1.6;">拆完12关<br>你就清醒了</div>
+      </div>
+    </div>
+    <div style="max-width:400px;margin:0 auto;">
+      <div style="font-size:16px;color:#FFF0F0;line-height:2;font-weight:500;">
+        那些让我别扭了二十年的话<br>
+        <span style="color:#FF6B8A;font-weight:700;">我太敏感吗？</span><br>
+        拆完才知道，它们本来就有问题
+      </div>
+    </div>
+    <div style="margin-top:30px;padding:16px;background:rgba(184,169,232,0.1);border-radius:10px;">
+      <div style="font-size:13px;color:#B8A9E8;line-height:1.8;">
+        女性主义的入口<br>
+        就在我们从小到大听过的那些话里
+      </div>
+    </div>
+  </div>
+  <div class="page-num light">8/9</div>
+</div>
+
+<!-- ========== 第 9 张：行动召唤 ========== -->
+<div class="slide">
+  <div class="bg-light"></div>
+  <i class="deco" style="top:25px;right:35px;font-size:22px;color:rgba(255,107,138,0.12);">✦</i>
+  <i class="deco" style="bottom:35px;left:40px;font-size:16px;color:rgba(184,169,232,0.18);">♡</i>
+  <i class="deco" style="top:90px;left:50px;font-size:13px;color:rgba(255,184,77,0.15);">★</i>
+  <i class="deco" style="bottom:70px;right:50px;font-size:18px;color:rgba(184,169,232,0.12);">✿</i>
+  <div class="brand-tag dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(61,32,64,0.2)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#FF6B8A"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#FF6B8A"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="content" style="justify-content:center;align-items:center;text-align:center;padding:60px 44px;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:6px;color:#FF6B8A;margin-bottom:12px;opacity:0.7;">SHE'S RIGHT</div>
+    <div style="font-size:42px;font-weight:900;background:linear-gradient(135deg,#FF6B8A 0%,#E8456B 40%,#B8A9E8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;">她说的对</div>
+    <div style="width:36px;height:3px;background:#FF6B8A;border-radius:2px;margin:0 auto 32px;"></div>
+
+    <div style="font-size:16px;color:#7A5580;line-height:2.2;margin-bottom:36px;">
+      从5岁到60岁<br>
+      那些让你别扭了二十年的话<br>
+      拆开看，它们本来就有问题
+    </div>
+
+    <div style="border:1px solid rgba(232,69,107,0.2);border-radius:14px;padding:22px 28px;text-align:center;margin-bottom:28px;background:rgba(107,69,112,0.04);">
+      <div style="font-size:12px;color:#A088A8;margin-bottom:8px;letter-spacing:2px;">游戏地址 · 打开即玩</div>
+      <div style="font-size:18px;color:#E8456B;font-weight:700;letter-spacing:1px;">shes-right.memect.cn</div>
+    </div>
+
+    <div style="font-size:14px;color:#A088A8;line-height:1.8;">
+      有理 · 有趣 · 有力量<br>
+      我们本来就可以 ✨
+    </div>
+  </div>
+  <div class="page-num dark">9/9</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+
+<script>
+const SCALE = 2;
+
+async function renderSlide(slide) {
+  return html2canvas(slide, {
+    scale: SCALE,
+    useCORS: true,
+    backgroundColor: null,
+    width: 540,
+    height: 720,
+    logging: false,
+  });
+}
+
+function canvasToBlob(canvas) {
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
+
+async function downloadOne() {
+  const slides = document.querySelectorAll('.slide');
+  const viewportCenter = window.innerHeight / 2;
+  let closest = 0, minDist = Infinity;
+  slides.forEach((s, i) => {
+    const rect = s.getBoundingClientRect();
+    const center = rect.top + rect.height / 2;
+    const dist = Math.abs(center - viewportCenter);
+    if (dist < minDist) { minDist = dist; closest = i; }
+  });
+
+  const progress = document.getElementById('progress');
+  progress.textContent = '渲染中...';
+  try {
+    const canvas = await renderSlide(slides[closest]);
+    const blob = await canvasToBlob(canvas);
+    saveAs(blob, `姐说得对-${String(closest+1).padStart(2,'0')}.png`);
+    progress.textContent = `第 ${closest+1} 张已下载`;
+  } catch(e) {
+    progress.textContent = '下载失败';
+  }
+}
+
+async function downloadAll() {
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const zip = new JSZip();
+  const total = slides.length;
+
+  for (let i = 0; i < total; i++) {
+    progress.textContent = `渲染第 ${i+1}/${total} 张...`;
+    try {
+      const canvas = await renderSlide(slides[i]);
+      const blob = await canvasToBlob(canvas);
+      zip.file(`姐说得对-${String(i+1).padStart(2,'0')}.png`, blob);
+    } catch(e) {
+      progress.textContent = `第 ${i+1} 张渲染失败，跳过`;
+      await new Promise(r => setTimeout(r, 500));
+    }
+  }
+
+  progress.textContent = '打包 ZIP 中...';
+  const zipBlob = await zip.generateAsync({ type: 'blob' });
+  saveAs(zipBlob, '姐说得对-小红书全部.zip');
+  progress.textContent = `${total} 张图片已打包下载`;
+}
+</script>
+
+</body>
+</html>

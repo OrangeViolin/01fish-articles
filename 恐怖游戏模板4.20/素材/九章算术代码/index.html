@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="black" data-runtime-locale="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>九章蚀算 · Jiuzhang Corroded Arithmetic</title>
+  <link rel="icon" href="data:,">
+  <!-- 固定基础依赖：legacy runtime 项目默认沿用这套 DaisyUI / Tailwind / App Insight / Runtime SDK 入口。 -->
+  <link href="https://registry.npmmirror.com/daisyui/5.5.19/files/daisyui.css" rel="stylesheet" />
+  <link href="https://registry.npmmirror.com/daisyui/5.5.19/files/themes.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <script src="https://registry.npmmirror.com/@tailwindcss/browser/4.2.2/files/dist/index.global.js"></script>
+  <script src="https://insightapp.memect.cn/api/sdk/public/js/app-insight.js"></script>
+  <script src="https://pdf2skills-beta.pdf2app.cn/pdf2app-embed.js" type="module"></script>
+  <script>
+    // Initialize App Insight early — per _analytics_sdk.md
+    if (window.AppInsight) {
+      try {
+        AppInsight.init({ autoTrackPageView: true });
+        AppInsight.enableErrorTracking();
+      } catch (e) {
+        console.warn('AppInsight init failed', e);
+      }
+    } else {
+      // fallback: wait for script
+      window.addEventListener('load', function () {
+        if (window.AppInsight) {
+          try {
+            AppInsight.init({ autoTrackPageView: true });
+            AppInsight.enableErrorTracking();
+          } catch (e) { console.warn('AppInsight init failed', e); }
+        }
+      });
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/runtime_share.js"></script>
+  <script src="js/runtime_api_client.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

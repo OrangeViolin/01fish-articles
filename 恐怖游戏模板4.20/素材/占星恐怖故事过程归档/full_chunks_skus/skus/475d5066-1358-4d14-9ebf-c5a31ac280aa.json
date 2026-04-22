@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "uuid": "475d5066-1358-4d14-9ebf-c5a31ac280aa",
+    "name": "天王星落入第八宫的征象",
+    "source_ref": {
+      "chunk_id": "chunk_0155",
+      "book_index": 0,
+      "snippet": "Unexpected changes of fortune are suggested with this placement."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "本命盘",
+      "个人星图"
+    ],
+    "prerequisites": [
+      "天王星位于第八宫"
+    ],
+    "constraints": [
+      "部分征象（如突然死亡）需结合其他星盘因素确认"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (天王星位于第八宫) THEN 应用以下解读逻辑"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **运势突变**：预示着运势的意外变化。\n2. **与木星的关联**：如果天王星与木星相连，可能预示幸运的赢利（例如在彩票中），但也可能预示意外损失，例如股市突然崩盘。\n3. **变革代理人**：天王星在第八宫的体验未必是被动的；许多人通过成为某种剧烈变化的代理人，在他人的生活中“埋下炸弹”。\n4. **死亡征兆**：可能预示个体自身的突然死亡，但前提是其他星盘因素也证实了这一点。\n5. **死亡探索**：个体迫切需要发现他们所认为的死亡真相，导致对神秘学和心理学主题的兴趣。\n6. **性态度**：对性实践持开放态度是常态。例如，不害怕与变性人交朋友。\n7. **性别实验**：较少见的情况是，个体自己可能过着变性生活或倾向于在性方面进行实验。\n8. **性遭遇**：这种配置经常预示突然的、变革性的性遭遇。",
+    "variables": [
+      {
+        "name": "天王星位置",
+        "type": "astrological_placement",
+        "description": "位于第八宫"
+      },
+      {
+        "name": "木星关联",
+        "type": "aspect",
+        "description": "是否与木星形成相位"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "识别个体在财务突变、死亡观念、性开放度及变革者角色方面的潜在特征"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "现代占星",
+      "宫位解读",
+      "天王星"
+    ],
+    "importance": "high",
+    "planet": "Uranus",
+    "house": "8th"
+  },
+  "schema_explanation": "添加了planet和house字段以便于占星系统的结构化查询"
+}

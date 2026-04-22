@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>记忆手帐 Memo Journal - 头图</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #2a2a2a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 80px;
+    font-family: -apple-system, 'PingFang SC', 'Noto Serif SC', sans-serif;
+  }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(0,0,0,0.85); padding: 12px 24px;
+    display: flex; gap: 12px; justify-content: center;
+  }
+  .toolbar button {
+    padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer;
+    font-size: 14px; font-weight: 600;
+  }
+  .toolbar button.primary { background: #8B6F5C; color: #FFF8F0; }
+  .toolbar button.secondary { background: #555; color: #eee; }
+
+  /* === 主头图 900x383 === */
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  }
+
+  /* 暖奶油底 + 微妙纹理 */
+  .bg-warm {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #FFF8F0 0%, #F5EDE0 40%, #FFF3E8 70%, #FFF8F0 100%);
+  }
+
+  /* 手帐网格纹理 */
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(139,111,92,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,111,92,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* 顶部胶带装饰 */
+  .tape-top {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 28px;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(139,111,92,0.25),
+      rgba(139,111,92,0.25) 4px,
+      rgba(139,111,92,0.12) 4px,
+      rgba(139,111,92,0.12) 8px
+    );
+    border-radius: 0 0 4px 4px;
+    z-index: 5;
+  }
+
+  /* 左侧薄荷绿装饰条 */
+  .mint-bar-left {
+    position: absolute; left: 0; top: 40px; bottom: 40px;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, #A8C5B8 30%, #A8C5B8 70%, transparent);
+    z-index: 3;
+  }
+
+  /* 右侧薄荷绿装饰条 */
+  .mint-bar-right {
+    position: absolute; right: 0; top: 40px; bottom: 40px;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, #A8C5B8 30%, #A8C5B8 70%, transparent);
+    z-index: 3;
+  }
+
+  /* 散点装饰 */
+  .deco {
+    position: absolute; z-index: 3;
+    font-size: 16px; opacity: 0.18;
+    color: #8B6F5C;
+  }
+
+  /* 内容层 */
+  .content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 4; padding: 30px 60px;
+  }
+
+  /* 品牌角标 */
+  .brand {
+    position: absolute; top: 18px; left: 24px;
+    display: flex; align-items: center; gap: 8px;
+    z-index: 5;
+  }
+  .brand svg { width: 26px; height: 26px; }
+  .brand-text {
+    font-size: 13px; font-weight: 700;
+    color: rgba(139,111,92,0.45);
+    letter-spacing: 1px;
+  }
+
+  /* 小机器人图标区域 */
+  .robot-icon {
+    width: 52px; height: 52px;
+    background: #D4A574;
+    border-radius: 8px;
+    position: relative;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(139,111,92,0.2);
+  }
+  .robot-icon::before {
+    content: '';
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 8px;
+    background: #D4A574;
+    border-radius: 4px 4px 0 0;
+  }
+  /* 眼睛 */
+  .robot-eye {
+    position: absolute; top: 16px;
+    width: 10px; height: 8px;
+    border-bottom: 3px solid #FFF8F0;
+    border-radius: 0 0 50% 50%;
+  }
+  .robot-eye.left { left: 12px; }
+  .robot-eye.right { right: 12px; }
+  /* 耳朵 */
+  .robot-ear {
+    position: absolute; top: 14px;
+    width: 8px; height: 12px;
+    background: #D4A574;
+    border-radius: 3px;
+  }
+  .robot-ear.left { left: -10px; }
+  .robot-ear.right { right: -10px; }
+  /* 腿 */
+  .robot-legs {
+    position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4px;
+  }
+  .robot-leg {
+    width: 3px; height: 8px;
+    background: #D4A574;
+    border-radius: 0 0 2px 2px;
+  }
+
+  /* 主标题 */
+  .main-title {
+    font-size: 42px; font-weight: 900;
+    color: #4A3728;
+    text-align: center;
+    line-height: 1.35;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  /* 副标题 */
+  .sub-title {
+    font-size: 17px; font-weight: 400;
+    color: rgba(74,55,40,0.55);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* 关键词标签 */
+  .tags {
+    display: flex; gap: 10px;
+    margin-top: 18px;
+  }
+  .tag {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .tag-brown {
+    background: rgba(139,111,92,0.12);
+    color: #8B6F5C;
+    border: 1.5px solid rgba(139,111,92,0.2);
+  }
+  .tag-mint {
+    background: rgba(168,197,184,0.2);
+    color: #6B9B8A;
+    border: 1.5px solid rgba(168,197,184,0.35);
+  }
+  .tag-pink {
+    background: rgba(196,107,107,0.1);
+    color: #B07070;
+    border: 1.5px solid rgba(196,107,107,0.2);
+  }
+
+  /* 底部小字 */
+  .bottom-note {
+    position: absolute; bottom: 16px; right: 24px;
+    font-size: 11px; color: rgba(139,111,92,0.3);
+    letter-spacing: 1px;
+    z-index: 5;
+  }
+
+  /* 星星装饰 */
+  .sparkle {
+    position: absolute; z-index: 3;
+    color: #D4A574; opacity: 0.3;
+  }
+
+  .cover-label {
+    font-size: 14px; color: #999; margin-bottom: 12px;
+    text-align: center;
+  }
+  .spacer { height: 40px; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="primary" onclick="downloadCover('main')">下载主头图 (900×383)</button>
+  <button class="secondary" onclick="downloadCover('secondary')">下载次图 (200×200)</button>
+</div>
+
+<div class="cover-label">公众号主头图 · 900 × 383</div>
+
+<div class="cover" id="cover-main">
+  <!-- 暖底 -->
+  <div class="bg-warm"></div>
+  <div class="bg-grid"></div>
+
+  <!-- 装饰 -->
+  <div class="tape-top"></div>
+  <div class="mint-bar-left"></div>
+  <div class="mint-bar-right"></div>
+
+  <!-- 散点装饰 -->
+  <div class="deco" style="top:30px;right:80px;font-size:20px;">✦</div>
+  <div class="deco" style="top:70px;right:140px;font-size:12px;">✧</div>
+  <div class="deco" style="bottom:50px;left:60px;font-size:14px;">✦</div>
+  <div class="deco" style="bottom:80px;left:120px;font-size:10px;">✧</div>
+  <div class="deco" style="top:50px;left:80px;font-size:18px;">♡</div>
+  <div class="deco" style="bottom:40px;right:60px;font-size:14px;">♡</div>
+  <div class="deco" style="top:120px;right:50px;font-size:11px;">✿</div>
+  <div class="deco" style="bottom:100px;left:50px;font-size:13px;">★</div>
+
+  <!-- 星星闪烁 -->
+  <div class="sparkle" style="top:25px;left:200px;font-size:8px;">✦</div>
+  <div class="sparkle" style="top:90px;left:160px;font-size:6px;">✧</div>
+  <div class="sparkle" style="bottom:60px;right:180px;font-size:7px;">✦</div>
+
+  <!-- 品牌角标 -->
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(139,111,92,0.4)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(139,111,92,0.25)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#B07070"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#B07070"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#4A3728"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(139,111,92,0.4)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(139,111,92,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(139,111,92,0.4)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span class="brand-text">01fish</span>
+  </div>
+
+  <!-- 内容 -->
+  <div class="content">
+    <!-- 小机器人 -->
+    <div class="robot-icon">
+      <div class="robot-ear left"></div>
+      <div class="robot-ear right"></div>
+      <div class="robot-eye left"></div>
+      <div class="robot-eye right"></div>
+      <div class="robot-legs">
+        <div class="robot-leg"></div>
+        <div class="robot-leg"></div>
+        <div class="robot-leg"></div>
+        <div class="robot-leg"></div>
+      </div>
+    </div>
+
+    <!-- 主标题 -->
+    <div class="main-title">记忆手帐 Memo Journal</div>
+
+    <!-- 副标题 -->
+    <div class="sub-title">CC 住在你的手帐里，帮你整理碎碎念、养成任何习惯</div>
+
+    <!-- 标签 -->
+    <div class="tags">
+      <span class="tag tag-brown">📝 便签手帐</span>
+      <span class="tag tag-mint">🎲 任务盲盒</span>
+      <span class="tag tag-pink">🃏 习惯卡池</span>
+      <span class="tag tag-brown">🧠 AI 图谱</span>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="bottom-note">vibe coding · open source · powered by Claude Code</div>
+</div>
+
+<div class="spacer"></div>
+
+<!-- 下载脚本 -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SCALE = 2;
+
+async function downloadCover(type) {
+  const el = document.getElementById('cover-main');
+  const canvas = await html2canvas(el, {
+    scale: SCALE,
+    useCORS: true,
+    backgroundColor: null,
+    logging: false
+  });
+
+  if (type === 'main') {
+    canvas.toBlob(blob => saveAs(blob, 'memo-journal-头图-900x383.png'), 'image/png');
+  } else {
+    // 从中心裁 200x200（实际 400x400 因为 2x）
+    const size = 200 * SCALE;
+    const crop = document.createElement('canvas');
+    crop.width = size;
+    crop.height = size;
+    const ctx = crop.getContext('2d');
+    const sx = (canvas.width - size) / 2;
+    const sy = (canvas.height - size) / 2;
+    ctx.drawImage(canvas, sx, sy, size, size, 0, 0, size, size);
+    crop.toBlob(blob => saveAs(blob, 'memo-journal-次图-200x200.png'), 'image/png');
+  }
+}
+</script>
+
+</body>
+</html>

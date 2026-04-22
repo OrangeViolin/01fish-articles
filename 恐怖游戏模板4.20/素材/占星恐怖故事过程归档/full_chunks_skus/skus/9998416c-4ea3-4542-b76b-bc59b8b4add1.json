@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "uuid": "9998416c-4ea3-4542-b76b-bc59b8b4add1",
+    "name": "上升点复合体构成规则",
+    "source_ref": {
+      "chunk_id": "chunk_0102",
+      "book_index": 0,
+      "snippet": "Any time the word 'Ascendant' is used it can be taken to mean the whole complex."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "上升点",
+      "第一宫",
+      "星盘解读"
+    ],
+    "prerequisites": [
+      "准确的出生时间",
+      "完整的星盘数据"
+    ],
+    "constraints": [
+      "出生时间不准确时，上升点度数可能偏差，影响轴点相位判断"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 解读上升点或第一宫 THEN 必须考虑整个复合体的所有组成部分"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "上升点复合体由以下四个核心部分组成，解读时需综合考量：\n\n1. **与上升点合相的行星**：\n   - 任何与上升点合相的行星都是复合体的核心组成部分\n   - 落入第一宫内的行星也属于复合体，但影响力较弱\n\n2. **上升点所在的星座**：\n   - 上升星座通常提供一个总体性的陈述\n   - 描述个体走向世界的基本方式和态度\n\n3. **上升点守护星**：\n   - 守护星所在的星座和宫位\n   - 守护星所形成的相位\n   - 守护星的作用是「限定和具体化」上升星座的陈述\n   - 示例：巨蟹座上升暗示想要照顾和保护某人/某事物；若月亮（巨蟹座守护星）落在第十宫，则保护欲会在职业角色中强烈显现\n\n4. **上升轴的相位**：\n   - 特别当出生时间准确且相位紧密时尤为重要\n   - 需要评估相位的性质和影响程度",
+    "variables": [
+      {
+        "name": "上升星座",
+        "type": "Zodiac_Sign",
+        "description": "上升点所在的黄道星座"
+      },
+      {
+        "name": "上升守护星",
+        "type": "Planet",
+        "description": "上升星座的守护行星"
+      },
+      {
+        "name": "合相行星",
+        "type": "Planet_List",
+        "description": "与上升点合相或落入第一宫的行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "综合四要素得出上升点复合体的完整解读，揭示个体如何走向世界、外在形象及人生旅程的起点"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "上升点",
+      "第一宫",
+      "星盘解读"
+    ],
+    "importance": "high",
+    "interpretation_principle": "上升星座做总体陈述，守护星进行具体化限定"
+  },
+  "schema_explanation": "添加interpretation_principle字段以强调上升星座与守护星之间的解读逻辑关系"
+}

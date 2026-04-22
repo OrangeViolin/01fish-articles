@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 80px; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17,17,17,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px; display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+  }
+  .toolbar .btn {
+    background: #1A3328; color: #F2EDE3; border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 600; cursor: pointer;
+  }
+  .toolbar .btn.accent { background: #C44536; }
+  .toolbar .progress {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    min-width: 100px; text-align: center;
+  }
+
+  .cover {
+    width: 900px; height: 383px;
+    position: relative; overflow: hidden;
+    border-radius: 8px; margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  .bg-screenshot {
+    position: absolute; inset: 0;
+    background: url('/Users/mac/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_v6bc6bexen0j22_d9f4/temp/RWTemp/2026-03/9e20f478899dc29eb19741386f9343c8/80c4f6744f7e7063312e220628444a5a.jpg') center/cover;
+    opacity: 0.45;
+  }
+  .bg-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,51,40,0.82), rgba(15,31,24,0.92));
+  }
+
+  .brand-tag {
+    position: absolute; top: 20px; left: 24px;
+    display: flex; align-items: center; gap: 8px; z-index: 3;
+  }
+  .brand-tag svg { width: 22px; height: 22px; }
+  .brand-tag span { font-size: 12px; font-weight: 600; letter-spacing: 1px; color: rgba(255,255,255,0.5); }
+
+  .content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 2; text-align: center;
+    padding: 30px 60px;
+  }
+
+  .main-title {
+    font-size: 52px; font-weight: 900; color: #F2EDE3;
+    line-height: 1.3; letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .sub-title {
+    font-size: 22px; color: rgba(242,237,227,0.5);
+    margin-bottom: 20px;
+  }
+  .product-badge {
+    display: inline-block;
+    border: 2px solid #C44536;
+    border-radius: 8px;
+    padding: 6px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #C44536;
+    letter-spacing: 2px;
+  }
+
+  .bottom-tags {
+    position: absolute; bottom: 18px; right: 24px;
+    font-size: 11px; color: rgba(255,255,255,0.35);
+    letter-spacing: 1px; z-index: 3;
+  }
+
+  .label { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 20px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn accent" onclick="downloadCover('main')">下载头图 (900x383)</button>
+  <button class="btn" onclick="downloadCover('secondary')">下载次图 (200x200)</button>
+  <span class="progress" id="progress"></span>
+</div>
+
+<div class="label">主头图 · 900 x 383</div>
+<div class="cover" id="cover-main">
+  <div class="bg-screenshot"></div>
+  <div class="bg-overlay"></div>
+  <div class="brand-tag">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/>
+      <ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/>
+      <ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/>
+      <polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/>
+      <circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/>
+      <line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span>01fish</span>
+  </div>
+  <div class="content">
+    <div class="sub-title">拍到的鸟，现在可以"养"起来了</div>
+    <div class="main-title">赛博森林<br>可以串门了</div>
+    <div style="height:16px"></div>
+    <div class="product-badge">口袋百鸟集</div>
+  </div>
+  <div class="bottom-tags">pdf2skills2app · AI 观鸟 · 像素风森林</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const SCALE = 2;
+async function downloadCover(type) {
+  const progress = document.getElementById('progress');
+  progress.textContent = '渲染中...';
+  const el = document.getElementById('cover-main');
+  try {
+    const canvas = await html2canvas(el, { scale: SCALE, useCORS: true, backgroundColor: null, width: 900, height: 383, logging: false });
+    if (type === 'main') {
+      canvas.toBlob(blob => {
+        saveAs(blob, '口袋百鸟集更新_头图_900x383.png');
+        progress.textContent = '头图已下载';
+      }, 'image/png');
+    } else {
+      // 从中心裁 200x200（实际 400x400）
+      const size = 383 * SCALE;
+      const crop = document.createElement('canvas');
+      crop.width = size; crop.height = size;
+      const ctx = crop.getContext('2d');
+      const sx = (canvas.width - size) / 2;
+      ctx.drawImage(canvas, sx, 0, size, size, 0, 0, size, size);
+      crop.toBlob(blob => {
+        saveAs(blob, '口袋百鸟集更新_次图_200x200.png');
+        progress.textContent = '次图已下载';
+      }, 'image/png');
+    }
+  } catch(e) { progress.textContent = '下载失败'; }
+}
+</script>
+</body>
+</html>

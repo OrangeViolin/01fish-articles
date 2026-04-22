@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "uuid": "4b4c6326-34f3-4995-bedc-a3ac52143889",
+    "name": "客户导向的占星咨询原则与督导价值",
+    "source_ref": {
+      "chunk_id": "chunk_0069",
+      "book_index": 0,
+      "snippet": "the astrologer needs to be able to concentrate on their client, not on their client’s chart. A supervisor is there to enlarge our view, to offer super vision."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "占星师",
+      "咨询客户",
+      "占星从业者"
+    ],
+    "prerequisites": [
+      "占星师对占星符号学的理解",
+      "占星师具备一定的咨询经验和自信",
+      "拥有经验丰富的占星督导作为后备资源"
+    ],
+    "constraints": [
+      "不适用于完全沉默、拒绝任何互动的特定客户情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (正在进行占星咨询会谈) THEN (应用客户导向的互动策略而非单纯的星盘解读) OR IF (寻求职业成长或回顾占星对话) THEN (利用督导资源)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. 定义角色与目标：占星师作为“解释者”或“地图阅读者”，充当客户与星盘之间的中介。翻译的质量取决于占星师对符号的理解和表达能力。\n2. 核心聚焦原则：在咨询过程中（无论是否收费），占星师必须将注意力集中在**客户**身上，而不是仅仅盯着客户的星盘。\n3. 互动策略（推荐）：\n   - 不要花费整个会议时间进行“预先消化的解读”。\n   - 应当基于对星盘的深刻了解，提出恰当的问题。\n   - 将客户的回答反馈给他们，进行互动。\n4. 解读的灵活性：解读的方向可能因多种因素而异，包括：客户的星盘、占星师的星盘、两者的比较盘以及当下的时刻星盘。\n5. 应对不同类型的客户：\n   - *安静型/防御型*：由于害羞、想证实或证伪占星学、想测试占星师等原因，这类客户会保持沉默，只想听占星师说话。\n   - *大多数客户*：希望在某个时刻参与进来。无论客户最初多么安静，最终他们会感到安全，并愿意进一步讨论感兴趣的内容。\n6. 建立连接的关键：促使客户开口谈话的核心动力是“被理解”的感觉——即占星师认可了他们，并准确“镜像”了他们的经历。这本身具有治愈作用。\n7. 双向学习与禁忌：\n   - 咨询是一个双向过程，双方都能互相学习。\n   - 占星师必须避免试图“证明”占星学或炫耀技巧，应专注于倾听客户。\n8. 持续学习的理念：即使是最有经验的占星师，也能从每一次占星对话中学到东西。\n9. 督导的定义与功能：\n   - 督导是具备艺术实践经验的备用资源。\n   - 督导的作用是提供“超视觉”，即帮助扩大占星师的视野。\n   - 帮助占星师发现原本可能遗漏的细节。\n10. 督导的具体收益：\n    - 帮助从业者从错误中学习。\n    - 帮助从业者获得信心。\n    - 帮助从业者获得更大的自我意识。",
+    "variables": [
+      {
+        "name": "client_engagement_level",
+        "type": "categorical",
+        "description": "客户的参与度水平（安静型 vs 参与型）"
+      },
+      {
+        "name": "astrologer_confidence",
+        "type": "qualitative",
+        "description": "占星师的自信程度（影响咨询的灵活性）"
+      },
+      {
+        "name": "supervisor_availability",
+        "type": "boolean",
+        "description": "是否有经验丰富的督导可用"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Experience & Improvement",
+    "result_template": "建立一个让客户感到被理解和治愈的双向咨询过程，而非单向的星盘解读；同时，通过督导提升占星师的视野、信心、自我意识及纠错能力。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星咨询",
+      "客户沟通",
+      "咨询心理学",
+      "专业发展",
+      "督导",
+      "职业发展"
+    ],
+    "importance": "high",
+    "consultation_phase": "during_session",
+    "development_stage": "continuous"
+  },
+  "schema_explanation": "Merged from two duplicate SKUs"
+}

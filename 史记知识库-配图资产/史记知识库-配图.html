@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#111;display:flex;flex-direction:column;align-items:center;padding:70px 20px 80px;font-family:'Noto Serif SC',serif}
+  .toolbar{position:fixed;top:0;left:0;right:0;background:#222;padding:12px 20px;display:flex;gap:12px;z-index:100;justify-content:center}
+  .toolbar button{padding:8px 20px;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;background:#d4af37;color:#2C1810}
+  .sl{color:#888;font-size:13px;margin:30px 0 8px;width:800px;text-align:left;font-family:sans-serif}
+  .s{width:800px;position:relative;overflow:hidden;border-radius:8px;margin-bottom:10px}
+  .bd{position:absolute;inset:0;background:linear-gradient(135deg,#2C1810,#3C2415,#2C1810)}
+  .bl{position:absolute;inset:0;background:#faf8f0}
+  .bt{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(139,69,19,.2) 2px,rgba(139,69,19,.2) 3px)}
+  .br{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:5px;z-index:3}
+  .br svg{width:20px;height:20px}
+  .br span{font-size:10px;font-weight:600;letter-spacing:1px}
+  .br.l span{color:rgba(250,248,240,.35)} .br.d span{color:rgba(44,24,16,.3)}
+  .pn{position:absolute;bottom:14px;right:16px;font-size:11px;z-index:3}
+  .pn.l{color:rgba(250,248,240,.2)} .pn.d{color:rgba(44,24,16,.2)}
+  .c{position:relative;z-index:2;padding:50px 40px 40px}
+  .st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:4px;margin-bottom:16px}
+  .st.od{background:rgba(212,175,55,.12);color:rgba(212,175,55,.7)}
+  .st.ol{background:rgba(139,69,19,.08);color:rgba(139,69,19,.5)}
+  .td{color:#faf8f0;font-weight:900;margin-bottom:16px}
+  .tl{color:#2C1810;font-weight:900;margin-bottom:16px}
+  .gl{width:40px;height:3px;background:#d4af37;border-radius:2px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="downloadAll()">全部下载 (ZIP)</button>
+</div>
+
+<!-- 1: 核心数据 暗底 -->
+<div class="sl">配图 1 · 放在「核心成果」表格之后</div>
+<div class="s" style="height:440px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">1/15</div>
+<div class="c">
+  <div class="st od">CORE DATA</div>
+  <div class="td" style="font-size:24px">一个人 + AI Agent · 120小时</div>
+  <div class="gl"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(250,248,240,.06);border:1px solid rgba(250,248,240,.08)">
+      <div style="font-size:34px;font-weight:900;color:#d4af37">57.7</div><div style="font-size:11px;color:rgba(250,248,240,.45);margin-top:4px">万字全覆盖</div></div>
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(250,248,240,.06);border:1px solid rgba(250,248,240,.08)">
+      <div style="font-size:34px;font-weight:900;color:#8B4513">99,214</div><div style="font-size:11px;color:rgba(250,248,240,.45);margin-top:4px">次实体标注</div></div>
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(250,248,240,.06);border:1px solid rgba(250,248,240,.08)">
+      <div style="font-size:34px;font-weight:900;color:#008B8B">3,185</div><div style="font-size:11px;color:rgba(250,248,240,.45);margin-top:4px">个历史事件</div></div>
+    <div style="text-align:center;padding:16px 8px;border-radius:8px;background:rgba(250,248,240,.06);border:1px solid rgba(250,248,240,.08)">
+      <div style="font-size:34px;font-weight:900;color:#9370DB">7,652</div><div style="font-size:11px;color:rgba(250,248,240,.45);margin-top:4px">条事件关系</div></div>
+  </div>
+  <div style="display:flex;gap:28px;justify-content:center;margin-top:18px">
+    <div style="text-align:center"><div style="font-size:26px;font-weight:900;color:#B8860B">12,380</div><div style="font-size:10px;color:rgba(250,248,240,.35)">实体词条</div></div>
+    <div style="text-align:center"><div style="font-size:26px;font-weight:900;color:#CD853F">751</div><div style="font-size:10px;color:rgba(250,248,240,.35)">知识单元</div></div>
+    <div style="text-align:center"><div style="font-size:26px;font-weight:900;color:#d4af37">26</div><div style="font-size:10px;color:rgba(250,248,240,.35)">方法论Skill</div></div>
+    <div style="text-align:center"><div style="font-size:26px;font-weight:900;color:#228B22">130</div><div style="font-size:10px;color:rgba(250,248,240,.35)">篇100%覆盖</div></div>
+  </div>
+</div></div>
+
+<!-- 2: 语法高亮演示 浅底 -->
+<div class="sl">配图 2 · 放在「语法高亮」之后</div>
+<div class="s" style="height:400px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(44,24,16,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B4513"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B4513"/></svg><span>01fish</span></div>
+<div class="pn d">2/15</div>
+<div class="c">
+  <div class="st ol">SYNTAX HIGHLIGHTING</div>
+  <div class="tl" style="font-size:20px">18类实体 · 平均每6个字标注一个</div>
+  <div class="gl"></div>
+  <div style="font-size:18px;line-height:2.2;padding:16px 20px;border-radius:8px;background:rgba(139,69,19,.04);border:1px solid rgba(139,69,19,.1)">
+    <span style="color:#9370DB;background:rgba(147,112,219,.1);padding:0 2px;border-radius:2px">秦</span><span style="color:#8B0000;font-weight:500">始皇帝</span>者，<span style="color:#9370DB;background:rgba(147,112,219,.1);padding:0 2px;border-radius:2px">秦</span><span style="color:#8B0000;font-weight:500">庄襄王</span>子也。<span style="color:#8B4513;text-decoration:underline;text-decoration-color:rgba(139,69,19,.4);text-underline-offset:3px;font-weight:500">庄襄王</span>为<span style="color:#9370DB;background:rgba(147,112,219,.1);padding:0 2px;border-radius:2px">秦</span>质子於<span style="color:#B8860B;text-decoration:underline;text-decoration-color:rgba(184,134,11,.4);text-underline-offset:3px">赵</span>，见<span style="color:#8B4513;text-decoration:underline;text-decoration-color:rgba(139,69,19,.4);text-underline-offset:3px;font-weight:500">吕不韦</span>姬，悦而取之，生<span style="color:#8B4513;text-decoration:underline;text-decoration-color:rgba(139,69,19,.4);text-underline-offset:3px;font-weight:500">始皇</span>。以<span style="color:#008B8B;font-style:italic">秦昭王四十八年</span><span style="color:#008B8B;font-style:italic">正月</span>生於<span style="color:#B8860B;text-decoration:underline;text-decoration-color:rgba(184,134,11,.4);text-underline-offset:3px">邯郸</span>。
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center">
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#8B4513;border:1px solid rgba(139,69,19,.3);background:rgba(139,69,19,.06)">人名 4,112</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#B8860B;border:1px solid rgba(184,134,11,.3);background:rgba(184,134,11,.06)">地名 1,861</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#8B0000;border:1px solid rgba(139,0,0,.3);background:rgba(139,0,0,.06)">官职 2,158</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#008B8B;border:1px solid rgba(0,139,139,.3);background:rgba(0,139,139,.06)">时间</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#9370DB;border:1px solid rgba(147,112,219,.3);background:rgba(147,112,219,.06)">朝代</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#4682B4;border:1px solid rgba(70,130,180,.3);background:rgba(70,130,180,.06)">制度</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#CD853F;border:1px solid rgba(205,133,63,.3);background:rgba(205,133,63,.06)">器物</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#228B22;border:1px solid rgba(34,139,34,.3);background:rgba(34,139,34,.06)">生物</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#483D8B;border:1px solid rgba(72,61,139,.3);background:rgba(72,61,139,.06)">天文</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:#8B008B;border:1px solid rgba(139,0,139,.3);background:rgba(139,0,139,.06)">神话</span>
+    <span style="padding:3px 10px;border-radius:3px;font-size:12px;color:rgba(44,24,16,.35);border:1px solid rgba(44,24,16,.1);background:rgba(44,24,16,.03)">+8类</span>
+  </div>
+</div></div>
+
+<!-- 3: 五体分布 暗底 -->
+<div class="sl">配图 3 · 放在「核心成果」或「语法高亮」之间</div>
+<div class="s" style="height:400px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">3/15</div>
+<div class="c">
+  <div class="st od">FIVE FORMS · 五体</div>
+  <div class="td" style="font-size:22px">司马迁独创的史书体裁 · 130篇</div>
+  <div class="gl"></div>
+  <div style="display:flex;gap:10px;align-items:flex-end;justify-content:center;margin-top:10px">
+    <div style="text-align:center;width:110px">
+      <div style="height:40px;background:linear-gradient(180deg,#d4af37,rgba(212,175,55,.5));border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#faf8f0">12</div>
+      <div style="background:rgba(212,175,55,.15);padding:8px 4px;border-radius:0 0 6px 6px;border:1px solid rgba(212,175,55,.2);border-top:0">
+        <div style="font-size:14px;font-weight:700;color:#d4af37">本纪</div>
+        <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">帝王编年</div>
+      </div>
+    </div>
+    <div style="text-align:center;width:110px">
+      <div style="height:30px;background:linear-gradient(180deg,#8B4513,rgba(139,69,19,.5));border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#faf8f0">10</div>
+      <div style="background:rgba(139,69,19,.12);padding:8px 4px;border-radius:0 0 6px 6px;border:1px solid rgba(139,69,19,.2);border-top:0">
+        <div style="font-size:14px;font-weight:700;color:#8B4513">表</div>
+        <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">年表大事记</div>
+      </div>
+    </div>
+    <div style="text-align:center;width:110px">
+      <div style="height:26px;background:linear-gradient(180deg,#4682B4,rgba(70,130,180,.5));border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#faf8f0">8</div>
+      <div style="background:rgba(70,130,180,.12);padding:8px 4px;border-radius:0 0 6px 6px;border:1px solid rgba(70,130,180,.2);border-top:0">
+        <div style="font-size:14px;font-weight:700;color:#4682B4">书</div>
+        <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">制度专题</div>
+      </div>
+    </div>
+    <div style="text-align:center;width:110px">
+      <div style="height:80px;background:linear-gradient(180deg,#B8860B,rgba(184,134,11,.5));border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#faf8f0">30</div>
+      <div style="background:rgba(184,134,11,.12);padding:8px 4px;border-radius:0 0 6px 6px;border:1px solid rgba(184,134,11,.2);border-top:0">
+        <div style="font-size:14px;font-weight:700;color:#B8860B">世家</div>
+        <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">诸侯世系</div>
+      </div>
+    </div>
+    <div style="text-align:center;width:110px">
+      <div style="height:160px;background:linear-gradient(180deg,#8B0000,rgba(139,0,0,.5));border-radius:6px 6px 0 0;display:flex;align-items:flex-start;padding-top:10px;justify-content:center;font-size:20px;font-weight:900;color:#faf8f0">69</div>
+      <div style="background:rgba(139,0,0,.12);padding:8px 4px;border-radius:0 0 6px 6px;border:1px solid rgba(139,0,0,.2);border-top:0">
+        <div style="font-size:14px;font-weight:700;color:#8B0000">列传</div>
+        <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">人物传记</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 4: 三家注 浅底 -->
+<div class="sl">配图 4 · 放在「三家注弹窗」之后</div>
+<div class="s" style="height:350px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(44,24,16,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B4513"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B4513"/></svg><span>01fish</span></div>
+<div class="pn d">4/15</div>
+<div class="c">
+  <div class="st ol">THREE COMMENTARIES</div>
+  <div class="tl" style="font-size:20px">三家注 · 一千年的注释即点即现</div>
+  <div class="gl"></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div style="padding:20px 16px;border-radius:8px;background:rgba(139,69,19,.04);border:1px solid rgba(139,69,19,.1);text-align:center">
+      <div style="font-size:28px;font-weight:900;color:#8B4513;margin-bottom:6px">裴骃</div>
+      <div style="font-size:13px;color:#d4af37;font-weight:700;margin-bottom:4px">《集解》</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.4);line-height:1.5">南朝宋 · 引用前人注释<br>考据名物训诂</div>
+    </div>
+    <div style="padding:20px 16px;border-radius:8px;background:rgba(184,134,11,.04);border:1px solid rgba(184,134,11,.1);text-align:center">
+      <div style="font-size:28px;font-weight:900;color:#B8860B;margin-bottom:6px">司马贞</div>
+      <div style="font-size:13px;color:#d4af37;font-weight:700;margin-bottom:4px">《索隐》</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.4);line-height:1.5">唐代 · 补充发微<br>探索隐含之义</div>
+    </div>
+    <div style="padding:20px 16px;border-radius:8px;background:rgba(0,139,139,.04);border:1px solid rgba(0,139,139,.1);text-align:center">
+      <div style="font-size:28px;font-weight:900;color:#008B8B;margin-bottom:6px">张守节</div>
+      <div style="font-size:13px;color:#d4af37;font-weight:700;margin-bottom:4px">《正义》</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.4);line-height:1.5">唐代 · 地理考证<br>典章制度疏解</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:14px;font-size:12px;color:rgba(44,24,16,.35)">鼠标悬停 → 注释自动浮现 → 不用翻书，不用离开页面</div>
+</div></div>
+
+<!-- 5: 事件类型分布 暗底 -->
+<div class="sl">配图 5 · 放在「事件知识图谱」之后</div>
+<div class="s" style="height:450px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">5/15</div>
+<div class="c">
+  <div class="st od">EVENT TYPES</div>
+  <div class="td" style="font-size:22px">3,185个事件 · 11种类型 · 9种关系</div>
+  <div class="gl"></div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:80px;font-size:12px;color:rgba(250,248,240,.6);text-align:right">政治活动</div><div style="height:20px;border-radius:3px;background:linear-gradient(90deg,#d4af37,rgba(212,175,55,.4));width:340px"></div><div style="font-size:13px;font-weight:700;color:#d4af37">1,053</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:80px;font-size:12px;color:rgba(250,248,240,.6);text-align:right">战争</div><div style="height:20px;border-radius:3px;background:linear-gradient(90deg,#8B0000,rgba(139,0,0,.4));width:215px"></div><div style="font-size:13px;font-weight:700;color:#8B0000">666</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:80px;font-size:12px;color:rgba(250,248,240,.6);text-align:right">继位</div><div style="height:20px;border-radius:3px;background:linear-gradient(90deg,#9370DB,rgba(147,112,219,.4));width:80px"></div><div style="font-size:13px;font-weight:700;color:#9370DB">247</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:80px;font-size:12px;color:rgba(250,248,240,.6);text-align:right">文化活动</div><div style="height:20px;border-radius:3px;background:linear-gradient(90deg,#4682B4,rgba(70,130,180,.4));width:76px"></div><div style="font-size:13px;font-weight:700;color:#4682B4">236</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:80px;font-size:12px;color:rgba(250,248,240,.6);text-align:right">家族事件</div><div style="height:20px;border-radius:3px;background:linear-gradient(90deg,#8B4513,rgba(139,69,19,.4));width:59px"></div><div style="font-size:13px;font-weight:700;color:#8B4513">183</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:80px;font-size:12px;color:rgba(250,248,240,.6);text-align:right">政治整顿</div><div style="height:20px;border-radius:3px;background:linear-gradient(90deg,#CD853F,rgba(205,133,63,.4));width:58px"></div><div style="font-size:13px;font-weight:700;color:#CD853F">179</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:80px;font-size:12px;color:rgba(250,248,240,.6);text-align:right">其他5类</div><div style="height:20px;border-radius:3px;background:linear-gradient(90deg,#228B22,rgba(34,139,34,.4));width:66px"></div><div style="font-size:13px;font-weight:700;color:#228B22">621</div></div>
+  </div>
+  <div style="margin-top:14px;font-size:11px;color:rgba(250,248,240,.3)">98.7%事件已标注公元纪年 · 时间跨度：前2700年～前87年</div>
+</div></div>
+
+<!-- 6: 事件地铁图 浅底 -->
+<div class="sl">配图 6 · 放在「事件地铁图」之后</div>
+<div class="s" style="height:400px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(44,24,16,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B4513"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B4513"/></svg><span>01fish</span></div>
+<div class="pn d">6/15</div>
+<div class="c">
+  <div class="st ol">EVENT METRO MAP</div>
+  <div class="tl" style="font-size:20px">130条线路 · 3,185站点 · 1,876换乘</div>
+  <div class="gl"></div>
+  <div style="position:relative;height:150px;margin:10px 0">
+    <div style="position:absolute;top:20px;left:40px;right:40px;height:3px;background:#d4af37;border-radius:2px"></div>
+    <div style="position:absolute;top:60px;left:60px;right:80px;height:3px;background:#8B4513;border-radius:2px"></div>
+    <div style="position:absolute;top:100px;left:30px;right:60px;height:3px;background:#8B0000;border-radius:2px"></div>
+    <div style="position:absolute;top:13px;left:80px;width:14px;height:14px;border-radius:50%;background:#d4af37;border:2px solid #faf8f0"></div>
+    <div style="position:absolute;top:13px;left:200px;width:14px;height:14px;border-radius:50%;background:#d4af37;border:2px solid #faf8f0"></div>
+    <div style="position:absolute;top:13px;left:380px;width:14px;height:14px;border-radius:50%;background:#d4af37;border:2px solid #faf8f0"></div>
+    <div style="position:absolute;top:53px;left:200px;width:14px;height:14px;border-radius:50%;background:#8B4513;border:2px solid #faf8f0"></div>
+    <div style="position:absolute;top:53px;left:350px;width:14px;height:14px;border-radius:50%;background:#8B4513;border:2px solid #faf8f0"></div>
+    <div style="position:absolute;top:93px;left:200px;width:14px;height:14px;border-radius:50%;background:#8B0000;border:2px solid #faf8f0"></div>
+    <div style="position:absolute;top:93px;left:500px;width:14px;height:14px;border-radius:50%;background:#8B0000;border:2px solid #faf8f0"></div>
+    <div style="position:absolute;top:27px;left:206px;width:2px;height:34px;background:rgba(44,24,16,.15)"></div>
+    <div style="position:absolute;top:67px;left:206px;width:2px;height:34px;background:rgba(44,24,16,.15)"></div>
+    <div style="position:absolute;top:2px;left:60px;font-size:10px;color:rgba(44,24,16,.35)">五帝本纪</div>
+    <div style="position:absolute;top:42px;left:60px;font-size:10px;color:rgba(44,24,16,.35)">项羽本纪</div>
+    <div style="position:absolute;top:82px;left:20px;font-size:10px;color:rgba(44,24,16,.35)">高祖本纪</div>
+    <div style="position:absolute;top:118px;left:185px;font-size:10px;color:#d4af37;font-weight:700">← 换乘 →</div>
+  </div>
+  <div style="display:flex;justify-content:space-around;padding:12px 20px;background:rgba(139,69,19,.04);border-radius:6px;border:1px solid rgba(139,69,19,.08)">
+    <div style="text-align:center"><div style="font-size:11px;color:rgba(44,24,16,.4)">线路</div><div style="font-size:18px;font-weight:900;color:#8B4513">130</div></div>
+    <div style="text-align:center"><div style="font-size:11px;color:rgba(44,24,16,.4)">站点</div><div style="font-size:18px;font-weight:900;color:#d4af37">3,185</div></div>
+    <div style="text-align:center"><div style="font-size:11px;color:rgba(44,24,16,.4)">换乘</div><div style="font-size:18px;font-weight:900;color:#8B0000">1,876</div></div>
+    <div style="text-align:center"><div style="font-size:11px;color:rgba(44,24,16,.4)">时间轴</div><div style="font-size:14px;font-weight:700;color:#008B8B">前2700~前87</div></div>
+  </div>
+</div></div>
+
+<!-- 7: 实体索引 暗底 NEW -->
+<div class="sl">配图 7 · 放在「实体索引」之后</div>
+<div class="s" style="height:440px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">7/15</div>
+<div class="c">
+  <div class="st od">ENTITY INDEX</div>
+  <div class="td" style="font-size:22px">12,380个词条 · 18类分类页面</div>
+  <div class="gl"></div>
+  <!-- 别名映射示例 -->
+  <div style="padding:14px 20px;border-radius:8px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.12);margin-bottom:16px">
+    <div style="font-size:11px;color:rgba(250,248,240,.35);margin-bottom:6px">595条别名映射 · 示例：</div>
+    <div style="font-size:15px;color:#faf8f0;line-height:1.8">
+      <span style="color:#d4af37;font-weight:700">刘邦</span> <span style="color:rgba(250,248,240,.25)">=</span> <span style="color:rgba(250,248,240,.6)">沛公</span> <span style="color:rgba(250,248,240,.25)">=</span> <span style="color:rgba(250,248,240,.6)">汉王</span> <span style="color:rgba(250,248,240,.25)">=</span> <span style="color:rgba(250,248,240,.6)">高祖</span> <span style="color:rgba(250,248,240,.25)">=</span> <span style="color:rgba(250,248,240,.6)">高帝</span> <span style="color:rgba(250,248,240,.25)">=</span> <span style="color:rgba(250,248,240,.6)">刘季</span>
+    </div>
+  </div>
+  <!-- 数据网格 -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div style="padding:10px;border-radius:6px;background:rgba(139,69,19,.08);border:1px solid rgba(139,69,19,.12);text-align:center">
+      <div style="font-size:22px;font-weight:900;color:#8B4513">4,112</div><div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">人名</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.12);text-align:center">
+      <div style="font-size:22px;font-weight:900;color:#B8860B">2,158</div><div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">官职</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(0,139,139,.08);border:1px solid rgba(0,139,139,.12);text-align:center">
+      <div style="font-size:22px;font-weight:900;color:#008B8B">1,861</div><div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">地名</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(147,112,219,.08);border:1px solid rgba(147,112,219,.12);text-align:center">
+      <div style="font-size:22px;font-weight:900;color:#9370DB">595</div><div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">别名映射</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(70,130,180,.08);border:1px solid rgba(70,130,180,.12);text-align:center">
+      <div style="font-size:22px;font-weight:900;color:#4682B4">644</div><div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">语义消歧</div></div>
+    <div style="padding:10px;border-radius:6px;background:rgba(205,133,63,.08);border:1px solid rgba(205,133,63,.12);text-align:center">
+      <div style="font-size:22px;font-weight:900;color:#CD853F">18</div><div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:2px">分类页面</div></div>
+  </div>
+  <div style="text-align:center;margin-top:14px;font-size:11px;color:rgba(250,248,240,.3)">点击任何实体 → 看它在130篇中的全部出处</div>
+</div></div>
+
+<!-- 8: 知识单元 浅底 -->
+<div class="sl">配图 8 · 放在「知识单元」之后</div>
+<div class="s" style="height:480px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(44,24,16,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B4513"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B4513"/></svg><span>01fish</span></div>
+<div class="pn d">8/15</div>
+<div class="c">
+  <div class="st ol">KNOWLEDGE UNITS · SKU</div>
+  <div class="tl" style="font-size:22px">434 事实 + 241 技能 = 675 知识单元</div>
+  <div class="gl"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div style="padding:16px;border-radius:8px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.12)">
+      <div style="font-size:15px;font-weight:700;color:#d4af37;margin-bottom:10px">事实层 · 434项</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.5);line-height:1.8">
+        诸侯国与世家 <span style="color:#d4af37;font-weight:700">60</span><br>
+        地理与物产 <span style="color:#d4af37;font-weight:700">34</span><br>
+        汉代人物传记 <span style="color:#d4af37;font-weight:700">29</span><br>
+        夏商周三代 <span style="color:#d4af37;font-weight:700">28</span><br>
+        法律与司法 <span style="color:#d4af37;font-weight:700">26</span><br>
+        文化与学术 <span style="color:#d4af37;font-weight:700">26</span><br>
+        <span style="color:rgba(44,24,16,.3)">+8个分类 共231项</span>
+      </div>
+    </div>
+    <div style="padding:16px;border-radius:8px;background:rgba(139,69,19,.06);border:1px solid rgba(139,69,19,.12)">
+      <div style="font-size:15px;font-weight:700;color:#CD853F;margin-bottom:10px">技能层 · 241项</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.5);line-height:1.8">
+        治国理政 <span style="color:#CD853F;font-weight:700">57</span><br>
+        军事战略与战术 <span style="color:#CD853F;font-weight:700">54</span><br>
+        外交与谈判 <span style="color:#CD853F;font-weight:700">24</span><br>
+        继承与权力交接 <span style="color:#CD853F;font-weight:700">21</span><br>
+        人才选拔与管理 <span style="color:#CD853F;font-weight:700">14</span><br>
+        危机应对与生存 <span style="color:#CD853F;font-weight:700">14</span><br>
+        <span style="color:rgba(44,24,16,.3)">+8个分类 共57项</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:14px;font-size:12px;color:rgba(44,24,16,.35)">每项含定义 · 上下文 · 关联实体 · 原文出处 · 7,497个实体关联</div>
+</div></div>
+
+<!-- 9: 十表渲染 暗底 NEW -->
+<div class="sl">配图 9 · 放在「十表渲染」之后</div>
+<div class="s" style="height:400px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">9/15</div>
+<div class="c">
+  <div class="st od">TEN TABLES</div>
+  <div class="td" style="font-size:22px">两千年来最难用的年表，变好用了</div>
+  <div class="gl"></div>
+  <!-- 模拟年表 -->
+  <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(250,248,240,.1)">
+    <!-- 表头 -->
+    <div style="display:grid;grid-template-columns:60px repeat(5,1fr);background:rgba(212,175,55,.15);padding:8px 0">
+      <div style="font-size:10px;font-weight:700;color:#d4af37;text-align:center">年份</div>
+      <div style="font-size:10px;font-weight:700;color:#d4af37;text-align:center">周</div>
+      <div style="font-size:10px;font-weight:700;color:#d4af37;text-align:center">鲁</div>
+      <div style="font-size:10px;font-weight:700;color:#d4af37;text-align:center">齐</div>
+      <div style="font-size:10px;font-weight:700;color:#d4af37;text-align:center">晋</div>
+      <div style="font-size:10px;font-weight:700;color:#d4af37;text-align:center">秦</div>
+    </div>
+    <!-- 行1 -->
+    <div style="display:grid;grid-template-columns:60px repeat(5,1fr);padding:6px 0;background:rgba(250,248,240,.04)">
+      <div style="font-size:10px;color:#008B8B;text-align:center;font-style:italic">前841</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center"><span style="color:#8B0000">共和</span>元年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center"><span style="color:#8B4513">真公</span>十四年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center"><span style="color:#8B4513">武公</span>九年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center"><span style="color:#8B4513">靖侯</span>十七年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center"><span style="color:#8B4513">秦仲</span>四年</div>
+    </div>
+    <!-- 行2 -->
+    <div style="display:grid;grid-template-columns:60px repeat(5,1fr);padding:6px 0;background:rgba(250,248,240,.02)">
+      <div style="font-size:10px;color:#008B8B;text-align:center;font-style:italic">前840</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">二年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">十五年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">十年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">十八年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">五年</div>
+    </div>
+    <!-- 行3 -->
+    <div style="display:grid;grid-template-columns:60px repeat(5,1fr);padding:6px 0;background:rgba(250,248,240,.04)">
+      <div style="font-size:10px;color:#008B8B;text-align:center;font-style:italic">前839</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">三年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">十六年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">十一年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">十九年</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.5);text-align:center">六年</div>
+    </div>
+    <div style="text-align:center;padding:6px;font-size:10px;color:rgba(250,248,240,.2)">… 共 637 行 …</div>
+  </div>
+  <div style="display:flex;gap:20px;justify-content:center;margin-top:16px">
+    <div style="font-size:11px;color:rgba(250,248,240,.4)">表头吸顶 ✓</div>
+    <div style="font-size:11px;color:rgba(250,248,240,.4)">交替行色 ✓</div>
+    <div style="font-size:11px;color:rgba(250,248,240,.4)">悬停高亮 ✓</div>
+    <div style="font-size:11px;color:rgba(250,248,240,.4)">实体标注 ✓</div>
+    <div style="font-size:11px;color:rgba(250,248,240,.4)">15列×637行</div>
+  </div>
+</div></div>
+
+<!-- 10: 史记争霸游戏 浅底 NEW -->
+<div class="sl">配图 10 · 放在「史记争霸游戏」之后</div>
+<div class="s" style="height:400px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(44,24,16,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B4513"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B4513"/></svg><span>01fish</span></div>
+<div class="pn d">10/15</div>
+<div class="c">
+  <div class="st ol">STRATEGY GAME</div>
+  <div class="tl" style="font-size:22px">史记争霸 · 基于知识图谱的策略游戏</div>
+  <div class="gl"></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <!-- 人物卡 -->
+    <div style="padding:16px;border-radius:8px;background:rgba(139,69,19,.04);border:1px solid rgba(139,69,19,.1);text-align:center">
+      <div style="font-size:30px;margin-bottom:4px">⚔️</div>
+      <div style="font-size:16px;font-weight:900;color:#8B4513;margin-bottom:6px">人物能力值</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.4);line-height:1.6">
+        武力 · 智力 · 政治<br>
+        来自《史记》记载<br>
+        <span style="color:#8B4513;font-weight:600">不是虚构数值</span>
+      </div>
+    </div>
+    <div style="padding:16px;border-radius:8px;background:rgba(184,134,11,.04);border:1px solid rgba(184,134,11,.1);text-align:center">
+      <div style="font-size:30px;margin-bottom:4px">🗺️</div>
+      <div style="font-size:16px;font-weight:900;color:#B8860B;margin-bottom:6px">势力版图</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.4);line-height:1.6">
+        地名 → 领土<br>
+        来自标注的地理关系<br>
+        <span style="color:#B8860B;font-weight:600">真实地理分布</span>
+      </div>
+    </div>
+    <div style="padding:16px;border-radius:8px;background:rgba(0,139,139,.04);border:1px solid rgba(0,139,139,.1);text-align:center">
+      <div style="font-size:30px;margin-bottom:4px">🎴</div>
+      <div style="font-size:16px;font-weight:900;color:#008B8B;margin-bottom:6px">技能卡牌</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.4);line-height:1.6">
+        241项 SKU 技能<br>
+        → 游戏技能卡<br>
+        <span style="color:#008B8B;font-weight:600">如推恩令、背水一战</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:18px;padding:10px 20px;border-radius:6px;background:rgba(139,69,19,.04);border:1px solid rgba(139,69,19,.08)">
+    <span style="font-size:13px;color:#8B4513;font-weight:700">在线体验 →</span>
+    <span style="font-size:12px;color:rgba(44,24,16,.4);margin-left:8px">baojie.github.io/shiji-kb/game/</span>
+  </div>
+</div></div>
+
+<!-- 11: 九步管线 暗底 -->
+<div class="sl">配图 11 · 放在「26个方法论Skill」管线图之后</div>
+<div class="s" style="height:500px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">11/15</div>
+<div class="c">
+  <div class="st od">9-STAGE PIPELINE</div>
+  <div class="td" style="font-size:22px">从原始文本到知识应用 · 9大阶段</div>
+  <div class="gl"></div>
+  <div style="display:flex;align-items:center;gap:6px;justify-content:center;margin-bottom:14px">
+    <div style="padding:10px 16px;border-radius:8px;background:rgba(212,175,55,.08);border:1.5px solid rgba(212,175,55,.2);text-align:center"><div style="font-size:10px;font-weight:700;color:#d4af37">01</div><div style="font-size:14px;font-weight:700;color:#faf8f0">校勘</div></div>
+    <div style="color:rgba(250,248,240,.2);font-size:18px">→</div>
+    <div style="padding:10px 16px;border-radius:8px;background:rgba(139,69,19,.08);border:1.5px solid rgba(139,69,19,.2);text-align:center"><div style="font-size:10px;font-weight:700;color:#d4af37">02</div><div style="font-size:14px;font-weight:700;color:#faf8f0">结构分析</div><div style="font-size:9px;color:rgba(250,248,240,.35);margin-top:2px">6个子Skill</div></div>
+    <div style="color:rgba(250,248,240,.2);font-size:18px">→</div>
+    <div style="padding:10px 16px;border-radius:8px;background:rgba(184,134,11,.08);border:1.5px solid rgba(184,134,11,.2);text-align:center"><div style="font-size:10px;font-weight:700;color:#d4af37">03</div><div style="font-size:14px;font-weight:700;color:#faf8f0">实体构建</div><div style="font-size:9px;color:rgba(250,248,240,.35);margin-top:2px">4个子Skill</div></div>
+  </div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px">
+    <div style="padding:10px 12px;border-radius:8px;background:rgba(0,139,139,.08);border:1.5px solid rgba(0,139,139,.2);text-align:center;min-width:95px"><div style="font-size:10px;font-weight:700;color:#008B8B">04</div><div style="font-size:13px;font-weight:700;color:#faf8f0">事件构建</div><div style="font-size:9px;color:rgba(250,248,240,.35)">5个子Skill</div></div>
+    <div style="padding:10px 12px;border-radius:8px;background:rgba(147,112,219,.08);border:1.5px solid rgba(147,112,219,.2);text-align:center;min-width:95px"><div style="font-size:10px;font-weight:700;color:#9370DB">05</div><div style="font-size:13px;font-weight:700;color:#faf8f0">关系构建</div><div style="font-size:9px;color:rgba(250,248,240,.35)">2个子Skill</div></div>
+    <div style="padding:10px 12px;border-radius:8px;background:rgba(70,130,180,.08);border:1.5px solid rgba(70,130,180,.2);text-align:center;min-width:95px"><div style="font-size:10px;font-weight:700;color:#4682B4">06</div><div style="font-size:13px;font-weight:700;color:#faf8f0">本体构建</div><div style="font-size:9px;color:rgba(250,248,240,.35)">1个Skill</div></div>
+  </div>
+  <div style="text-align:center;color:rgba(250,248,240,.15);font-size:12px;margin-bottom:8px">▼ 并行完成后</div>
+  <div style="display:flex;align-items:center;gap:6px;justify-content:center">
+    <div style="padding:10px 16px;border-radius:8px;background:rgba(139,0,0,.08);border:1.5px solid rgba(139,0,0,.15);text-align:center"><div style="font-size:10px;font-weight:700;color:#8B0000">07</div><div style="font-size:14px;font-weight:700;color:#faf8f0">逻辑推理</div></div>
+    <div style="color:rgba(250,248,240,.2);font-size:18px">→</div>
+    <div style="padding:10px 16px;border-radius:8px;background:rgba(205,133,63,.08);border:1.5px solid rgba(205,133,63,.15);text-align:center"><div style="font-size:10px;font-weight:700;color:#CD853F">08</div><div style="font-size:14px;font-weight:700;color:#faf8f0">SKU构造</div></div>
+    <div style="color:rgba(250,248,240,.2);font-size:18px">→</div>
+    <div style="padding:10px 16px;border-radius:8px;background:rgba(34,139,34,.08);border:1.5px solid rgba(34,139,34,.15);text-align:center"><div style="font-size:10px;font-weight:700;color:#228B22">09</div><div style="font-size:14px;font-weight:700;color:#faf8f0">应用构造</div></div>
+  </div>
+  <div style="text-align:center;margin-top:16px;font-size:12px;color:rgba(250,248,240,.3)">26个Skill文档 · 每阶段有lint/validate · 换一部书，直接创造知识库</div>
+</div></div>
+
+<!-- 12: 数据目录 浅底 -->
+<div class="sl">配图 12 · 放在「搭配AI使用」之后</div>
+<div class="s" style="height:540px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(44,24,16,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B4513"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B4513"/></svg><span>01fish</span></div>
+<div class="pn d">12/15</div>
+<div class="c">
+  <div class="st ol">DATA DIRECTORY</div>
+  <div class="tl" style="font-size:22px">仓库数据结构 · 搭配AI直接用</div>
+  <div class="gl"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div style="padding:12px;border-radius:6px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.1)">
+      <div style="font-size:10px;font-weight:700;color:#d4af37;letter-spacing:1px;margin-bottom:6px">kg/events/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">3,185个事件 + 7,652条关系</div>
+    </div>
+    <div style="padding:12px;border-radius:6px;background:rgba(139,69,19,.06);border:1px solid rgba(139,69,19,.1)">
+      <div style="font-size:10px;font-weight:700;color:#8B4513;letter-spacing:1px;margin-bottom:6px">kg/entities/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">12,380实体 + 595别名映射</div>
+    </div>
+    <div style="padding:12px;border-radius:6px;background:rgba(0,139,139,.06);border:1px solid rgba(0,139,139,.1)">
+      <div style="font-size:10px;font-weight:700;color:#008B8B;letter-spacing:1px;margin-bottom:6px">kg/chronology/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">380位君主在位年 + 公元映射</div>
+    </div>
+    <div style="padding:12px;border-radius:6px;background:rgba(147,112,219,.06);border:1px solid rgba(147,112,219,.1)">
+      <div style="font-size:10px;font-weight:700;color:#9370DB;letter-spacing:1px;margin-bottom:6px">kg/genealogy/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">帝王世系图（五帝～汉）</div>
+    </div>
+    <div style="padding:12px;border-radius:6px;background:rgba(184,134,11,.06);border:1px solid rgba(184,134,11,.1)">
+      <div style="font-size:10px;font-weight:700;color:#B8860B;letter-spacing:1px;margin-bottom:6px">kg/relations/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">人物关系网络 + SPO三元组</div>
+    </div>
+    <div style="padding:12px;border-radius:6px;background:rgba(205,133,63,.06);border:1px solid rgba(205,133,63,.1)">
+      <div style="font-size:10px;font-weight:700;color:#CD853F;letter-spacing:1px;margin-bottom:6px">ontology/skus/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">751项知识单元（JSON）</div>
+    </div>
+    <div style="padding:12px;border-radius:6px;background:rgba(70,130,180,.06);border:1px solid rgba(70,130,180,.1)">
+      <div style="font-size:10px;font-weight:700;color:#4682B4;letter-spacing:1px;margin-bottom:6px">kg/vocabularies/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">18类词汇表 · 2.3MB</div>
+    </div>
+    <div style="padding:12px;border-radius:6px;background:rgba(34,139,34,.06);border:1px solid rgba(34,139,34,.1)">
+      <div style="font-size:10px;font-weight:700;color:#228B22;letter-spacing:1px;margin-bottom:6px">skills/</div>
+      <div style="font-size:12px;color:rgba(44,24,16,.5)">26个方法论Skill文档</div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 13: 内容创作场景 暗底 -->
+<div class="sl">配图 13 · 放在「做内容创作」之后</div>
+<div class="s" style="height:460px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">13/15</div>
+<div class="c">
+  <div class="st od">USE CASES</div>
+  <div class="td" style="font-size:22px">675项知识单元 = 一座历史素材引擎</div>
+  <div class="gl"></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    <div style="padding:16px 12px;border-radius:8px;background:rgba(139,69,19,.08);border:1px solid rgba(139,69,19,.12);text-align:center">
+      <div style="font-size:24px;margin-bottom:6px">📖</div>
+      <div style="font-size:13px;font-weight:700;color:#CD853F">历史小说</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:4px;line-height:1.5">人物关系<br>事件时间线</div>
+    </div>
+    <div style="padding:16px 12px;border-radius:8px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.12);text-align:center">
+      <div style="font-size:24px;margin-bottom:6px">🎮</div>
+      <div style="font-size:13px;font-weight:700;color:#d4af37">历史游戏</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:4px;line-height:1.5">241项技能<br>→ 游戏技能卡</div>
+    </div>
+    <div style="padding:16px 12px;border-radius:8px;background:rgba(139,0,0,.08);border:1px solid rgba(139,0,0,.12);text-align:center">
+      <div style="font-size:24px;margin-bottom:6px">🎬</div>
+      <div style="font-size:13px;font-weight:700;color:#8B0000">短剧/短视频</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:4px;line-height:1.5">eureka洞见<br>= 现成选题</div>
+    </div>
+    <div style="padding:16px 12px;border-radius:8px;background:rgba(0,139,139,.08);border:1px solid rgba(0,139,139,.12);text-align:center">
+      <div style="font-size:24px;margin-bottom:6px">🎓</div>
+      <div style="font-size:13px;font-weight:700;color:#008B8B">教学备课</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:4px;line-height:1.5">实体索引<br>三家注弹窗</div>
+    </div>
+    <div style="padding:16px 12px;border-radius:8px;background:rgba(147,112,219,.08);border:1px solid rgba(147,112,219,.12);text-align:center">
+      <div style="font-size:24px;margin-bottom:6px">🔍</div>
+      <div style="font-size:13px;font-weight:700;color:#9370DB">学术研究</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:4px;line-height:1.5">一致性检验<br>矛盾自动发现</div>
+    </div>
+    <div style="padding:16px 12px;border-radius:8px;background:rgba(70,130,180,.08);border:1px solid rgba(70,130,180,.12);text-align:center">
+      <div style="font-size:24px;margin-bottom:6px">🤖</div>
+      <div style="font-size:13px;font-weight:700;color:#4682B4">AI问答</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:4px;line-height:1.5">结构化数据<br>→ 精准上下文</div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 14: 知识涌现 浅底 -->
+<div class="sl">配图 14 · 放在「知识结构化之后」之后</div>
+<div class="s" style="height:460px">
+<div class="bl"></div><div class="bt"></div>
+<div class="br d"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(44,24,16,.3)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#8B4513"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#8B4513"/></svg><span>01fish</span></div>
+<div class="pn d">14/15</div>
+<div class="c">
+  <div class="st ol">EUREKA · 知识涌现</div>
+  <div class="tl" style="font-size:22px">结构化后自然涌现的20+深层模式</div>
+  <div class="gl"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="padding:14px;border-radius:8px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.12)">
+      <div style="font-size:13px;font-weight:700;color:#d4af37;margin-bottom:4px">征服-治理倒转</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.45);line-height:1.5">打天下的手段恰恰是治天下的障碍</div>
+    </div>
+    <div style="padding:14px;border-radius:8px;background:rgba(139,69,19,.06);border:1px solid rgba(139,69,19,.12)">
+      <div style="font-size:13px;font-weight:700;color:#CD853F;margin-bottom:4px">边缘崛起规律</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.45);line-height:1.5">成功王朝一致从边缘地区起源</div>
+    </div>
+    <div style="padding:14px;border-radius:8px;background:rgba(0,139,139,.06);border:1px solid rgba(0,139,139,.12)">
+      <div style="font-size:13px;font-weight:700;color:#008B8B;margin-bottom:4px">推恩令模式</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.45);line-height:1.5">表面慷慨，实质让诸侯自动碎裂</div>
+    </div>
+    <div style="padding:14px;border-radius:8px;background:rgba(139,0,0,.06);border:1px solid rgba(139,0,0,.12)">
+      <div style="font-size:13px;font-weight:700;color:#8B0000;margin-bottom:4px">功臣清洗的必然</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.45);line-height:1.5">飞鸟尽良弓藏——权力结构的内在逻辑</div>
+    </div>
+    <div style="padding:14px;border-radius:8px;background:rgba(147,112,219,.06);border:1px solid rgba(147,112,219,.12)">
+      <div style="font-size:13px;font-weight:700;color:#9370DB;margin-bottom:4px">沉默证据</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.45);line-height:1.5">秦始皇无皇后记载——异常自动浮现</div>
+    </div>
+    <div style="padding:14px;border-radius:8px;background:rgba(70,130,180,.06);border:1px solid rgba(70,130,180,.12)">
+      <div style="font-size:13px;font-weight:700;color:#4682B4;margin-bottom:4px">宽恕悖论</div>
+      <div style="font-size:11px;color:rgba(44,24,16,.45);line-height:1.5">对下属宽恕创造忠诚，对敌国宽恕制造灾难</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:14px;font-size:11px;color:rgba(44,24,16,.3)">完整记录：ontology/eureka.md · 这些模式不是预设的，是数据中长出来的</div>
+</div></div>
+
+<!-- 15: 扩展路线 暗底 -->
+<div class="sl">配图 15 · 放在「写在最后」之前</div>
+<div class="s" style="height:420px">
+<div class="bd"></div><div class="bt"></div>
+<div class="br l"><svg viewBox="0 0 32 32"><circle cx="13" cy="16" r="10" stroke="rgba(250,248,240,.4)" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#d4af37"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#d4af37"/></svg><span>01fish</span></div>
+<div class="pn l">15/15</div>
+<div class="c">
+  <div class="st od">ROADMAP</div>
+  <div class="td" style="font-size:24px">框架不变，参数变</div>
+  <div class="gl"></div>
+  <div style="display:flex;align-items:flex-end;gap:12px;justify-content:center;margin-top:10px">
+    <div style="text-align:center">
+      <div style="width:65px;height:40px;background:linear-gradient(180deg,#d4af37,rgba(212,175,55,.5));border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#faf8f0">57万</div>
+      <div style="font-size:11px;color:#d4af37;margin-top:6px;font-weight:700">史记 ✅</div>
+    </div>
+    <div style="text-align:center">
+      <div style="width:65px;height:75px;background:linear-gradient(180deg,rgba(212,175,55,.4),rgba(139,69,19,.3));border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:rgba(250,248,240,.7)">200万</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:6px">前四史</div>
+    </div>
+    <div style="text-align:center">
+      <div style="width:65px;height:130px;background:linear-gradient(180deg,rgba(212,175,55,.25),rgba(139,69,19,.15));border-radius:6px 6px 0 0;display:flex;align-items:flex-start;padding-top:8px;justify-content:center;font-size:11px;font-weight:700;color:rgba(250,248,240,.6)">700万</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:6px">资治通鉴</div>
+    </div>
+    <div style="text-align:center">
+      <div style="width:65px;height:190px;background:linear-gradient(180deg,rgba(212,175,55,.15),rgba(139,69,19,.08));border-radius:6px 6px 0 0;display:flex;align-items:flex-start;padding-top:8px;justify-content:center;font-size:11px;font-weight:700;color:rgba(250,248,240,.5)">4600万</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:6px">二十四史</div>
+    </div>
+    <div style="text-align:center">
+      <div style="width:65px;height:230px;background:linear-gradient(180deg,rgba(212,175,55,.08),rgba(139,69,19,.04));border-radius:6px 6px 0 0;display:flex;align-items:flex-start;padding-top:8px;justify-content:center;font-size:10px;font-weight:700;color:rgba(250,248,240,.4)">数亿字</div>
+      <div style="font-size:10px;color:rgba(250,248,240,.4);margin-top:6px">四库全书</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:18px;font-size:13px;color:rgba(250,248,240,.35)">26个Skill可复用 · 成本递减 · 几十万人民币让几千年文字全部结构化</div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+const slides=document.querySelectorAll('.s');
+const labels=['核心数据','语法高亮','五体分布','三家注','事件类型','事件地铁图','实体索引','知识单元','十表渲染','史记争霸','九步管线','数据目录','创作场景','知识涌现','扩展路线'];
+async function downloadAll(){
+  const zip=new JSZip();
+  for(let i=0;i<slides.length;i++){
+    const c=await html2canvas(slides[i],{scale:2,useCORS:true,backgroundColor:null});
+    const b=await new Promise(r=>c.toBlob(r));
+    zip.file(`配图-${String(i+1).padStart(2,'0')}-${labels[i]}.png`,b);
+  }
+  const content=await zip.generateAsync({type:'blob'});
+  saveAs(content,'史记知识库-配图.zip');
+}
+</script>
+</body>
+</html>

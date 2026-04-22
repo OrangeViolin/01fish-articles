@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "uuid": "63e8258f-3cdf-4c30-ad15-e3d4e941b67d",
+    "name": "病色顺逆与阴阳预后判断",
+    "source_ref": {
+      "chunk_id": "chunk_0009",
+      "book_index": 0,
+      "snippet": "上为逆，下为从。女子右为逆，左为从；男子左为逆，右为从"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "面部病色观察",
+      "预后评估"
+    ],
+    "prerequisites": [
+      "观察到病色在面部上下左右的移动或位置"
+    ],
+    "constraints": []
+  },
+  "trigger": {
+    "condition_logic": "IF (观察到病色位置或移动方向) THEN 根据性别和位置判断顺逆"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. 方向判断：\n   - 上为逆：病色由下向上移动，说明病进，为逆（凶）。\n   - 下为从：病色由上向下移动，说明病退，为顺（吉）。\n2. 性别与左右判断：\n   - 女子：右为逆，左为从。\n   - 男子：左为逆，右为从。\n3. 易位死症：\n   - 如果男女病色变易部位，反顺为逆。\n   - 对男子来说，变成重阳，易死。\n   - 对女子来说，变成重阴，易死。\n4. 治疗原则：对于阴阳易位、错综复杂的病情，诊治时要仔细分辨并采取相应措施调和阴阳（即“权衡相夺”），分辨正常与异常，揣度病之轻重浅深。",
+    "variables": [
+      {
+        "name": "从",
+        "type": "Prognosis",
+        "description": "顺，预后较好"
+      },
+      {
+        "name": "逆",
+        "type": "Prognosis",
+        "description": "不顺，预后较差"
+      },
+      {
+        "name": "重阳",
+        "type": "Pathology",
+        "description": "阳盛极，男子见逆色"
+      },
+      {
+        "name": "重阴",
+        "type": "Pathology",
+        "description": "阴盛极，女子见逆色"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Prognosis",
+    "result_template": "判断病势进退（吉凶），识别重阳/重阴死症"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "诊断学",
+      "预后",
+      "阴阳五行"
+    ],
+    "importance": "medium"
+  },
+  "schema_explanation": "提取了基于病色移动方向（上下）和性别部位（左右）的预后判断逻辑，以及阴阳易位导致的危重情况。"
+}

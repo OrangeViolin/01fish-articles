@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "a8b4ba5e-7f90-4d97-bd5f-19ffeff590a0",
+    "name": "月亮的神话原型分类与节日算法",
+    "source_ref": {
+      "chunk_id": "chunk_0062",
+      "book_index": 0,
+      "snippet": "Artemis(盈月/少女), Demeter(满月/母亲), Hecate(亏月/老妇)。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "月相",
+      "希腊神话女神",
+      "宗教节日计算"
+    ],
+    "prerequisites": [
+      "了解月相盈亏变化",
+      "希腊神话背景"
+    ],
+    "constraints": [
+      "不同文化可能有不同的对应女神，本单元专指希腊神话"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (进行原型分析、象征解读或计算特定节日日期) THEN (应用此分类逻辑)"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree|Formula",
+    "execution_body": "1. **月相-女神原型映射**：\n   - **盈月/新月**：对应 **阿尔忒弥斯**。\n     * 原型：少女，独立、完整、勇敢、纯洁。\n     * 职能：狩猎、保护分娩、幼童、年轻女性和野生动物；协助从女孩到女性的转变。\n     * 神话特征：阿波罗的孪生姐妹；对阿佛洛狄忒的魔力免疫；将偷窥者阿克泰翁变为鹿；杀死尼俄柏的女儿以报复对母亲勒托的侮辱。\n   - **满月**：对应 **得墨忒耳**。\n     * 原型：母亲/完全成熟的女性。\n     * 职能：丰收、肥沃（“大地母亲”）。\n     * 神话特征：女儿珀耳塞福涅被哈迪斯绑架后，因悲痛导致大地枯萎（冬天）；团聚带来春天。象征母爱的力量。\n   - **亏月/残月**：对应 **赫卡忒**。\n     * 原型：老妇/智慧女性。\n     * 职能：十字路口女神，全知全视（常描绘为狗、熊、马三头）。\n     * 象征：在人生十字路口提供建议；代表老年阶段。\n\n2. **复活节日期计算规则**：\n   - 适用范围：北半球。\n   - 算法：春分后的第一个满月。\n   - 结果范围：受满月日期影响，复活节可能在 3月22日 至 4月25日 之间的任何一天。",
+    "variables": [
+      {
+        "name": "moon_phase",
+        "type": "enum",
+        "description": "盈月/满月/亏月"
+      },
+      {
+        "name": "vernal_equinox",
+        "type": "date",
+        "description": "春分日期"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Classification|Date",
+    "result_template": "根据月相确定对应的原型女神；或根据春分和满月计算复活节日期"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "神话学",
+      "原型心理学",
+      "宗教历法"
+    ],
+    "importance": "high",
+    "data_source_section": "Mythology"
+  },
+  "schema_explanation": "添加'data_source_section'以明确来源；'domain_tags'涵盖神话、心理学和历法计算，反映文本的多维度内容。"
+}

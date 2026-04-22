@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "uuid": "f6fc88be-2672-4b90-ab7a-5d9c816e97b9",
+    "name": "冥王星的社会学意义：集体阴影与世代趋势",
+    "source_ref": {
+      "chunk_id": "chunk_0098",
+      "book_index": 0,
+      "snippet": "Pluto is representative of the collective shadow (suppressed material from whole generations)."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "社会群体",
+      "世代分析",
+      "行运冥王星"
+    ],
+    "prerequisites": [
+      "占星学中的‘外行星’概念",
+      "‘阴影’的心理学定义"
+    ],
+    "constraints": [
+      "区分土星（个人阴影）与冥王星（集体阴影）的功能差异"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析历史趋势、社会动荡或冥王星行运对集体的影响) THEN (应用集体阴影理论)"
+  },
+  "core_logic": {
+    "logic_type": "Process",
+    "execution_body": "1. **外行星的社会功能**：\n   - 运行缓慢的外行星（如冥王星）描述了随时间变化的社会趋势和时尚。\n   - 这些波动造成了所谓的“代沟”。\n\n2. **冥王星与社会痴迷**：\n   - 描述特定历史时期社会所痴迷并往往想要消除的元素。\n   - 这些痴迷通常是社会过去未处理或未充分意识的遗留问题。\n   - 揭示被集体“扫到地毯下”的材料。\n\n3. **阴影的层级区分**：\n   - **土星**：代表个人的“阴影”（个人潜意识）。\n   - **冥王星**：代表集体的阴影（来自整整几代人的被压抑材料）。\n\n4. **行运机制与暴露**：\n   - 当冥王星缓慢穿过星座时，它描述了哪些人群在任何给定时间可能受到迫害或仅仅是被暴露。\n   - 行运冥王星的作用是将集体潜意识中被压抑的内容翻出来。\n\n5. **个体与集体的关联**：\n   - 个体冥王星的位置（显著程度及一般状况）描述了个人卷入集体命运漩涡的程度。",
+    "variables": [
+      {
+        "name": "Collective_Shadow",
+        "type": "Concept",
+        "description": "集体潜意识中被压抑的社会记忆或问题"
+      },
+      {
+        "name": "Transiting_Pluto_Position",
+        "type": "Position",
+        "description": "冥王星当前所在的星座位置，指示社会暴露的具体领域"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Forecast",
+    "result_template": "识别当前社会历史时期的集体心理病灶、迫害目标以及被压抑真相的爆发领域"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "世俗占星",
+      "社会学",
+      "集体心理学"
+    ],
+    "importance": "medium",
+    "comparison_key": "Saturn vs Pluto"
+  },
+  "schema_explanation": "添加comparison_key以明确区分土星与冥王星在阴影工作中的不同作用范围（个人 vs 集体），这是理解其社会影响的关键。"
+}

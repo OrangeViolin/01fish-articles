@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "uuid": "fc359de5-f184-4f4d-937b-4a8a1c2f108a",
+    "name": "水星在世俗占星中的应用",
+    "source_ref": {
+      "chunk_id": "chunk_0023",
+      "book_index": 0,
+      "snippet": "Mercury's area of operation includes everything to do with a nation's language(s)."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "国家星盘",
+      "世俗占星"
+    ],
+    "prerequisites": [
+      "国家或组织的星盘"
+    ],
+    "constraints": [
+      "世俗占星层面"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析国家或组织的星盘) THEN 应用世俗占星规则"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "水星在世俗占星中的应用：\n1. 相关指标：\n   - 水星\n   - 双子座行星\n   - 第三宫\n2. 管辖范围：\n   a. 语言：\n      - 国家语言的所有相关事务\n   b. 电信业：\n      - 整个电信行业\n      - 邮政服务\n      - 电话服务\n   c. 教育：\n      - 国家学校\n      - 图书馆\n      - 对教育的总体态度\n   d. 交通：\n      - 国家交通系统\n   e. 商业：\n      - 国家贸易内容\n      - 贸易方式\n      - 贸易伙伴",
+    "variables": [
+      {
+        "name": "国家事务",
+        "type": "事务领域",
+        "description": "语言、电信、教育、交通、商业"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "描述国家在这些领域的情况"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "世俗占星"
+    ],
+    "importance": "high",
+    "source_section": "In the World at Large"
+  },
+  "schema_explanation": "世俗占星是占星学的重要分支"
+}

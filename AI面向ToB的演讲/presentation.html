@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI时代的末班车 — 宁波银行讲座</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-dark: #0a0a0f;
+    --bg-slide: #101018;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --accent-glow: rgba(108, 92, 231, 0.3);
+    --text: #e8e8f0;
+    --text-dim: #8888a0;
+    --text-bright: #ffffff;
+    --surface: #1a1a28;
+    --surface-light: #24243a;
+    --danger: #ff6b6b;
+    --success: #51cf66;
+    --warning: #ffd43b;
+    --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    --gradient-2: linear-gradient(135deg, #fd79a8, #fdcb6e);
+    --gradient-3: linear-gradient(135deg, #00b894, #00cec9);
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ===== Slide Container ===== */
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+    background: var(--bg-slide);
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ===== Typography ===== */
+  .slide-number {
+    position: absolute;
+    top: 28px; left: 40px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .slide-content {
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--text-bright);
+  }
+
+  h1 .highlight {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: var(--text-bright);
+  }
+
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--accent-light);
+    margin-bottom: 16px;
+  }
+
+  p, li {
+    font-size: 1.35rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+    color: var(--text-dim);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .big-quote {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    max-width: 900px;
+    color: var(--text-bright);
+    position: relative;
+    padding: 40px 0;
+  }
+
+  .big-quote::before {
+    content: '\201C';
+    position: absolute;
+    top: -20px; left: -30px;
+    font-size: 8rem;
+    color: var(--accent);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+  }
+
+  .big-quote .em {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== Cards & Boxes ===== */
+  .card-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    flex: 1;
+    min-width: 240px;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .card .icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 1rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ===== Stat Block ===== */
+  .stat-block {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .stat-number {
+    font-size: 5rem;
+    font-weight: 900;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .stat-unit {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dim);
+  }
+
+  .stat-label {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  /* ===== List Styles ===== */
+  ul.clean {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul.clean li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 1.25rem;
+  }
+
+  ul.clean li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 18px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+  }
+
+  /* ===== Table ===== */
+  .slide-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .slide-table th {
+    background: var(--accent);
+    color: white;
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .slide-table td {
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: var(--surface);
+  }
+
+  .slide-table tr:last-child td { border-bottom: none; }
+
+  .slide-table tr:hover td { background: var(--surface-light); }
+
+  /* ===== Code Block ===== */
+  .code-block {
+    background: #0d0d14;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 16px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--accent-light);
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  /* ===== Tag / Badge ===== */
+  .tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .tag.purple { background: rgba(108,92,231,0.2); color: var(--accent-light); }
+  .tag.pink { background: rgba(253,121,168,0.2); color: #fd79a8; }
+  .tag.green { background: rgba(0,184,148,0.2); color: #00b894; }
+  .tag.yellow { background: rgba(255,212,59,0.2); color: #ffd43b; }
+
+  /* ===== Comparison Row ===== */
+  .compare-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  .compare-col {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .compare-col.highlighted {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--accent-glow);
+  }
+
+  .compare-col h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 12px;
+  }
+
+  .compare-col p, .compare-col li {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+  }
+
+  /* ===== Steps / Flow ===== */
+  .steps {
+    display: flex;
+    gap: 16px;
+    margin-top: 28px;
+    align-items: stretch;
+  }
+
+  .step {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+
+  .step .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .step h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 6px;
+  }
+
+  .step p {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .step-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ===== Progress Bar ===== */
+  .progress-bar {
+    position: fixed;
+    bottom: 0; left: 0;
+    height: 3px;
+    background: var(--gradient-1);
+    transition: width 0.4s ease;
+    z-index: 100;
+  }
+
+  /* ===== Nav Hint ===== */
+  .nav-hint {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    opacity: 0.5;
+    z-index: 100;
+  }
+
+  /* ===== Animations ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide.active .animate-in {
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+  .slide.active .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .slide.active .delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .slide.active .delay-3 { animation-delay: 0.4s; opacity: 0; }
+  .slide.active .delay-4 { animation-delay: 0.55s; opacity: 0; }
+  .slide.active .delay-5 { animation-delay: 0.7s; opacity: 0; }
+
+  /* ===== Title Slide Special ===== */
+  .title-slide {
+    background: radial-gradient(ellipse at 30% 50%, rgba(108,92,231,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(253,121,168,0.08) 0%, transparent 50%),
+                var(--bg-slide);
+  }
+
+  .title-slide h1 {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .title-slide .subtitle {
+    text-align: center;
+    font-size: 1.4rem;
+  }
+
+  .title-meta {
+    text-align: center;
+    margin-top: 48px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+
+  /* ===== End Slide ===== */
+  .end-slide {
+    background: radial-gradient(ellipse at 50% 50%, rgba(108,92,231,0.2) 0%, transparent 60%),
+                var(--bg-slide);
+  }
+
+  .end-slide h1 {
+    font-size: 3rem;
+    text-align: center;
+  }
+
+  .takeaway-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 32px;
+    max-width: 700px;
+  }
+
+  .takeaway-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    font-size: 1.3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .takeaway-list li:last-child { border-bottom: none; }
+
+  .takeaway-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .slide { padding: 40px 32px; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; }
+    .big-quote { font-size: 1.6rem; }
+    .card-row, .compare-row, .steps { flex-direction: column; }
+    .step-arrow { transform: rotate(90deg); justify-content: center; }
+    .title-slide h1 { font-size: 2.6rem; }
+    .stat-number { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ==================== SLIDE 0: Title ==================== -->
+  <div class="slide title-slide active" data-slide="0">
+    <div class="slide-content" style="text-align:center;">
+      <h1 class="animate-in delay-1">AI时代的<span class="highlight">末班车</span></h1>
+      <p class="subtitle animate-in delay-2">从文档处理到 Vibe Coding 实战</p>
+      <div class="title-meta animate-in delay-3">
+        <p>宁波银行托管部 &nbsp;|&nbsp; 2026年3月</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 1: 末班车 ==================== -->
+  <div class="slide" data-slide="1">
+    <span class="slide-number">01 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">开场</h3>
+      <h2 class="animate-in delay-2">为什么说这是<span style="color:var(--danger);">末班车</span>？</h2>
+      <div class="animate-in delay-3" style="margin-top:24px;">
+        <div class="big-quote">
+          必须是已经可以熟练使用上一个最好的AI工具的人，<br>才有机会学会使用<span class="em">下一个最好的AI工具</span>。
+        </div>
+      </div>
+      <ul class="clean animate-in delay-4" style="margin-top:20px;">
+        <li>行业变化的速度 <strong>已经超过</strong> 大多数人学习的速度</li>
+        <li>AI工具的学习曲线是 <strong>"滚雪球"式</strong> 的——每一代都建立在上一代的使用经验之上</li>
+        <li>你不需要会写代码，但你需要学会 <strong>"指挥"代码</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 2: 一句话 ==================== -->
+  <div class="slide" data-slide="2">
+    <span class="slide-number">02 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">如果只能记住一句话</h3>
+      <h1 class="animate-in delay-2" style="font-size:2.8rem;">一定舍得花钱，<br>用<span class="highlight">最好的工具</span>和<span class="highlight">最好的模型</span></h1>
+      <div class="card-row animate-in delay-3">
+        <div class="card">
+          <span class="icon">🖥️</span>
+          <h4>IDE — AI的工作台</h4>
+          <p>集成开发环境，就像 Word 是写文档的工具，IDE 是 AI 帮你写代码的工具。</p>
+          <div style="margin-top:12px;">
+            <span class="tag purple">Cursor</span>
+            <span class="tag purple">Windsurf</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon">⌨️</span>
+          <h4>CLI — AI的对讲机</h4>
+          <p>命令行工具，你用文字告诉它要做什么，它直接帮你执行。</p>
+          <div style="margin-top:12px;">
+            <span class="tag pink">Claude Code</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon">🧠</span>
+          <h4>SOTA 模型</h4>
+          <p>订阅大厂最强模型的编程套餐，模型差异 = 结果差异。</p>
+          <div style="margin-top:12px;">
+            <span class="tag green">Opus 4.6</span>
+            <span class="tag green">Sonnet 4.6</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 3: 那堵墙 ==================== -->
+  <div class="slide" data-slide="3">
+    <span class="slide-number">03 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">那堵墙</h3>
+      <h2 class="animate-in delay-2">效率提升面前，一切障碍都会坍塌</h2>
+      <div class="animate-in delay-3" style="display:flex; align-items:center; gap:48px; margin-top:32px; flex-wrap:wrap;">
+        <div>
+          <div class="stat-block">
+            <span class="stat-number">150</span>
+            <span class="stat-unit">倍</span>
+          </div>
+          <p class="stat-label">工作效率提升</p>
+          <p style="color:var(--text-dim);font-size:1rem;margin-top:8px;">
+            网页端 Gemini → Claude Code + Opus 4.6
+          </p>
+        </div>
+        <div style="flex:1;min-width:300px;">
+          <ul class="clean">
+            <li><strong>以前一周</strong> 的工作量 → 现在 <strong>30分钟</strong></li>
+            <li><strong>以前一个团队</strong> 做的事 → 现在 <strong>一个人</strong></li>
+            <li>合规、隐私、网络限制……这些"墙"会加速开放</li>
+          </ul>
+          <div style="margin-top:20px;padding:16px 20px;background:rgba(255,107,107,0.1);border-radius:12px;border-left:3px solid var(--danger);">
+            <p style="font-size:1.1rem;color:var(--danger);font-weight:600;">
+              当墙坍塌时，确保自己没有和外面的世界脱节。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 4: 真实案例 ==================== -->
+  <div class="slide" data-slide="4">
+    <span class="slide-number">04 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">真实案例</h3>
+      <h2 class="animate-in delay-2">你们遇到的问题</h2>
+      <p class="animate-in delay-2" style="color:var(--text-dim);margin-bottom:16px;">PDF文档 → 提取结构化数据 → 标准化Excel</p>
+      <div class="code-block animate-in delay-3" style="font-size:0.88rem;max-height:240px;overflow-y:auto;">帮我写一个Python程序实现将PDF转化为标准化的表格，转换逻辑如下：
+1、只保留原数据的表格部分内容；
+2、原PDF的表格中的表头"产品名称/代码"替换成"分级代码"，
+   并获取该列"（）"中的部分信息作为转换后"分级代码"列表信息；
+3、"费率名称"替换成"业务类型"...
+   "固定管理费" → "费用计提_管理费"
+   "销售服务费" → "费用计提_销售费"
+...（更多字段映射规则）</div>
+      <div class="card-row animate-in delay-4">
+        <div class="card" style="border-left:3px solid var(--danger);">
+          <h4 style="color:var(--danger);">主要问题</h4>
+          <p>没有用最好的模型 — 模型能力差异巨大</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--warning);">
+          <h4 style="color:var(--warning);">次要问题</h4>
+          <p>给了"目的地"，没给"路线" — 缺少解决方案视角</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent-light);">
+          <h4 style="color:var(--accent-light);">隐藏问题</h4>
+          <p>当作一次性转换，没有从"工程问题"角度拆解</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 5: 解决思路 ==================== -->
+  <div class="slide" data-slide="5">
+    <span class="slide-number">05 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">解决方案</h3>
+      <h2 class="animate-in delay-2">先想清楚你要什么</h2>
+      <div class="compare-row animate-in delay-3">
+        <div class="compare-col">
+          <h4>🅰️ 要数据结果</h4>
+          <ul class="clean" style="margin-top:8px;">
+            <li style="font-size:1.05rem;">一次性任务，几个文件</li>
+            <li style="font-size:1.05rem;">直接让 Claude Code 执行</li>
+            <li style="font-size:1.05rem;">耗时：几分钟</li>
+          </ul>
+        </div>
+        <div class="compare-col highlighted">
+          <h4>🅱️ 要可复用工具</h4>
+          <ul class="clean" style="margin-top:8px;">
+            <li style="font-size:1.05rem;">反复执行，大批量文件</li>
+            <li style="font-size:1.05rem;">拆分为独立模块开发</li>
+            <li style="font-size:1.05rem;">耗时：半小时到一小时</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="animate-in delay-4" style="margin-top:36px;">方案B：模块化拆解</h3>
+      <div class="steps animate-in delay-5">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>文档解析</h4>
+          <p>把PDF"读"成机器能理解的结构</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>数据抽取</h4>
+          <p>从解析结果中提取需要的字段</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>后处理</h4>
+          <p>转换字段名、清洗数据、输出Excel</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 6: Skills ==================== -->
+  <div class="slide" data-slide="6">
+    <span class="slide-number">06 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">关键概念</h3>
+      <h2 class="animate-in delay-2">什么是 <span style="color:var(--accent-light);">Skills</span>？</h2>
+      <div class="animate-in delay-3" style="background:var(--surface);border-radius:16px;padding:32px;margin-top:20px;border:1px solid rgba(255,255,255,0.06);">
+        <p style="font-size:1.4rem;line-height:1.8;">
+          如果 Claude Code 是一个 <strong style="color:var(--accent-light);">非常聪明的实习生</strong>，<br>
+          Skills 就是你给他的 <strong style="color:var(--accent-light);">"操作手册"</strong>。
+        </p>
+        <p style="font-size:1.15rem;color:var(--text-dim);margin-top:16px;line-height:1.7;">
+          这个实习生什么都能学，但不可能天生就知道你们银行的业务规则和格式要求。<br>
+          Skills 告诉他——"我们的PDF长什么样"、"Excel模板什么格式"、"字段映射规则是什么"。
+        </p>
+      </div>
+      <div class="card-row animate-in delay-4">
+        <div class="card" style="text-align:center;">
+          <span class="icon">📄</span>
+          <h4>pdf skill</h4>
+          <p>精确解析PDF表格结构</p>
+          <span class="tag green" style="margin-top:8px;">Anthropic 官方</span>
+        </div>
+        <div class="card" style="text-align:center;">
+          <span class="icon">📊</span>
+          <h4>xlsx skill</h4>
+          <p>按规范生成Excel文件</p>
+          <span class="tag green" style="margin-top:8px;">Anthropic 官方</span>
+        </div>
+        <div class="card" style="text-align:center;">
+          <span class="icon">🏦</span>
+          <h4>你的业务 skill</h4>
+          <p>定制你的业务规则和偏好</p>
+          <span class="tag pink" style="margin-top:8px;">pdf2skills 生成</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 7: 工具错位 ==================== -->
+  <div class="slide" data-slide="7">
+    <span class="slide-number">07 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">认知转变</h3>
+      <h2 class="animate-in delay-2">工具的<span style="color:var(--warning);">错位</span></h2>
+      <div class="compare-row animate-in delay-3">
+        <div class="compare-col" style="opacity:0.6;">
+          <h4 style="color:var(--text-dim);">❌ 你以为的 Claude Code</h4>
+          <p style="font-size:1.3rem;margin-top:12px;">"帮你<strong>写代码</strong>的工具"</p>
+          <p style="margin-top:8px;">你需要懂代码 → 门槛高</p>
+        </div>
+        <div class="compare-col highlighted">
+          <h4 style="color:var(--success);">✅ 真正的 Claude Code</h4>
+          <p style="font-size:1.3rem;margin-top:12px;">"用代码<strong>帮你做事</strong>的工具"</p>
+          <p style="margin-top:8px;">你只需要懂业务 → 门槛低</p>
+        </div>
+      </div>
+      <div style="margin-top:32px;" class="animate-in delay-4">
+        <h3>Claude Code 的真实身份</h3>
+        <table class="slide-table" style="margin-top:12px;">
+          <tr><th>你以为它是</th><th>它其实也是</th></tr>
+          <tr><td>编程工具</td><td>最好的<strong>文档协作</strong>工具</td></tr>
+          <tr><td>代码编辑器</td><td>最好的<strong>PPT制作</strong>工具</td></tr>
+          <tr><td>开发环境</td><td>最好的<strong>会议纪要</strong>助手</td></tr>
+          <tr><td>程序员专属</td><td>最好的<strong>视频剪辑</strong>软件</td></tr>
+          <tr><td>技术工具</td><td>最好的<strong>文档核查</strong>软件</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 8: Plan Mode ==================== -->
+  <div class="slide" data-slide="8">
+    <span class="slide-number">08 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">进阶方法论</h3>
+      <h2 class="animate-in delay-2">学会<span class="highlight">规划</span>：Plan Mode</h2>
+      <div class="animate-in delay-3" style="display:flex;gap:32px;margin-top:24px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:320px;">
+          <ul class="clean">
+            <li>Claude Code 内置的 <strong>"规划模式"</strong></li>
+            <li>动手之前，先梳理"做什么、怎么做、分几步"</li>
+            <li>输出 <code style="color:var(--accent-light);">plan.md</code> — 就像施工蓝图</li>
+            <li>你必须 <strong>阅读并理解</strong> 每一步</li>
+          </ul>
+          <div style="margin-top:20px;padding:16px 20px;background:rgba(0,184,148,0.1);border-radius:12px;border-left:3px solid var(--success);">
+            <p style="font-size:1.05rem;color:var(--success);font-weight:600;">
+              这不是"变成程序员"，而是"变成懂得指挥AI的人"
+            </p>
+          </div>
+        </div>
+        <div style="flex:1;min-width:320px;">
+          <div class="card" style="background:linear-gradient(135deg, rgba(108,92,231,0.1), rgba(253,121,168,0.05));">
+            <h4 style="margin-bottom:12px;">真实案例：用 Claude Code 剪辑视频</h4>
+            <p style="font-size:1rem;color:var(--text);line-height:1.7;">
+              <strong>20GB</strong> 原始视频素材，此前从未做过视频剪辑。<br><br>
+              通过 Plan Mode 了解到：
+            </p>
+            <ul class="clean" style="margin-top:8px;">
+              <li style="font-size:0.95rem;"><code style="color:var(--accent-light);">ffmpeg</code> 做关键帧识别</li>
+              <li style="font-size:0.95rem;">Claude 视觉能力解析画面内容</li>
+              <li style="font-size:0.95rem;">时间轴文本化 → 像编辑文档一样精调</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 9: pdf2skills ==================== -->
+  <div class="slide" data-slide="9" style="background: radial-gradient(ellipse at 50% 50%, rgba(108,92,231,0.12) 0%, transparent 60%), var(--bg-slide);">
+    <span class="slide-number">09 / 10</span>
+    <div class="slide-content">
+      <h3 class="animate-in delay-1">产品推荐</h3>
+      <h2 class="animate-in delay-2" style="font-size:2.6rem;">隆重推出：<span class="highlight">pdf2skills</span></h2>
+      <p class="animate-in delay-2" style="color:var(--text-dim);font-size:1.15rem;margin-bottom:24px;">让领域专家用自己的知识构建交互式应用，技术的事情我们全包</p>
+      <div class="steps animate-in delay-3">
+        <div class="step" style="background:linear-gradient(135deg, rgba(108,92,231,0.15), rgba(108,92,231,0.05));">
+          <div class="step-num">1</div>
+          <h4>上传文档</h4>
+          <p>PDF、规则手册、操作指南</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" style="background:linear-gradient(135deg, rgba(253,121,168,0.15), rgba(253,121,168,0.05));">
+          <div class="step-num">2</div>
+          <h4>AI解析</h4>
+          <p>自动提取知识结构</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" style="background:linear-gradient(135deg, rgba(0,184,148,0.15), rgba(0,184,148,0.05));">
+          <div class="step-num">3</div>
+          <h4>生成Skills</h4>
+          <p>可在Claude Code中直接使用</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" style="background:linear-gradient(135deg, rgba(255,212,59,0.15), rgba(255,212,59,0.05));">
+          <div class="step-num">4</div>
+          <h4>AI"懂"你</h4>
+          <p>从此懂你的业务</p>
+        </div>
+      </div>
+      <div class="card-row animate-in delay-4" style="margin-top:28px;">
+        <div class="card" style="text-align:center;flex:1;">
+          <span class="icon">📄</span>
+          <h4>文档解析</h4>
+          <p>你们遇到的困难，我们来解决</p>
+        </div>
+        <div class="card" style="text-align:center;flex:1;">
+          <span class="icon">🔍</span>
+          <h4>数据提取</h4>
+          <p>结构化、标准化、自动化</p>
+        </div>
+        <div class="card" style="text-align:center;flex:1;">
+          <span class="icon">✅</span>
+          <h4>文档审核</h4>
+          <p>基于你的规则自动核查</p>
+        </div>
+      </div>
+      <p class="animate-in delay-5" style="text-align:center;margin-top:24px;color:var(--text-dim);font-size:1.1rem;">
+        接下来由产品经理为大家演示 →
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 10: 结语 ==================== -->
+  <div class="slide end-slide" data-slide="10">
+    <span class="slide-number">10 / 10</span>
+    <div class="slide-content" style="text-align:center;">
+      <h1 class="animate-in delay-1">三个<span class="highlight">关键信息</span></h1>
+      <ul class="takeaway-list animate-in delay-2" style="margin:32px auto 0;">
+        <li>
+          <span class="takeaway-num">1</span>
+          <span><strong style="color:var(--danger);">时不我待</strong> — 2026年是成为AI Builder的最后窗口期</span>
+        </li>
+        <li>
+          <span class="takeaway-num">2</span>
+          <span><strong style="color:var(--warning);">工具为王</strong> — 用最好的工具和最好的模型，舍得投资自己</span>
+        </li>
+        <li>
+          <span class="takeaway-num">3</span>
+          <span><strong style="color:var(--success);">Skills为桥</strong> — pdf2skills 帮你把业务知识变成AI能力</span>
+        </li>
+      </ul>
+      <div class="animate-in delay-3" style="margin-top:48px;">
+        <div class="big-quote" style="font-size:1.8rem;">
+          你不需要变成程序员，<br>但你需要变成<span class="em">会"指挥"AI的人</span>。<br><br>
+          <span style="font-size:1.2rem;color:var(--text-dim);-webkit-text-fill-color:var(--text-dim);">今天就是起点。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+
+<!-- Nav Hint -->
+<div class="nav-hint" id="navHint">← →  翻页 &nbsp;|&nbsp; F 全屏</div>
+
+<script>
+(function () {
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  function go(n) {
+    if (n < 0 || n >= total || n === current) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add(n > current ? 'exit-left' : '');
+    setTimeout(() => slides[current === 0 ? 0 : current].classList.remove('exit-left'), 600);
+
+    const prev = current;
+    current = n;
+    slides[current].classList.remove('exit-left');
+    slides[current].classList.add('active');
+
+    // clean up previous
+    setTimeout(() => {
+      slides[prev].classList.remove('exit-left');
+    }, 600);
+
+    document.getElementById('progressBar').style.width = (current / (total - 1) * 100) + '%';
+  }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  // Touch
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) dx < 0 ? go(current + 1) : go(current - 1);
+  });
+
+  // Click sides
+  document.addEventListener('click', e => {
+    const x = e.clientX / window.innerWidth;
+    if (x > 0.75) go(current + 1);
+    else if (x < 0.25) go(current - 1);
+  });
+
+  // Hide nav hint after 5s
+  setTimeout(() => { document.getElementById('navHint').style.opacity = '0'; }, 5000);
+})();
+</script>
+</body>
+</html>

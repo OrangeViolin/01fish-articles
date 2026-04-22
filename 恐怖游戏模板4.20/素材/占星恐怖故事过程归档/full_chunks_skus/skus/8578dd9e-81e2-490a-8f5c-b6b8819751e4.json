@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "8578dd9e-81e2-490a-8f5c-b6b8819751e4",
+    "name": "射手座行星特质解读规则",
+    "source_ref": {
+      "chunk_id": "chunk_0167",
+      "book_index": 0,
+      "snippet": "At best, any planets in Sagittarius are infected with joy, enthusiasm and generosity"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "落入射手座的行星"
+    ],
+    "prerequisites": [
+      "行星位置信息",
+      "射手座星座背景知识"
+    ],
+    "constraints": [
+      "不适用于宫头星座情况"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF 行星落入射手座 THEN 应用此特质解读规则"
+  },
+  "core_logic": {
+    "logic_type": "Decision_Tree",
+    "execution_body": "1. 正面特质解读（最佳状态）：\n   - 行星会被喜悦、热情和慷慨所感染\n   - 注意：即使存在过度夸张和过火的倾向，仍属于正面表现\n\n2. 负面特质解读（最差状态）：\n   - 射手座会给相关行星的心理特质带来粗心、草率、缺乏纪律的品质\n\n3. 特定行星的额外表现：\n   - 水星、火星，甚至土星：有时会以高尚但专横的方式运作\n   - 甚至可能表现出自以为是的态度\n   - 关键词：high-minded（高尚）、high-handed（专横）、self-righteous（自以为是）\n\n4. 解读要点：\n   - 需要同时考虑正面和负面两种可能性\n   - 具体表现取决于行星本身的性质与射手座的互动",
+    "variables": [
+      {
+        "name": "planet",
+        "type": "string",
+        "description": "落入射手座的行星名称"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Value",
+    "result_template": "该行星在射手座的正面特质与负面特质解读，包括可能的行为模式"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "星座解读",
+      "行星落座"
+    ],
+    "importance": "high",
+    "interpretation_range": "正面特质到负面特质的光谱"
+  },
+  "schema_explanation": "添加interpretation_range字段以说明解读结果涵盖从最佳到最差的完整范围"
+}

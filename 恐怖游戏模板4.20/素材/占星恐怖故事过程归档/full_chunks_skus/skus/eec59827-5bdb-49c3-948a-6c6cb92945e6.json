@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "uuid": "eec59827-5bdb-49c3-948a-6c6cb92945e6",
+    "name": "星座互容",
+    "source_ref": {
+      "chunk_id": "chunk_0085",
+      "book_index": 0,
+      "snippet": "两个行星落入彼此守护的星座的情况称为互容..."
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "星盘中的两颗行星"
+    ],
+    "prerequisites": [
+      "已知各星座的守护星",
+      "行星在星盘中的确切星座位置"
+    ],
+    "constraints": [
+      "不适用于行星位于自己守护星座的情况（那是入庙）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (行星A位于行星B守护的星座 AND 行星B位于行星A守护的星座) THEN 判定为互容"
+  },
+  "core_logic": {
+    "logic_type": "Heuristic",
+    "execution_body": "1. **识别位置与守护关系**：检查星盘中两颗行星（Planet A 和 Planet B）的位置。判断 Planet A 是否位于 Planet B 守护的星座中，同时 Planet B 是否位于 Planet A 守护的星座中。\n2. **定义确认**：如果上述条件成立，该现象被称为\"互容\" (Mutual Reception)。\n   - 示例：月亮在摩羯座且土星在巨蟹座（月亮守护巨蟹座，土星守护摩羯座）。\n3. **确定尊贵状态**：在互容情况下，这两颗行星被认为是\"有尊严的\" (dignified)。\n4. **评估互动效应**：这种关系产生的感受或效果，表现为两颗星体之间存在一种\"合相\" (conjunction)。\n5. **解读深层含义**：根据作者观点，这创造了一种\"双重打击\" (double whammy) 的效果，即这两颗行星的性质（例如月亮-土星性质）形成了强力的相互互动。",
+    "variables": [
+      {
+        "name": "Planet A",
+        "type": "Planet",
+        "description": "互容关系中的第一颗行星"
+      },
+      {
+        "name": "Planet B",
+        "type": "Planet",
+        "description": "互容关系中的第二颗行星"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Interpretation",
+    "result_template": "行星[A]与[B]构成互容关系，具有尊严并表现为类似合相的强力互动（双重打击）。"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "占星学",
+      "行星相位",
+      "尊贵法则"
+    ],
+    "importance": "high"
+  },
+  "schema_explanation": "未添加额外自定义字段，使用标准模式提取占星学核心概念。"
+}

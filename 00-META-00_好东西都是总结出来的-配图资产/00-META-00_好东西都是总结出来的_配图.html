@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>配图 - 好东西都是总结出来的</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 20px 80px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 12px 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    z-index: 100;
+  }
+  .toolbar button {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .btn-main { background: #C44536; color: #fff; }
+  .btn-sec { background: rgba(255,255,255,0.15); color: #fff; }
+  .toolbar button:hover { opacity: 0.88; }
+
+  .slide-label {
+    margin: 38px 0 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.42);
+    letter-spacing: .4px;
+    text-align: center;
+  }
+  .slide-label:first-of-type { margin-top: 8px; }
+
+  .slide {
+    width: 800px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 16px 42px rgba(0,0,0,.22);
+  }
+  .bg-dark {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top left, rgba(226,180,90,.12), transparent 18%),
+      radial-gradient(circle at 85% 18%, rgba(196,69,54,.14), transparent 16%),
+      linear-gradient(135deg, #1A3328 0%, #15271f 100%);
+  }
+  .bg-light {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top left, rgba(196,69,54,.07), transparent 18%),
+      radial-gradient(circle at right 18%, rgba(226,180,90,.09), transparent 18%),
+      linear-gradient(180deg, #F5F0E6 0%, #F2EDE3 100%);
+  }
+  .content { position: relative; z-index: 2; padding: 52px 48px 40px; height: 100%; }
+
+  .brand-light, .brand-dark {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 3;
+  }
+  .brand-light svg, .brand-dark svg { width: 18px; height: 18px; }
+  .brand-light span { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.52); letter-spacing: 1px; }
+  .brand-dark span { font-size: 10px; font-weight: 700; color: rgba(26,51,40,.42); letter-spacing: 1px; }
+  .page-num-light, .page-num-dark {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 11px;
+    z-index: 3;
+  }
+  .page-num-light { color: rgba(255,255,255,.24); }
+  .page-num-dark { color: rgba(26,51,40,.26); }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .on-dark { background: rgba(255,255,255,.08); color: rgba(255,255,255,.58); }
+  .on-light { background: rgba(26,51,40,.07); color: rgba(26,51,40,.46); }
+
+  .title-dark, .title-light {
+    font-weight: 900;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .title-dark { color: #F2EDE3; }
+  .title-light { color: #1A3328; }
+  .sub-dark, .sub-light {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .sub-dark { color: rgba(242,237,227,.66); }
+  .sub-light { color: rgba(26,51,40,.68); }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .card-dark {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 16px;
+    padding: 16px 14px;
+  }
+  .card-light {
+    background: rgba(255,255,255,.6);
+    border: 1px solid rgba(26,51,40,.08);
+    border-radius: 16px;
+    padding: 16px 14px;
+  }
+  .card-title-dark { font-size: 15px; font-weight: 900; color: #F2EDE3; margin-bottom: 6px; }
+  .card-title-light { font-size: 15px; font-weight: 900; color: #1A3328; margin-bottom: 6px; }
+  .card-desc-dark { font-size: 12px; line-height: 1.7; color: rgba(242,237,227,.52); }
+  .card-desc-light { font-size: 12px; line-height: 1.7; color: rgba(26,51,40,.56); }
+  .accent { color: #C44536; }
+  .gold { color: #E2B45A; }
+
+  .big-number { font-size: 52px; line-height: 1; font-weight: 900; }
+  .mini-note {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .6px;
+  }
+  .note-red { background: rgba(196,69,54,.14); color: #C44536; }
+  .note-gold { background: rgba(226,180,90,.14); color: #A57216; }
+  .note-white { background: rgba(255,255,255,.09); color: rgba(255,255,255,.7); }
+
+  .arrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .arrow-card {
+    min-width: 98px;
+    padding: 12px 10px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .arrow-card.dark {
+    color: #F2EDE3;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .arrow-card.light {
+    color: #1A3328;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(26,51,40,.08);
+  }
+  .arrow-symbol {
+    font-size: 24px;
+    font-weight: 900;
+    color: rgba(255,255,255,.26);
+  }
+  .arrow-symbol.dark { color: rgba(26,51,40,.22); }
+
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .layer {
+    text-align: center;
+    border-radius: 999px;
+    font-weight: 900;
+    letter-spacing: .4px;
+  }
+  .layer.l1 { width: 520px; padding: 14px 24px; background: rgba(255,255,255,.72); color: #1A3328; }
+  .layer.l2 { width: 430px; padding: 14px 24px; background: rgba(255,255,255,.58); color: #1A3328; }
+  .layer.l3 { width: 340px; padding: 14px 24px; background: rgba(255,255,255,.42); color: #1A3328; }
+  .layer.l4 { width: 250px; padding: 14px 24px; background: rgba(196,69,54,.18); color: #C44536; border: 1px solid rgba(196,69,54,.25); }
+  .layer.l5 { width: 170px; padding: 14px 24px; background: #1A3328; color: #F2EDE3; }
+
+  .line-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .line-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .line-item.dark { color: rgba(242,237,227,.72); }
+  .line-item.light { color: rgba(26,51,40,.72); }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+    background: #C44536;
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .tiny {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .sticker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .sticker-dark, .sticker-light {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .3px;
+  }
+  .sticker-dark {
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.68);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .sticker-light {
+    background: rgba(26,51,40,.07);
+    color: rgba(26,51,40,.66);
+    border: 1px solid rgba(26,51,40,.08);
+  }
+  .formula-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .formula-box {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .formula-box.dark {
+    background: rgba(255,255,255,.08);
+    color: #F2EDE3;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .formula-box.light {
+    background: rgba(255,255,255,.72);
+    color: #1A3328;
+    border: 1px solid rgba(26,51,40,.08);
+  }
+  .formula-arrow {
+    font-size: 20px;
+    font-weight: 900;
+    opacity: .36;
+  }
+  .formula-arrow.dark { color: rgba(255,255,255,.36); }
+  .formula-arrow.light { color: rgba(26,51,40,.28); }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn-main" onclick="downloadAll()">全部下载 (ZIP)</button>
+  <button class="btn-sec" onclick="downloadOne(0)">下载当前</button>
+</div>
+
+<div class="slide-label">配图 1 · 放在「零、核心命题」之后</div>
+<div class="slide" style="height: 560px;">
+  <div class="bg-dark"></div>
+  <div class="brand-light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-light">1/11</div>
+  <div class="content">
+    <div class="section-tag on-dark">CORE THESIS</div>
+    <div class="title-dark" style="font-size: 32px;">好东西不是拍脑袋发明出来的，<span class="gold">是从一线反复总结出来的</span></div>
+    <div class="compare">
+      <div class="card-dark">
+        <div class="mini-note note-white">看起来很快</div>
+        <div class="card-title-dark" style="margin-top: 10px;">灵光一现式发明</div>
+        <div class="card-desc-dark">开局先设计终极框架，追求一次性正确，结果往往是漂亮但不耐打。</div>
+        <div style="font-size: 44px; margin-top: 18px; opacity: .32;">💡</div>
+      </div>
+      <div class="card-dark" style="border-color: rgba(196,69,54,.25); background: rgba(196,69,54,.12);">
+        <div class="mini-note note-red">真正可复用</div>
+        <div class="card-title-dark" style="margin-top: 10px;">现场回锅式总结</div>
+        <div class="card-desc-dark">案例喂出来模式，模式压出来规则，规则长出来工具，最后才长出 Skill。</div>
+        <div style="font-size: 44px; margin-top: 18px; opacity: .92;">🫕</div>
+      </div>
+    </div>
+    <div class="arrow-row" style="margin-top: 20px;">
+      <div class="arrow-card dark">案例</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">模式</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">规则</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark" style="background: rgba(196,69,54,.16); border-color: rgba(196,69,54,.24);">Skill</div>
+    </div>
+    <div class="formula-row" style="margin-top: 18px;">
+      <div class="formula-box dark">先执行</div>
+      <div class="formula-arrow dark">→</div>
+      <div class="formula-box dark">再归纳</div>
+      <div class="formula-arrow dark">→</div>
+      <div class="formula-box dark">再固化</div>
+      <div class="formula-arrow dark">→</div>
+      <div class="formula-box dark">最后才叫 Skill</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 2 · 放在「核心方法论：OTF + JIT + Bootstrap」之后</div>
+<div class="slide" style="height: 470px;">
+  <div class="bg-light"></div>
+  <div class="brand-dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-dark">2/11</div>
+  <div class="content">
+    <div class="section-tag on-light">THREE ENGINES</div>
+    <div class="title-light" style="font-size: 30px;">OTF + JIT + Bootstrap 是一台会自己长知识的机器</div>
+    <div class="grid-3" style="margin-top: 10px;">
+      <div class="card-light">
+        <div class="big-number accent">OTF</div>
+        <div class="card-title-light">边做边总结</div>
+        <div class="card-desc-light">不是做完再复盘，而是在发现模式的那一刻立刻记录、归纳、应用。</div>
+      </div>
+      <div class="card-light">
+        <div class="big-number gold">JIT</div>
+        <div class="card-title-light">先交最小可用</div>
+        <div class="card-desc-light">先跑出版本，再在真实使用中归纳、蒸馏、收敛，不赌一把设计到头。</div>
+      </div>
+      <div class="card-light">
+        <div class="big-number accent">B+</div>
+        <div class="card-title-light">知识自举</div>
+        <div class="card-desc-light">每一轮不仅有结果，还要长出下一轮更省力的规则、脚本、检查器和 Skill。</div>
+      </div>
+    </div>
+    <div class="arrow-row" style="margin-top: 24px;">
+      <div class="arrow-card light">执行</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light">总结</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light">固化</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light" style="background: rgba(196,69,54,.12); color: #C44536;">增殖</div>
+    </div>
+    <div class="formula-row">
+      <div class="formula-box light">OTF = 当场记住规律</div>
+      <div class="formula-arrow light">+</div>
+      <div class="formula-box light">JIT = 先跑再收敛</div>
+      <div class="formula-arrow light">+</div>
+      <div class="formula-box light">Bootstrap = 每轮多长一点本事</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 3 · 放在「所有元技能清单」之后</div>
+<div class="slide" style="height: 620px;">
+  <div class="bg-dark"></div>
+  <div class="brand-light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-light">3/11</div>
+  <div class="content">
+    <div class="section-tag on-dark">META SKILLS MAP</div>
+    <div class="title-dark" style="font-size: 28px;">元技能不是一句口号，而是一整张作战地图</div>
+    <div class="grid-3">
+      <div class="card-dark"><div class="card-title-dark">反思</div><div class="card-desc-dark">Agent 自主发现错误模式并归因修正。</div></div>
+      <div class="card-dark"><div class="card-title-dark">迭代工作流</div><div class="card-desc-dark">广度优先、模式驱动、指数衰减。</div></div>
+      <div class="card-dark"><div class="card-title-dark">冷启动</div><div class="card-desc-dark">5 个样本建立直觉，30 个样本识别骨架。</div></div>
+      <div class="card-dark"><div class="card-title-dark">柳叶刀方法</div><div class="card-desc-dark">把复杂问题拆成细粒度流水线，不迷信单点大模型。</div></div>
+      <div class="card-dark"><div class="card-title-dark">可读性</div><div class="card-desc-dark">中间产物必须人类可读、Git 友好、可 diff。</div></div>
+      <div class="card-dark"><div class="card-title-dark">标注体系设计</div><div class="card-desc-dark">本体不是设计出来的，是从数据里长出来的。</div></div>
+      <div class="card-dark"><div class="card-title-dark">提示词工程</div><div class="card-desc-dark">Skill 是 Agent 的 DNA，不是临时咒语本。</div></div>
+      <div class="card-dark"><div class="card-title-dark">质量控制</div><div class="card-desc-dark">Lint 规则来自错误样本，不来自空洞要求。</div></div>
+      <div class="card-dark"><div class="card-title-dark">数据体感培养</div><div class="card-desc-dark">多维观察异常，才能长出真正的模式识别力。</div></div>
+    </div>
+    <div style="margin-top: 14px; text-align: center;">
+      <span class="mini-note note-red">上面这些元技能，都建立在“总结”之上</span>
+    </div>
+    <div class="sticker-row" style="margin-top: 10px;">
+      <div class="sticker-dark">冷启动</div>
+      <div class="sticker-dark">标注体系</div>
+      <div class="sticker-dark">提示词工程</div>
+      <div class="sticker-dark">质控</div>
+      <div class="sticker-dark">可读性</div>
+      <div class="sticker-dark">柳叶刀</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 4 · 放在「五层抽象金字塔」之后</div>
+<div class="slide" style="height: 500px;">
+  <div class="bg-light"></div>
+  <div class="brand-dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-dark">4/11</div>
+  <div class="content">
+    <div class="section-tag on-light">ABSTRACTION PYRAMID</div>
+    <div class="title-light" style="font-size: 30px;">知识不是堆起来的，是一层层压缩上去的</div>
+    <div class="pyramid">
+      <div class="layer l1">案例 CASE</div>
+      <div class="layer l2">模式 PATTERN</div>
+      <div class="layer l3">原则 RULE</div>
+      <div class="layer l4">洞察 INSIGHT</div>
+      <div class="layer l5">哲学 PHILOSOPHY</div>
+    </div>
+    <div class="line-list" style="margin-top: 20px;">
+      <div class="line-item light"><div class="dot"></div><div>案例是原料，模式是第一次压缩，原则是可迁移判断句。</div></div>
+      <div class="line-item light"><div class="dot"></div><div>洞察开始跨任务复用，哲学则变成跨项目、跨阶段的总纲。</div></div>
+      <div class="line-item light"><div class="dot"></div><div>“好东西都是总结出来的”，就是压缩到最顶层之后留下来的那一句话。</div></div>
+    </div>
+    <div class="sticker-row">
+      <div class="sticker-light">原料 → 压缩</div>
+      <div class="sticker-light">经验 → 结构</div>
+      <div class="sticker-light">局部有效 → 跨任务有效</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 5 · 放在「1.7 实践机制：OTF」之后</div>
+<div class="slide" style="height: 520px;">
+  <div class="bg-dark"></div>
+  <div class="brand-light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-light">5/11</div>
+  <div class="content">
+    <div class="section-tag on-dark">OTF LOOP</div>
+    <div class="title-dark" style="font-size: 28px;">OTF 不是“做完复盘”，而是把总结插进执行过程里</div>
+    <div class="arrow-row" style="margin-top: 8px;">
+      <div class="arrow-card dark">做 5 个样本</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">发现重复</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">立刻写规则</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark" style="background: rgba(196,69,54,.14); border-color: rgba(196,69,54,.22);">继续执行</div>
+    </div>
+    <div class="grid-3" style="margin-top: 16px;">
+      <div class="card-dark">
+        <div class="mini-note note-white">触发器 1</div>
+        <div class="card-title-dark" style="margin-top: 10px;">发现重复</div>
+        <div class="card-desc-dark">同类错误出现 3 次，必须总结，不许再靠记忆硬扛。</div>
+      </div>
+      <div class="card-dark">
+        <div class="mini-note note-white">触发器 2</div>
+        <div class="card-title-dark" style="margin-top: 10px;">发现异常</div>
+        <div class="card-desc-dark">一遇到“周公既像人名又像官职”这种边界，就应该停下来补体系。</div>
+      </div>
+      <div class="card-dark">
+        <div class="mini-note note-white">触发器 3</div>
+        <div class="card-title-dark" style="margin-top: 10px;">批次边界</div>
+        <div class="card-desc-dark">每 10 个样本微总结，每 50 个样本中总结，每 130 个样本大总结。</div>
+      </div>
+    </div>
+    <div class="formula-row">
+      <div class="formula-box dark">规则库</div>
+      <div class="formula-arrow dark">·</div>
+      <div class="formula-box dark">OTF 日志</div>
+      <div class="formula-arrow dark">·</div>
+      <div class="formula-box dark">检查器</div>
+      <div class="formula-arrow dark">·</div>
+      <div class="formula-box dark">回归测试</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 6 · 放在「1.8 JIT / 运行中蒸馏」之后</div>
+<div class="slide" style="height: 500px;">
+  <div class="bg-light"></div>
+  <div class="brand-dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-dark">6/11</div>
+  <div class="content">
+    <div class="section-tag on-light">JIT ROI</div>
+    <div class="title-light" style="font-size: 28px;">JIT 的狠处在于：系统一边跑，一边把自己变便宜</div>
+    <div class="timeline">
+      <div class="card-light">
+        <div class="mini-note note-red">阶段 1</div>
+        <div class="card-title-light" style="margin-top: 10px;">70B 探路</div>
+        <div class="card-desc-light tiny">先用大模型把复杂任务打穿，别一开始就省模型。</div>
+      </div>
+      <div class="card-light">
+        <div class="mini-note note-red">阶段 2</div>
+        <div class="card-title-light" style="margin-top: 10px;">积累样例</div>
+        <div class="card-desc-light tiny">正样例、反样例、纠错规则开始沉淀。</div>
+      </div>
+      <div class="card-light">
+        <div class="mini-note note-red">阶段 3</div>
+        <div class="card-title-light" style="margin-top: 10px;">蒸馏承接</div>
+        <div class="card-desc-light tiny">7B、小分类器、正则、规则器开始接稳定字段。</div>
+      </div>
+      <div class="card-light">
+        <div class="mini-note note-red">阶段 4</div>
+        <div class="card-title-light" style="margin-top: 10px;">ROI 上升</div>
+        <div class="card-desc-light tiny">同样任务更快更省，算力腾出来干别的事。</div>
+      </div>
+    </div>
+    <div class="arrow-row" style="margin-top: 22px;">
+      <div class="arrow-card light">大模型归纳</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light">小模型承接</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light">规则接管</div>
+    </div>
+    <div class="formula-row">
+      <div class="formula-box light">70B</div>
+      <div class="formula-arrow light">→</div>
+      <div class="formula-box light">7B</div>
+      <div class="formula-arrow light">→</div>
+      <div class="formula-box light">小分类器</div>
+      <div class="formula-arrow light">→</div>
+      <div class="formula-box light">正则 / 规则器</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 7 · 放在「四、实战案例 / 流水线」附近</div>
+<div class="slide" style="height: 520px;">
+  <div class="bg-dark"></div>
+  <div class="brand-light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-light">7/11</div>
+  <div class="content">
+    <div class="section-tag on-dark">PIPELINE</div>
+    <div class="title-dark" style="font-size: 28px;">真正的知识工程不是一句 prompt，而是一条会反思的流水线</div>
+    <div class="arrow-row" style="margin-top: 12px;">
+      <div class="arrow-card dark">预处理</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">主处理</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">后处理</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">质控</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">评估</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark" style="background: rgba(196,69,54,.14); border-color: rgba(196,69,54,.24);">反思</div>
+    </div>
+    <div class="line-list">
+      <div class="line-item dark"><div class="dot"></div><div><span class="accent">预处理</span>：先把 PDF、图像、邮件清洗成模型能吃的结构。</div></div>
+      <div class="line-item dark"><div class="dot"></div><div><span class="accent">后处理</span>：字段归一化、单位归一化、表格对齐、同义词归并。</div></div>
+      <div class="line-item dark"><div class="dot"></div><div><span class="accent">质控</span>：早期靠人，后来靠 define workflow、lint、对账器、回归测试。</div></div>
+      <div class="line-item dark"><div class="dot"></div><div><span class="accent">反思</span>：不是说“错了”，而是要追问错在流程哪一段。</div></div>
+    </div>
+    <div class="sticker-row">
+      <div class="sticker-dark">会拆流程</div>
+      <div class="sticker-dark">会做归因</div>
+      <div class="sticker-dark">会把错误回流进系统</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 8 · 放在「Agent学习路径 / 写在最后」之前</div>
+<div class="slide" style="height: 470px;">
+  <div class="bg-light"></div>
+  <div class="brand-dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-dark">8/11</div>
+  <div class="content">
+    <div class="section-tag on-light">AUTONOMY PATH</div>
+    <div class="title-light" style="font-size: 30px;">终局不是“我会做”，而是“系统会越来越会做”</div>
+    <div class="arrow-row" style="margin-top: 16px;">
+      <div class="arrow-card light">人工执行</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light">Agent 观察学习</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light">半自动脚本</div>
+      <div class="arrow-symbol dark">→</div>
+      <div class="arrow-card light" style="background: rgba(196,69,54,.12); color: #C44536;">系统自治</div>
+    </div>
+    <div class="compare" style="margin-top: 18px;">
+      <div class="card-light">
+        <div class="card-title-light">坏系统</div>
+        <div class="card-desc-light">只会重复跑流程，跑完什么也没长出来。</div>
+      </div>
+      <div class="card-light" style="border-color: rgba(196,69,54,.18); background: rgba(255,255,255,.78);">
+        <div class="card-title-light" style="color: #C44536;">好系统</div>
+        <div class="card-desc-light">每一轮都多一点规则、多一点检查器、多一点可复用能力。</div>
+      </div>
+    </div>
+    <div style="margin-top: 18px; text-align: center;">
+      <span class="mini-note note-red">每做一轮，就顺手把下一轮变简单一点</span>
+    </div>
+    <div class="sticker-row" style="justify-content: center;">
+      <div class="sticker-light">人工投入递减</div>
+      <div class="sticker-light">自治能力递增</div>
+      <div class="sticker-light">知识资产持续增厚</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 9 · 放在「1.3 创新的边界与节奏」之后</div>
+<div class="slide" style="height: 500px;">
+  <div class="bg-dark"></div>
+  <div class="brand-light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-light">9/11</div>
+  <div class="content">
+    <div class="section-tag on-dark">EVOLUTION > DESIGN</div>
+    <div class="title-dark" style="font-size: 29px;">创新最容易翻车的时候，往往是你一口气想改四个东西</div>
+    <div class="compare" style="margin-top: 10px;">
+      <div class="card-dark">
+        <div class="mini-note note-white">失败模式</div>
+        <div class="card-title-dark" style="margin-top: 10px;">同时换四个引擎</div>
+        <div class="line-list">
+          <div class="line-item dark"><div class="dot"></div><div>数据模型变了</div></div>
+          <div class="line-item dark"><div class="dot"></div><div>处理工具变了</div></div>
+          <div class="line-item dark"><div class="dot"></div><div>工作流变了</div></div>
+          <div class="line-item dark"><div class="dot"></div><div>评价标准也变了</div></div>
+        </div>
+      </div>
+      <div class="card-dark" style="border-color: rgba(196,69,54,.22); background: rgba(196,69,54,.12);">
+        <div class="mini-note note-red">成功模式</div>
+        <div class="card-title-dark" style="margin-top: 10px;">单点突破</div>
+        <div class="line-list">
+          <div class="line-item dark"><div class="dot"></div><div>一次只动一个关键变量</div></div>
+          <div class="line-item dark"><div class="dot"></div><div>快速验证效果</div></div>
+          <div class="line-item dark"><div class="dot"></div><div>明确归因</div></div>
+          <div class="line-item dark"><div class="dot"></div><div>必要时可以轻松回滚</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sticker-row">
+      <div class="sticker-dark">聚焦 > 全面</div>
+      <div class="sticker-dark">小步快跑</div>
+      <div class="sticker-dark">问题要能归因</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 10 · 放在「知识工作的'小'策略」之后</div>
+<div class="slide" style="height: 520px;">
+  <div class="bg-light"></div>
+  <div class="brand-dark">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(26,51,40,0.4)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(26,51,40,0.25)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#1A3328"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(26,51,40,0.4)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(26,51,40,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(26,51,40,0.4)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-dark">10/11</div>
+  <div class="content">
+    <div class="section-tag on-light">SMALL STRATEGY</div>
+    <div class="title-light" style="font-size: 29px;">知识工作最值钱的，不是“大而全”，而是三种“小”</div>
+    <div class="grid-3" style="margin-top: 12px;">
+      <div class="card-light">
+        <div class="big-number accent">小</div>
+        <div class="card-title-light">小粒度</div>
+        <div class="card-desc-light">先从 5 个案例开始，不要第一天就设计宇宙级通用框架。</div>
+      </div>
+      <div class="card-light">
+        <div class="big-number gold">小</div>
+        <div class="card-title-light">小工具</div>
+        <div class="card-desc-light">先把最痛的重复步骤工具化，别一开始就造巨型平台。</div>
+      </div>
+      <div class="card-light">
+        <div class="big-number accent">小</div>
+        <div class="card-title-light">小周期</div>
+        <div class="card-desc-light">用 3 天、5 天、1 周的节奏拿反馈，比闭门规划 3 个月更值钱。</div>
+      </div>
+    </div>
+    <div class="formula-row">
+      <div class="formula-box light">小问题</div>
+      <div class="formula-arrow light">→</div>
+      <div class="formula-box light">小闭环</div>
+      <div class="formula-arrow light">→</div>
+      <div class="formula-box light">小工具</div>
+      <div class="formula-arrow light">→</div>
+      <div class="formula-box light">大方法论</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-label">配图 11 · 放在「质量控制 / 方法文档化」之后</div>
+<div class="slide" style="height: 520px;">
+  <div class="bg-dark"></div>
+  <div class="brand-light">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="16" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" fill="none"/><ellipse cx="13" cy="8.5" rx="7" ry="1.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2" fill="#C44536"/><polygon points="10,17 7.5,14.5 7.5,19.5" fill="#C44536"/><circle cx="16" cy="16.3" r="0.7" fill="#F2EDE3"/><line x1="26" y1="4" x2="26" y2="16" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/><path d="M26 16 Q26 22 22 22" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="4" r="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+    <span>01fish</span>
+  </div>
+  <div class="page-num-light">11/11</div>
+  <div class="content">
+    <div class="section-tag on-dark">QUALITY LOOP</div>
+    <div class="title-dark" style="font-size: 29px;">质控不是喊“认真一点”，而是把错误历史凝固成规则</div>
+    <div class="arrow-row" style="margin-top: 12px;">
+      <div class="arrow-card dark">错误案例</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">错误归类</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">触发条件</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark">Lint / 检查器</div>
+      <div class="arrow-symbol">→</div>
+      <div class="arrow-card dark" style="background: rgba(196,69,54,.14); border-color: rgba(196,69,54,.24);">回归测试</div>
+    </div>
+    <div class="grid-3" style="margin-top: 14px;">
+      <div class="card-dark"><div class="card-title-dark">字段缺失</div><div class="card-desc-dark">先收集错误，再写检查规则，而不是靠人工肉眼反复找。</div></div>
+      <div class="card-dark"><div class="card-title-dark">格式不一致</div><div class="card-desc-dark">把错误案例沉淀成 lint，才能让后续输入越来越稳。</div></div>
+      <div class="card-dark"><div class="card-title-dark">本体冲突</div><div class="card-desc-dark">同类问题重复出现，就说明本体该演化，不是人该更辛苦。</div></div>
+    </div>
+    <div class="sticker-row">
+      <div class="sticker-dark">规范 = 错误历史的结晶</div>
+      <div class="sticker-dark">文档 = 可复用理解</div>
+      <div class="sticker-dark">脚本 = 高脆弱步骤外置</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script>
+async function renderSlide(index) {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const el = slides[index];
+  return html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
+}
+
+async function downloadOne(index) {
+  const canvas = await renderSlide(index);
+  canvas.toBlob(blob => saveAs(blob, `00-META-00_好东西都是总结出来的_配图0${index + 1}.png`));
+}
+
+async function downloadAll() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const zip = new JSZip();
+  for (let i = 0; i < slides.length; i++) {
+    const canvas = await renderSlide(i);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve));
+    zip.file(`00-META-00_好东西都是总结出来的_配图0${i + 1}.png`, blob);
+  }
+  const content = await zip.generateAsync({ type: 'blob' });
+  saveAs(content, '00-META-00_好东西都是总结出来的_配图.zip');
+}
+</script>
+</body>
+</html>

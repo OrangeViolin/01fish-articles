@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "13761f6d-f58f-419a-bbe4-88e8235ffd14",
+    "name": "天王星发现历史与天文物理特征",
+    "source_ref": {
+      "chunk_id": "chunk_0029",
+      "book_index": 0,
+      "snippet": "天王星由威廉·赫歇尔于1781年3月13日偶然发现，具有独特的侧倾自转轴和蓝绿色外观。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "天王星",
+      "外行星"
+    ],
+    "prerequisites": [
+      "基础天文学知识",
+      "占星学基础"
+    ],
+    "constraints": "特定于1781年发现后的观测数据及旅行者2号探测结果"
+  },
+  "trigger": {
+    "condition_logic": "IF (研究天王星的历史发现或物理特性) THEN 应用此知识"
+  },
+  "core_logic": {
+    "logic_type": "概念定义与事实描述",
+    "execution_body": "1. 发现历史详情：\n   - 发现者：威廉·赫歇尔，身份为音乐家和热心的业余天文学家。\n   - 发现时间：1781年3月13日晚上10点至11点之间。\n   - 发现地点：巴斯（Bath）。\n   - 使用工具：7英尺（2米）望远镜。\n   - 当时位置：经度约在双子座24度。\n   - 观测历史：此前曾被多次观测（最早可追溯至1600年代），但一直被归类为恒星。\n   - 光环：拥有若干大但非常薄的光环，直到1970年代后期才被发现。\n\n2. 物理与天文特征：\n   - **自转独特性**：自转轴倾斜角度极大，使行星看起来像一个侧身旋转的陀螺。\n   - **光照周期**：由于极度倾斜，太阳直接照射北极和南极，每42个地球年交替一次。\n   - **行星构成**：属于气体行星，主要由氢气和氦气构成。\n   - **内部热源**：被认为没有内部热源。\n   - **磁场**：拥有非常强大的磁场。\n   - **颜色与成因**：呈现蓝绿色，这是由大气中的甲烷与阳光相互作用造成的。\n   - **占星学关联**：其颜色让人联想到黄道十二宫中的水瓶座，天王星是水瓶座的共同守护星。\n   - **特殊发光现象**：旅行者2号观测到天王星辐射出一种被称为“electroglow”（电辉）的紫外线。\n\n3. 时代背景与哲学意义：\n   - 过去200年巨大的社会变革（电话、太空旅行、电力、避孕药等）反映了外行星（天王星、海王星、冥王星）的发现及其属性。\n   - 占星学立场转变：从威廉·利利时代的“宿命论预测”转变为“命运是可以协商和合作的”，反映了现代人生活复杂性和选择可能性的增加。",
+    "variables": [
+      {
+        "name": "discovery_date",
+        "type": "Date",
+        "description": "1781年3月13日"
+      },
+      {
+        "name": "orbital_period_sun_exposure",
+        "type": "Duration",
+        "description": "42 Earth years (每42个地球年)"
+      },
+      {
+        "name": "atmosphere_composition",
+        "type": "List",
+        "description": "Hydrogen, Helium, Methane (氢气、氦气、甲烷)"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Knowledge_Base",
+    "result_template": "提供关于天王星的具体发现参数、物理属性及其在现代占星学中象征意义的完整描述"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "天文学",
+      "占星学",
+      "天王星",
+      "行星物理"
+    ],
+    "importance": "high",
+    "philosophical_context": "现代性与复杂性的象征",
+    "discovery_method": "Accidental observation (偶然观测)"
+  },
+  "schema_explanation": "添加'philosophical_context'字段是因为原文大量篇幅讨论了天王星发现与现代社会巨变（技术、生活方式）之间的映射关系，这对于理解该行星在占星学中的意义至关重要。添加'discovery_method'是为了强调其偶然发现的历史事实。"
+}

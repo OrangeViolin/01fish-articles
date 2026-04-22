@@ -1,0 +1,54 @@
+---
+id: chunk_0169
+title: Contents (Part 3) (Part 5) (Part 3)
+---
+
+### Aquarius
+
+Element: Air
+
+Mode: Fixed
+
+Ruler: Uranus (modern ruler) and Saturn (traditional ruler)
+
+The Symbol and Glyph
+
+The symbol for Aquarius is the water-bearer, usually shown as a man or, in olden times, as a woman on one knee pouring out water from an urn or jug. The contents of the jug turn into two wavy lines to produce the Aquarian glyph. The time of the year is February, the month the Romans set aside for cleaning their homes and outhouses. Indeed, the word februarius literally means ‘month of purification’. Thus, the water-bearer can be interpreted as washing away the past and making ready for a fresh, clean start. This is appropriate imagery for this forward-looking, progressive, reforming sign. The wavy-lined Aquarian glyph has also been taken to symbolize the sea (from which all life comes, perhaps), electrical waves (Aquarius is associated with electricity and electronics) and electromagnetic and earth energies. The water is usually interpreted as a universal fount of knowledge which is to be circulated among all of humanity, as in the peculiarly Aquarian World Wide Web.
+
+General Characteristics
+
+Two main concerns of Aquarius are with freedom and equality. And, as with fellow air sign, Libra, Aquarius is concerned with fairness. To the Aquarian ideal, the class structure so beloved, or at least respected, by Capricorn clearly does not lead to fairness and equality for all. Aquarius is the sign of the ordinary person in the street, the sign of Tom, Dick and Harry. The Aquarian ideal (which shouldn’t be confused with ordinary Sun in Aquarius mortals) believes that everyone is special and also that no one is. Aquarius has no time for hero-worship and is less impressed than most by celebrity. Basically, there is a dislike of hierarchy and privilege.
+
+As with the other air signs, Aquarius has curiosity as a characteristic. Perhaps ‘detached interest’ would be more accurate. The sign is characterized by its objective, impartial and detached standpoint. Even Aquarius knows that there is no such thing as true objectivity, but the sign comes nearer than most to this state. Aquarius is also known for being rational, humane and logical; for the typical Aquarian type, if a law (scientific or societal) applies to one person, then it must apply to all. And if it applies to the human species then surely it should apply to the animal kingdom as well? At best, Aquarius refuses to recognize borders between nations and boundaries between people (and imposed by people) which are based on, for instance, race, class, gender, sexual orientation. Depending on one’s point of view, this can make some who resonate to this sign either progressive and broad-minded visionaries or out-of-step with the masses and unrealistic.
+
+The detached attitude can be both the good news and the bad news for people involved with the Aquarian type, for often what one wants from a friend or loved one is some show of partiality. One wants a buddy who is on one’s side, no matter what, but Aquarius tends to be on the side of truth, as they see it. The typical Aquarian is good at seeing everyone’s point of view and may not go overboard in supporting you if they feel that your position is not fully truthful. The stereotypical Aquarian doesn’t believe in duty or in the idea that blood is thicker than water. What Aquarius does believe in is principle and the type has a strong social conscience to boot. The Aquarian ideal replaces duty with the notion that both relationships and organizations should be based on free choice and on co-operation between individuals. The individual whose chart resonates strongly to the sign may find themselves struggling to make this ideal a reality; many Aquarian types can be dogmatic and, rather as with the old USSR’s enforcement of Communism, they are prone to forcing their co-operative principles on the uninterested and unwilling.
+
+The concern with truth leads naturally on to tactlessness, outspokenness and also to the notion of sincerity. Authenticity might be an alternative word here, since authentic means ‘one who acts independently’.
+
+Those with this sign strong tend to say what they mean and mean what they say; or at least do so at the time. This is a sign characterized by conviction. In the realm of Sun sign astrology, Aquarius is often labelled as cold and aloof but the reality may have more to do with a desire to be sincere. The typical Aquarian is very interested in people and in what makes them tick, and is also concerned with humanity as a whole. You can throw a typical Aquarian type into any social situation and they will be quite friendly, open and seemingly interested. Aquarius is probably the friendliest sign of the zodiac. Nevertheless, they may not like very many individuals on a more personal level and only wish to fraternize with the few. Hence the people who think Aquarians are cold don’t realize that they have actually just been rejected. The typical Aquarian would see themselves as being truthful and sincere, not pretending to like you if they don’t, not starting relationships which they know they don’t want to pursue. Having said that, Aquarius is an air sign and needs people. Family no, friends yes. It was probably an Aquarian who said that you can’t choose your family but you can choose your friends. Companionship and friendship – having a pal and a buddy – are essential to the typical Aquarian and sometimes lay them open to charges of cronyism (from the Greek chronios and originally meaning ‘long-standing friend’). Nevertheless, many Aquarians, while friendly to all, won’t become closely involved with just anybody. This is perhaps the most tolerant but also the most intolerant sign of the zodiac. Intellectually, Aquarius may be 100% on the side of every living thing but emotionally will reject a huge percentage of the human race. The Aquarian type will reject others for a variety of reasons but insincerity, snobbery, trivial conversation and what they interpret as narrow-mindedness feature highly on the hit list.
+
+Aquarius has a justifiable reputation for unconventionality and for unorthodoxy, but those who vibrate strongly to the sign are rarely that radical or revolutionary unless Uranus is also strongly configured in the chart. On its own, the type is not that keen on change at all and is often quite mild in temperament, though the more extrovert type can be dominating and opinionated. But if the introverts are frequently mild, they are also often as wilful and know-it-all as their louder counterparts.
+
+The Aquarian type is self-willed with a strong independent spirit. Typically the type will not be interfered with or told what to think or what to do. The individual who resonates strongly with this sign is one who insists on the freedom to make up their own mind on just about everything. They may be interested in what others say but will arrive at their own judgements independently. You may like or dislike someone or something intensely but that won’t prevent your strongly Aquarian friend feeling completely differently. Their independence runs through everything; those who vibrate strongly to the sign simply don’t care what others think. They don’t choose lifestyles to please others or, outside adolescence anyway, dress to fit in with the dictates of fashion. The adherence to their own principles and judgement can make the typical Aquarian seem rather arrogant and superior, trusting as they do in no one else’s judgement half as much as they do in their own.
+
+Aquarius is the sign to associate with technology and science. This is partly because the Aquarian is concerned with progress, as they see it. Setting people free through the use of robots so they don’t have to do mind-numbing tasks, or setting people free from disease are two examples. (The reality is, of course, that machinery makes people redundant and they might prefer to have their jobs, however monotonous, and also what often seems like a cure for a disease is merely a suppression of its symptoms.)
+
+The Wider World
+
+Many with this sign accentuated in the horoscope have a strong appreciation of nature, wildlife and wilderness. In the animal kingdom, Aquarius ought definitely to be associated with birds, partly because they can be taken to symbolize freedom, but also because it is suspected that many migrating birds navigate themselves by detecting electromagnetic signals en route. Not surprisingly, many bird-watchers have an emphasis on this sign as do those who are drawn to the sky generally, including astronomers, astrologers, and those in the aviation industry (air stewards, pilots and air-traffic controllers, etc.).
+
+Colours/Taste/Style
+
+There can be a liking for the very old and the very contemporary, and often an inclination to mix the two. Usually there is a dislike of fripperies and a preference for plainer, starker styles. Electric blue, aquamarine and turquoise are the colours most associated with the sign, and occasional flashes of vibrant colours generally may be appreciated. The dress sense of the typical Aquarian will often be ethnic or, at any rate, somewhat individual, often mixing the very latest fashions with Granny’s cast-offs and Oxfam’s best. As has often been noted, there is frequently an androgynous quality to the Aquarian type and this can sometimes be reflected in the personal style. The androgynous quality offers another take on the mythological fact that Ouranos (Uranus), the contemporary Aquarian planetary ruler, was castrated.
+
+The Body
+
+The ankles are the main part of the body traditionally associated with Aquarius, but this area can be taken to embrace the legs from the knees down to the feet. Whereas Leo, the opposite sign, has jurisdiction over the heart, Aquarius governs the whole circulatory system. Frequently, of course, myocardial infarctions (heart attacks) and strokes start with blood clots in the legs. The Sun is in its detriment in Aquarius (see page 217) and certainly this may not be the most robust of signs. Uranus, the sign’s ruler, seems to have an association with the nervous system and a certain nervy or high-strung quality can sometimes be observed.
+
+Planets in Aquarius
+
+Personal planets tend to operate in a more unorthodox, atypical, independent and unconventional manner when found in Aquarius. With respect to what the given planet signifies, the individual will tend to go their own way regardless of the approval or otherwise of the rest of society.
+
+Aquarius on a House Cusp
+
+Friends will usually feature strongly in the activities associated with the given house. For instance, on the Seventh House cusp, friends can become life-partners and vice versa, while on the Third House cusp, pen pals are implied.

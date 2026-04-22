@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "uuid": "e4320dd5-adc0-4a68-a4d5-bf70f75b5867",
+    "name": "五味阴阳属性与功效",
+    "source_ref": {
+      "chunk_id": "chunk_0033",
+      "book_index": 0,
+      "snippet": "辛甘发散为阳，酸苦涌泄为阴，咸味涌泄为阴，淡味渗泄为阳。"
+    }
+  },
+  "context": {
+    "applicable_objects": [
+      "中药药性分析",
+      "药物功效归类"
+    ],
+    "prerequisites": [
+      "识别药物的五味",
+      "理解阴阳的基本概念"
+    ],
+    "constraints": [
+      "需结合具体药物的归经",
+      "注意长期服用某味可能导致气增而久（偏胜）"
+    ]
+  },
+  "trigger": {
+    "condition_logic": "IF (分析药物特性或组方) THEN (根据五味判断其阴阳属性及作用趋向)"
+  },
+  "core_logic": {
+    "logic_type": "Classification",
+    "execution_body": "根据药物的五味确定其阴阳属性及具体功能：\n1. 阳性药物（升、散、泄）：\n   - 辛味、甘味：发散为阳（具有发散、行气作用）。\n   - 淡味：渗泄为阳（具有渗湿、利小便作用）。\n\n2. 阴性药物（降、涌、泄）：\n   - 酸味、苦味：涌泄为阴（具有涌吐、泻下作用）。\n   - 咸味：涌泄为阴（具有涌吐、泻下、软坚作用）。\n\n3. 综合功效（六者或收或散...）：\n   - 收：收敛。\n   - 散：发散。\n   - 缓：缓和。\n   - 急：迅急。\n   - 燥：燥湿。\n   - 润：濡润。\n   - 软：软坚。\n   - 坚：坚实。\n\n4. 长期服用的副作用：\n   - 五味入胃，各归所喜（酸入肝、苦入心、甘入脾、辛入肺、咸入肾）。\n   - 久而增气，物化之常（长期服用增强该脏之气）。\n   - 气增而久，夭之由也（脏气过盛反而导致夭折/生病）。",
+    "variables": [
+      {
+        "name": "药味",
+        "type": "String",
+        "description": "辛、甘、酸、苦、咸、淡"
+      },
+      {
+        "name": "阴阳属性",
+        "type": "String",
+        "description": "阳或阴"
+      },
+      {
+        "name": "功效",
+        "type": "String",
+        "description": "发散、涌泄、渗泄等"
+      }
+    ]
+  },
+  "output": {
+    "output_type": "Analysis",
+    "result_template": "确定药物的阴阳归类及主要治疗作用，预测长期服用的脏气偏胜风险"
+  },
+  "custom_attributes": {
+    "domain_tags": [
+      "中药理论",
+      "药性理论"
+    ],
+    "importance": "medium",
+    "source_reference": "至真要大论篇第七十四"
+  },
+  "schema_explanation": "不仅分类了五味，还补充了长期服用导致的'气增而久'的副作用机制。"
+}

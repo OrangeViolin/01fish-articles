@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Claude Code 使用洞察报告</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f8fafc; color: #334155; line-height: 1.65; padding: 48px 24px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 32px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    h2 { font-size: 20px; font-weight: 600; color: #0f172a; margin-top: 48px; margin-bottom: 16px; }
+    .subtitle { color: #64748b; font-size: 15px; margin-bottom: 32px; }
+    .nav-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 32px 0; padding: 16px; background: white; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .nav-toc a { font-size: 12px; color: #64748b; text-decoration: none; padding: 6px 12px; border-radius: 6px; background: #f1f5f9; transition: all 0.15s; }
+    .nav-toc a:hover { background: #e2e8f0; color: #334155; }
+    .stats-row { display: flex; gap: 24px; margin-bottom: 40px; padding: 20px 0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-value { font-size: 24px; font-weight: 700; color: #0f172a; }
+    .stat-label { font-size: 11px; color: #64748b; text-transform: uppercase; }
+    .at-a-glance { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 1px solid #f59e0b; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; }
+    .glance-title { font-size: 16px; font-weight: 700; color: #92400e; margin-bottom: 16px; }
+    .glance-sections { display: flex; flex-direction: column; gap: 12px; }
+    .glance-section { font-size: 14px; color: #78350f; line-height: 1.6; }
+    .glance-section strong { color: #92400e; }
+    .see-more { color: #b45309; text-decoration: none; font-size: 13px; white-space: nowrap; }
+    .see-more:hover { text-decoration: underline; }
+    .project-areas { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .project-area { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+    .area-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .area-name { font-weight: 600; font-size: 15px; color: #0f172a; }
+    .area-count { font-size: 12px; color: #64748b; background: #f1f5f9; padding: 2px 8px; border-radius: 4px; }
+    .area-desc { font-size: 14px; color: #475569; line-height: 1.5; }
+    .narrative { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+    .narrative p { margin-bottom: 12px; font-size: 14px; color: #475569; line-height: 1.7; }
+    .key-insight { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 16px; margin-top: 12px; font-size: 14px; color: #166534; }
+    .section-intro { font-size: 14px; color: #64748b; margin-bottom: 16px; }
+    .big-wins { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .big-win { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 16px; }
+    .big-win-title { font-weight: 600; font-size: 15px; color: #166534; margin-bottom: 8px; }
+    .big-win-desc { font-size: 14px; color: #15803d; line-height: 1.5; }
+    .friction-categories { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+    .friction-category { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 16px; }
+    .friction-title { font-weight: 600; font-size: 15px; color: #991b1b; margin-bottom: 6px; }
+    .friction-desc { font-size: 13px; color: #7f1d1d; margin-bottom: 10px; }
+    .friction-examples { margin: 0 0 0 20px; font-size: 13px; color: #334155; }
+    .friction-examples li { margin-bottom: 4px; }
+    .claude-md-section { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    .claude-md-section h3 { font-size: 14px; font-weight: 600; color: #1e40af; margin: 0 0 12px 0; }
+    .claude-md-actions { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #dbeafe; }
+    .copy-all-btn { background: #2563eb; color: white; border: none; border-radius: 4px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 500; transition: all 0.2s; }
+    .copy-all-btn:hover { background: #1d4ed8; }
+    .copy-all-btn.copied { background: #16a34a; }
+    .claude-md-item { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 10px 0; border-bottom: 1px solid #dbeafe; }
+    .claude-md-item:last-child { border-bottom: none; }
+    .cmd-checkbox { margin-top: 2px; }
+    .cmd-code { background: white; padding: 8px 12px; border-radius: 4px; font-size: 12px; color: #1e40af; border: 1px solid #bfdbfe; font-family: monospace; display: block; white-space: pre-wrap; word-break: break-word; flex: 1; }
+    .cmd-why { font-size: 12px; color: #64748b; width: 100%; padding-left: 24px; margin-top: 4px; }
+    .features-section, .patterns-section { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+    .feature-card { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 16px; }
+    .pattern-card { background: #f0f9ff; border: 1px solid #7dd3fc; border-radius: 8px; padding: 16px; }
+    .feature-title, .pattern-title { font-weight: 600; font-size: 15px; color: #0f172a; margin-bottom: 6px; }
+    .feature-oneliner { font-size: 14px; color: #475569; margin-bottom: 8px; }
+    .pattern-summary { font-size: 14px; color: #475569; margin-bottom: 8px; }
+    .feature-why, .pattern-detail { font-size: 13px; color: #334155; line-height: 1.5; }
+    .feature-examples { margin-top: 12px; }
+    .feature-example { padding: 8px 0; border-top: 1px solid #d1fae5; }
+    .feature-example:first-child { border-top: none; }
+    .example-code-row { display: flex; align-items: flex-start; gap: 8px; }
+    .example-code { flex: 1; background: #f1f5f9; padding: 8px 12px; border-radius: 4px; font-family: monospace; font-size: 12px; color: #334155; overflow-x: auto; white-space: pre-wrap; }
+    .copyable-prompt-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+    .copyable-prompt-row { display: flex; align-items: flex-start; gap: 8px; }
+    .copyable-prompt { flex: 1; background: #f8fafc; padding: 10px 12px; border-radius: 4px; font-family: monospace; font-size: 12px; color: #334155; border: 1px solid #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
+    .feature-code { background: #f8fafc; padding: 12px; border-radius: 6px; margin-top: 12px; border: 1px solid #e2e8f0; display: flex; align-items: flex-start; gap: 8px; }
+    .feature-code code { flex: 1; font-family: monospace; font-size: 12px; color: #334155; white-space: pre-wrap; }
+    .pattern-prompt { background: #f8fafc; padding: 12px; border-radius: 6px; margin-top: 12px; border: 1px solid #e2e8f0; }
+    .pattern-prompt code { font-family: monospace; font-size: 12px; color: #334155; display: block; white-space: pre-wrap; margin-bottom: 8px; }
+    .prompt-label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: #64748b; margin-bottom: 6px; }
+    .copy-btn { background: #e2e8f0; border: none; border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; color: #475569; flex-shrink: 0; }
+    .copy-btn:hover { background: #cbd5e1; }
+    .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+    .chart-card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+    .chart-title { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 12px; }
+    .bar-row { display: flex; align-items: center; margin-bottom: 6px; }
+    .bar-label { width: 100px; font-size: 11px; color: #475569; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { flex: 1; height: 6px; background: #f1f5f9; border-radius: 3px; margin: 0 8px; }
+    .bar-fill { height: 100%; border-radius: 3px; }
+    .bar-value { width: 28px; font-size: 11px; font-weight: 500; color: #64748b; text-align: right; }
+    .horizon-section { display: flex; flex-direction: column; gap: 16px; }
+    .horizon-card { background: linear-gradient(135deg, #faf5ff 0%, #f5f3ff 100%); border: 1px solid #c4b5fd; border-radius: 8px; padding: 16px; }
+    .horizon-title { font-weight: 600; font-size: 15px; color: #5b21b6; margin-bottom: 8px; }
+    .horizon-possible { font-size: 14px; color: #334155; margin-bottom: 10px; line-height: 1.5; }
+    .horizon-tip { font-size: 13px; color: #6b21a8; background: rgba(255,255,255,0.6); padding: 8px 12px; border-radius: 4px; }
+    .fun-ending { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 1px solid #fbbf24; border-radius: 12px; padding: 24px; margin-top: 40px; text-align: center; }
+    .fun-headline { font-size: 18px; font-weight: 600; color: #78350f; margin-bottom: 8px; }
+    .fun-detail { font-size: 14px; color: #92400e; }
+    @media (max-width: 640px) { .charts-row { grid-template-columns: 1fr; } .stats-row { justify-content: center; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Claude Code 使用洞察报告</h1>
+    <p class="subtitle">22 个会话（共 31 个）中的 267 条消息 | 2026-03-28 至 2026-04-02</p>
+
+    <div class="at-a-glance">
+      <div class="glance-title">一眼总览</div>
+      <div class="glance-sections">
+        <div class="glance-section"><strong>做得好的：</strong>你已经建起了一套令人印象深刻的内容生产体系——用 Claude 批量生成几十篇中文短篇小说并做质检、创建完整的商业计划配品牌视觉、在单次会话中重组大型仓库。你是最有野心的用户之一，把 Claude 当成全栈业务运营工具，在战略文档、小红书轮播图、大规模文件管理之间无缝切换。<a href="#section-wins" class="see-more">做得漂亮的事 &rarr;</a></div>
+        <div class="glance-section"><strong>卡住你的：</strong>Claude 这边，并行子 Agent 在批量小说生成时频繁触发权限拒绝和速率限制，整个会话都浪费在重试上——这确实是平台在你这个规模下的限制。你这边，缺少环境配置（GitHub 认证、CLI 工具、token 权限范围）反复在任务中途卡住，批量文件操作有时因为没提前说清楚哪些保留、哪些删除而出问题。<a href="#section-friction" class="see-more">问题出在哪 &rarr;</a></div>
+        <div class="glance-section"><strong>快速改善：</strong>为你的常用工作流创建<strong>自定义 Skill</strong>（斜杠命令），比如批量小说生成、小红书卡片制作——把中文命名偏好、字数要求、质检标准编码进去，不用每次重新说明。也可以试试 <strong>Headless 模式</strong>做批量生成，内置节流，每次 3-4 个 Agent 而不是 10+，避免速率限制连锁崩溃。<a href="#section-features" class="see-more">推荐功能 &rarr;</a></div>
+        <div class="glance-section"><strong>未来展望：</strong>随着模型能力提升，你的批量小说管线可以变成完全自愈式——自动错开 Agent 启动、重试失败、运行质检，无需人工干预即可稳定产出 50+ 篇。更激动人心的是：你的内容多平台分发工作流（文章 &rarr; 小红书 &rarr; 闲鱼 &rarr; 微信公众号）可以变成一个自动化管线，输入一篇源内容就能输出各平台适配版本，配上品牌视觉，整理好目录，直接可发布。<a href="#section-horizon" class="see-more">未来展望 &rarr;</a></div>
+      </div>
+    </div>
+
+    <nav class="nav-toc">
+      <a href="#section-work">工作领域</a>
+      <a href="#section-usage">使用方式</a>
+      <a href="#section-wins">做得漂亮的事</a>
+      <a href="#section-friction">问题出在哪</a>
+      <a href="#section-features">推荐功能</a>
+      <a href="#section-patterns">使用技巧</a>
+      <a href="#section-horizon">未来展望</a>
+    </nav>
+
+    <div class="stats-row">
+      <div class="stat"><div class="stat-value">267</div><div class="stat-label">消息数</div></div>
+      <div class="stat"><div class="stat-value">+17,518/-142</div><div class="stat-label">代码行数</div></div>
+      <div class="stat"><div class="stat-value">94</div><div class="stat-label">文件数</div></div>
+      <div class="stat"><div class="stat-value">6</div><div class="stat-label">天数</div></div>
+      <div class="stat"><div class="stat-value">44.5</div><div class="stat-label">消息/天</div></div>
+    </div>
+
+    <h2 id="section-work">工作领域</h2>
+    <div class="project-areas">
+      <div class="project-area">
+        <div class="area-header">
+          <span class="area-name">批量小说/故事生成</span>
+          <span class="area-count">约 6 个会话</span>
+        </div>
+        <div class="area-desc">使用并行子 Agent 大规模生成中文短篇小说和章节内容。单次会话生成 10-42 篇故事并配合质检轮次，但反复出现的权限错误、速率限制和子 Agent 失败导致多个会话产出不完整。</div>
+      </div>
+      <div class="project-area">
+        <div class="area-header">
+          <span class="area-name">商业规划与产品策略</span>
+          <span class="area-count">约 4 个会话</span>
+        </div>
+        <div class="area-desc">制定闲鱼 AI 技能包售卖方案、海外运营计划、书籍+AI 应用销售管线、公司注销规划。Claude 生成了详细的策略文档、定价模型和文案素材，大部分会话都完全达成了目标。</div>
+      </div>
+      <div class="project-area">
+        <div class="area-header">
+          <span class="area-name">视觉内容与图片生成</span>
+          <span class="area-count">约 4 个会话</span>
+        </div>
+        <div class="area-desc">设计品牌推广图、小红书轮播卡片、信息图和美化演示幻灯片。Claude 生成了带品牌色的 HTML 样式页面，并迭代添加了 PNG 导出功能，部分会话因初始设计不符合预期需要调整方向。</div>
+      </div>
+      <div class="project-area">
+        <div class="area-header">
+          <span class="area-name">仓库组织与 Git 操作</span>
+          <span class="area-count">约 4 个会话</span>
+        </div>
+        <div class="area-desc">将混乱的项目目录重构为专业组织的仓库（使用中文命名规范），同步到 GitHub，管理文件归档。涉及 820MB 项目的大规模文件移动，偶尔因意外删除需要 git 恢复，以及认证问题。</div>
+      </div>
+      <div class="project-area">
+        <div class="area-header">
+          <span class="area-name">内容管线与知识产品</span>
+          <span class="area-count">约 4 个会话</span>
+        </div>
+        <div class="area-desc">构建多源科技雷达 Skill、书籍转 77 张知识卡片管线（含 HTML 可视化）、内容管线仓库专业化、文章小红书适配增强。Claude 处理了从数据采集到格式化输出的端到端内容工作流。</div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">你的需求分布</div>
+        <div class="bar-row"><div class="bar-label">内容生成</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#2563eb"></div></div><div class="bar-value">14</div></div>
+        <div class="bar-row"><div class="bar-label">文件组织</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#2563eb"></div></div><div class="bar-value">7</div></div>
+        <div class="bar-row"><div class="bar-label">Git 同步</div><div class="bar-track"><div class="bar-fill" style="width:35.7%;background:#2563eb"></div></div><div class="bar-value">5</div></div>
+        <div class="bar-row"><div class="bar-label">Git 操作</div><div class="bar-track"><div class="bar-fill" style="width:28.6%;background:#2563eb"></div></div><div class="bar-value">4</div></div>
+        <div class="bar-row"><div class="bar-label">文件管理</div><div class="bar-track"><div class="bar-fill" style="width:21.4%;background:#2563eb"></div></div><div class="bar-value">3</div></div>
+        <div class="bar-row"><div class="bar-label">文件输出</div><div class="bar-track"><div class="bar-fill" style="width:21.4%;background:#2563eb"></div></div><div class="bar-value">3</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">工具使用排行</div>
+        <div class="bar-row"><div class="bar-label">Bash</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#0891b2"></div></div><div class="bar-value">492</div></div>
+        <div class="bar-row"><div class="bar-label">Agent</div><div class="bar-track"><div class="bar-fill" style="width:37.6%;background:#0891b2"></div></div><div class="bar-value">185</div></div>
+        <div class="bar-row"><div class="bar-label">Read</div><div class="bar-track"><div class="bar-fill" style="width:34.3%;background:#0891b2"></div></div><div class="bar-value">169</div></div>
+        <div class="bar-row"><div class="bar-label">Write</div><div class="bar-track"><div class="bar-fill" style="width:19.1%;background:#0891b2"></div></div><div class="bar-value">94</div></div>
+        <div class="bar-row"><div class="bar-label">Edit</div><div class="bar-track"><div class="bar-fill" style="width:9.1%;background:#0891b2"></div></div><div class="bar-value">45</div></div>
+        <div class="bar-row"><div class="bar-label">TaskUpdate</div><div class="bar-track"><div class="bar-fill" style="width:7.7%;background:#0891b2"></div></div><div class="bar-value">38</div></div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">文件语言分布</div>
+        <div class="bar-row"><div class="bar-label">Markdown</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#10b981"></div></div><div class="bar-value">196</div></div>
+        <div class="bar-row"><div class="bar-label">HTML</div><div class="bar-track"><div class="bar-fill" style="width:20.4%;background:#10b981"></div></div><div class="bar-value">40</div></div>
+        <div class="bar-row"><div class="bar-label">JSON</div><div class="bar-track"><div class="bar-fill" style="width:4.1%;background:#10b981"></div></div><div class="bar-value">8</div></div>
+        <div class="bar-row"><div class="bar-label">Python</div><div class="bar-track"><div class="bar-fill" style="width:2.6%;background:#10b981"></div></div><div class="bar-value">5</div></div>
+        <div class="bar-row"><div class="bar-label">JavaScript</div><div class="bar-track"><div class="bar-fill" style="width:1.5%;background:#10b981"></div></div><div class="bar-value">3</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">会话类型</div>
+        <div class="bar-row"><div class="bar-label">多任务</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#8b5cf6"></div></div><div class="bar-value">9</div></div>
+        <div class="bar-row"><div class="bar-label">迭代优化</div><div class="bar-track"><div class="bar-fill" style="width:88.9%;background:#8b5cf6"></div></div><div class="bar-value">8</div></div>
+        <div class="bar-row"><div class="bar-label">单任务</div><div class="bar-track"><div class="bar-fill" style="width:55.6%;background:#8b5cf6"></div></div><div class="bar-value">5</div></div>
+      </div>
+    </div>
+
+    <h2 id="section-usage">你的使用方式</h2>
+    <div class="narrative">
+      <p>你是一个<strong>高产量内容生产运营者</strong>，把 Claude Code 当作批处理引擎使用。在短短 6 天内的 22 个会话中，你生成了大量中文内容——小说、商业计划、推广图片、知识卡片和文章——经常要求<strong>并行 Agent 执行</strong>，一次性产出 10、15、26 甚至 42 个项目。你的交互风格是指令式且雄心勃勃的：发出大范围请求（"生成 42 篇短篇小说"、"批量质检 76 篇文章"），然后让 Claude 编排子 Agent 来交付。Markdown（196 个文件）和 HTML（40 个文件）远多于实际代码，说明你在构建的是<strong>内容商业管线</strong>，而非软件项目——创建小红书卡片、闲鱼店铺图片和小说合集用于商业分发。</p>
+      <p>你的工作流是<strong>迭代式但追求效率的</strong>。你不会提供详细的前期规格说明；而是启动雄心勃勃的任务，在输出不符合预期时修正方向——将封面设计转向小红书风格、把英文目录名换成中文、在工具调用执行中途打断以改变方案。你大力推动 Claude 的基础设施，频繁触发<strong>速率限制和权限失败</strong>（代码错误摩擦出现 25 次），尤其是在跨多个 Agent 并行生成小说时。尽管反复遇到这些基础设施痛点，你仍然不断扩大批量规模而非缩小，说明你<strong>重视吞吐量胜过可靠性</strong>。267 条消息共计 252 小时的计算量意味着会话通常涉及<strong>长时间的 Claude 自主运行</strong>，你只在出问题或需要调整方向时才介入。</p>
+      <div class="key-insight"><strong>核心模式：</strong>你把 Claude Code 当作大规模并行内容工厂使用，启动雄心勃勃的批量生成任务，容忍较高的失败率以换取最大吞吐量。</div>
+    </div>
+
+    <div class="chart-card" style="margin: 24px 0;">
+      <div class="chart-title">用户响应时间分布</div>
+      <div class="bar-row"><div class="bar-label">2-10秒</div><div class="bar-track"><div class="bar-fill" style="width:31.4%;background:#6366f1"></div></div><div class="bar-value">11</div></div>
+      <div class="bar-row"><div class="bar-label">10-30秒</div><div class="bar-track"><div class="bar-fill" style="width:34.3%;background:#6366f1"></div></div><div class="bar-value">12</div></div>
+      <div class="bar-row"><div class="bar-label">30秒-1分钟</div><div class="bar-track"><div class="bar-fill" style="width:42.9%;background:#6366f1"></div></div><div class="bar-value">15</div></div>
+      <div class="bar-row"><div class="bar-label">1-2分钟</div><div class="bar-track"><div class="bar-fill" style="width:88.6%;background:#6366f1"></div></div><div class="bar-value">31</div></div>
+      <div class="bar-row"><div class="bar-label">2-5分钟</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#6366f1"></div></div><div class="bar-value">35</div></div>
+      <div class="bar-row"><div class="bar-label">5-15分钟</div><div class="bar-track"><div class="bar-fill" style="width:65.7%;background:#6366f1"></div></div><div class="bar-value">23</div></div>
+      <div class="bar-row"><div class="bar-label">&gt;15分钟</div><div class="bar-track"><div class="bar-fill" style="width:45.7%;background:#6366f1"></div></div><div class="bar-value">16</div></div>
+      <div style="font-size: 12px; color: #64748b; margin-top: 8px;">中位数: 129.3秒 &bull; 平均值: 357.9秒</div>
+    </div>
+
+    <div class="chart-card" style="margin: 24px 0;">
+      <div class="chart-title">多窗口并行使用</div>
+      <div style="display: flex; gap: 24px; margin: 12px 0;">
+        <div style="text-align: center;"><div style="font-size: 24px; font-weight: 700; color: #7c3aed;">23</div><div style="font-size: 11px; color: #64748b; text-transform: uppercase;">重叠事件</div></div>
+        <div style="text-align: center;"><div style="font-size: 24px; font-weight: 700; color: #7c3aed;">18</div><div style="font-size: 11px; color: #64748b; text-transform: uppercase;">涉及会话</div></div>
+        <div style="text-align: center;"><div style="font-size: 24px; font-weight: 700; color: #7c3aed;">37%</div><div style="font-size: 11px; color: #64748b; text-transform: uppercase;">消息占比</div></div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-top: 12px;">你经常同时运行多个 Claude Code 会话。当会话在时间上重叠时，表明你在进行并行工作流。</p>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">按时段分布的用户消息</div>
+        <div class="bar-row"><div class="bar-label">上午 (6-12)</div><div class="bar-track"><div class="bar-fill" style="width:7.1%;background:#8b5cf6"></div></div><div class="bar-value">7</div></div>
+        <div class="bar-row"><div class="bar-label">下午 (12-18)</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#8b5cf6"></div></div><div class="bar-value">98</div></div>
+        <div class="bar-row"><div class="bar-label">晚上 (18-24)</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#8b5cf6"></div></div><div class="bar-value">98</div></div>
+        <div class="bar-row"><div class="bar-label">深夜 (0-6)</div><div class="bar-track"><div class="bar-fill" style="width:65.3%;background:#8b5cf6"></div></div><div class="bar-value">64</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">工具错误统计</div>
+        <div class="bar-row"><div class="bar-label">命令失败</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#dc2626"></div></div><div class="bar-value">96</div></div>
+        <div class="bar-row"><div class="bar-label">其他</div><div class="bar-track"><div class="bar-fill" style="width:10.4%;background:#dc2626"></div></div><div class="bar-value">10</div></div>
+        <div class="bar-row"><div class="bar-label">文件过大</div><div class="bar-track"><div class="bar-fill" style="width:7.3%;background:#dc2626"></div></div><div class="bar-value">7</div></div>
+        <div class="bar-row"><div class="bar-label">用户拒绝</div><div class="bar-track"><div class="bar-fill" style="width:1%;background:#dc2626"></div></div><div class="bar-value">1</div></div>
+      </div>
+    </div>
+
+    <h2 id="section-wins">做得漂亮的事</h2>
+    <p class="section-intro">过去一周，你在 22 个会话中运营了一套令人印象深刻的内容生产系统，大量利用并行 Agent 和批量工作流来生成小说、商业素材和品牌视觉内容。</p>
+    <div class="big-wins">
+      <div class="big-win">
+        <div class="big-win-title">大规模并行小说生成</div>
+        <div class="big-win-desc">你建起了一条严肃的批量内容管线，使用并行子 Agent 大规模生成中文短篇小说——单次会话 26 篇、另一次尝试 42 篇。尽管遇到速率限制和权限问题，你坚持通过质检轮次迭代，确保字数和质量达标。</div>
+      </div>
+      <div class="big-win">
+        <div class="big-win-title">全栈商业内容创作</div>
+        <div class="big-win-desc">你把 Claude 当成完整的商业运营工具——从规划闲鱼 AI 技能包，到生成品牌推广图、小红书轮播图和文案，全在单次会话中完成。你在战略、内容创作和视觉设计之间无缝切换。</div>
+      </div>
+      <div class="big-win">
+        <div class="big-win-title">大规模仓库重组</div>
+        <div class="big-win-desc">你攻克了 820MB 项目的重组工作，整理为使用中文命名规范的专业结构仓库，批量修复 76 篇文章的质检问题，并构建了书籍转 77 张知识卡片的管线（含 HTML 可视化）。你把 Claude 当作大规模文件操作的全面项目经理。</div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">最有帮助的 Claude 能力</div>
+        <div class="bar-row"><div class="bar-label">多文件变更</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div><div class="bar-value">14</div></div>
+        <div class="bar-row"><div class="bar-label">主动帮助</div><div class="bar-track"><div class="bar-fill" style="width:35.7%;background:#16a34a"></div></div><div class="bar-value">5</div></div>
+        <div class="bar-row"><div class="bar-label">准确代码编辑</div><div class="bar-track"><div class="bar-fill" style="width:14.3%;background:#16a34a"></div></div><div class="bar-value">2</div></div>
+        <div class="bar-row"><div class="bar-label">优质解释</div><div class="bar-track"><div class="bar-fill" style="width:7.1%;background:#16a34a"></div></div><div class="bar-value">1</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">任务完成度</div>
+        <div class="bar-row"><div class="bar-label">未达成</div><div class="bar-track"><div class="bar-fill" style="width:11.1%;background:#8b5cf6"></div></div><div class="bar-value">1</div></div>
+        <div class="bar-row"><div class="bar-label">部分达成</div><div class="bar-track"><div class="bar-fill" style="width:44.4%;background:#8b5cf6"></div></div><div class="bar-value">4</div></div>
+        <div class="bar-row"><div class="bar-label">基本达成</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#8b5cf6"></div></div><div class="bar-value">9</div></div>
+        <div class="bar-row"><div class="bar-label">完全达成</div><div class="bar-track"><div class="bar-fill" style="width:88.9%;background:#8b5cf6"></div></div><div class="bar-value">8</div></div>
+      </div>
+    </div>
+
+    <h2 id="section-friction">问题出在哪</h2>
+    <p class="section-intro">你的工作流严重受到并行内容生成时基础设施反复故障的影响，加上环境配置缺失和文件操作的反复返工。</p>
+    <div class="friction-categories">
+      <div class="friction-category">
+        <div class="friction-title">并行 Agent 权限和速率限制失败</div>
+        <div class="friction-desc">你大量使用并行子 Agent 进行批量小说生成，频繁触发权限拒绝和 API 速率限制，整个会话都浪费在重试上。建议将并行数减少到 3-4 个，或改为顺序生成，避免连锁失败。</div>
+        <ul class="friction-examples">
+          <li>10 篇古风小说会话：所有并行 Agent 同时撞限，零篇完成</li>
+          <li>42 篇批量会话：生成约 16 篇但只确认保存约 10 篇，因为跨子 Agent 反复出现权限和环境故障</li>
+        </ul>
+      </div>
+      <div class="friction-category">
+        <div class="friction-title">环境和认证配置缺失</div>
+        <div class="friction-desc">你反复遇到 GitHub 认证令牌缺失、CLI 工具未安装、Bash 环境故障等阻碍，导致任务在中途卡住。在开始复杂工作流之前先验证环境（gh CLI 认证、token 权限范围、工具权限）可以节省大量时间。</div>
+        <ul class="friction-examples">
+          <li>GitHub 同步因 gh CLI 未安装且认证未配置而被阻塞，一个简单的 push 变成了未完成的任务</li>
+          <li>Bash 工具在会话中途不可用，迫使 Claude 切换到替代的文件创建方法，增加了不必要的复杂性</li>
+        </ul>
+      </div>
+      <div class="friction-category">
+        <div class="friction-title">破坏性文件操作和返工</div>
+        <div class="friction-desc">你的大型仓库重组和文件管理任务受到意外删除和混乱的多次编辑尝试的困扰，需要 git 恢复和反复修正。提前明确哪些文件要保留、哪些要删除，并在批量操作前要求预览，可以防止这些代价高昂的错误。</div>
+        <ul class="friction-examples">
+          <li>820MB 目录重组中文件被意外删除，需要 git 恢复——然后 Claude 又试图恢复你实际想删除的文件</li>
+          <li>从发货管理.md 中删除单个段落经过多次混乱的尝试才完成</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">主要摩擦类型</div>
+        <div class="bar-row"><div class="bar-label">代码错误</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#dc2626"></div></div><div class="bar-value">25</div></div>
+        <div class="bar-row"><div class="bar-label">方法有误</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:#dc2626"></div></div><div class="bar-value">12</div></div>
+        <div class="bar-row"><div class="bar-label">速率限制</div><div class="bar-track"><div class="bar-fill" style="width:32%;background:#dc2626"></div></div><div class="bar-value">8</div></div>
+        <div class="bar-row"><div class="bar-label">误解需求</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#dc2626"></div></div><div class="bar-value">3</div></div>
+        <div class="bar-row"><div class="bar-label">用户拒绝操作</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:#dc2626"></div></div><div class="bar-value">2</div></div>
+        <div class="bar-row"><div class="bar-label">缺少上下文</div><div class="bar-track"><div class="bar-fill" style="width:4%;background:#dc2626"></div></div><div class="bar-value">1</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">推测满意度（模型评估）</div>
+        <div class="bar-row"><div class="bar-label">不满意</div><div class="bar-track"><div class="bar-fill" style="width:5.5%;background:#eab308"></div></div><div class="bar-value">3</div></div>
+        <div class="bar-row"><div class="bar-label">基本满意</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#eab308"></div></div><div class="bar-value">55</div></div>
+        <div class="bar-row"><div class="bar-label">满意</div><div class="bar-track"><div class="bar-fill" style="width:10.9%;background:#eab308"></div></div><div class="bar-value">6</div></div>
+      </div>
+    </div>
+
+    <h2 id="section-features">推荐的 CC 功能</h2>
+    <div class="claude-md-section">
+      <h3>建议添加到 CLAUDE.md 的规则</h3>
+      <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;">直接复制粘贴到 Claude Code 中，它会帮你添加到 CLAUDE.md。</p>
+      <div class="claude-md-actions">
+        <button class="copy-all-btn" onclick="copyAllCheckedClaudeMd()">复制全部选中项</button>
+      </div>
+
+      <div class="claude-md-item">
+        <input type="checkbox" id="cmd-0" class="cmd-checkbox" checked data-text="添加到 CLAUDE.md 的 ## 批量生成 章节：批量生成内容（小说、文章、卡片）时，并行 Agent 数量限制在 3-5 个，避免触发 API 速率限制和权限失败。剩余工作排队顺序执行。">
+        <label for="cmd-0">
+          <code class="cmd-code">批量生成内容（小说、文章、卡片）时，并行 Agent 数量限制在 3-5 个，避免触发 API 速率限制和权限失败。剩余工作排队顺序执行。</code>
+          <button class="copy-btn" onclick="copyCmdItem(0)">复制</button>
+        </label>
+        <div class="cmd-why">多个会话（4+）因同时启动过多并行 Agent 而遭遇速率限制和权限拒绝。</div>
+      </div>
+
+      <div class="claude-md-item">
+        <input type="checkbox" id="cmd-1" class="cmd-checkbox" checked data-text="添加到 CLAUDE.md 的 ## 通用规范 章节：所有目录名和文件名使用中文，除非用户明确要求使用英文。所有生成内容默认使用中文。">
+        <label for="cmd-1">
+          <code class="cmd-code">所有目录名和文件名使用中文，除非用户明确要求使用英文。所有生成内容默认使用中文。</code>
+          <button class="copy-btn" onclick="copyCmdItem(1)">复制</button>
+        </label>
+        <div class="cmd-why">多个会话中 Claude 默认使用英文命名，用户不得不中途纠正为中文，造成摩擦和浪费。</div>
+      </div>
+
+      <div class="claude-md-item">
+        <input type="checkbox" id="cmd-2" class="cmd-checkbox" checked data-text="添加到 CLAUDE.md 的 ## Git 与 GitHub 章节：在尝试 git push 或 GitHub 操作之前，先验证：1) 当前目录是 git 仓库，2) gh CLI 已安装，3) 认证令牌有正确的权限范围。立即报告阻塞问题，而不是尝试后失败。">
+        <label for="cmd-2">
+          <code class="cmd-code">在尝试 git push 或 GitHub 操作之前，先验证：1) 当前目录是 git 仓库，2) gh CLI 已安装，3) 认证令牌有正确的权限范围。立即报告阻塞问题，而不是尝试后失败。</code>
+          <button class="copy-btn" onclick="copyCmdItem(2)">复制</button>
+        </label>
+        <div class="cmd-why">至少 4 个会话涉及 git/GitHub 摩擦——缺少认证、权限范围不对、不是 git 仓库目录——浪费大量时间。</div>
+      </div>
+
+      <div class="claude-md-item">
+        <input type="checkbox" id="cmd-3" class="cmd-checkbox" checked data-text="添加到 CLAUDE.md 的 ## 文件操作 章节：重组或移动文件时，在用户明确确认复制成功之前，绝不删除原文件。在任何破坏性操作之前，始终用 git status 验证。">
+        <label for="cmd-3">
+          <code class="cmd-code">重组或移动文件时，在用户明确确认复制成功之前，绝不删除原文件。在任何破坏性操作之前，始终用 git status 验证。</code>
+          <button class="copy-btn" onclick="copyCmdItem(3)">复制</button>
+        </label>
+        <div class="cmd-why">目录重组中文件被意外删除，需要 git 恢复，导致用户极度不满。</div>
+      </div>
+
+      <div class="claude-md-item">
+        <input type="checkbox" id="cmd-4" class="cmd-checkbox" checked data-text="添加到 CLAUDE.md 的 ## 批量生成 章节：有质检要求的内容生成任务：先生成，再运行质检（字数、违禁词、格式），再修复不合格项——始终作为独立的三个阶段。不要在同一个 Agent 中混合生成和质检。">
+        <label for="cmd-4">
+          <code class="cmd-code">有质检要求的内容生成任务：先生成，再运行质检（字数、违禁词、格式），再修复不合格项——始终作为独立的三个阶段。不要在同一个 Agent 中混合生成和质检。</code>
+          <button class="copy-btn" onclick="copyCmdItem(4)">复制</button>
+        </label>
+        <div class="cmd-why">多个批量生成会话需要迭代质检修复轮次；明确的阶段分离可以减少有问题的输出。</div>
+      </div>
+    </div>
+
+    <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">直接复制粘贴到 Claude Code 中，它会帮你设置好。</p>
+    <div class="features-section">
+      <div class="feature-card">
+        <div class="feature-title">自定义 Skill（斜杠命令）</div>
+        <div class="feature-oneliner">可复用的提示词模板，用一个 /命令 触发</div>
+        <div class="feature-why"><strong>为什么适合你：</strong>你反复做批量小说生成、git 同步和内容质检——这些是 /generate、/sync 和 /qc 等自定义 Skill 的完美候选，可以将你偏好的设置（中文命名、字数要求、并行 Agent 限制）编码进去。</div>
+        <div class="feature-examples">
+          <div class="feature-example">
+            <div class="example-code-row">
+              <code class="example-code">mkdir -p .claude/skills/batch-generate && cat > .claude/skills/batch-generate/SKILL.md << 'EOF'
+# 批量内容生成
+1. 读取用户指定的大纲/参考文件
+2. 使用最多 4 个并行 Agent 生成内容，避免速率限制
+3. 所有文件名使用中文
+4. 生成后运行质检：检查字数 >= 目标值、无违禁词
+5. 失败的顺序重试
+6. 输出最终状态表
+EOF</code>
+              <button class="copy-btn" onclick="copyText(this)">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-title">Hooks（钩子）</div>
+        <div class="feature-oneliner">在生命周期事件时自动运行 shell 命令</div>
+        <div class="feature-why"><strong>为什么适合你：</strong>你经常需要在文件变更后 git 同步，但有时会忘记提交。一个工具使用后的钩子可以自动暂存文件或提醒你同步，防止反复出现的"忘记 push"问题。</div>
+        <div class="feature-examples">
+          <div class="feature-example">
+            <div class="example-code-row">
+              <code class="example-code"># 在 .claude/settings.json 中:
+{
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": "echo '文件已变更——记得 git add 和 commit'"
+      }
+    ]
+  }
+}</code>
+              <button class="copy-btn" onclick="copyText(this)">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-title">Headless 模式（无交互模式）</div>
+        <div class="feature-oneliner">从脚本中非交互式运行 Claude</div>
+        <div class="feature-why"><strong>为什么适合你：</strong>你的批量生成会话（42 篇小说、26 篇故事、77 张卡片）会受益于脚本化管线，每次生成作为单独的 headless 调用运行，避免在单个会话中因大量并行 Agent 而触发连锁权限/速率限制失败。</div>
+        <div class="feature-examples">
+          <div class="feature-example">
+            <div class="example-code-row">
+              <code class="example-code"># batch_generate.sh
+for i in $(seq 1 10); do
+  claude -p "根据大纲生成第${i}篇小说，保存到 output/小说_${i}.md，字数不少于3000字" \
+    --allowedTools "Write,Read,Bash" \
+    --max-turns 10
+  sleep 5  # 避免速率限制
+done</code>
+              <button class="copy-btn" onclick="copyText(this)">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="section-patterns">使用技巧</h2>
+    <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">直接复制粘贴到 Claude Code 中，它会引导你完成。</p>
+    <div class="patterns-section">
+      <div class="pattern-card">
+        <div class="pattern-title">控制批量工作的并行 Agent 数</div>
+        <div class="pattern-summary">将并发子 Agent 限制在 3-4 个，其余排队等待，避免速率限制和权限连锁失败。</div>
+        <div class="pattern-detail">你至少有 4 个会话因一次启动过多并行 Agent（10+ 个）而触发速率限制或权限失败。42 篇小说会话只保存了约 10/16 篇。10 篇小说会话中 8/10 个 Agent 需要完整重试。明确要求小批量可以显著提高完成率。</div>
+        <div class="copyable-prompt-section">
+          <div class="prompt-label">粘贴到 Claude Code：</div>
+          <div class="copyable-prompt-row">
+            <code class="copyable-prompt">生成这 10 篇小说，分 3 批，每批 3-4 篇。等每批全部完成并确认文件保存后再启动下一批。最多同时 4 个并行 Agent。</code>
+            <button class="copy-btn" onclick="copyText(this)">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-title">GitHub 工作流的预检清单</div>
+        <div class="pattern-summary">在 git 相关会话开始时先验证工具链，再开始实际工作。</div>
+        <div class="pattern-detail">多个会话浪费时间才发现 gh CLI 未安装、认证令牌缺少权限范围、或目录不是 git 仓库。在会话开始时做一个快速预检可以立即暴露这些阻塞问题，而不是在内容已生成准备 push 时才发现。</div>
+        <div class="copyable-prompt-section">
+          <div class="prompt-label">粘贴到 Claude Code：</div>
+          <div class="copyable-prompt-row">
+            <code class="copyable-prompt">在做任何事之前，检查：1) 当前目录是否 git 仓库？2) gh CLI 是否已安装？3) 运行 'gh auth status' 验证权限。有问题先报告再继续。</code>
+            <button class="copy-btn" onclick="copyText(this)">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-title">内容项目的中文优先指令</div>
+        <div class="pattern-summary">在初始提示词中前置语言和命名偏好，避免会话中途纠正。</div>
+        <div class="pattern-detail">你的工作主要用中文——文件名、目录名和内容都是中文。但 Claude 默认使用英文命名，导致你不得不打断并调整。在开头提示词中加上"所有文件名和目录名使用中文"可以消除这个反复出现的摩擦点。</div>
+        <div class="copyable-prompt-section">
+          <div class="prompt-label">粘贴到 Claude Code：</div>
+          <div class="copyable-prompt-row">
+            <code class="copyable-prompt">重要：所有文件名、目录名使用中文命名。所有生成内容使用中文。不要使用英文命名任何文件或文件夹。</code>
+            <button class="copy-btn" onclick="copyText(this)">复制</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="section-horizon">未来展望</h2>
+    <p class="section-intro">你的工作流已经进化为内容生产强者——22 个会话中有 185 次 Agent 委派和 19 次并行任务启动，你已经在 AI 辅助开发的前沿运营，下一步是让这些管线更具弹性并完全自主化。</p>
+    <div class="horizon-section">
+      <div class="horizon-card">
+        <div class="horizon-title">弹性并行小说生成管线</div>
+        <div class="horizon-possible">你的批量小说生成会话（42 篇、26 篇、15 章）展现了巨大的野心，但反复遇到的权限错误和速率限制导致约 40% 的运行失败。一个具有重试队列、错开 Agent 启动和预检环境检查的自愈管线可以在单次会话中可靠地产出 50+ 篇故事，零人工干预。</div>
+        <div class="horizon-tip"><strong>入门方法：</strong>使用 Claude Code 的 TaskCreate 配合编排器模式——启动一个管理 Agent 先验证权限，然后以 3-5 个为一波控制式启动写作 Agent，内置退避机制。</div>
+      </div>
+
+      <div class="horizon-card">
+        <div class="horizon-title">自动化内容多平台分发器</div>
+        <div class="horizon-possible">你已经在创建小红书轮播图、推广图片、文章和商业计划——但每个平台的适配都是单独的手动请求。一个自主管线可以接收一篇源内容，同时生成针对小红书、闲鱼、微信公众号和你的网站优化的版本，配上品牌 HTML 视觉和适当的文件组织。</div>
+        <div class="horizon-tip"><strong>入门方法：</strong>利用 Claude Code 的多 Agent 委派，并行启动平台专属适配 Agent，每个 Agent 的指令中内置平台模板和品牌指南。</div>
+      </div>
+
+      <div class="horizon-card">
+        <div class="horizon-title">自迭代科技雷达（含质检）</div>
+        <div class="horizon-possible">你的科技雷达 Skill 聚合 GitHub/ProductHunt/HackerNews 数据很有前景，但在爬取边缘情况时出了问题。一个自主版本可以迭代运行——爬取、按预期 schema 验证数据质量、通过检查实际 HTML 自修复解析错误，并生成精美的周报，无需任何人工调试。</div>
+        <div class="horizon-tip"><strong>入门方法：</strong>将其构建为 Claude Code 中的测试驱动管线：先定义预期输出 schema，然后让 Agent 迭代其爬虫直到所有验证测试通过。</div>
+      </div>
+    </div>
+
+    <div class="fun-ending">
+      <div class="fun-headline">"Claude 同时启动 5 个并行 Agent 写 15 章小说——像一个 AI 驱动的文学工厂"</div>
+      <div class="fun-detail">在一次会话中，用户交给 Claude 一个小说大纲并要求写 15 个完整章节。Claude 将工作并行化到 5 个子 Agent，本质上运行了一个一键式小说工厂。它完整交付了所有 15 个章节文件，成为这一周中最顺利的会话——而这一周其余时间都被权限错误和速率限制反复折磨。</div>
+    </div>
+
+  </div>
+  <script>
+    function copyText(btn) {
+      const code = btn.previousElementSibling;
+      navigator.clipboard.writeText(code.textContent).then(function() {
+        btn.textContent = '已复制!';
+        setTimeout(function() { btn.textContent = '复制'; }, 2000);
+      });
+    }
+    function copyCmdItem(idx) {
+      var checkbox = document.getElementById('cmd-' + idx);
+      if (checkbox) {
+        var text = checkbox.dataset.text;
+        navigator.clipboard.writeText(text).then(function() {
+          var btn = checkbox.nextElementSibling.querySelector('.copy-btn');
+          if (btn) { btn.textContent = '已复制!'; setTimeout(function() { btn.textContent = '复制'; }, 2000); }
+        });
+      }
+    }
+    function copyAllCheckedClaudeMd() {
+      var checkboxes = document.querySelectorAll('.cmd-checkbox:checked');
+      var texts = [];
+      checkboxes.forEach(function(cb) {
+        if (cb.dataset.text) { texts.push(cb.dataset.text); }
+      });
+      var combined = texts.join('\n');
+      var btn = document.querySelector('.copy-all-btn');
+      if (btn) {
+        navigator.clipboard.writeText(combined).then(function() {
+          btn.textContent = '已复制 ' + texts.length + ' 项!';
+          btn.classList.add('copied');
+          setTimeout(function() { btn.textContent = '复制全部选中项'; btn.classList.remove('copied'); }, 2000);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
