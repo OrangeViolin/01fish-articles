@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "created": "2026-04-23T07:01:00+08:00",
+  "source": "local",
+  "title": "我们开源了一只 PPX（皮皮虾）",
+  "outputs": {
+    "wechat": {
+      "html": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/文章/ppx-宣传推文/drafts/ppx-皮皮虾-v2_codex.html",
+      "cover_image": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/文章/ppx-宣传推文/release/assets/局部图片/ori_image.png",
+      "title": "我们开源了一只 PPX（皮皮虾）：面向真实生产的 PDF 解析引擎",
+      "author": "01fish",
+      "digest": "文档一直是企业知识、业务流程和信息系统的重要输入，但文档解析远不只是把 PDF 里的文字提出来。我们把这几年沉淀下来的 PPX 开源了——本地 CPU 可跑，零权重，OmniDocBench 93.24。",
+      "markdown": "/Users/mac/Documents/mycc/2-Projects/项目1：01fish-assistant/文章/ppx-宣传推文/drafts/ppx-皮皮虾-v2.md"
+    }
+  }
+}

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPX · Codex Theme v3</title>
+<style>
+  body { margin:0; padding:24px 0; background:#D9D2C2; font-family:-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  .frame { max-width:680px; margin:0 auto; background:#F2EDE3; box-shadow:0 2px 16px rgba(0,0,0,0.06); padding:32px 24px; }
+  table { border-collapse:collapse; }
+  img { max-width:100%; }
+</style>
+</head>
+<body>
+<div class="frame">
+<section style="max-width:100%; padding:4px 4px 32px; color:#1A3328; font-family:-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:15.5px; line-height:1.9; letter-spacing:0.02em; background:#F2EDE3">
+<div style="margin:8px 0 32px; padding:0 0 20px"><div style="font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:11px; color:#C44536; letter-spacing:0.28em; margin-bottom:14px; font-weight:700">MEMECT · OPEN SOURCE RELEASE · 2026</div><h1 style="font-size:25px; font-weight:800; color:#1A3328; line-height:1.55; letter-spacing:0.02em; margin:0 0 16px">我们开源了一只 PPX（皮皮虾），一个面向真实生产环境的 PDF/图片解析引擎，内附评测</h1><div style="width:60px; height:3px; background:#C44536; margin:0"></div></div>
+<p style="margin:0 0 16px; color:#1A3328; line-height:1.85; text-align:justify; font-size:17px; font-weight:600; letter-spacing:0.03em; border-left:2px solid #C44536; padding-left:14px">文档是知识系统和大语言模型系统的核心输入，但PDF/图片解析一直是一个头疼的问题，真实业务里经常遇到：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>知识库需要把文档切成可检索、可引用的数据结构</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>RAG 需要高质量预处理，不是简单的文本拼接</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>Agent 消费 PDF、报告、合同、财报、论文时，需要稳定的上下文和结构</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>扫描件、图文混排、乱码 PDF、复杂表格、公式密集型文档，纯文本提取都解决不了</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">缺一层稳定的文档解析，下游的大模型能力、知识系统、自动化流程就很难真正落地。PPX 解决的就是这件事。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">我们做文档解析这件事已经十年。十年里一直在 AI+金融方向深耕，服务上交所、北交所、深交所等监管机构，也服务多家头部银行和券商。PPX 是这些年在真实业务里沉淀下来的一套系统——在效果、可调动资源、成本之间反复权衡之后，得出的工程实践。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">PPX 是一个面向真实生产环境的 PDF / 图片解析引擎，把输入文档转换为结构化 Markdown 和 JSON，保留文本、表格、图形、公式、页面坐标和版面层次。既能作为命令行工具使用，也能作为 Python 库集成到更大的文档理解系统中。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">中文叫"皮皮虾"，希望这只虾，在复杂信息环境里高速感知、精准捕捉，把混乱内容拆成大模型好消化调用的结构化数据。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">今天我们把它开源。欢迎大家使用。</p>
+<table style="width:100%; border-collapse:collapse; margin:28px 0; background:#14291F"><tr><td style="padding:22px 14px 20px; text-align:center; vertical-align:top; border-right:1px solid rgba(242,237,227,0.08)"><div style="font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:32px; font-weight:800; color:#C44536; line-height:1.1; letter-spacing:0.01em; margin-bottom:6px">10 年</div><div style="font-size:11.5px; color:#F2EDE3; letter-spacing:0.08em; line-height:1.5; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">AI+金融文档深耕</div></td><td style="padding:22px 14px 20px; text-align:center; vertical-align:top; border-right:1px solid rgba(242,237,227,0.08)"><div style="font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:32px; font-weight:800; color:#C44536; line-height:1.1; letter-spacing:0.01em; margin-bottom:6px">0</div><div style="font-size:11.5px; color:#F2EDE3; letter-spacing:0.08em; line-height:1.5; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">专用模型权重，CPU 可跑</div></td></tr></table>
+<div style="margin:32px 0; padding:28px 28px 24px; background:#FBF8F0; border-top:2px solid #C44536; border-bottom:2px solid #1A3328; position:relative"><div style="font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:48px; color:#C44536; line-height:0.6; font-weight:700; margin-bottom:8px; letter-spacing:0">"</div><div style="font-size:17px; font-weight:600; color:#1A3328; line-height:1.85; letter-spacing:0.02em; font-style:italic; text-align:justify; margin:0 0 14px">PPX 是这些年在真实业务里沉淀下来的一套系统——在效果、可调动资源、成本之间反复权衡之后，得出的工程实践。</div><div style="text-align:right; font-size:12px; color:#7A8C80; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; letter-spacing:0.1em; margin-top:8px">—— PPX 工程团队</div></div>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">01</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">如何安装使用</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">支持 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">uv</code> 和 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">pip</code>：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">uv pip install memect-ppx onnxruntime opencv-contrib-python
+# 或
+pip install memect-ppx onnxruntime opencv-contrib-python
+</code></pre>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">基础用法：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent"># 解析单文件
+ppx parse document.pdf -o output/
+
+# 批量处理目录
+ppx parse docs/ -o output/
+
+# 指定页码范围
+ppx parse report.pdf --pages "1-5,10,15-20"
+
+# 强制 OCR
+ppx parse scan.pdf --ocr yes
+</code></pre>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">输出结构：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">document.pdf.out/
+├── doc.md       # 完整 Markdown
+├── doc.json     # 结构化 JSON，含对象级 bbox
+├── pages/       # 逐页拆分
+└── images/      # 提取的图片区域
+</code></pre>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">02</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">核心能力</span></h2>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>文本提取与 OCR 自动切换</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>图文混排文档解析</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>表格结构识别，保留 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">colspan</code> / <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">rowspan</code></li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>公式提取并转为 LaTeX</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>页面对象级坐标输出</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>本地默认后端与多种大模型后端切换</li>
+</ul>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">03</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">一个直观的例子</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">真实业务里常见、也比较难处理的一类混合场景：表格主体是可编辑文字，但表头大部分区域是图片。只做纯文本提取会丢表头；只当图片处理又会损失主体里的可用文字。PPX 要做的是同时保留结构和可用内容。</p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">输入文档局部</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><img alt="输入文档局部" src="../release/assets/局部图片/ori_image.png" style="max-width:100%; display:block; margin:18px auto 4px; border-radius:2px"/><div style="text-align:center; font-size:12px; color:#7A8C80; letter-spacing:0.05em; margin:0 0 18px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">▴  输入文档局部</div></p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">Markdown 输出</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><img alt="Markdown 输出" src="../release/assets/局部图片/pdf2md.png" style="max-width:100%; display:block; margin:18px auto 4px; border-radius:2px"/><div style="text-align:center; font-size:12px; color:#7A8C80; letter-spacing:0.05em; margin:0 0 18px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">▴  Markdown 输出</div></p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">JSON 输出</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><img alt="JSON 输出" src="../release/assets/局部图片/pdf2json.png" style="max-width:100%; display:block; margin:18px auto 4px; border-radius:2px"/><div style="text-align:center; font-size:12px; color:#7A8C80; letter-spacing:0.05em; margin:0 0 18px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">▴  JSON 输出</div></p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">04</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">再看一个扫描件表格</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">扫描件表格也是常见输入。难点不在于"有没有文字"，而在扫描质量、版面结构、表格边界和内容重建能不能稳定。</p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">Markdown 输出</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><img alt="英文扫描件 Markdown 输出" src="../release/assets/英文扫描件表格解析/pdf2md.png" style="max-width:100%; display:block; margin:18px auto 4px; border-radius:2px"/><div style="text-align:center; font-size:12px; color:#7A8C80; letter-spacing:0.05em; margin:0 0 18px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">▴  英文扫描件 Markdown 输出</div></p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">JSON 输出</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><img alt="英文扫描件 JSON 输出" src="../release/assets/英文扫描件表格解析/pdf2json.png" style="max-width:100%; display:block; margin:18px auto 4px; border-radius:2px"/><div style="text-align:center; font-size:12px; color:#7A8C80; letter-spacing:0.05em; margin:0 0 18px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">▴  英文扫描件 JSON 输出</div></p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">这类场景贴近知识库录入、历史资料数字化、报表归档和批量文档处理——扫描件中的表格能被恢复成结构化数据，下游检索、切分、问答链路才会稳定。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">05</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">评测：OmniDocBench 上的数字</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">我们在 OmniDocBench（OpenDataLab 公开文档解析评测集，arXiv:2412.07626）上做了完整对比，截取 Overall 78 分以上的方案：</p>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">Method</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">Model Type</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">Size</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">Overall</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">TextEdit ↓</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">FormulaCDM</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">TableTEDS</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">TableTEDS-S</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">Read OrderEdit ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">MinerU2.5-Pro</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">1.2B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">95.75</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.036</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">97.45</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">93.42</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">95.92</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.12</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">GLM-OCR</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.9B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">95.22</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.044</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">97.18</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">92.83</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">95.39</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.133</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">PaddleOCR-VL-1.5</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.9B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">94.93</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.038</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">96.89</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">91.67</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">94.37</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.13</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">PPX</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">Hybrid</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">-</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">94.51</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">0.048</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">96.12</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">91.85</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">94.35</strong></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">0.128</strong></td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">PaddleOCR-VL</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.9B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">94.18</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.040</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">95.91</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">90.65</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">93.74</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.135</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Youtu-Parsing</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">2.5B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">93.74</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.044</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">93.63</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">92.02</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">95.00</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.116</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Ovis2.6-30B-A3B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">General VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">30B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">93.70</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.035</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">95.17</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">89.44</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">92.40</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.135</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Logics-Parsing-v2</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">4B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">93.33</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.041</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">95.65</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">88.42</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">91.98</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.137</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">FireRed-OCR</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">2B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">93.26</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.037</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">95.44</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">88.04</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">91.06</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.131</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">MinerU-2.5</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">1.2B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">93.04</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.045</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">95.77</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">87.88</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">91.47</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.13</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Gemini 3 Pro</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">General VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">-</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">92.91</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.064</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">95.99</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">89.15</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">92.96</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.165</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Gemini 3 Flash</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">General VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">-</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">92.62</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.066</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">95.16</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">89.29</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">93.51</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.172</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">dots.ocr</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">3B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">90.77</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.048</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">89.95</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">87.18</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">90.58</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.138</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">DeepSeek-OCR 2</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">3B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">90.25</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.050</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">91.84</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">83.89</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">87.75</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.144</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">HunyuanOCR</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Specialized VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">1B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">89.95</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.088</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">87.68</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">91.01</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">93.23</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.171</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Qwen3-VL-235B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">General VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">235B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">89.78</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.063</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">92.55</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">83.07</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">86.75</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.166</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">GPT-5.2</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">General VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">-</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">86.59</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.114</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">88.21</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">82.95</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">87.93</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.193</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Kimi K2.5</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">General VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">1T</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">84.53</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.107</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">83.50</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">80.76</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">84.00</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.211</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">InternVL3.5-241B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">General VLMs</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">241B</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">83.76</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.130</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">89.95</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">74.35</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">79.78</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">0.215</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Marker</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Pipeline Tools</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">-</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">78.44</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.157</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">85.24</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">65.77</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">73.24</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">0.243</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">几个对着数字看的点：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>PPX 的 Model Size 栏是「-」，零专用模型权重，CPU 可跑</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>Overall 94.51，榜单第 4 位，高于多个 0.9B–4B 的专用 VLM</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>高于 Gemini 3 Pro / Flash，也高于 235B 的 Qwen3-VL、241B 的 InternVL3.5、1T 的 Kimi K2.5</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>传统 Pipeline 方案 Marker 的参照位置是 78.44</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">PPX 在零权重、CPU 可跑的前提下到 94.51，走的是工程路径，在效率，可调配资源（很多场景无法调配GPU）以及成本当中权衡迭代。</p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">榜单之外想多说一句</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">公开评测集终究只是一个切片。OmniDocBench 覆盖的文档类型和真实业务里遇到的文档还是有差距——尤其是复杂金融文档：跨页的合并单元格报表、附注脚注穿插的风险提示、带印章水印的监管披露、几十页连着的明细科目表。这类材料既考验版面分析，也考验对噪声的容忍度，公开榜单里不太容易见到。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">这些年我们处理的大多是这类文档，所以优化也一直是冲着"榜单看不到但真实业务里会爆的地方"去的——无边框表格的新策略、跨页表格的续接、页眉页脚脚注的剥离、Wingdings 和老 Word 的字符映射、扫描件里印章水印的规避、财务报表里空值单元格的语义识别。这些能力不一定在公开 benchmark 上体现得很明显，但一跑上市公司年报、募集说明书、监管披露，差距立刻就出来。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">所以 94.51 这个数字只是一个参考。更靠谱的判断方式是：把你手头最难啃的那份文档扔进去跑一遍，看输出结果下游能不能直接用。</p>
+<div style="margin:32px 0; padding:28px 28px 24px; background:#FBF8F0; border-top:2px solid #C44536; border-bottom:2px solid #1A3328; position:relative"><div style="font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:48px; color:#C44536; line-height:0.6; font-weight:700; margin-bottom:8px; letter-spacing:0">"</div><div style="font-size:17px; font-weight:600; color:#1A3328; line-height:1.85; letter-spacing:0.02em; font-style:italic; text-align:justify; margin:0 0 14px">公开评测集终究只是一个切片。把你手头最难啃的那份文档扔进去跑一遍，看输出结果下游能不能直接用——这才是更靠谱的判断方式。</div><div style="text-align:right; font-size:12px; color:#7A8C80; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; letter-spacing:0.1em; margin-top:8px">—— 十年金融文档实战</div></div>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">场景</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">更适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">本地 CPU 可跑、零权重开箱、嵌入现有 Python 服务</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">PPX 默认 Hybrid 模式</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">私有化部署、数据不出域、要专用 VLM 精度</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">PPX + DeepSeek / PaddleOCR-VL / GLM 后端</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">复杂金融文档、跨页报表、监管披露、富文档解析</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">PPX（业务场景原生优化）</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">Benchmark 基于 <a href="https://arxiv.org/abs/2412.07626" style="color:#C44536; text-decoration:none; border-bottom:1px solid rgba(196,69,54,0.4); padding-bottom:1px">OmniDocBench<span style="font-size:11px; margin-left:3px; color:#C44536"> ↗</span></a>，数据集仅限研究用途。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">06</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">一个真实文档的实测：markitdown 对比</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">公开榜单之外，我们还用一份真实业务文档做了端到端对比。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">测试文档：中化国际 2022 年度第五期超短期融资券募集说明书，190 页 PDF。这类募集说明书是知识库、合规检索、RAG 问答非常典型的输入——有目录、有大量跨页表格、有扫描件插页、有财务报表、有风险提示。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">同一份文档分别喂给 microsoft/markitdown（40k star，定位是 utility for converting various files to Markdown）和 PPX：</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><img alt="测试对比示意" src="../ppx/release/assets/markitdown/image.png" style="max-width:100%; display:block; margin:18px auto 4px; border-radius:2px"/><div style="text-align:center; font-size:12px; color:#7A8C80; letter-spacing:0.05em; margin:0 0 18px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">▴  测试对比示意</div></p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">markitdown：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>190 页 1 秒内跑完，速度快</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>表格结构乱，没还原成可用的 markdown 表格</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>没有暴露指定页码解析的参数</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>版面格式不保证，不支持 bbox</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>默认不支持扫描件，全扫描 PDF 输出是空的，必须接入大模型走 OCR</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">PPX：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>文本、表格、扫描件插页都进入结构化输出</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>表格保留 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">colspan</code> / <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">rowspan</code>，RAG / 知识库可直接消费</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>每个对象带 bbox 坐标，支持回到原文定位</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>扫描件走本地 RapidOCR，不需要外部大模型</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>支持 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">--pages</code> 指定页码范围</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">markitdown 的 README 写得很清楚：一个格式转换 utility，底下用 pdfminer、openpyxl，定位是"能跑、能看、够演示"。表格结构、扫描件 OCR、版面分析、坐标输出，不在它的设计范围里。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">但下游要做 RAG、知识库、Agent 文档接入——需要可消费、可切分、可引用、可回溯原文的结构化输出——utility 层面就不够。这也是我们把 PPX 独立做出来、并开源的直接原因。</p>
+<div style="margin:32px 0; padding:28px 28px 24px; background:#FBF8F0; border-top:2px solid #C44536; border-bottom:2px solid #1A3328; position:relative"><div style="font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:48px; color:#C44536; line-height:0.6; font-weight:700; margin-bottom:8px; letter-spacing:0">"</div><div style="font-size:17px; font-weight:600; color:#1A3328; line-height:1.85; letter-spacing:0.02em; font-style:italic; text-align:justify; margin:0 0 14px">utility 能把 PDF "转" 成文本，engine 要把 PDF "还原" 成可被下游系统消费、切分、引用、回溯的结构化对象。这是 PPX 与 markitdown 的根本差异。</div><div style="text-align:right; font-size:12px; color:#7A8C80; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; letter-spacing:0.1em; margin-top:8px">—— 关于定位</div></div>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">07</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">为什么它适合当前的热点场景</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">今天很多团队做的事情本质上都依赖文档结构化：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>大语言模型应用中的文档接入</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>企业知识库建设</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>RAG 文档预处理</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>Agent 的知识消费与外部文档访问</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>报告、论文、合同、财报等复杂 PDF 解析</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>文档服务化和批量处理流水线</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">共同点是结果要稳定、可消费、适合下游继续处理。PPX 的设计围绕这个目标展开。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">08</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">设计思路</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">"默认本地 + 可选大模型增强"的双路径：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>隐私敏感、离线部署、快速接入 → 默认本地后端</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>复杂版面、高精度 → 切到 DeepSeek-OCR / PaddleOCR-VL / GLM-OCR</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">不绑死单一推理栈，也让开发者先低门槛跑通，再按需升级。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">09</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">架构：分层流水线</span></h2>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">PDF / Image
+    │
+    ▼
+[PyMuPDF]  ←── 原生文本提取 + 坐标
+    │
+    ├── 文本层完整？ ──Yes──▶ 直接结构化
+    │
+    └── No（扫描件 / 乱码）
+         │
+         ▼
+    [RapidOCR + RapidLayout]  ←── 本地 CPU OCR + 版面分析
+         │
+         ├── 表格区域 ──▶ [table-cls 分类] ──▶ 有边框/无边框/LLM
+         ├── 公式区域 ──▶ [rapid-latex-ocr]
+         └── 图片区域 ──▶ 裁剪保存
+              │
+              ▼
+         [可选 LLM 后端]
+         DeepSeek-OCR / PaddleOCR-VL / GLM-OCR
+              │
+              ▼
+         Markdown + JSON（含 bbox 坐标）
+</code></pre>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">每一层都可独立替换。<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">--backend</code> 参数决定识别层走本地模型还是 vLLM 托管的视觉大模型。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">10</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">数据模型：对象级结构</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">解析结果不是一段字符串，而是一棵对象树：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">KDocument
+  └── KPage[]
+        ├── pdf_chars: KChar[]     # PDF 原始字符，含逐字符坐标
+        ├── vobjects: VObject[]    # 版面识别结果
+        └── objects: KObject[]     # 最终解析对象
+</code></pre>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">KObject</code> 子类：</p>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">类型</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">KTextbox</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">文本块，段落容器</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">KTable</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">表格，含 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">row_num</code>、<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">col_num</code>、<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">cells[]</code>、<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">grid[][]</code></td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">KFormula</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">公式，含 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">latex</code> 字段和 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">inline</code> 标记</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">KFigure</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">图片区域，含提取文件名</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">KPageHeader / Footer / Footnote</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">页眉页脚脚注</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">KChar</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">单字符，含 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">bold</code>、<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">italic</code>、<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">source</code>（PDF/OCR）、<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">quad</code> 坐标</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">版面识别枚举（<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">VObjectType</code>）：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">TEXT / TITLE / TOC / CODE / FIGURE / CHART / TABLE / SEAL
+FORMULA / INLINE_FORMULA / HEADER / FOOTER / FOOTNOTE
+</code></pre>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">保留这些结构，下游可以直接按段落切分、按表格重建、按公式 LaTeX 渲染、按页眉页脚过滤，不需要再反推。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">11</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">几个工程决策</span></h2>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">1. opencv 和 onnxruntime 不写进依赖</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">刻意的工程决策，不是疏漏。<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">onnxruntime</code> 有 cpu / gpu / directml 多个变体，<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">opencv</code> 有 headless / contrib 之分。写死任意一个，都会在用户环境里制造冲突。做法是把选择权交给用户：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent"># CPU
+uv pip install onnxruntime opencv-contrib-python
+
+# GPU
+uv pip install onnxruntime-gpu opencv-contrib-python
+
+# Linux headless
+uv pip install opencv-python-headless
+</code></pre>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">2. cv2 的 TYPE_CHECKING 懒加载</h3>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">from __future__ import annotations
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from cv2.typing import MatLike
+</code></pre>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">运行时不 import cv2，只在真正调用相关函数时才触发。纯 PIL 场景启动更快，cv2 未装时也不会在模块加载阶段报错。</p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">3. 表格解析三档策略</h3>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">模式</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">ybk</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">有边框表格，传统线检测</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">wbk</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">无边框表格，基于空白区域分割</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">llm</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">复杂跨行跨列，交给视觉大模型</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">auto</code></td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">自动判断，优先本地，降级到 LLM</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">无边框表格是最近新增的支持——这类表格在政府文件、学术论文里极其常见，传统线检测完全失效。</p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">4. Wingdings 字符处理</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">旧版 Word 导出的 PDF 里，Wingdings 编码的符号提取时会变乱码。PPX 在 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">src/memect/pdf/wingdings.py</code> 内置了 Wingdings → Unicode 的完整映射，并内嵌 Source Han Sans、Noto Symbols 等开源字体。这类问题不在主流 benchmark 覆盖范围内，但在政府文件、律所合同、老版 Word 材料里极其常见。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">12</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">坐标是一等公民</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">JSON 输出里每个对象都带 bbox：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">{
+  "type": "table",
+  "page": 1,
+  "bbox": [72.0, 120.5, 540.0, 380.2],
+  "content": "| 列1 | 列2 |\n|-----|-----|\n| A  | B   |",
+  "cells": [
+    {"row": 0, "col": 0, "rowspan": 1, "colspan": 2, "text": "标题行"}
+  ]
+}
+</code></pre>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">对 RAG、文档审计、合规检查等场景，"这段文字在第几页哪个位置"和"这段文字说了什么"同样重要。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">仓库实测文件的输出规模：</p>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">输入文件</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">场景</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">输出 Markdown 行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">5000页.pdf</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">超大规模文档</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">130,610</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">11-有字符返回0000.pdf</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">字符编码异常</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">8,511</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">6-双页-地图.pdf</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">含地图 / 图形</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">7,793</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">14-虚线.pdf</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">含虚线图形</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">4,050</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">8-局部文字为图片.pdf</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">图文混排</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">3,078</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">5000 页 PDF 一次跑完、输出 13 万行；字符编码异常的文件不崩溃、产出 8 千行可用结果。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">13</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">LLM 后端：OpenAI 兼容接口，本地 vLLM 托管</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">PPX 不绑定任何云服务。LLM 后端通过 OpenAI 兼容接口接入，vLLM 本地托管：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent"># DeepSeek-OCR-2，约需 20GB 显存
+vllm serve ./hub/deepseek-ai/DeepSeek-OCR-2 \
+  --served-model-name deepseek-ocr-2 \
+  --port 4000
+
+ppx parse report.pdf --backend deepseek \
+  --deepseek '{"base_url":"http://127.0.0.1:4000/v1","model":"deepseek-ocr-2"}'
+</code></pre>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">后端</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">显存需求</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">DeepSeek-OCR-2</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">~20GB</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">精度最高，复杂版面首选</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">PaddleOCR-VL-1.5</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">~10GB</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">精度与资源的平衡点</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">GLM-OCR</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">~10GB</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">支持 MTP 投机解码，速度更快</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">不接后端也行，本地 CPU 默认模式在 OmniDocBench 上跑到 94.51。本地模式还有一个 LLM 后端做不到的事：逐字符坐标——LLM 后端只能给块级 bbox，本地 OCR 精确到每个字符，对 PDF 审计、合规检查、签名定位等场景更友好。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">14</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">SDK 用法</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">Parser</code> 作为 context manager 管理模型生命周期，批量处理时避免显存泄漏：</p>
+<pre style="margin:20px 0; padding:18px 20px; background:#14291F; color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13px; line-height:1.7; border-radius:4px; overflow-x:auto; white-space:pre"><code style="color:#F2EDE3; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; background:transparent">from memect.pdf.parser import Parser
+from memect.pdf.base import KDocument, KDocumentFactory
+
+# 单文件
+with Parser() as parser:
+    doc = KDocument("/path/your.pdf")
+    parser.parse(doc)
+
+# 批量，多进程
+docs = [KDocumentFactory(p, params=None) for p in pdf_paths]
+Parser.batch(docs, max_workers=4)
+</code></pre>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">15</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">能力矩阵与平台支持</span></h2>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">能力</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">本地默认</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">DeepSeek</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">PaddleOCR-VL</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">GLM-OCR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">文本提取</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">逐字符坐标</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">表格 colspan / rowspan</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">公式 → LaTeX</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">图片区域提取</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">无需外部服务</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">CUDA 加速</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">平台</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">CPU</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">CUDA</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Linux</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">推荐生产环境</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">macOS Apple Silicon</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top"></td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">macOS Intel</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">❌</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">Python 上限 3.13</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">Windows</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">社区测试</td>
+</tr>
+</tbody>
+</table>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">16</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">项目入口</span></h2>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>GitHub：<a href="https://github.com/memect/memect-ppx" style="color:#C44536; text-decoration:none; border-bottom:1px solid rgba(196,69,54,0.4); padding-bottom:1px">https://github.com/memect/memect-ppx<span style="font-size:11px; margin-left:3px; color:#C44536"> ↗</span></a></li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>PyPI：<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">pip install memect-ppx</code></li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>产品站：<a href="https://pdf2x.cn/" style="color:#C44536; text-decoration:none; border-bottom:1px solid rgba(196,69,54,0.4); padding-bottom:1px">https://pdf2x.cn/<span style="font-size:11px; margin-left:3px; color:#C44536"> ↗</span></a></li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>小程序：<code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">#小程序://PDF2x/fXZ4o2YV4BwU7Vg</code></li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>许可：PolyForm Noncommercial License 1.0.0（个人/研究/非商业免费，商用请联系我们）</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>Python：&gt;= 3.12</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">快速体验走产品站或小程序；本地部署、二次开发、集成到自有系统，走开源仓库或 PyPI。</p>
+<h3 style="font-size:16.5px; font-weight:700; color:#1A3328; margin:28px 0 10px; padding-left:12px; border-left:3px solid #C44536; line-height:1.5">关于许可</h3>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">PPX 采用 <strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">PolyForm Noncommercial License 1.0.0</strong>。选这个许可是因为它措辞直接、意图清楚。</p>
+<table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; border-top:2px solid #1A3328; border-bottom:1px solid #1A3328">
+<thead>
+<tr>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">使用场景</th>
+<th style="padding:10px 8px; text-align:left; color:#1A3328; font-weight:700; font-size:12.5px; letter-spacing:0.1em; border-bottom:1px solid #1A3328; text-transform:uppercase">是否免费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">个人学习、研究、兴趣项目</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅ 免费</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">学术研究、教学、论文复现</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">✅ 免费</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">企业内部评估、POC、技术选型</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">✅ 免费</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">集成进对外收费的产品或服务</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌ 需商业许可</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">托管为 SaaS 对外提供</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; vertical-align:top">❌ 需商业许可</td>
+</tr>
+<tr>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">任何直接或间接产生商业收入的用途</td>
+<td style="padding:10px 8px; color:#1A3328; border-bottom:1px solid #D4DDD7; line-height:1.6; background:rgba(26,51,40,0.03); vertical-align:top">❌ 需商业许可</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">商业授权咨询请联系我们：<a href="mailto:licensing@memect.com" style="color:#C44536; text-decoration:none; border-bottom:1px solid rgba(196,69,54,0.4); padding-bottom:1px">licensing@memect.com</a>（或通过交流群联系）。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">我们做这件事十年，一直在服务监管机构和金融头部客户，商业授权这条线会长期维护。把非商用场景完全放开、把商用做成可持续的服务——这是我们觉得更诚实的做法。</p>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">17</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">为什么选择现在开源</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">我们希望 PPX 不只是一个内部工具，而是能在更广文档场景中被验证、被改进、被复用的开源基础能力。</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>让更多开发者直接试用、部署、接入</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>让问题暴露得更充分，能力迭代更快</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>让文档解析这类底层能力更透明、更可复现</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>让项目逐步沉淀成可持续维护的基础设施</li>
+</ul>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">18</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">欢迎一起参与</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">如果你正在做这些方向，欢迎关注和参与：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>大语言模型文档接入</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>知识库和 RAG 预处理</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>Agent 的文档消费与知识访问</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>OCR 和文档理解</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>复杂 PDF 解析</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>表格恢复与结构化输出</li>
+</ul>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">参与方式：</p>
+<ul style="margin:12px 0; padding-left:4px; list-style:none">
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>提交 Issue 反馈问题和需求</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>提交 Pull Request 改进能力或文档</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>补充公开可分发的测试样例</li>
+<li style="margin:6px 0; padding-left:22px; position:relative; color:#1A3328; line-height:1.8; font-size:15px"><span style="position:absolute; left:4px; top:0.72em; width:6px; height:6px; background:#C44536; display:inline-block"></span>分享真实使用场景和效果反馈</li>
+</ul>
+<h2 style="margin:48px 0 16px; padding:0; font-weight:normal"><span style="display:block; font-family:Georgia, 'Songti SC', 'STSong', serif; font-size:44px; font-weight:800; color:#C44536; line-height:1; letter-spacing:0; margin-bottom:6px">19</span><span style="display:block; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:14px; color:#1A3328; line-height:1; margin-bottom:12px; letter-spacing:-1px; font-weight:900">━━━</span><span style="display:block; font-size:22px; font-weight:800; color:#1A3328; line-height:1.4; letter-spacing:0.02em">交流群</span></h2>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px">扫码加入 PPX 开发者交流群，一起聊文档解析、RAG、知识库、AI+金融等话题。</p>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><img alt="PPX 交流群二维码" src="../release/assets/交流群二维码.png" style="max-width:100%; display:block; margin:18px auto 4px; border-radius:2px"/><div style="text-align:center; font-size:12px; color:#7A8C80; letter-spacing:0.05em; margin:0 0 18px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace">▴  PPX 交流群二维码</div></p>
+<blockquote style="margin:20px 0; padding:14px 18px; background:#ECE5D5; border-left:2px solid #7A8C80; color:#1A3328; font-size:14px; line-height:1.8">
+<p style="margin:4px 0; color:#1A3328; font-size:14px; line-height:1.8">二维码图片请替换：把你的群二维码 PNG 放到 <code style="background:rgba(26,51,40,0.08); color:#1A3328; padding:1px 6px; border-radius:2px; font-family:'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace; font-size:13.5px">文章/ppx-宣传推文/release/assets/交流群二维码.png</code> 即可自动显示。</p>
+</blockquote>
+<div style="text-align:center; margin:36px 0; font-size:10px; letter-spacing:10px; line-height:1"><span style="color:#D4DDD7">─ ─ ─   </span><span style="color:#C44536; font-size:13px">■</span><span style="color:#D4DDD7">   ─ ─ ─</span></div>
+<p style="margin:12px 0; color:#1A3328; line-height:1.9; text-align:justify; font-size:15.5px"><strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">调研 &amp; 撰写</strong>：AI（Claude）协作整理<br/>
+<strong style="color:#1A3328; font-weight:800; background:linear-gradient(transparent 62%, rgba(196,69,54,0.12) 62%); padding:0 2px">主导 &amp; 审校</strong>：01fish（memect）</p>
+</section>
+</div>
+</body>
+</html>
